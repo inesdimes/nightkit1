@@ -34,7 +34,7 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 - Lessons: hd.human sizes are partly absolute (no 0.4 m humans: scale the faces); lathe caps cover openings; a lathe from r = 0 breaks into
   wedges (use flat faces); emissive faces get an 8 cm depth pull (nobias); in 9:16 two fighters facing each other never both read
   (depth-stage + cheat both 3/4); the copied tighten() removed only `keep` s of a pause (fixed in rg.py only); Git Bash heredocs with
-  many quotes break -> write patch scripts to the scratchpad. Waiting for Enes's verdict + TR takes.
+  many quotes break -> write patch scripts to the scratchpad. APPROVED by Enes 28 Nov ("güzel olmuş"); TR voice-over cancelled for today (sheet kept for later).
 
 ## Newest (28 Nov 2026, noon) - 30-short IG + YT analysis -> NEXT: a new story with the proven mould
 - ANALYTICS.md section 24 + `analysis 48 hours/IG_YT_birlesik_28kas.csv`: only 5 shorts won on BOTH platforms (Final Boss A/B, Monster Shop,
