@@ -421,3 +421,19 @@ Reading (observations, not rules):
 
 Missing: the posts after 26 Nov 01:00 (test week, not 48 h old yet or no screenshots), the Turkish channel, IG skip rate (not shown
 in Meta Business Suite; it is in the Instagram app insights), TikTok.
+
+## Update 29 Nov 2026 (19:05 snapshot) - the 4 voiced videos of 26-28 Nov
+
+| Video | Posted (TR) | Len | IG views / avg watch / likes | YT views | YT stayed | Note |
+|---|---|---|---|---|---|---|
+| Save Point Keeper (counts deaths) | 26 Nov 18:46 | 35 s | 1.9 K / 17 s / 31 | 287 | 38.7 % | below the normal band, 59 % of YT views from Turkey |
+| Bridge Troll (tolls) | 26 Nov 23:01 | 38 s | 2.0 K / 19 s / 34 | 70 | 6.0 % | 2 views in 48 h, YT search only, never reached the Shorts feed |
+| Mimic Shop (shops buy junk) | 27 Nov 22:50 | 32 s | 2.1 K / 20 s / 25 | 1.0 K | 42.7 % | inside the normal band, US 25 % / TR 21 % |
+| Never Attack (final boss) | 28 Nov 01:00 | 37 s | 1.9 K / 18 s / 27 | 1.9 K (+758 late) | 51.5 % | above the normal band, +1 subscriber, US 19 % |
+
+Reading (observations, not rules):
+- IG gives every video the same 1.9-2.1 K, 17-20 s, ~0 follows, 96-98 % men: no signal there.
+- YT separates them: Never Attack (final boss + "do nothing") best; Bridge Troll died like Stolen Car (6 % stayed = first-seconds swipe).
+- The emotional one (Save Point Keeper) stayed weak; the "final boss + inaction" family is 3 for 3 (3.7 K, 1.5 K, 1.9 K).
+- Hypothesis, 2-3 data points only: when the first YT test group is Turkish the video dies, when it is US it takes off.
+- Merged CSV (`analysis 48 hours/IG_YT_birlesik_28kas.csv`) now has 34 videos.
