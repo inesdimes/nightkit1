@@ -27,7 +27,7 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   01 take2 + 08 take0 picked by hand for ! / ? intonation). `look.Subtitles(sub_y=0.64)` = new opt-in (old videos unchanged).
 - Master `renders/wrong_item/why_do_heroes_equip_the_wrong_item.mp4` (19.4 s, -13.6 LUFS, -1.9 dBTP, check 8/9: FAIL = 1.2x length).
   body_qa: the bread swing is fast on purpose (7.6 m/s, 3 frames), boss arm 3 cm in the body for 2 frames at the pinch. Thumbnails EN/TR,
-  `captions/wrong_item.md`, TR sheet `briefs/wrong_item_voice_sheet.md` (9 lines, all Enes). Waiting for Enes's verdict.
+  `captions/wrong_item.md`, TR sheet `briefs/wrong_item_voice_sheet.md` (9 lines, all Enes). APPROVED by Enes 29 Nov ("çok beğendim"). Next: his 9 TR takes.
 
 ## Newest (29 Nov 2026) - Why do you heal when you level up? (levelup_fairy, queue #6, nightkit HD)
 - Brief `briefs/levelup_fairy.md`; script `examples/levelup_fairy.py`; voices `tools/tts/lf.py` (Enes clone N/K/B, Lumi = Betul clone stopgap).
