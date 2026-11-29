@@ -117,10 +117,11 @@ def hud_counter(d,label,value,col,x=56,y=70):
 # ------------------------------------------------------------------ subtitles
 class Subtitles:
     """Speaker-coloured subtitles at 1080x1920 from a voice build (tools/tts/multi.py). Line key '1' (the question) is a centred title card
-    with an outline and no box; everything else is a roomy box near the bottom. colours: {speaker: (r,g,b)}; hil: words drawn in `hilcol`."""
+    with an outline and no box; everything else is a roomy box near the bottom
+    (sub_y = box centre as a fraction of the height: Enes 29 Nov, keep subtitles clear of the IG / YT channel-name strip, e.g. 0.64). colours: {speaker: (r,g,b)}; hil: words drawn in `hilcol`."""
     SUB_F=7.0; ADV=6.9
-    def __init__(self,scr,lines,W,H,S,colours,hil=(),hilcol=(255,210,60),white=(242,238,226),title_key='1',n=17,card_y=0.34,card_sc=9.0,card_n=14):
-        self.W,self.H,self.S=W,H,S; self.card_y=card_y; self.card_sc=card_sc; self.col=colours; self.hil=set(hil); self.hilcol=hilcol; self.white=white; self.title=title_key; self.items=[]
+    def __init__(self,scr,lines,W,H,S,colours,hil=(),hilcol=(255,210,60),white=(242,238,226),title_key='1',n=17,card_y=0.34,card_sc=9.0,card_n=14,sub_y=None):
+        self.W,self.H,self.S=W,H,S; self.card_y=card_y; self.sub_y=sub_y; self.card_sc=card_sc; self.col=colours; self.hil=set(hil); self.hilcol=hilcol; self.white=white; self.title=title_key; self.items=[]
         for k,t0 in lines:
             for i,(a,b,tx) in enumerate(scr['sent'][k]):
                 nxt=scr['sent'][k][i+1][0] if i+1<len(scr['sent'][k]) else b+(0.6 if k==title_key else 0.25)
@@ -141,7 +142,7 @@ class Subtitles:
                 card=(key==self.title); sc=self.card_sc if card else self.SUB_F; lh=(12.5 if card else 12.8)*sc
                 lines=[' '.join(r) for r in rows]; wmax=max(self._tw(l,sc) for l in lines)-(self.ADV-6)*sc
                 padx=5.5*sc; pady=3.6*sc; w=wmax+2*padx; h=(len(lines)-1)*lh+7*sc+2*pady
-                x0=(W*S-w)/2; y0=(H*S*self.card_y-h/2) if card else (H*S-130-h)
+                x0=(W*S-w)/2; y0=(H*S*self.card_y-h/2) if card else ((H*S-130-h) if self.sub_y is None else (H*S*self.sub_y-h/2))
                 ov=Image.new('RGB',(W*S,H*S),(0,0,0)); m=Image.new('L',(W*S,H*S),0); do=ImageDraw.Draw(ov); dm=ImageDraw.Draw(m)
                 if not card: dm.rectangle([round(x0),round(y0),round(x0+w)-1,round(y0+h)-1],fill=255)
                 o=max(2,round(sc*0.55)); cells=[]; base=self.col.get(spk,self.white)

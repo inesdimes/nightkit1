@@ -1,6 +1,14 @@
-# Why do heroes always equip the wrong item? — full brief (Claude, 29 Nov 2026, rules v28 Nov)
+# Why do heroes equip the wrong item? — full brief (Claude, 29 Nov 2026, rules v28 Nov)
 
-Status: brief ready, waiting for Enes's OK (then voice sheet + nightkit HD build).
+Status: BUILT 29 Nov (Enes: "sen render'ı al, en son tekrar bakarız"). Script `examples/wrong_item.py`, voice `tools/tts/wi.py`.
+
+## Enes's notes (29 Nov, locked)
+1. LOOP like Tutorial Jump: the last frame IS frame 0. -> the cursor races past SWORD, wraps to BREAD, the fresh loaf pops into his
+   hand, both blend into the frame-0 poses and the camera glides back to frame 0's start (checked on stills: 0.00 vs DUR-1 frame).
+   The fish ending is gone (it could not loop). New line 07 "The menu is alphabetical. Bread comes first." answers the title.
+   Last line "Feed him, or fight him?" (pinned comment: Feed or fight?).
+2. "always" dropped from the title: it was a comic exaggeration, not a real rule.
+3. Subtitles at 64 % of the height (look.Subtitles sub_y), clear of the IG / YT channel-name strip at the bottom.
 Seed idea by Enes (29 Nov): absurd comedy, a FAIL, one silly situation, 15-20 s. Option B of the pitch (equip the wrong item -> bread).
 Tone: ABSURD COMEDY. Final ~18 s (x1.2 post). Spoken words: 35 (budget for 15-20 s: 35-45).
 Build: nightkit HD, ONE place, 2 characters, cloned EN voice (all lines male, Enes), TR = Enes's own takes.
@@ -12,7 +20,7 @@ a twist (the boss eats the bread = heals himself), a wordless beat, and the titl
 (inventory, like "99 swords", 58.9 % stayed). If it flops (<40 % stayed on YT at 48 h), 15-20 s is the reason, not the idea.
 
 ## Cover (first 1.5-2 s)
-WHY DO HEROES / ALWAYS EQUIP THE / WRONG ITEM?   ·   TR: KAHRAMANLAR NEDEN / HEP YANLIŞ EŞYAYI / KUŞANIR?
+WHY DO HEROES / EQUIP THE / WRONG ITEM?   ·   TR: KAHRAMANLAR NEDEN / YANLIŞ EŞYAYI / KUŞANIR?
 
 ## Rule of the story
 Heroes equip the wrong item because the equip menu is alphabetical and the boss countdown never waits: BREAD comes before SWORD.
