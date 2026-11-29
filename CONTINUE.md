@@ -26,7 +26,7 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 - Enes picked idea 3 -> `briefs/npc_line.md`: every NPC says one line; Tobin has none ("???" tag) because he is Player 2 nobody started;
   dragon lands, hero falls, CONTINUE? countdown, Tobin presses START and revives P1. ~157 words, ~62-68 s on purpose (format test; title
   keeps the "Why can't..." mould; nightkit HD, subs 64 %). Reuse dragon_taxes square/dragon/woman/kid + knight. Next: build tomorrow
-  (Enes: "render'ı yarın yapalım"); open question: Mom = Betül's own take or the Betül clone.
+  (Enes: "render'ı yarın yapalım"); Mom = Betül clone stopgap (Enes, 29 Nov night).
 
 ## Newest (29 Nov 2026, evening) - Why do heroes equip the wrong item? (wrong_item, Enes's request: absurd comedy, 15-20 s)
 - Brief `briefs/wrong_item.md` (pitch B: bread instead of a sword). Enes's notes: loop like Tutorial Jump (last frame = frame 0), drop

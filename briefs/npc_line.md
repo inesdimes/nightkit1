@@ -131,8 +131,8 @@ NPC lines get a very light "game" EQ (thin, a touch of bitcrush) so they sound c
 ## Captions / comment
 Pinned comment (A/B): **Player 1 or Player 2?** · TR: **Birinci oyuncu mu ikinci oyuncu mu?**
 
-## Open question for Enes (before build)
-Mom's lines with Betül's voice (her own take, or the Betül clone as a stopgap like Lumi)?
+## Decided (Enes, 29 Nov night)
+Mom's lines = the Betül clone as a stopgap (like Lumi in levelup_fairy); Betül's own takes can replace them later.
 
 ## Self-check
 [~] mould: title "Why can't NPCs say anything new?" (proven question mould, NPC trope) + a lore twist (only players can; he is Player 2);
