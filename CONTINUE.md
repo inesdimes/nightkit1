@@ -19,6 +19,14 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
+## Newest (29 Nov 2026) - Why do you heal when you level up? (levelup_fairy, queue #6, nightkit HD)
+- Brief `briefs/levelup_fairy.md`; script `examples/levelup_fairy.py`; voices `tools/tts/lf.py` (Enes clone N/K/B, Lumi = Betul clone stopgap).
+  v4 = 30.0 s (`renders/levelup_fairy/why_do_you_heal_when_you_level_up_v4.mp4`, -13.6 LUFS, check.py 12/0 failed). Changes v1->v4: no overtime / ticket
+  confusion / boss complaint / ending question, line 03 "delivered by this tiny lady", strike redesign (boss yanks axe, knight one sword slash, POW, boss flung out),
+  ending = BOSS DEFEATED -> office, Lumi drinks coffee -> loops to frame 1. Weak spots: coffee shot close, armour bright, Lumi small in arena; sound not heard.
+- Enes approved v4 (29 Nov). Thumbnails EN/TR, `captions/levelup_fairy.md`, TR sheet `briefs/levelup_fairy_voice_sheet.md` done. TR: Enes N/K/B, Betul Lumi lines.
+- New tools installed in `.claude/skills/`: ffmpeg-skill (check.py --platform shorts, look.py, loudness.py), ig-reel/ig-human/ig-caption.
+
 ## Newest (28 Nov 2026, evening) - Why do bosses glow red before they attack? (red_glow, Enes's seed, TENSION)
 - Brief `briefs/red_glow.md`: Enes approved + 3 touches (we read the knight SEES the crystal before the first dodge, the blade hits his old
   spot by 2 s; on "Master?" his stare gives the master away and the boss follows it to his own chest; finale: after the helmet glows the
