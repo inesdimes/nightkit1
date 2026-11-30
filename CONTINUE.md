@@ -19,6 +19,20 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
+## Newest (30 Nov 2026, morning) - task list + analytics
+- Enes: all pending TR voice takes are OFF the task list (wrong_item, levelup_fairy, tutorial_jump, loading_tips, night_freeze, red_glow). TR sheets stay in briefs/.
+- New 48 h screenshots: `analysis 48 hours/night freeze/` + `tutorial jump/` (30kas_YT / 30kas_IG). Night Freeze (YT 28 Nov 23:00): 1,636 views, stayed 49.0 %, 18 likes, US 32 % TR 16 %; IG 1.8K, 16 s avg, 24 likes. Tutorial Jump (YT 29 Nov 01:00): 1,396, stayed 57.8 %, 6 likes, +1 sub; IG 2.1K, 17 s avg, 27 likes. Both pushed on IG.
+- npc_line BUILT + rendered (v1): `examples/npc_line.py` (reuses dtx dragon / knight / house / sky; new: bakery stall + stale loaves, spear, revive ring,
+  2D name tags + dialogue boxes projected over the heads, Tobin's ??? -> PLAYER 2 - PRESS START -> P2 tag, CONTINUE? 10->1 HUD, P1 HP bar, QUEST COMPLETE),
+  voice `tools/tts/nl.py` (28 lines, Whisper all OK; 14/15/19 = copies of 02/05/08; NPC lines get a thin 'game' EQ, dragon -7 st + cave echo; Mom = Betul clone, 08 = take3).
+  Brief change: the hero is knocked down by a HEAD swipe (dragon faces the lens; a tail swipe would be hidden behind it). Wordless beat got a low heartbeat (check.py silence rule).
+  Master `renders/npc_line/why_cant_npcs_say_anything_new_v1.mp4` 67.6 s, -13.7 LUFS, -1.7 dBTP, check 11/13 (FAIL = 1.2x length, WARN = cuts/flashes).
+  Thumbnails EN/TR + `captions/npc_line.md`. Critique r1 sheet out/qa/npc_line/critique_r1.png.
+  v2 (body_qa pass): Tobin held Mom's hands with the wrong hands (arm in the body) -> swapped; snap-free walk() (phase ends on k*pi, stride fades),
+  kneel_blend() in/out of the kneel, slide yaw blended, knock / wave / spear / sword-raise ramps. Left: 1-3 frame 2-3 cm arm contacts at the knock,
+  fast slash + fling (on purpose). foot-ground on the LYING hero is a false positive (bodycheck measures ankles from base y).
+  `renders/npc_line/why_cant_npcs_say_anything_new_v2.mp4` 67.6 s, -13.7 LUFS, -1.9 dBTP, check 11/13. Waiting for Enes's verdict.
+
 ## Newest (29 Nov 2026, night) - "Roblox like" analysis -> brief: Why can't NPCs say anything new? (npc_line, NOT built)
 - Enes shared 4 Roblox-style TikToks ("these get good views now"). Analysis in `othercreators/roblox like/RAPOR.md` (outside the repo):
   "In this town, <rule>" world rule in 0-4 s -> funny rule examples -> underdog narrator -> danger -> rule-flip discovery -> weakness wins;
