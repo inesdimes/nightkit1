@@ -174,7 +174,7 @@ def pot(c, R=None, lid=None, chain=False, stew=True):
     prof = [(0.17, 0.0), (0.24, 0.07), (POT_R, 0.18), (0.24, 0.29), (0.235, POT_H)]
     Q = hd.lathe(tuple(c), R, prof, 16, IRON, colfn=lambda i, j: IRON_D if j in (0, 3) else IRON, cap1=False)
     Q += hd.lathe(tuple(c), R, [(0.225, POT_H - 0.004), (0.2, 0.06)], 16, (26, 24, 28), cap0=False, cap1=True)             # the inside (dark)
-    if stew: Q += hd.poly_decal(tuple(c + R @ V((0, POT_H - 0.07, 0))), tuple(R @ V((0, 1.0, 0))), tuple(R @ V((0, 0, 1.0))),
+    if stew: Q += hd.poly_decal(tuple(c + R @ V((0, POT_H - 0.1, 0))), tuple(R @ V((0, 1.0, 0))), tuple(R @ V((0, 0, 1.0))),
                                 [(0.205 * math.cos(a), 0.205 * math.sin(a)) for a in np.linspace(0, 2 * PI, 15)[:-1]], (150, 96, 52), lift=0.0)
     for sd in (1, -1):                                                                                                     # rim handles
         h0 = c + R @ V((sd * 0.235, POT_H - 0.06, 0)); h1 = c + R @ V((sd * 0.32, POT_H - 0.02, 0)); h2 = c + R @ V((sd * 0.32, POT_H - 0.09, 0))
@@ -235,7 +235,7 @@ HOUSES = ((INN_HOUSE[0], INN_HOUSE[1], -PI / 2, 4.0, 3.2, 2.8, (206, 192, 160), 
           (-5.6, -2.6, -PI / 2, 3.6, 3.2, 2.7, (200, 186, 158), (126, 72, 54)), (5.7, -1.8, PI / 2, 3.6, 3.2, 2.8, (204, 190, 162), (140, 66, 50)),
           (-1.2, -7.0, 0.0, 5.0, 3.4, 3.2, (204, 190, 162), (140, 66, 50)))
 BARRELS = [V((-3.0, 0.0, 4.25)), V((-2.45, 0.0, 4.6)), V((2.4, 0.0, 4.4))]                     # [0] the bully hides behind, [2] the rat's barrel (open)
-STOVE = V((-3.05, 0.0, 2.45))                                                                       # the pot on a little fire by the inn door
+STOVE = V((-3.05, 0.0, 2.45)); STOVE_H = 0.42                                                       # the pot on a stone hearth by the inn door
 def square_set():
     Q = dtx.ground(-12, 12, -8, GATE_Z + 0.4, 0.55, [(150, 138, 120), (136, 126, 110), (160, 146, 126), (128, 118, 104)], seed=11)
     Q += dtx.ground(-30, 30, GATE_Z + 0.4, 70, 2.0, [(96, 124, 70), (104, 132, 74), (88, 116, 66)], seed=12)
@@ -255,13 +255,24 @@ def square_set():
     Q += hd.lathe((2.0, 0, -2.4), np.eye(3), [(0.62, 0), (0.62, 0.5), (0.5, 0.52)], 14, (150, 142, 130), cap1=True)
     for i, b in enumerate(BARRELS): Q += barrel(b, 1.0, open_top=(i == 2))
     Q += crib()
-    for k_ in range(3):                                                                                # the cooking fire stones (the pot stands on them)
-        a = 2 * PI * k_ / 3; Q += hd.bx(tuple(STOVE + V((0.2 * math.sin(a), 0.06, 0.2 * math.cos(a)))), hd.Ry(a), (0.08, 0.06, 0.07), (110, 106, 100))
+    Q += hd.bx(tuple(STOVE + V((0, STOVE_H / 2, 0))), np.eye(3), (0.27, STOVE_H / 2, 0.27), (118, 112, 104))            # stone hearth (the pot stands on it)
+    Q += hd.bx(tuple(STOVE + V((0, STOVE_H - 0.015, 0))), np.eye(3), (0.29, 0.02, 0.29), (92, 88, 84))
+    Q += emit(hd.decal(tuple(STOVE + V((0.0, 0.17, -0.272))), (0, 0, -1.0), (0, 1, 0), 0.26, 0.17, (236, 112, 40)))          # the fire hole (glows)
     for i in range(14):
         x = -26 + 52 * hsh(i, 3); z = 22 + 40 * hsh(i, 4)
         if abs(x) < 4: continue
         Q += dtx.tree(x, z, 4 + 3 * hsh(i, 5), col=(60, 92, 56), trunk=(80, 60, 40), seed=i + 30)
     return [q for q in Q if q]
+def chair(c, yaw, top):
+    """a kitchen chair: seat top at `top`, the backrest behind (local -z)"""
+    R = hd.Ry(yaw); c = V(c, float); WL = (176, 128, 84); WLD = (138, 98, 62); Q = []
+    def P(x, y, z): return tuple(c + R @ V((x, y, z)))
+    Q += hd.bx(P(0, top - 0.02, -0.04), R, (0.22, 0.02, 0.21), WL)
+    for sx in (-1, 1):
+        for sz in (-1, 1): Q += hd.bx(P(sx * 0.19, (top - 0.04) / 2, -0.04 + sz * 0.18), R, (0.022, (top - 0.04) / 2, 0.022), WLD)
+        Q += hd.bx(P(sx * 0.19, top + 0.24, -0.23), R, (0.022, 0.26, 0.022), WLD)                      # back posts
+    Q += hd.bx(P(0, top + 0.4, -0.23), R, (0.21, 0.07, 0.018), WL) + hd.bx(P(0, top + 0.18, -0.23), R, (0.21, 0.03, 0.018), WL)
+    return Q
 KIT = V((0.0, 0.0, 30.0))                                                                          # the inn kitchen (far away, own lights)
 def kitchen_set():
     c = KIT; Q = []
@@ -274,7 +285,7 @@ def kitchen_set():
     Q += hd.bx(tuple(c + V((0.0, 0.42, 1.55))), np.eye(3), (0.75, 0.42, 0.42), (96, 88, 84))           # the stove
     Q += hd.bx(tuple(c + V((0.0, 0.86, 1.55))), np.eye(3), (0.78, 0.03, 0.45), (60, 56, 56))
     Q += emit(hd.decal(tuple(c + V((0.0, 0.25, 1.125))), (0, 0, -1.0), (0, 1, 0), 0.3, 0.14, (220, 96, 36)))        # fire hole
-    Q += hd.bx(tuple(c + V((-1.3, 0.38, 0.9))), np.eye(3), (0.35, 0.03, 0.35), WOOD) + hd.bx(tuple(c + V((-1.3, 0.18, 0.9))), np.eye(3), (0.04, 0.18, 0.04), WOOD_D)   # stool
+    Q += chair(c + V((-1.3, 0.0, 0.9)), PI * 0.82, 0.36)                                               # Pip's chair (he sits on it at the end)
     Q += hd.bx(tuple(c + V((1.35, 0.8, 1.2))), np.eye(3), (0.5, 0.04, 0.4), WOOD)                     # table + candle
     for sx in (-1, 1):
         for sz in (-1, 1): Q += hd.bx(tuple(c + V((1.35 + sx * 0.44, 0.4, 1.2 + sz * 0.34))), np.eye(3), (0.035, 0.4, 0.035), WOOD_D)
@@ -295,9 +306,9 @@ OUT = 'out'; os.makedirs(OUT, exist_ok=True)
 TTS_DIR = os.environ.get('TTS_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tts'))
 SCR = json.load(open(os.path.join(TTS_DIR, 'ml', 'script.json'), encoding='utf-8'))
 KEYS = ['%02d' % i for i in range(25)]
-LEAD = {'00': 0.15, '01': 0.45, '02': 0.5, '04': 0.35, '06': 0.6, '08': 0.4, '09': 1.3, '10': 0.1, '11': 0.25, '13': 1.1, '14': 3.75,
-        '15': 0.75, '16': 2.5, '17': 0.7, '18': 0.25, '19': 0.55, '20': 1.5, '21': 2.7, '22': 0.5, '23': 0.9, '24': 1.6}
-GAP = {k: 0.2 for k in KEYS}; GAP.update({'02': 0.1, '03': 0.35, '05': 0.15, '07': 0.2, '09': 0.1, '12': 0.25, '24': 0.5})
+LEAD = {'00': 0.15, '01': 0.45, '02': 0.5, '04': 0.35, '06': 0.6, '07': 0.45, '08': 0.4, '09': 1.3, '10': 0.1, '11': 0.25, '13': 1.1, '14': 3.75,
+        '15': 0.75, '16': 2.5, '17': 0.7, '18': 0.25, '19': 0.55, '20': 1.5, '21': 3.3, '22': 0.5, '23': 0.9, '24': 1.6}
+GAP = {k: 0.2 for k in KEYS}; GAP.update({'02': 0.35, '21': 0.45, '03': 0.35, '05': 0.15, '07': 0.2, '09': 0.1, '12': 0.25, '24': 0.5})
 def _lines():
     t = 0.0; out = []
     for k in KEYS:
@@ -322,7 +333,14 @@ T_SHOVE2 = (tend('03') + 0.0, tend('03') + 0.55)                 # day 3: anothe
 T_BLOOK = wt('04', 'looked') - 0.1                               # the dragon looks at the baby: LV 40 -> 1
 T_BSHR = (T_BLOOK + 0.2, T_BLOOK + 0.85)
 T_BONK = T0['05'] + 0.12; T_POOF = T_BONK + 0.22
-T_BULLY = (T0['07'] - 1.1, tend('07') + 0.7)                     # the bully walks past Pip
+T_BULLY = (T0['07'] - 1.3, tend('07') + 0.6)                     # the bully walks past Pip (shoulders him on the way)
+BULLY_A = (-2.3, 0.0, 1.25); BULLY_B = (-2.55, 0.0, 4.7)
+def _bump_t():
+    for i in range(400):
+        tt = T_BULLY[0] + (T_BULLY[1] - T_BULLY[0]) * i / 399; u = sm(seg01(tt, *T_BULLY))
+        if BULLY_A[2] + (BULLY_B[2] - BULLY_A[2]) * u >= 2.85: return tt
+    return T_BULLY[0] + 1.0
+T_BUMP = _bump_t()
 T_FALL = (T0['08'] + 0.25, tend('08') + 0.45)                    # the fireball comes down
 T_LAND = T_FALL[1]
 T_STEP = (T0['10'] - 0.7, T0['10'] + 0.1)                        # the knight steps up
@@ -342,10 +360,10 @@ T_SNAP = (T_KL2 + 0.15, T_KL2 + 0.75)                            # back to Pip, 
 T_SLAM = (tend('19') + 0.15, tend('19') + 0.6)                   # the pot comes down over him
 T_SIT = (T_SLAM[1] + 0.1, T_SLAM[1] + 0.7)
 T_QUEST = T_SLAM[1] + 0.25
-T_RAT = (T0['21'] - 2.6, T0['21'] - 2.1)                          # the rat hops out of its barrel ...
-T_RLOOK = T0['21'] - 2.0; T_RGROW = (T_RLOOK + 0.2, T_RLOOK + 1.0)
-T_KL3 = T0['21'] - 0.85; T_RSHR = (T_KL3 + 0.15, T_KL3 + 0.55)
-T_TAP = T0['21'] - 0.2
+T_RAT = (T0['21'] - 3.2, T0['21'] - 2.7)                          # the rat hops out of its barrel ...
+T_RLOOK = T0['21'] - 2.55; T_RGROW = (T_RLOOK + 0.2, T_RLOOK + 1.1)
+T_KL3 = T0['21'] - 1.2; T_RSHR = (T_KL3 + 0.15, T_KL3 + 0.6)
+T_TAP = T0['21'] - 0.45
 T_ALL = T0['22'] - 0.5
 T_KIT = T0['23'] - 0.6
 T_LID = (tend('23') + 0.35, tend('23') + 0.9)
@@ -405,12 +423,12 @@ def demon_scale(t):
 KN_TUG = (-0.6, 0.0, 1.3); RAT_TUG = (1.6, 0.0, 1.3)              # tug-of-war over the sword (the rat bites the blade)
 DEM_P = (0.9, 0.0, 3.2); DEM_YAW = PI                             # the Demon King lands in the square, faces the camera side (-z)
 KN_DUEL = (0.75, 0.0, 1.85)                                       # the knight in the duel (faces the demon, +z)
-KN_TAP = (1.25, 0.0, 3.05)
+KN_TAP = (1.5, 0.0, 3.55)
 RAT_LAST = [(1.85, 0.0, 3.9)]
-PIP_STIR = (-3.05, 0.0, 3.0)                                       # Pip at his pot by the inn door
+PIP_STIR = (-3.05, 0.0, 2.85)                                      # Pip at his pot by the inn door
 PIP_STOP = (-0.6, 0.0, 2.9)                                        # where he stops (wordless beat) and KLANGs
 PIP_TRAP = (0.45, 0.0, 2.35)                                       # beside the tiny demon (he slams the pot down)
-SIT_BASE = (DEM_P[0], 0.0, DEM_P[2] - 0.08)
+SIT_BASE = (DEM_P[0], 0.0, DEM_P[2])                               # right over the pot's axis (he can turn on it without his shins in the pot)
 BULLY_P = (-2.9, 0.0, 4.75)                                        # behind the barrel
 VIL_P = [(-2.2, 0.0, 5.6), (2.9, 0.0, 4.9), (-0.6, 0.0, 5.8)]
 SW_REST = (DEM_P[0] - 0.55, 0.05, DEM_P[2] - 0.5)
@@ -423,9 +441,9 @@ def walk(P, p0, p1, t, a, b, rate=7.0, stride=0.3):
         P['walk'] = us * ph; P['stride'] = stride * f; P['lift'] = 0.1 * f; P['yaw'] = ang_to(p0, p1)
     return u
 def sit(P, u, seat=None):
-    seat = POT_H + 0.02 if seat is None else seat
+    seat = POT_H + 0.1 if seat is None else seat                                                       # (the seat param = pelvis joint; the backside hangs ~0.14 below it)
     k = PIP['h'] / 1.78; drop = (0.93 * k - 0.04) - seat
-    P['crouch'] = drop * u; P['rf'] = lerp3((0.11, 0.075, 0.02), (0.13, 0.075, 0.42), u); P['lf'] = lerp3((-0.11, 0.075, 0.02), (-0.13, 0.075, 0.42), u)
+    P['apron_sit'] = u; P['crouch'] = drop * u; P['rf'] = lerp3((0.11, 0.075, 0.02), (0.13, 0.075, 0.42), u); P['lf'] = lerp3((-0.11, 0.075, 0.02), (-0.13, 0.075, 0.42), u)
     P['rkpole'] = (0.1, 0.4, 1.0); P['lkpole'] = (-0.1, 0.4, 1.0); P['lean'] = P.get('lean', 0.0) * (1 - u) + 0.05 * u
     return P
 
@@ -575,33 +593,47 @@ def demon_sword(P, t):
     d = nz(V((math.sin(a) * 0.7, -math.cos(a), math.sin(a) * 0.7))); hilt = V(SW_REST) + V((0, 0.9 * (1 - u) ** 2, 0))
     return flame_sword(hilt, d, (0, 0, 1.0), s=1.0, lit=1.0 - sm(seg01(t, T_SWDROP + 0.4, T_SWDROP + 1.4)))
 
-HOLD_L = (-0.22, 0.98, 0.26); LAD_R = (0.2, 0.95, 0.25); REST_R = (0.2, 0.74, 0.04); REST_L = (-0.2, 0.74, 0.04)
+HOLD_L = (-0.3, 0.84, 0.1); HOLD_LOW = (-0.3, 0.76, 0.08); HOLD_UP = (-0.05, 1.12, 0.4)                   # pot by its handle: at his side / lifted in front
+LAD_R = (0.2, 0.95, 0.25); LAD_UP = (0.36, 1.5, 0.08); LAD_HIT = (0.3, 1.12, 0.12); REST_R = (0.2, 0.74, 0.04); REST_L = (-0.2, 0.74, 0.04)
+T_GRAB = 0.7                                                                                         # seconds to pull the ladle out + lift the pot
+def stir_hand(t): a = t * 3.2; return V(STOVE) + V((-0.09 + 0.045 * math.sin(a), STOVE_H + POT_H + 0.27, 0.1 + 0.045 * math.cos(a)))      # on his right side of the pot
+def wpt(P, loc): return V(P['base'], float) + hd.Ry(P['yaw']) @ V(loc, float)
 def pip_pose(t):
     """Pip + what he holds: (P, pot, ladle). pot: ('stove'|'held'|('slam',u)|('down',1)|None); ladle: 'stir'|'held'|None"""
     sc = scene(t)
     P = dict(base=PIP_STIR, yaw=ang_to(PIP_STIR, (-1.0, 0, 1.0)), eyes='open', mouth='neutral', brow=0.1, head=(0.0, 0.05, 0.0), look=(0.0, 0.0))
     if sc == 'pip':                                                                                         # stirs the pot on the fire
-        P['yaw'] = ang_to(PIP_STIR, (STOVE[0], 0, STOVE[2]))
-        a = t * 3.2; hp = V(STOVE) + V((0.06 * math.sin(a), 0.1 + POT_H + 0.33, 0.06 * math.cos(a)))
-        P['rh_w'] = tuple(hp); P['rgrip'] = 0.9; P['rpalm'] = (0, 0, 1.0); P['rpalm_local'] = False
-        if T_BULLY[0] + 0.55 <= t < T_BULLY[0] + 1.0:                                                     # bumped: wobbles
-            P['lean'] = -0.1 * math.sin(PI * seg01(t, T_BULLY[0] + 0.55, T_BULLY[0] + 1.0)); P['eyes'] = 'closed'
+        P['yaw'] = ang_to(PIP_STIR, (STOVE[0], 0, STOVE[2])); P['lean'] = 0.06
+        hp = stir_hand(t); P['rh_w'] = tuple(hp); P['rpole'] = (1.0, -0.3, -0.4); P['rgrip'] = 0.9; P['rpalm'] = (0, 0, 1.0); P['rpalm_local'] = False
+        P['lh'] = (-0.2, 0.86, 0.16); P['lgrip'] = 0.5
+        if T_BUMP - 0.05 <= t < T_BUMP + 0.6:                                                             # shouldered by the bully: stumbles sideways
+            w_ = math.sin(PI * seg01(t, T_BUMP - 0.05, T_BUMP + 0.6)); P['side'] = 0.16 * w_; P['lean'] = 0.06 - 0.06 * w_; P['eyes'] = 'closed'; P['brow'] = -0.4
         if talking(t, '06'): P['head'] = (0.0, 0.1, 0.0); P['eyes'] = 'half'
-        return P, 'stove', ('stir', hp)
+        return P, 'stove', ('stir', None)
     if sc in ('ff', 'klang', 'beat', 'run', 'shrink'):
+        P['potk'] = 1.0
         if sc == 'run':
-            gr = seg01(t, T_RUN[0], T_RUN[0] + 0.45)
-            if gr < 1:
-                P['yaw'] = angl(ang_to(PIP_STIR, (STOVE[0], 0, STOVE[2])), ang_to(PIP_STIR, PIP_STOP), sm(seg01(gr, 0.55, 1.0))); P['crouch'] = 0.18 * math.sin(PI * gr)
-                P['lh'] = lerp3(REST_L, HOLD_L, sm(gr)); P['rh'] = lerp3(REST_R, LAD_R, sm(gr)); P['lgrip'] = 0.9; P['rgrip'] = 0.95; P['lpalm'] = (1.0, 0, 0); P['rpalm'] = (-1.0, 0, 0)
-                return P, ('stove' if gr < 0.5 else 'held'), (None if gr < 0.5 else 'held')            # (reaching, grabbing)
+            gr = seg01(t, T_RUN[0], T_RUN[0] + T_GRAB)
+            if gr < 1:                                                                                   # pulls the ladle out, grabs the pot's handle, lifts it to his side
+                y0 = ang_to(PIP_STIR, (STOVE[0], 0, STOVE[2])); P['yaw'] = angl(y0, ang_to(PIP_STIR, PIP_STOP), sm(seg01(gr, 0.6, 1.0)))
+                P['eyes'] = 'wide'; P['brow'] = 0.5; P['mouth'] = 'grit'
+                bend = math.sin(PI * min(1.0, gr / 0.8)); P['lean'] = 0.06 + 0.3 * bend; P['crouch'] = 0.1 * bend
+                hp0 = stir_hand(T_RUN[0]); P['rgrip'] = 0.95; P['rpalm'] = (-1.0, 0, 0)
+                u1 = sm(seg01(gr, 0.0, 0.35)); u2 = sm(seg01(gr, 0.35, 0.8))
+                P['rh_w'] = tuple(lerp3(lerp3(hp0, hp0 + V((0, 0.3, 0)), u1), wpt(P, LAD_R), u2)); P['rpole'] = (1.0, -0.3, -0.4)
+                hnd = V(STOVE) + V((0.32, STOVE_H + POT_H - 0.055, 0.0)); P['lgrip'] = 0.9; P['lpalm'] = (1.0, 0, 0)
+                if gr < 0.4:
+                    P['lh_w'] = tuple(lerp3(wpt(P, REST_L), hnd, sm(gr / 0.4))); return P, 'stove', ('pull', u1, u2)
+                v = sm(seg01(gr, 0.4, 1.0)); P['potk'] = v
+                P['lh_w'] = tuple(lerp3(hnd, wpt(P, HOLD_L), v) + V((0, 0.14 * math.sin(PI * v), 0)))
+                return P, 'held', ('pull', u1, u2)
             else:
-                P['yaw'] = ang_to(PIP_STIR, PIP_STOP); walk(P, PIP_STIR, PIP_STOP, t, T_RUN[0] + 0.45, T_RUN[1], rate=8.0, stride=0.4); P['eyes'] = 'wide'; P['brow'] = 0.6; P['mouth'] = 'grit'; P['lean'] = 0.12
+                P['yaw'] = ang_to(PIP_STIR, PIP_STOP); walk(P, PIP_STIR, PIP_STOP, t, T_RUN[0] + T_GRAB, T_RUN[1], rate=8.0, stride=0.4); P['eyes'] = 'wide'; P['brow'] = 0.6; P['mouth'] = 'grit'; P['lean'] = 0.12
         else:
             P.update(base=PIP_STOP, yaw=ang_to(PIP_STOP, DEM_P))
         hold = HOLD_L; lad_h = LAD_R
         if sc == 'beat':
-            hold = lerp3(HOLD_L, (-0.24, 0.8, 0.22), sm(seg01(t, T_BEAT, T_BEAT + 0.4)))
+            hold = lerp3(HOLD_L, HOLD_LOW, sm(seg01(t, T_BEAT, T_BEAT + 0.4)))
             P['eyes'] = 'open'; P['brow'] = -0.2; P['mouth'] = 'neutral'; P['lean'] = 0.12 * (1 - sm(seg01(t, T_BEAT, T_BEAT + 0.45)))
             lk = win(t, T_BEAT + 0.1, T_MEM[0] + 0.1, 0.25)                                                 # looks down at the ladle
             lad_h = lerp3(lad_h, (0.15, 1.1, 0.33), lk); P['head'] = (0.15 * lk, 0.35 * lk, 0.0); P['look'] = (0.2 * lk, -0.4 * lk)
@@ -609,34 +641,35 @@ def pip_pose(t):
             if up > 0: P['head'] = (0.0, -0.3 * up, 0.0); P['look'] = (0.0, 0.85 * up); P['eyes'] = 'wide'; P['brow'] = 0.4 * up
         if sc in ('klang', 'ff'):
             tt = t if sc == 'klang' else T_FF_SRC
-            up = sm(seg01(tt, T0['14'] + 0.5, T_KL1 - 0.25))                                               # lifts the pot, swings the ladle
-            hold = lerp3(hold, (-0.2, 1.22, 0.34), up)
-            sw = seg01(tt, T_KL1 - 0.25, T_KL1); bk = sm(seg01(tt, T_KL1 + 0.05, T_KL1 + 0.4))
-            lad_h = lerp3(lerp3(LAD_R, (0.38, 1.55, 0.12), up * (1 - sw)), (0.12, 1.25, 0.48), sm(sw) * (1 - 0.6 * bk))
+            up = sm(seg01(tt, T0['14'] + 0.5, T_KL1 - 0.3))                                                # lifts the pot in front of him, swings the ladle
+            hold = lerp3(hold, HOLD_UP, up); P['potk'] = 1.0 - 0.5 * up
+            sw = seg01(tt, T_KL1 - 0.25, T_KL1); bk = sm(seg01(tt, T_KL1 + 0.12, T_KL1 + 0.45))
+            lad_h = lerp3(lerp3(LAD_R, LAD_UP, up * (1 - sw)), LAD_HIT, sm(sw) * (1 - 0.6 * bk)); P['strike'] = win(tt, T_KL1 - 0.1, T_KL1 + 0.22, 0.08)
             P['eyes'] = 'wide' if tt >= T_KL1 else 'open'; P['brow'] = 0.7; P['mouth'] = mouth(tt, ['15'], 'grit')
             P['head'] = (0.0, -0.3 * sm(seg01(tt, T_TURN[0], T_TURN[1])), 0.0)                              # looks up as the giant turns
         if sc == 'shrink':
-            hold = (-0.2, 1.1, 0.3); lad_h = (0.25, 1.15, 0.35); P['eyes'] = 'wide'; P['mouth'] = 'o'; P['brow'] = 0.2
+            hold = HOLD_UP; P['potk'] = 0.5; lad_h = lerp3(lerp3(LAD_HIT, LAD_R, 0.6), (0.25, 1.15, 0.3), sm(seg01(t, cut_t('shrink'), cut_t('shrink') + 0.5))); P['eyes'] = 'wide'; P['mouth'] = 'o'; P['brow'] = 0.2
             P['head'] = (0.0, lerp(-0.3, 0.35, sm(seg01(t, *T_SHR))), 0.0)                                   # follows him DOWN as he shrinks
         P['lh'] = hold; P['lgrip'] = 0.9; P['lpalm'] = (1.0, 0, 0); P['rh'] = lad_h; P['rgrip'] = 0.95; P['rpalm'] = (-1.0, 0, 0)
         return P, 'held', 'held'
     if sc == 'trap':
         P['base'] = PIP_STOP; walk(P, PIP_STOP, PIP_TRAP, t, cut_t('trap'), T0['17'] + 0.6, rate=7.0, stride=0.34)
         if t >= T0['17'] + 0.6: P['yaw'] = angl(ang_to(PIP_STOP, PIP_TRAP), ang_to(PIP_TRAP, DEM_P), sm(seg01(t, T0['17'] + 0.6, T0['17'] + 1.0)))
-        P['lh'] = (-0.2, 1.05, 0.3); P['lgrip'] = 0.9; P['lpalm'] = (1.0, 0, 0); P['rh'] = (0.22, 1.0, 0.28); P['rgrip'] = 0.95; P['rpalm'] = (-1.0, 0, 0)
+        TR_R = (0.25, 1.15, 0.3); P['potk'] = 0.5
+        P['lh'] = HOLD_UP; P['lgrip'] = 0.9; P['lpalm'] = (1.0, 0, 0); P['rh'] = TR_R; P['rgrip'] = 0.95; P['rpalm'] = (-1.0, 0, 0)
         pot_ = 'held'; lad = 'held'
         if t >= T_KL2 - 0.45:                                                                            # KLANG 2
             sw = seg01(t, T_KL2 - 0.25, T_KL2); up = sm(seg01(t, T_KL2 - 0.45, T_KL2 - 0.25))
-            P['lh'] = lerp3((-0.2, 1.05, 0.3), (-0.2, 1.22, 0.34), up); P['rh'] = lerp3(lerp3((0.22, 1.0, 0.28), (0.38, 1.55, 0.12), up * (1 - sw)), (0.12, 1.25, 0.48), sm(sw))
+            P['rh'] = lerp3(lerp3(TR_R, LAD_UP, up * (1 - sw)), LAD_HIT, sm(sw)); P['strike'] = win(t, T_KL2 - 0.1, T_KL2 + 0.22, 0.08)
             P['eyes'] = 'wide'; P['brow'] = 0.8; P['mouth'] = mouth(t, ['19'], 'grit')
         if t >= T_SLAM[0] - 0.2:                                                                         # flips the pot over him
             u = sm(seg01(t, T_SLAM[0] - 0.2, T_SLAM[1])); P['crouch'] = 0.3 * u; P['lean'] = 0.35 * u
-            pot_ = ('slam', u); lad = 'belt'
-            P['lh'] = lerp3((-0.2, 1.22, 0.34), (-0.3, 0.55, 0.5), u); P['rh'] = lerp3((0.12, 1.25, 0.48), (0.3, 0.55, 0.5), u)
+            pot_ = ('slam', u); lad = 'belt'; P['strike'] = 0.0
+            P['lh'] = lerp3(HOLD_UP, (-0.3, 0.55, 0.5), u); P['rh'] = lerp3(LAD_HIT, (0.3, 0.55, 0.5), u)
             P['lgrip'] = 0.6; P['rgrip'] = 0.6; P['lpalm'] = (1.0, 0, 0); P['rpalm'] = (-1.0, 0, 0)
         if t >= T_SIT[0]:                                                                                # sits down on it
-            u = sm(seg01(t, *T_SIT)); P['base'] = lerp3(PIP_TRAP, SIT_BASE, u); P['yaw'] = angl(ang_to(PIP_TRAP, DEM_P), PI, u)
-            sit(P, u); k_ = PIP['h'] / 1.78; P['crouch'] = lerp(0.3, (0.93 * k_ - 0.04) - (POT_H + 0.02), u); P['lean'] = lerp(0.35, 0.05, u)
+            u = sm(seg01(t, *T_SIT)); P['base'] = lerp3(PIP_TRAP, SIT_BASE, u); P['base'] = (P['base'][0], 0.16 * math.sin(PI * u), P['base'][2]); P['yaw'] = angl(ang_to(PIP_TRAP, DEM_P), PI, u)
+            sit(P, u); k_ = PIP['h'] / 1.78; P['crouch'] = lerp(0.3, (0.93 * k_ - 0.04) - (POT_H + 0.1), u); P['lean'] = lerp(0.35, 0.05, u)
             P['mouth'] = 'smile' if u > 0.8 else 'grit'; P['eyes'] = 'open'; P['brow'] = 0.2
             P['lh'] = lerp3((-0.3, 0.55, 0.5), (-0.24, 0.55, 0.25), u); P['rh'] = lerp3((0.3, 0.55, 0.5), (0.24, 0.62, 0.28), u); pot_ = ('down', 1.0); lad = 'held' if u > 0.5 else 'belt'
         return P, pot_, lad
@@ -646,11 +679,11 @@ def pip_pose(t):
         if T_RLOOK <= t < T_KL3 + 1.2:
             P['yaw'] = angl(PI, ang_to(SIT_BASE, BARRELS[2]), sm(seg01(t, T_RLOOK, T_RLOOK + 0.7)) * (1 - sm(seg01(t, T_KL3 + 0.6, T_KL3 + 1.2))))
             sw = win(t, T_KL3 - 0.35, T_KL3 + 0.3, 0.15)                                                 # bangs the ladle on the pot he sits on
-            P['rh'] = lerp3((0.24, 0.62, 0.28), (0.34, 0.42, 0.06), sw); P['eyes'] = 'wide'; P['brow'] = 0.6
+            P['rh'] = lerp3((0.24, 0.62, 0.28), (0.34, 0.42, 0.06), sw); P['eyes'] = 'wide'; P['brow'] = 0.6; P['strike'] = win(t, T_KL3 - 0.1, T_KL3 + 0.22, 0.08)
         if sc == 'all': P['eyes'] = 'wide'; P['mouth'] = 'smile'; P['brow'] = 0.4; P['head'] = (0.3 * math.sin(t * 1.3), 0.0, 0.0)
         return P, ('down', 1.0), 'held'
     if sc == 'kitchen':
-        P['base'] = (KIT[0] - 1.3, 0.0, KIT[2] + 0.9); P['yaw'] = PI * 0.82; sit(P, 1.0, seat=0.42)
+        P['base'] = (KIT[0] - 1.3, 0.0, KIT[2] + 0.9); P['yaw'] = PI * 0.82; sit(P, 1.0, seat=0.46)
         P['lh'] = (-0.12, 0.72, 0.32); P['rh'] = (0.12, 0.74, 0.34); P['lgrip'] = 0.8; P['rgrip'] = 0.8; P['head'] = (0.25, 0.15, 0.0); P['eyes'] = 'half'; P['mouth'] = 'smile'
         if t >= tend('23') + 0.1: P['head'] = (lerp(0.25, -0.9, sm(seg01(t, tend('23') + 0.1, tend('23') + 0.6))), 0.1, 0.0)       # turns away to the candle
         return P, None, None
@@ -659,9 +692,11 @@ def pip_pose(t):
 def bully_pose(t):
     sc = scene(t)
     if sc == 'pip':
-        a, b = T_BULLY; p0 = (-1.9, 0.0, 1.9); p1 = (-2.55, 0.0, 4.7)
+        a, b = T_BULLY; p0 = BULLY_A; p1 = BULLY_B
         P = dict(base=p0, yaw=ang_to(p0, p1), eyes='half', mouth=mouth(t, ['07'], 'smile'), brow=-0.5, head=(-0.4, 0.0, 0.0))
         walk(P, p0, p1, t, a, b, rate=7.0, stride=0.32)
+        bw_ = win(t, T_BUMP - 0.35, T_BUMP + 0.3, 0.2)                                                   # leans his shoulder into Pip
+        if bw_ > 0: P['side'] = -0.12 * bw_; P['lh'] = lerp3((-0.24, 0.72, 0.04), (-0.36, 0.95, 0.06), bw_)
         if talking(t, '07'): P['head'] = (-0.6, -0.05, 0.0)
         return P
     if sc in ('run', 'beat', 'klang', 'shrink', 'trap', 'rat2'):
@@ -678,27 +713,30 @@ def villager_pose(i, t):
     if scene(t) != 'all': return None
     p = VIL_P[i]; y = angl(ang_to(p, (p[0], 0, p[2] + 1)), ang_to(p, SIT_BASE), sm(seg01(t, T_ALL + 0.2 + 0.25 * i, T_ALL + 0.7 + 0.25 * i)))
     return dict(base=p, yaw=y, eyes='wide', mouth='o' if i % 2 else 'smile', brow=0.3, head=(0.0, 0.0, 0.0))
+LIZ_HEAD = V((CRIB[0] + 0.3, 0.95, CRIB[2] - 0.02))                                                   # where the tiny lizard's head is on the mattress
 def baby_pose(t):
-    P = dict(base=(CRIB[0], 0.47, CRIB[2]), yaw=-PI / 2 - 0.5, face='neutral', head_scale=1.65, head=(0.0, 0.0, 0.0), lean=0.05)
+    P = dict(base=(CRIB[0] - 0.14, 0.47, CRIB[2]), yaw=PI / 2 + 0.5, face='neutral', head_scale=1.65, head=(0.0, 0.0, 0.0), lean=0.05)
     P['lh'] = (-0.24, 0.42, 0.14); P['lgrip'] = 0.9; P['lpole'] = (-1.0, -0.3, -0.2); P['rpole'] = (1.0, -0.3, -0.2)
     P['rh'] = (0.25, 0.55, 0.16); P['rgrip'] = 0.95; P['rpalm'] = (-1.0, 0, 0)
     if t >= T_BLOOK: P['face'] = 'determined'
     bk = win(t, T_BONK - 0.25, T_BONK + 0.25, 0.15)
-    if bk > 0: P['rh_w'] = tuple(lerp3(wl(P, (0.25, 0.55, 0.16)), V((CRIB[0] - 0.24, 0.62, CRIB[2] - 0.1)) + V((0.04, 0.12, 0.0)), bk))
+    P['_rd'] = nz(hd.Ry(P['yaw']) @ nz(lerp3((0.0, 0.8, 0.6), (0.0, -0.55, 0.8), bk)))                    # rattle direction (swings down for the bonk)
+    if bk > 0: P['rh_w'] = tuple(lerp3(wl(P, (0.25, 0.55, 0.16)), LIZ_HEAD + V((0, 0.07, 0)) - V(P['_rd']) * 0.19, bk))
     if t >= T_POOF: P['face'] = 'laughing'
     return P
 def dragon_mini(t):
     """the dragon (dtx model) that looked at a baby: LV 40 size, leans over the crib, shrinks to a lizard, bonk, poof"""
     if t >= T_POOF: return None, 0
-    c = V(CRIB); p0 = (c[0] + 0.55, 0.0, c[2] + 1.75); u_ = sm(seg01(t, *T_BSHR)); s_ = lerp(0.55, 0.07, u_)
-    p1 = (c[0] - 0.24, 0.5, c[2] - 0.1)                                                            # ... and ends up ON the mattress, right in front of the baby
-    v_ = sm(seg01(t, T_BSHR[1] - 0.25, T_BSHR[1] + 0.3)); p = lerp3(p0, p1, v_); p = (p[0], p[1] + 0.55 * math.sin(PI * v_), p[2])     # shrinks first, then hops over the rail
-    P = dict(base=p, yaw=angl(ang_to(p0, c), ang_to(p1, (c[0], 0, c[2])), u_), head=(0.0, 2.1, 2.7), hpitch=-0.35, jaw=0.15 + 0.2 * abs(math.sin(t * 3)), eye=1.0, tail=0.3 * math.sin(t), wing=0.15, lie=0.3)
+    c = V(CRIB); p0 = (c[0] + 1.9, 0.0, c[2] + 0.45); u_ = sm(seg01(t, *T_BSHR)); s_ = lerp(0.55, 0.045, u_)
+    p1 = (c[0] + 0.42, 0.85, c[2] - 0.02)                                                          # ... and ends up balancing on the crib's near end rail, facing the baby
+    v_ = sm(seg01(t, T_BSHR[1] - 0.25, T_BSHR[1] + 0.3)); p = lerp3(p0, p1, v_); p = (p[0], p[1] + 0.75 * math.sin(PI * v_), p[2])     # shrinks first, then hops over the rail
+    hk = sm(seg01(t, T_BSHR[0] - 0.1, T_BSHR[1]))                                                 # LV 40: towers ABOVE + behind the baby, looks down
+    P = dict(base=p, yaw=angl(ang_to(p0, c), ang_to(p1, (c[0], 0, c[2])), u_), head=lerp3((0.0, 3.4, 1.55), (0.0, 2.1, 2.7), hk), hpitch=lerp(-0.7, -0.35, hk), jaw=0.15 + 0.2 * abs(math.sin(t * 3)), eye=1.0, tail=0.3 * math.sin(t), wing=0.15, lie=0.3)
     if t >= T_BSHR[1]: P['jaw'] = 0.6; P['eye'] = 0.4
     return P, s_
 def slime_pose(t):
     if scene(t) != 'pip': return None
-    u = seg01(t, T0['06'] - 0.2, T0['06'] + 3.0); x = lerp(-1.2, -2.4, u); z = lerp(1.7, 2.3, u); hop = abs(math.sin(u * PI * 5))
+    u = seg01(t, T0['06'] - 0.2, T0['06'] + 3.0); x = lerp(-1.1, -1.6, u); z = lerp(1.7, 2.05, u); hop = abs(math.sin(u * PI * 5))
     return (x, 0.0, z), hop
 
 # =====================================================================================================================
@@ -710,9 +748,9 @@ def cam_shot(t):
     a = cut_t(sc); b = cut_end(sc); u = sm(seg01(t, a, b))
     if sc == 'open': return O_POS + V((0.0, 0.0, 0.3)) * u, O_TGT, O_FOV
     if sc == 'ff': return FF_CAM
-    if sc == 'day3': return lerp3((0.5, 1.6, -0.9), (0.4, 1.6, -0.6), u), (0.45, 1.6, 1.3), 46.0
-    if sc == 'baby': return lerp3((CRIB[0] - 1.1, 1.05, CRIB[2] - 1.75), (CRIB[0] - 1.0, 1.02, CRIB[2] - 1.5), u), (CRIB[0] + 0.15, 0.75, CRIB[2] + 0.55), 50.0
-    if sc == 'pip': return lerp3((-3.35, 1.25, 0.85), (-3.3, 1.22, 1.1), u), (-3.05, 0.9, 2.9), 50.0
+    if sc == 'day3': return lerp3((-1.15, 1.55, -1.75), (-0.95, 1.5, -1.45), u), (0.5, 1.2, 1.3), 62.0
+    if sc == 'baby': return lerp3((CRIB[0] - 1.0, 1.1, CRIB[2] - 1.95), (CRIB[0] - 0.9, 1.07, CRIB[2] - 1.7), u), (CRIB[0] + 0.5, 0.9, CRIB[2] + 0.45), 58.0
+    if sc == 'pip': return lerp3((-3.55, 1.05, 0.75), (-3.45, 1.02, 1.0), u), (-2.85, 0.88, 2.85), 56.0
     if sc == 'land':
         if t < T_LAND + 0.3: return lerp3((-1.4, 4.6, -4.2), (-1.3, 4.3, -3.9), u), (0.8, 1.6, 3.2), 60.0
         return lerp3((-0.6, 0.45, 0.4), (-0.5, 0.45, 0.6), u), (0.9, 2.2, 3.2), 56.0
@@ -727,12 +765,13 @@ def cam_shot(t):
         hc = V(PIP_STOP) + V((0, 1.25, 0)); f = nz(V((DEM_P[0] - PIP_STOP[0], 0, DEM_P[2] - PIP_STOP[2]))) * 0.92 + nz(V((1.0, 0, -0.9))) * 0.35
         return tuple(hc + f * lerp(1.05, 0.85, u)), tuple(hc + V((0, -0.12, 0))), 44.0
     if sc == 'klang':
-        k = sm(seg01(t, a, T_TURN[1])); return lerp3((-1.7, 0.75, 1.55), FF_CAM[0], k), lerp3((0.3, 1.3, 3.3), FF_CAM[1], k), lerp(60.0, 56.0, k)
+        k = sm(seg01(t, T_KL1 + 0.3, T_TURN[1])); d_ = 0.12 * sm(seg01(t, a, T_KL1))            # side-on at Pip's ladle hand (the hit reads), then down to the flash-forward framing
+        return lerp3((-0.35 + d_, 1.0, 1.35 + d_), FF_CAM[0], k), lerp3((0.05, 1.2, 3.1), FF_CAM[1], k), lerp(62.0, 56.0, k)
     if sc == 'shrink':
         k = sm(seg01(t, T_SHR[0], T_SHR[1] + 0.2))
         return lerp3((-0.45, 1.0, 1.95), (-0.15, 0.45, 2.2), k), lerp3((0.9, 2.45, 3.25), (0.9, 0.3, 3.2), k), 50.0
     if sc == 'trap':
-        if t < T_SLAM[0] - 0.2: return lerp3((-1.0, 1.05, 1.0), (-0.85, 1.0, 1.2), seg01(t, a, T_SLAM[0])), (0.9, 0.9, 3.0), 58.0
+        if t < T_SLAM[0] - 0.2: return lerp3((1.75, 1.05, 1.35), (1.6, 1.02, 1.55), seg01(t, a, T_SLAM[0])), (0.7, 1.0, 2.85), 64.0
         return lerp3((0.2, 0.95, 4.55), (0.3, 0.9, 4.35), seg01(t, T_SLAM[0] - 0.2, b)), (0.75, 0.55, 2.9), 56.0
     if sc == 'rat2': return lerp3((2.3, 1.0, 1.9), (2.2, 0.95, 2.1), u), (1.15, 0.48, 4.62), 64.0
     if sc == 'all': return lerp3((0.9, 2.0, -0.6), (0.9, 2.6, -1.4), u), (0.6, 0.8, 3.4), 60.0
@@ -776,11 +815,12 @@ def pot_place(C, t):
     """(c, R, stew) of the pot, or None"""
     st = C['pot']; Pp = C['pip']
     if st is None: return None
-    if st == 'stove': return V(STOVE) + V((0, 0.1, 0)), np.eye(3), True
+    if st == 'stove': return V(STOVE) + V((0, STOVE_H, 0)), np.eye(3), True
     if st == 'held':
-        g = grip_pt(Pp, 'l', 0.05, 0.0); R = hd.Ry(Pp['yaw']); return g - R @ V((-0.32, POT_H - 0.055, 0)), R, True
+        g = grip_pt(Pp, 'l', 0.05, 0.0); a = PI * Pp.get('potk', 1.0); R = hd.Ry(Pp['yaw']) @ hd.Ry(-a)
+        return g - R @ V((-0.32, POT_H - 0.055, 0)), R, True
     kind, u = st
-    R0 = hd.Ry(Pp['yaw']); g = grip_pt(Pp, 'l', 0.05, 0.0) if kind == 'slam' else None
+    R0 = hd.Ry(Pp['yaw']) @ hd.Ry(-PI / 2); g = grip_pt(Pp, 'l', 0.05, 0.0) if kind == 'slam' else None
     if kind == 'slam':
         m0 = V(_HELD_MID[0]) if _HELD_MID[0] is not None else g + R0 @ V((0.32, -0.12, 0))
         m1 = V((DEM_P[0], POT_H / 2, DEM_P[2]))
@@ -788,20 +828,47 @@ def pot_place(C, t):
         return V(m) - R @ V((0, POT_H / 2, 0)), R, u < 0.5
     R = hd.Rx(PI); m = V((DEM_P[0], POT_H / 2, DEM_P[2])); return m - R @ V((0, POT_H / 2, 0)), R, False
 _HELD_MID = [None]
+def _fib(n):
+    i = np.arange(n) + 0.5; ph = np.arccos(1 - 2 * i / n); th = PI * (1 + 5 ** 0.5) * i
+    return np.stack([np.cos(th) * np.sin(ph), np.cos(ph), np.sin(th) * np.sin(ph)], 1)
+_SPH = _fib(1500); LAD_B = 0.49
+def _pot_in(c, R, X, m):
+    L = (X - c) @ R; r = np.hypot(L[..., 0], L[..., 2]); y = L[..., 1]
+    return (r < POT_R + m) & (y > -m) & (y < POT_H + m)
+def _lad_bad(g, D, c, R):
+    bad = _pot_in(c, R, g + D * LAD_B, 0.075) | ((g + D * LAD_B)[..., 1] < 0.09)                       # (and never into the ground)
+    for s_ in (0.12, 0.24, 0.36): bad |= _pot_in(c, R, g + D * s_, 0.025)
+    return bad
+def ladle_solve(g, d0, potp, strike=0.0):
+    """handle direction near d0 whose shaft + bowl stay OUT of the pot; with strike > 0 the bowl is pulled onto the pot's wall"""
+    c, R, _ = potp; g = V(g, float); d0 = nz(d0)
+    if strike <= 0 and not _lad_bad(g, d0[None], c, R)[0]: return d0
+    Lg = R.T @ (g - c); h = nz(V((Lg[0], 0.0, Lg[2]))); W = c + R @ (h * (POT_R + 0.078) + V((0, POT_H * 0.62, 0)))
+    def cost(D):
+        k = np.arccos(np.clip(D @ d0, -1, 1))
+        if strike > 0: k = (1 - strike) * k + strike * 6.0 * np.linalg.norm(g + D * LAD_B - W, axis=1)
+        return k + 100.0 * _lad_bad(g, D, c, R)
+    D = _SPH; b = D[np.argmin(cost(D))]
+    for st in (0.06, 0.02, 0.007):                                                                   # local refine (smooth from frame to frame)
+        u, v = hd.frame_for(b, (0, 1.0, 0)); gg = np.array([(i, j) for i in range(-4, 5) for j in range(-4, 5)], float) * st
+        Dn = b[None] + gg[:, :1] * V(u)[None] + gg[:, 1:] * V(v)[None]; Dn /= np.linalg.norm(Dn, axis=1, keepdims=True); b = Dn[np.argmin(cost(Dn))]
+    return b
 def ladle_faces(C, t, potp):
     lad = C['lad']; Pp = C['pip']
     if lad is None or Pp is None: return [], None
     if isinstance(lad, tuple) and lad[0] == 'stir':
-        hp = V(lad[1]); c = V(STOVE) + V((0, 0.1 + 0.12, 0)); d = nz(c - hp); return ladle(hp - d * 0.0, d)
+        g = grip_pt(Pp, 'r', 0.05, 0.0); c = V(STOVE) + V((0, STOVE_H + 0.05, 0)); return ladle(g, nz(c - g))
+    if isinstance(lad, tuple) and lad[0] == 'pull':                                                   # straight up out of the stew, then turned up
+        g = grip_pt(Pp, 'r', 0.05, 0.0); c = V(STOVE) + V((0, STOVE_H + 0.05, 0)); ds = nz(c - stir_hand(T_RUN[0]))
+        d = nz(lerp3(ds, hd.Ry(Pp['yaw']) @ V((0.15, 0.85, 0.5)), lad[2]))
+        return ladle(g, ladle_solve(g, d, potp) if (potp is not None and lad[2] > 0) else d)
     if lad == 'belt':
         p = V(Pp['_pel']) + hd.Ry(Pp['yaw']) @ V((0.2, -0.05, 0.05)); return ladle(p, (0, -1.0, 0.1))
     g = grip_pt(Pp, 'r', 0.05, 0.0); yaw = Pp['yaw']
-    if potp is not None and C['pot'] == 'held':                                                     # aims at the pot's front wall when it swings
-        c, R, _ = potp; front = c + R @ V((0, 0.2, 0.32)); d0 = nz(hd.Ry(yaw) @ V((0.15, 0.85, 0.5)))
-        dist = np.linalg.norm(front - g); k_ = max(0.0, min(1.0, (0.9 - dist) / 0.45)); d = nz(lerp3(d0, nz(front - g), k_))
-        return ladle(g, d)
-    if scene(t) in ('rat2', 'all'): return ladle(g, nz(hd.Ry(yaw) @ V((0.25, -0.75, 0.6))))
-    return ladle(g, nz(hd.Ry(yaw) @ V((0.15, 0.85, 0.5))))
+    d0 = nz(hd.Ry(yaw) @ V((0.25, -0.75, 0.6))) if scene(t) in ('rat2', 'all') else nz(hd.Ry(yaw) @ V((0.15, 0.85, 0.5)))
+    st = C['pot']
+    if potp is not None and (st == 'held' or (isinstance(st, tuple) and st[0] == 'down')): d0 = ladle_solve(g, d0, potp, Pp.get('strike', 0.0))
+    return ladle(g, d0)
 
 def flames(c, w, t, k=1.0, seed=0, n=5, h=0.7):
     Q = []
@@ -813,8 +880,13 @@ def flames(c, w, t, k=1.0, seed=0, n=5, h=0.7):
             q2 = hd.face([tuple(b + V((0, 0, -0.16 * sc_ * k))), tuple(b + V((0.04 * math.sin(ph), hh * sc_, 0))), tuple(b + V((0, 0, 0.16 * sc_ * k)))], col, emit=True)
             Q += [x_ for x_ in (q, q2) if x_]
     return Q
+def town_dmg(t):
+    """0..1: the town only takes damage once the duel starts, one chunk per clash"""
+    if t < T_COPY1[1]: return 0.0
+    n_ = int((t - T_COPY1[1]) / 0.75); fr_ = (t - T_COPY1[1]) / 0.75 - n_; span = (T_KL1 - T_COPY1[1]) / 0.75
+    return min(1.0, (n_ + sm(seg01(fr_, 0.25, 0.45))) / span)
 def roof_fire(t):
-    k = sm(seg01(t, T_LAND + 0.1, T_LAND + 1.0)) * (1 - sm(seg01(t, T_QUEST, T_QUEST + 0.8)))
+    k = sm(seg01(t, T_COPY1[1] + 0.2, T_COPY1[1] + 1.4)) * (1 - sm(seg01(t, T_QUEST, T_QUEST + 0.8)))
     if k <= 0.01: return [], 0.0
     Q = []
     for i, hs in enumerate(HOUSES[:6]):
@@ -901,7 +973,7 @@ def world(t, cam, fov):
     lq, bowl = ladle_faces(C, t, potp); layers.append(lq)
     if sc == 'baby':
         layers.append(C['baby_q']); layers.append(C['dmini_q'])
-        Bb = C['baby']; g = grip_pt(Bb, 'r', 0.03, 0.0); rq, _ = rattle(g, hd.Ry(Bb['yaw']) @ V((0.0, 0.8, 0.6))); layers.append(rq)
+        Bb = C['baby']; g = grip_pt(Bb, 'r', 0.03, 0.0); rq, _ = rattle(g, Bb['_rd']); layers.append(rq)
         if T_POOF <= t: layers.append(puff(t, C['dmini_nose_last'] if 'dmini_nose_last' in C else (CRIB[0] - 0.1, 0.75, CRIB[2] - 0.45), T_POOF, 0.7, r1=0.35))
     layers.append(slime_q(t))
     layers.append(fireball(t)); layers.append(fire_ring(t)); layers.append(dust(t, T_LAND - 0.02, DEM_P))
@@ -910,10 +982,10 @@ def world(t, cam, fov):
         n_ = int((t - T_COPY1[1]) / 0.75); t0 = T_COPY1[1] + n_ * 0.75 + 0.1875
         layers.append(sparks(t, lock_pt(t), t0, 0.35, 12, seed=n_ * 5))
     for tk in (T_KL1, T_KL2, T_KL3):
-        if tk <= t < tk + 0.3 and potp is not None: c, R, _ = potp; layers.append(sparks(t, c + R @ V((0, 0.2, 0.3)), tk, 0.3, 10, seed=int(tk * 10)))
+        if tk <= t < tk + 0.3 and bowl is not None: layers.append(sparks(t, bowl, tk, 0.3, 10, seed=int(tk * 10)))
     if sc == 'shrink': layers.append(puff(t, V(DEM_P) + V((0, 0.4, 0)), T_SHR[1] - 0.1, 0.5, r1=0.5, seed=7))
     if sc == 'trap': layers.append(dust(t, T_SLAM[1], DEM_P, life=0.6, n=14, r0=0.3, r1=0.8, sz=0.08))
-    if sc == 'rat2': layers.append(puff(t, (KN_TAP[0] + 0.0, 0.12, KN_TAP[2] + 0.62), T_TAP + 0.05, 0.6, r1=0.3, seed=21))
+    if sc == 'rat2': layers.append(puff(t, (RAT_LAST[0][0], 0.12, RAT_LAST[0][2]), T_TAP + 0.05, 0.6, r1=0.3, seed=21))
     L = [((40, 14, 50), (255, 222, 180), 2.5), ((-20, 18, -10), (176, 186, 226), 1.0), ((-2.0, 3.0, -3.0), (255, 236, 210), 0.5)]
     if rk > 0: L.append(((0.0, 4.0, 4.0), (255, 120, 50), 1.4 * rk))
     if C['demon'] is not None and sc in ('land', 'demon', 'duel', 'run', 'klang'): L.append((tuple(V(DEM_P) + V((0, 1.6, -1.2))), (255, 110, 50), 0.9))
@@ -1044,7 +1116,7 @@ def overlays(d, t, cf, real_t=None):
                 dashed(d, a, b, RED, w=int(lerp(7, 26, u)), ph=t * 2.5, frac=1.0 if u >= 1 else 0.999)
     # --- HUD
     if T_LAND + 0.4 <= t < T_QUEST + 0.6 and sc not in ('kitchen',):
-        f = 1.0 - 0.62 * sm(seg01(t, T_LAND + 0.4, T_KL1)); f = f + (1 - f) * sm(seg01(t, T_QUEST, T_QUEST + 0.5))
+        f = 1.0 - 0.62 * town_dmg(t); f = f + (1 - f) * sm(seg01(t, T_QUEST, T_QUEST + 0.5))
         ctext(d, TX['town'], 92, 5, (255, 220, 200), x=64); x0, x1, y0, y1 = 64, 560, 140, 168
         d.rectangle([x0 - 6, y0 - 6, x1 + 6, y1 + 6], fill=(0, 0, 0)); d.rectangle([x0, y0, x1, y1], fill=(50, 20, 24))
         d.rectangle([x0, y0, x0 + (x1 - x0) * f, y1], fill=(214, 40, 44) if f < 0.5 else (230, 150, 40))
@@ -1213,6 +1285,8 @@ def build_audio(path):
     while x < T_KL1 - 0.05: thud(x, 55, 0.05 + 0.05 * seg01(x, T0['14'], T_KL1), 0.25, buf=MUS); x += 0.5 - 0.25 * seg01(x, T0['14'], T_KL1)
     for j, m in enumerate((45, 44, 43, 38)): tone(T_SHR[0] + 0.32 * j, m, 0.4 if j < 3 else 0.9, 0.045, dec=2.5, harm=(1.0, 0.6, 0.4, 0.2), buf=MUS)   # tuba wah-wah
     for j, m in enumerate((72, 76, 79, 84)): tone(T_QUEST + 0.12 * j, m, 0.35 if j < 3 else 0.8, 0.03, dec=4, harm=(1.0, 0.0, 0.3))
+    d_ = T0['22'] + 0.6 - T_RSHR[1]; tt = s.T(d_)                                                     # soft relief pad under the knight's long breath ('Three days... Thanks, kid.')
+    put(MUS, (np.sin(2 * np.pi * 130.8 * tt) + 0.6 * np.sin(2 * np.pi * 196 * tt) + 0.35 * np.sin(2 * np.pi * 261.6 * tt)) * np.minimum(1, tt / 0.6) * np.minimum(1, (d_ - tt) / 0.6), T_RSHR[1], 0.016)
     tune(T_QUEST + 1.0, T_KIT, [72, 76, 79, 84, 79, 76], step=0.26, v=0.011)
     tt = s.T(T_INTO - T0['22'] + 0.3); put(MUS, (np.sin(2 * np.pi * 110 * tt) + 0.6 * np.sin(2 * np.pi * 164.8 * tt) + 0.4 * np.sin(2 * np.pi * 220 * tt)) * np.minimum(1, tt / 0.8) * np.minimum(1, (T_INTO - T0['22'] + 0.3 - tt) / 0.6), T0['22'], 0.014)   # warm night pad over the cut to the kitchen
     tt = s.T(DUR - T_INTO); put(MUS, (np.sin(2 * np.pi * 41 * tt) + 0.4 * np.sin(2 * np.pi * 43.5 * tt)) * np.minimum(1, tt / 0.5), T_INTO, 0.05)   # low drone under "I see you"

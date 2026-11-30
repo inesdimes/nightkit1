@@ -58,6 +58,8 @@ PLAN = {'00': [3.6], '01': [3.2], '02': [3.2], '03': [1.2], '04': [2.0], '05': [
 REF = {'N': 'N', 'P': 'N', 'K': 'K', 'Y': 'N', 'D': 'B', 'S': 'B', 'W': 'B'}
 PITCH = {'N': 0.0, 'P': 2.0, 'K': 0.0, 'Y': 1.0, 'D': -7.0, 'S': 9.0, 'W': -5.0}
 TEMPO = {'N': 1.08, 'P': 1.08, 'K': 1.04, 'Y': 1.08, 'D': 0.92, 'S': 1.15, 'W': 0.9}
+LTEMPO = {'02': 1.0, '07': 0.9, '13': 0.9, '21': 0.92}           # v2 (Enes): bully lines + 'three days' were too fast to follow
+PAUSE = {'13': 0.3, '21': 0.5}                                    # v2: extra silence between the two sentences of these lines
 GAME = set()
 def refs():
     src = os.path.join(REPO, 'tts', 'sp_refs'); out = os.path.join(REPO, 'tts', 'ml_refs'); os.makedirs(out, exist_ok=True)
@@ -78,7 +80,7 @@ def treat():
     import numpy as np, soundfile as sf, emph, subprocess, tempfile
     out = os.path.join(multi.TTS_DIR, 'ml'); jf = os.path.join(out, 'script.json'); J = json.load(open(jf))
     for k, s, _ in D:
-        f = os.path.join(out, k + '.wav'); y, sr = sf.read(f); tp = TEMPO.get(s, 1.0)
+        f = os.path.join(out, k + '.wav'); y, sr = sf.read(f); tp = LTEMPO.get(k, TEMPO.get(s, 1.0))
         z = emph.shape(y, PITCH.get(s, 0.0), tp, 0.0)
         if s in GAME:
             p = os.path.join(tempfile.gettempdir(), 'ml_g_in.wav'); q = os.path.join(tempfile.gettempdir(), 'ml_g_out.wav'); sf.write(p, z, sr)
@@ -92,7 +94,12 @@ def treat():
             from scipy.signal import butter, lfilter
             b, a = butter(2, 1800 / (sr / 2)); z = w + lfilter(b, a, r)
         z = z / max(1e-9, abs(z).max()) * 0.95; sf.write(f, z, sr)
-        J['sent'][k] = [[round(a_ / tp, 3), round(b_ / tp, 3), tx] for a_, b_, tx in J['sent'][k]]; J['dur'][k] = round(len(z) / sr, 2)
+        J['sent'][k] = [[round(a_ / tp, 3), round(b_ / tp, 3), tx] for a_, b_, tx in J['sent'][k]]
+        if k in PAUSE and len(J['sent'][k]) > 1:                                              # breathe between the sentences
+            m = 0.5 * (J['sent'][k][0][1] + J['sent'][k][1][0]); i = int(m * sr); ad = PAUSE[k]
+            z = np.concatenate([z[:i], np.zeros(int(ad * sr)), z[i:]]); sf.write(f, z, sr)
+            J['sent'][k] = [J['sent'][k][0]] + [[round(a_ + ad, 3), round(b_ + ad, 3), tx] for a_, b_, tx in J['sent'][k][1:]]
+        J['dur'][k] = round(len(z) / sr, 2)
         print('treat', k, s, PITCH.get(s, 0.0), 'tempo', tp, '->', J['dur'][k])
     json.dump(J, open(jf, 'w'), indent=1)
 def tighten(max_gap=0.45, keep=0.3):

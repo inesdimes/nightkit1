@@ -19,7 +19,24 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (30 Nov 2026, night) - Why do monsters level up with you? (monsters_level, 2nd Roblox-format story) - v1 RENDERED
+## Newest (30 Nov 2026, late night) - monsters_level v2 (Enes's notes on v1) - RENDERED, waiting for verdict
+- Notes: day-3 knight out of frame; dragon + baby mixed; Pip's pot looked half + his legs odd; bully line rushed; TOWN HP fell before the fight;
+  pot inside Pip while running; ladle through the pot on every KLANG; 'Three days' rushed; Pip not really sitting in the kitchen.
+- Fixes: day-3 camera wide (both fighters); baby scene restaged (dragon screen-right, head above/behind, baby faces it; the lizard lands on the
+  NEAR end rail, never jumps over the baby; the rattle swings down onto it); stove = stone hearth (STOVE_H 0.42) + glowing fire hole, Pip stands
+  0.4 m from the pot, lower camera; bully path shoulders past Pip (T_BUMP), slime moved off his path; voice LTEMPO (07/13 bully 0.9,
+  21 knight 0.92, 02 1.0) + PAUSE (13 0.3 s, 21 0.5 s) in tools/tts/ml.py, LEAD 07 0.45, GAP 02 0.35, rat2 beats spread (LEAD 21 3.3);
+  TOWN HP + roof fire start at the first clash (town_dmg, one chunk per clash); the pot hangs from ONE handle (potk: 0 inward, 0.5 in front,
+  1 at his side) - run = at his side, KLANG = held out in front; ladle_solve() = handle direction near the pose that keeps shaft + bowl OUT of the
+  pot (and the ground) and pulls the bowl onto the wall at a KLANG (contact gap ~1 cm, all 3 KLANGs); KLANG 1 + 2 cameras side-on at the ladle
+  hand; knight tap spot moved (no longer between camera and Pip / not in the pot); sitting: SIT_BASE on the pot axis, seat = pelvis 0.14 above
+  the seat surface, hop onto the pot; hd.py opt-in P['apron_sit'] (the apron lies on the thighs); kitchen chair with backrest (chair()).
+- New QA `tools/qa/props_ml.py` (pot vs bodies, ladle vs pot, KLANG contact gap, dragon vs baby): clean. body_qa: arm-torso on the stir fixed
+  (stir circle on his right + pole); remaining = the old 1-frame pops (demon landing, knight clash).
+- Master `renders/monsters_level/why_do_monsters_level_up_with_you_v2.mp4` 74.9 s, -13.6 LUFS, -1.9 dBTP, check 11/13 (FAIL = 1.2x length,
+  WARN = word pops; a soft relief pad fills the long 'Three days...' breath). Thumbnails EN/TR redone (frame 54.4). Captions unchanged (-> v2).
+
+## (30 Nov 2026, night) - Why do monsters level up with you? (monsters_level, 2nd Roblox-format story) - v1 RENDERED (superseded by v2)
 - Brief `briefs/monsters_level.md` v2 (Enes approved; notes: late danger OK if the opening hooks curiosity -> line 2 = flash-forward promise;
   the bully mocks Pip, never helps; clarity first, length may grow; new ending; "emphasise the flashbacks").
 - Rule: a monster is exactly as strong (= level = SIZE) as whoever it is looking at. Pip (LV 1, ladle + pot) KLANGs so the Demon King looks at

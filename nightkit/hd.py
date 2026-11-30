@@ -250,8 +250,9 @@ def human(S, P):
         fold = lambda i, th: 1 + (0.06 * i / 2) * math.cos(9 * th + sw * 8) if det >= 1 else 1.0
         Q += loft(cs, us, vs, rs, 18, tun2, fold=fold, cap0=False, cap1=False, closed=False)
     if S['apron']:
-        ac = pel + (RP @ np.array([0, -0.12, 0.155 * bw]))
-        Q += bx(ac, RP @ Rx(-0.08), (0.15, 0.24, 0.006), S['apron'])
+        sa = g('apron_sit', 0.0)                                           # opt-in (monsters_level, 30 Nov): 1 = the apron lies on the thighs when sitting
+        ac = pel + (RP @ np.array([0, -0.12 * (1 - sa) + 0.07 * sa, 0.155 * bw + 0.09 * sa]))
+        Q += bx(ac, RP @ Rx(-0.08 - 1.3 * sa), (0.15, 0.24 - 0.11 * sa, 0.006), S['apron'])
     # ---- head
     hy, hp, ht = g('head', (0.0, 0.0, 0.0)) if isinstance(g('head', 0.0), (tuple, list)) else (g('head', 0.0), g('nod', 0.0), g('tilt', 0.0))
     RH = RW @ Ry(hy) @ Rx(-hp) @ Rz(ht)
