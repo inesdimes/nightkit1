@@ -320,7 +320,7 @@ Reading (observations, not rules):
 Changes agreed with Enes (25 Nov):
 1. Burn the cover title into the first 1.5–2 s; frame 1 shows the trope close up, action already started.
 2. Keep it to 40 s or under; stay with fantasy/RPG game tropes.
-3. End with a question that invites comments.
+3. End with a question that invites comments. **(Dropped 30 Nov by Enes: no question at the end of the video; the question goes in the pinned comment only, and the video loops straight back after the last line.)**
 4. YouTube (English): upload at 01:00 TR. Instagram: the slot does not seem to matter.
 5. A small like nudge as an in-game toast: `nightkit/cta.py` ("ACHIEVEMENT UNLOCKED / LIKE = +1 XP", TR "BAŞARIM AÇILDI / BEĞEN = +1 XP"). Placed at 65 % of the video, top of the frame, 0.5 s final (Enes: it must not stay on screen). First used in boss_health_bar.py.
 

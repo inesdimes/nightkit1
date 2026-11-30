@@ -1,6 +1,6 @@
 # Why can't NPCs say anything new? — captions (30 Nov 2026)
 
-Video: `renders/npc_line/why_cant_npcs_say_anything_new_v2.mp4` (67.6 s) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
+Video: `renders/npc_line/why_cant_npcs_say_anything_new_v3.mp4` (64.3 s; v3 30 Nov: one-word pop captions, no end question, loops after "Player 2.") · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/npc_line.py` · brief `briefs/npc_line.md` · voices: Enes's cloned voice + Mom = Betül clone stopgap (`tools/tts/nl.py`).
 Format test: the "In this town, <rule>" story (Roblox-like); judge on YouTube at 48 h (stayed % >= 50 %, average view %).
 

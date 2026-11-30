@@ -120,11 +120,11 @@ from nightkit.audio import Sound, duck_envelope
 OUT = 'out'; os.makedirs(OUT, exist_ok=True)
 TTS_DIR = os.environ.get('TTS_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tts'))
 SCR = json.load(open(os.path.join(TTS_DIR, 'nl', 'script.json'), encoding='utf-8'))
-KEYS = ['%02d' % i for i in range(0, 28)]
+KEYS = ['%02d' % i for i in range(0, 27)]                        # 27 (the closing question) dropped 30 Nov: Enes, no question, loop after "Player 2."
 LEAD = {'00': 0.15, '08': 0.35, '13': 0.9, '18': 1.25, '20': 2.6, '23': 1.0, '25': 2.6}
 GAP = {'00': 0.35, '01': 0.1, '02': 0.95, '03': 0.25, '04': 0.1, '05': 1.25, '06': 0.3, '07': 0.15, '08': 0.55, '09': 0.15, '10': 0.6,
        '11': 0.3, '12': 0.2, '13': 0.15, '14': 0.1, '15': 0.2, '16': 1.5, '17': 0.25, '18': 0.1, '19': 0.0, '20': 0.2, '21': 0.2,
-       '22': 0.6, '23': 0.25, '24': 1.6, '25': 0.15, '26': 0.6, '27': 1.1}
+       '22': 0.6, '23': 0.25, '24': 1.6, '25': 0.15, '26': 0.55, '27': 1.1}
 def _lines():
     t = 0.0; out = []
     for k in KEYS:
@@ -134,7 +134,7 @@ LINES, _T_END = _lines(); T0 = dict(LINES)
 def tend(k): return T0[k] + SCR['dur'][k]
 def ws(k, i): s_ = SCR['sent'][k]; return T0[k] + s_[min(i, len(s_) - 1)][0]
 def we(k, i): s_ = SCR['sent'][k]; return T0[k] + s_[min(i, len(s_) - 1)][1]
-DUR = round(tend('27') + GAP['27'], 3); N = int(round(DUR * FPS))
+DUR = round(tend('26') + GAP['26'], 3); N = int(round(DUR * FPS))
 def fr(x): return int(round(x * FPS))
 # beats
 T_SH0 = 2.9                                                     # the shadow sweeps over the square, only Tobin looks up
@@ -159,9 +159,9 @@ T_UP = (T_RING[1] + 0.05, T_RING[1] + 0.85)                      # the hero stan
 T_SLASH = T_UP[1] + 0.35
 T_FLEE = (T_SLASH + 0.25, T_SLASH + 1.6)
 T_QUEST = T_SLASH + 0.5
-T_MORN = tend('26') + 0.35                                      # next morning
-T_SH1 = DUR - 0.85                                              # the shadow again -> loop
-T_Q = (T0['27'] + 0.2, DUR)
+T_MORN = DUR + 99.0                                             # (morning epilogue dropped 30 Nov: hard cut to frame 0 after "Player 2.")
+T_SH1 = DUR + 99.0
+T_Q = (DUR + 99.0, DUR + 99.0)
 def countdown(t):
     """CONTINUE? value 10 -> 1 between the fall and the revive; None when hidden"""
     if not (T_FALL <= t < T_RING[1]): return None
@@ -169,7 +169,7 @@ def countdown(t):
 CUTS = [('open', 0.0), ('baker', tend('00') + 0.2), ('guard', T0['04'] - 0.1), ('mom', T0['07'] - 0.1), ('ignored', T0['09'] - 0.1),
         ('tag', T0['11'] - 0.1), ('land', T0['12'] - 0.1), ('dragon', T0['13'] - 0.2), ('charge', T0['16'] - 0.15), ('down', T_FALL - 0.15),
         ('beg', T_RUN[0]), ('beat', T_BEAT[0]), ('glitch', T0['20'] - 0.05), ('sword', tend('22') + 0.6), ('revive', T_SLIDE[0] + 0.1),
-        ('win', T_UP[0] - 0.05), ('who', T0['25'] - 0.15), ('morning', T_MORN)]
+        ('win', T_UP[0] - 0.05), ('who', T0['25'] - 0.15)]
 def scene(t):
     nm = CUTS[0][0]
     for n_, a in CUTS:
@@ -700,8 +700,11 @@ def _sub_scr():
         else: sent[k] = [[v[0][0], v[-1][1], ' '.join(TRS[k])]]
     out['sent'] = sent
     return out
-SUBS = look.Subtitles(_sub_scr(), LINES, W, H, S, COL, title_key='none', n=17, sub_y=0.64,
-                      hil=({'TOBIN.', 'OYUNCUYMUŞUM.'} if TRL else {'SAME', 'PLAYER', 'START.', 'ZERO,', 'NPC.'}))
+if TRL: SUBS = look.Subtitles(_sub_scr(), LINES, W, H, S, COL, title_key='none', n=17, sub_y=0.64, hil={'TOBIN.', 'OYUNCUYMUŞUM.'})
+else:    # 30 Nov (Enes): one-word pop captions like the Roblox-story TikToks, no black box; Tobin + narrator yellow, others white
+    _WHT = (250, 248, 240)
+    SUBS = look.WordPop(SCR, LINES, W, H, S, {'A': _WHT, 'G': _WHT, 'M': _WHT, 'H': _WHT, 'D': (255, 150, 110)}, sub_y=0.64,
+                        hil={'SAME', 'PLAYER', 'START', 'ZERO', 'NPC'})
 from nightkit import cta
 CTA = cta.Achievement(t0=T_QUEST + 2.5, lang=SUB_LANG, dur=F(0.5), y=330)
 def frame_final(t):
@@ -780,7 +783,7 @@ def build_audio(path):
             if k % 2 == 0: tone(x, mel[k % len(mel)] - 24 + base, step * 1.8, v * 0.7, dec=3, harm=(1.0, 0.5), buf=MUS)
             x += step; k += 1
     VILL = [72, 76, 79, 76, 77, 74, 71, 74, 72, 76, 79, 84, 83, 79, 77, 74]
-    tune(0.0, T_LAND[0], VILL); tune(T_MORN, DUR + 0.5, VILL)
+    tune(0.0, T_LAND[0], VILL)
     tune(T_JOIN + 0.1, T_QUEST, [69, 72, 76, 79, 77, 76, 72, 74, 76, 79, 81, 84], step=0.2, v=0.02)
     # danger: low drone + drum under the dragon until the wordless beat; back under the sword / revive
     def drone(a, b, v=0.03):
@@ -829,7 +832,6 @@ def build_audio(path):
     nb(T_SLASH - 0.12, 0.2, 1500, 9000, 0.1, 70); thud(T_SLASH, 60, 0.22, 0.4)
     for j in range(5): nb(T_FLEE[0] + 0.28 * j, 0.25, 100, 700, 0.06 * (1 - j / 6), 72 + j)
     for j, m in enumerate((72, 76, 79, 84)): tone(T_QUEST + 0.12 * j, m, 0.35 if j < 3 else 0.8, 0.03, dec=4, harm=(1.0, 0.0, 0.3))
-    tone(T_Q[0], 84, 0.2, 0.02, dec=8); tone(T_Q[0] + 0.12, 91, 0.3, 0.02, dec=6)
     if CTA.on: put(FX, cta.chime(sr), CTA.t0, 1.0)
     # voice
     NB = np.zeros(n); wins = []

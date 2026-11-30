@@ -165,3 +165,60 @@ class Subtitles:
         so=self.at(t)
         if so: m=np.asarray(so[1])>0; arr[m]=np.asarray(so[0])[m].astype(np.float32)
         return arr
+
+class WordPop:
+    """One-word "pop" subtitles like the Roblox-story TikToks (Enes 30 Nov 2026): each word slams in at the centre of the
+    frame (1.45x -> 1x over ~0.12 s), heavy rounded font, yellow fill, thick black outline + drop shadow, NO box.
+    Needs per-word timings: script['words'][key] from tools/tts/word_times.py. Words shorter than `min_w` s are merged
+    with the next one ("the baker") so nothing flashes for a single frame. colours: {speaker: rgb} (default = yellow);
+    hil: upper-case words drawn bigger (the stressed words)."""
+    FONTS=(r'C:\Windows\Fonts\ARLRDBD.TTF',r'C:\Windows\Fonts\ariblk.ttf','arialbd.ttf')
+    def __init__(self,scr,lines,W,H,S,colours=None,yellow=(244,240,58),hil=(),size=92,sub_y=0.64,min_w=0.16,max_chars=12,pop=0.12):
+        self.W,self.H,self.S=W,H,S; self.col=colours or {}; self.yel=yellow; self.hil=set(hil); self.size=size; self.y=sub_y; self.pop=pop
+        self._fc={}; self.items=[]
+        def clean(w): return ''.join(ch for ch in w if ch.isalnum() or ch in "'-")
+        for k,t0 in lines:
+            ws_=scr['words'][k]; spk=scr.get('spk',{}).get(k,'N'); ch=[]
+            for i,(a,b,w) in enumerate(ws_):
+                nxt=ws_[i+1][0] if i+1<len(ws_) else None
+                if ch and (ch[-1][3] or len(' '.join(c[2] for c in ch)+' '+w)>max_chars): self.items.append(self._chunk(ch,t0,spk)); ch=[]
+                short=nxt is not None and nxt-a<min_w and not w.rstrip()[-1:] in '.!?,:'
+                ch.append((a,b,clean(w),not short))
+            if ch: self.items.append(self._chunk(ch,t0,spk))
+        self.items.sort(key=lambda x:x[0])
+        for i in range(len(self.items)):                       # a word stays until the next one (or 0.3 s after it is said)
+            a,b,tx,spk,hot=self.items[i]; nx=self.items[i+1][0] if i+1<len(self.items) else b+1
+            end=min(nx,b+0.3) if nx-b>0.45 else nx
+            self.items[i]=(a,end,tx,spk,hot)
+    def _chunk(self,ch,t0,spk):
+        tx=' '.join(c[2] for c in ch); hot=any(c[2].upper() in self.hil for c in ch)
+        return (t0+ch[0][0]-0.03,t0+ch[-1][1],tx,spk,hot)
+    def _font(self,px):
+        from PIL import ImageFont
+        if px not in self._fc:
+            for p in self.FONTS:
+                try: self._fc[px]=ImageFont.truetype(p,px); break
+                except OSError: continue
+        return self._fc[px]
+    def at(self,t):
+        """(RGBA overlay at 1080x1920, its box) or None"""
+        for a,b,tx,spk,hot in self.items:
+            if a<=t<b:
+                u=min(1.0,max(0.0,(t-a)/self.pop)); sc=1+0.45*(1-u)**2
+                px=int(round(self.size*(1.25 if hot else 1.0)*sc)); f=self._font(px)
+                W,H=self.W*self.S,self.H*self.S; sw=max(4,round(px*0.11))
+                l,tp,r,bt=f.getbbox(tx,stroke_width=sw); w,h=r-l,bt-tp
+                im=Image.new('RGBA',(w+sw*2+12,h+sw*2+14),(0,0,0,0)); d=ImageDraw.Draw(im); ox,oy=sw-l+2,sw-tp+2
+                d.text((ox+5,oy+7),tx,font=f,fill=(0,0,0,150),stroke_width=sw,stroke_fill=(0,0,0,150))   # drop shadow
+                d.text((ox,oy),tx,font=f,fill=self.col.get(spk,self.yel)+(255,),stroke_width=sw,stroke_fill=(0,0,0,255))
+                x0=int(W/2-im.width/2); y0=int(H*self.y-im.height/2)
+                return im,(x0,y0)
+        return None
+    def apply(self,arr,t):
+        so=self.at(t)
+        if so:
+            im,(x0,y0)=so; a=np.asarray(im).astype(np.float32); al=a[...,3:4]/255.0
+            Hh,Ww=arr.shape[:2]; xa,ya=max(0,x0),max(0,y0); xb,yb=min(Ww,x0+im.width),min(Hh,y0+im.height)
+            src=a[ya-y0:yb-y0,xa-x0:xb-x0]; al=al[ya-y0:yb-y0,xa-x0:xb-x0]
+            arr[ya:yb,xa:xb]=arr[ya:yb,xa:xb]*(1-al)+src[...,:3]*al
+        return arr

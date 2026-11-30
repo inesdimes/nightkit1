@@ -9,7 +9,7 @@ Stop at every gate marked STOP, show the result in a few lines and wait for Enes
 
 0a. **Rules filter** (Enes, 27 Nov 2026) - every story Enes sends (GPT or his own) is checked against `briefs/GPT_STORY_RULES.txt`
    (sections 2-4 + the self-check). Claude completes whatever is missing or weak itself, without asking, and lists in a few lines
-   what was added / changed and why (stakes + urgency in 3 s, re-hook every 5-7 s, head fake, frame 1, hook by 2 s, loop, length, comment question).
+   what was added / changed and why (stakes + urgency in 3 s, re-hook every 5-7 s, head fake, frame 1, hook by 2 s, loop, length, pinned-comment question; no question spoken at the end).
 0. **Script lint** - `python tools/qa/script_lint.py <narration>`; read the hints (pace, hook, pivot, last line).
 1. **Plan** - a short feasibility plan: what is reused, what is new (models, set), cameras, timing, audio. STOP.
 2. **Asset lock** - one function per character / prop / set (PIPELINE phase 1). Preview them yourself with
@@ -26,4 +26,5 @@ Stop at every gate marked STOP, show the result in a few lines and wait for Enes
    table in `CONTINUE.md`. If a shared model changed: `python tools/qa/regress.py compare`, report what changed.
 
 Rules: rendering is procedural only (no AI video or image generation); UI and subtitles are 2D overlays; subtitles
-match the spoken words; Claude cannot listen, so sound is described by measurement and judged by Enes.
+match the spoken words (default since 30 Nov: one-word pop captions `look.WordPop`, timings from `tools/tts/word_times.py`, no box);
+the video never ends on a spoken question (Enes 30 Nov): last story line, then cut back to frame 1; the comment question lives only in the pinned comment; Claude cannot listen, so sound is described by measurement and judged by Enes.

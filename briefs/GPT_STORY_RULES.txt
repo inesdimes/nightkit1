@@ -1,4 +1,4 @@
-INSERT DISC 2 - STORY RULES FOR GPT  (version 28 Nov 2026: 30 shorts, Instagram + YouTube data)
+INSERT DISC 2 - STORY RULES FOR GPT  (version 30 Nov 2026: 30 shorts, Instagram + YouTube data; no end question)
 Paste this whole file at the start of a new chat, then ask for ideas.
 =====================================================================
 
@@ -79,8 +79,9 @@ These are the reasons for the rules. Do not break them without saying why.
 - Plant ONE concrete detail early (an object, a HUD counter, a habit) that the twist reverses or pays off.
 - ONE wordless beat of 1-2 s where the viewer feels or realises it (a look, a hand that stops, a light going out).
 - The narrator says facts, never feelings ("he was sad" is forbidden). The picture carries the feeling.
-- ENDING: a short final line (max ~10 words) that invites an answer, then the video ends.
-- COMMENT QUESTION: answerable in ONE word or a choice (A or B?), e.g. "Jump or launch him?". People comment when it is easy
+- ENDING (Enes, 30 Nov): NO question at the end of the video. The last story line lands (the twist / punchline),
+  then the video cuts straight back to frame 1 (loop). No narrator wrap-up after it.
+- COMMENT QUESTION (pinned comment + description only, never spoken in the video): answerable in ONE word or a choice (A or B?), e.g. "Jump or launch him?". People comment when it is easy
   to answer; an open question ("what do you think?") gets nothing. Our comments were 0 on every video.
 - LOOP (must): the last shot connects back to frame 1 (same framing or the same action starting again).
   Say exactly how the last frame matches the first.
@@ -131,5 +132,5 @@ SELF-CHECK before sending step 3 (answer in 7 lines):
   [ ] every beat linked by BUT or THEREFORE (no "and then"), every opened question answered, a trope everyone knows
   [ ] final length 30-40 s, word count inside the budget
   [ ] planted detail + wordless beat + loop ending present
-  [ ] the ending + the pinned comment ask a one-word / A-or-B question
+  [ ] the video ends on the last story line with no question; only the pinned comment asks a one-word / A-or-B question
 If two rules clash, keep the one from section 2 and tell me which one you dropped.

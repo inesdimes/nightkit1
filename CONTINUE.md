@@ -31,7 +31,14 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   v2 (body_qa pass): Tobin held Mom's hands with the wrong hands (arm in the body) -> swapped; snap-free walk() (phase ends on k*pi, stride fades),
   kneel_blend() in/out of the kneel, slide yaw blended, knock / wave / spear / sword-raise ramps. Left: 1-3 frame 2-3 cm arm contacts at the knock,
   fast slash + fling (on purpose). foot-ground on the LYING hero is a false positive (bodycheck measures ankles from base y).
-  `renders/npc_line/why_cant_npcs_say_anything_new_v2.mp4` 67.6 s, -13.7 LUFS, -1.9 dBTP, check 11/13. Waiting for Enes's verdict.
+  `renders/npc_line/why_cant_npcs_say_anything_new_v2.mp4` 67.6 s, -13.7 LUFS, -1.9 dBTP, check 11/13. (superseded by v3)
+- npc_line v3 (Enes's notes, 30 Nov): (1) one-word POP captions like the Roblox TikToks, no black box: new `look.WordPop`
+  (Arial Rounded Bold, yellow + thick black outline + shadow, 1.45x -> 1x pop, NPCs white), word timings from Whisper via
+  `<chatterbox python> tools/tts/word_times.py nl` (writes script['words'] into tts/nl/script.json; re-run after any voice rebuild).
+  (2) No closing question: line 27 + the morning epilogue dropped, the video cuts back to frame 0 0.55 s after Tobin's "Player 2."
+  (3) "End with a question" REMOVED from the rules (GPT_STORY_RULES v30 Nov + copy, skill, ANALYTICS s21, memory); the A-or-B
+  question stays only in the pinned comment. Master `renders/npc_line/why_cant_npcs_say_anything_new_v3.mp4` 64.3 s, -13.6 LUFS,
+  -1.3 dBTP, check 11/13 (frame-pop WARN now also from word pops). Motion unchanged (body_qa from v2 holds). Waiting for verdict.
 
 ## Newest (29 Nov 2026, night) - "Roblox like" analysis -> brief: Why can't NPCs say anything new? (npc_line, NOT built)
 - Enes shared 4 Roblox-style TikToks ("these get good views now"). Analysis in `othercreators/roblox like/RAPOR.md` (outside the repo):
