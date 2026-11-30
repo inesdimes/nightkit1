@@ -437,3 +437,15 @@ Reading (observations, not rules):
 - The emotional one (Save Point Keeper) stayed weak; the "final boss + inaction" family is 3 for 3 (3.7 K, 1.5 K, 1.9 K).
 - Hypothesis, 2-3 data points only: when the first YT test group is Turkish the video dies, when it is US it takes off.
 - Merged CSV (`analysis 48 hours/IG_YT_birlesik_28kas.csv`) now has 34 videos.
+
+## Update 30 Nov 2026 (morning) - Night Freeze + Tutorial Jump at ~48 h (folders `analysis 48 hours/night freeze/`, `tutorial jump/`, files 30kas_YT / 30kas_IG)
+
+| Video | Posted YT (TR) | YT views | YT stayed | YT likes / subs | IG views / avg watch / likes | Note |
+|---|---|---|---|---|---|---|
+| Night Freeze | 28 Nov 23:00 | 1,636 | 49.0 % | 18 / 0 | 1.8 K / 16 s / 24 | US 32 % / TR 16 % |
+| Tutorial Jump | 29 Nov 01:00 | 1,396 | 57.8 % | 6 / +1 | 2.1 K / 17 s / 27 | best stayed % of the recent batch |
+
+Reading (observations, not rules):
+- Both inside or above the normal YT band after three weak ones (Save Point Keeper, Bridge Troll, Mimic Shop); both pushed on IG.
+- Tutorial Jump (28 s, GPT-rules story) has the highest stayed % since Never Attack: short + tutorial trope everyone knows.
+- 30 Nov decisions (Enes): no question at the end of the video any more (pinned comment only); one-word pop subtitles (Roblox-story style) from npc_line on.

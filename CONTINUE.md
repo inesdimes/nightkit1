@@ -44,7 +44,8 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   blue charge ring + rising sparks + blue light, at JOIN a blue-white flash, shockwave ring, screen shake, camera kick, fists + power
   stance, big P2 JOINED; sound: riser (sweep + rising noise) -> boom + burst + shimmer. Join beat held 0.4 s longer (GAP 22 = 1.0).
   Master `renders/npc_line/why_cant_npcs_say_anything_new_v4.mp4` 64.7 s, -13.6 LUFS, -1.5 dBTP, check 11/13; body_qa 61.5-66 s clean
-  for Tobin (hero ankle = known false positive). Thumbnails re-made at build 68.3 s. Waiting for verdict.
+  for Tobin. Thumbnails re-made at build 68.3 s. **APPROVED by Enes (30 Nov)** - he noticed the fallen hero's lower body is
+  in the ground (body_qa foot-ground was real, not a false positive) and accepted it for this video. Next: new video ideas.
 
 ## Newest (29 Nov 2026, night) - "Roblox like" analysis -> brief: Why can't NPCs say anything new? (npc_line, NOT built)
 - Enes shared 4 Roblox-style TikToks ("these get good views now"). Analysis in `othercreators/roblox like/RAPOR.md` (outside the repo):
