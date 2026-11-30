@@ -35,3 +35,23 @@ def text(d,s,x,y,col,sc=1,shadow=(0,0,0)):
                     if shadow: d.rectangle([X+sc,Y+sc,X+2*sc-1,Y+2*sc-1],fill=shadow)
                     d.rectangle([X,Y,X+sc-1,Y+sc-1],fill=col)
 def ctext(d,s,y,col,W,sc=1,shadow=(0,0,0)): text(d,s,(W-width(s,sc))//2,y,col,sc,shadow)
+
+# ---- Japanese (30 Nov 2026, levelup_fairy JA): the 5x7 cells cannot hold kana/kanji -> a TrueType path with the same look
+# (black outline). jp_px(sc) gives a size whose glyphs stand about as tall as 7*sc pixel-font capitals.
+JP_FONTS = (r'C:\Windows\Fonts\YuGothB.ttc', r'C:\Windows\Fonts\msgothic.ttc')
+_jf = {}
+def jp_font(px):
+    from PIL import ImageFont
+    if px not in _jf:
+        for p in JP_FONTS:
+            try: _jf[px] = ImageFont.truetype(p, px); break
+            except OSError: continue
+    return _jf[px]
+def jp_px(sc): return int(round(7 * sc * 1.2))
+def jp_width(s, px, o=0):
+    l, t, r, b = jp_font(px).getbbox(s, stroke_width=o); return r - l
+def jp_text(d, s, x, y, col, px, o=4, h=None, sfill=(0, 0, 0)):
+    """left of the ink at x; the ink of a full-height glyph ('回') starts at y, or is centred in the band y..y+h (every string on one baseline)"""
+    f = jp_font(px); l = f.getbbox(s, stroke_width=o, anchor='ls')[0]; _, t0, _, b0 = f.getbbox('回', anchor='ls')
+    yb = y - t0 + ((h - (b0 - t0)) / 2 if h else 0)
+    d.text((x - l, yb), s, font=f, fill=col, stroke_width=o, stroke_fill=sfill, anchor='ls')

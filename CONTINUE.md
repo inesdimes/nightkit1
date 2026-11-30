@@ -19,6 +19,19 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
+## Newest (30 Nov 2026, night) - levelup_fairy JAPANESE version (Enes: "benim ve Betul'un sesini klonlayarak japonca versiyonu")
+- `renders/levelup_fairy/why_do_you_heal_when_you_level_up_ja.mp4` = 29.9 s, check.py 12/0 failed (-13.2 LUFS, -2.0 dBTP). Thumbnail `thumbnail_ja.png`
+  (`tools/thumb_lf_ja.py 22.6`), JA captions appended to `captions/levelup_fairy.md`. Waiting for Enes's verdict (Claude cannot listen; native-speaker check advised).
+- Voices: Chatterbox Multilingual `ja`, CROSS-LINGUAL clone: N/K/B from Enes's English refs (`tts/lf_refs/*_ja.wav` = copies of *_en), Lumi from
+  `voice/betul_ref.wav`; cfg 0.1 (low cfg = less accent transfer, Chatterbox advice). Text given as KANA + NFKD (pykakasi is not installed in the
+  server Python). Gotcha: a word starting with は after other kana is read as the particle "wa" -> put a SPACE before it ('ちいさな はいたついん').
+  `tools/tts/lf.py` JA dict (subtitle kanji + clone kana), `refs_ja`, JA_SENT (sentence breaks pinned to the picked takes, picks in `ja_tts/lf_own/picks.json`).
+  `clone_lines.py lf ja`, `asr_check.py lf --ja` (whisper-small, char match vs the kanji subtitle; auto-pick was wrong on 00/06 -> picked by hand).
+  Voice dir: `TTS_DIR=../renders/levelup_fairy/ja_tts` (contains dt/ + fb/ script.json copies, the script imports them).
+- Text: `SUB_LANG=ja` -> `font.jp_*` (Yu Gothic Bold TrueType, black outline) for every overlay, `look.JpSubtitles` (same speaker-coloured box,
+  '|' = row break), `cta` 'ja' card (実績解除 / いいね = +1 XP). Rebuild: `SUB_LANG=ja TTS_DIR=../renders/levelup_fairy/ja_tts python tools/tts/lf.py build own`,
+  then `render_seq.py examples/levelup_fairy.py --prefix lfja --seqs s1,s2,s3,s4,s5` + `--audio levelup_fairy_ja.wav --master ../renders/levelup_fairy/why_do_you_heal_when_you_level_up_ja.mp4` (sequences in `seq_ja/`).
+
 ## Newest (30 Nov 2026, latest) - monsters_level v3 APPROVED by Enes ("harika olmuş") - ready to post
 - Notes on v2: sound crackles from the Demon King's landing (25 s) to 57 s and again at 1:09; Pip's apron + the pot still look bad.
 - Crackle = the FIRE bed (T_LAND..T_QUEST+0.6, kitchen from T_KIT): it gated single noise SAMPLES (~170 digital clicks/s). Now sparse

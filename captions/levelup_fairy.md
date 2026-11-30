@@ -36,3 +36,22 @@ Her seviye atlayışı seni bir saniyede iyileştirir. Bu iyileştirmelerden ü�
 #ikincidiskitakiniz #ps1 #retrooyun #seviyeatla
 
 **TikTok:** seviye atlayınca canın dolmasının bir teslimat perisi var 🧚 iksir mi, peri mi? #ikincidiskitakiniz #ps1 #retrooyun #seviyeatla
+
+## Japanese version (30 Nov 2026)
+
+Video: `renders/levelup_fairy/why_do_you_heal_when_you_level_up_ja.mp4` · thumbnail `thumbnail_ja.png` · voices = Enes clone (N/K/B) + Betül clone (Lumi), Chatterbox Multilingual `ja`, cross-lingual from their English / existing refs.
+
+**YouTube Shorts title:** なぜレベルアップで全回復するのか？
+
+**YouTube description:**
+レベルアップすると1秒で全回復。でも、その回復を300人分届けている人がいる。
+ポーション派？妖精派？
+#pleaseinsertdisc2 #レトロゲーム #ps1 #レベルアップ
+
+**Pinned comment:** ポーション派？妖精派？👇
+
+**Instagram:** レベルアップすると1秒で全回復。でも、その回復を300人分届けている人がいる。
+ポーション派？妖精派？
+#pleaseinsertdisc2 #レトロゲーム #ps1 #レベルアップ
+
+**TikTok:** レベルアップの全回復には配達員がいる 🧚 ポーション派？妖精派？ #pleaseinsertdisc2 #レトロゲーム #ps1 #レベルアップ

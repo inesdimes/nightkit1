@@ -27,7 +27,7 @@ def nz(v): v = V(v, float); n = np.linalg.norm(v); return v / n if n > 1e-9 else
 def F(x): return round(x * 1.2, 4)
 def grip_pt(P, key, off=0.075, lift=0.03): return P['_' + key + 'wrist'] + P['_' + key + 'dir'] * off + P['_' + key + 'palm'] * lift
 def angd(a, b, u): return a + ((b - a + PI) % (2 * PI) - PI) * u
-SUB_LANG = os.environ.get('SUB_LANG', 'en'); TRL = SUB_LANG == 'tr'
+SUB_LANG = os.environ.get('SUB_LANG', 'en'); TRL = SUB_LANG == 'tr'; JAL = SUB_LANG == 'ja'   # ja: Japanese version (30 Nov 2026, TrueType text)
 
 # ======================= voice timing =======================
 from nightkit.audio import Sound, duck_envelope
@@ -701,13 +701,17 @@ def lights2d(arr, t, vi, R, poses, kind):
     return arr
 
 # ======================= overlays =======================
-def tw(s, sc): return font.width(s, sc)
+def tw(s, sc): return font.jp_width(s, font.jp_px(sc), max(3, sc // 2)) if JAL else font.width(s, sc)
 def ctext(d, s, y, sc, col, o=4, x=None):
     x = int(540 - tw(s, sc) / 2) if x is None else x
+    if JAL: font.jp_text(d, s, x, y, col, font.jp_px(sc), max(3, sc // 2), h=7 * sc); return
     look.draw_cells(d, look.text_cells(s, x, y, sc, col), o)
 TX = dict(defeated='PATRON YENILDI!' if TRL else 'BOSS DEFEATED!', over='FAZLA MESAI' if TRL else 'OVERTIME', stars='YILDIZ' if TRL else 'STARS', cov=('NEDEN SEVIYE', 'ATLAYINCA 1 SN', 'DE CAN DOLAR?') if TRL else ('WHY DO YOU', 'HEAL IN 1 SEC', 'ON LEVEL UP?'),
-          lvl='SEVIYE ATLADIN!' if TRL else 'LEVEL UP!', queue='SIRA' if TRL else 'QUEUE', boss='PATRON CANI DOLU' if TRL else 'BOSS HP FULL', hp='CAN' if TRL else 'HP')
-for _s in ['POW!', *TX['cov'], TX['lvl'], TX['boss'], TX['queue'] + ' 301', 'BOSS', 'HP 999', '1.00 s', TX['defeated'], TX['over'] + ' +0.00 s', TX['stars'] + ' 14', TX['stars'] + ' 1']: font.check(_s)
+          lvl='SEVIYE ATLADIN!' if TRL else 'LEVEL UP!', queue='SIRA' if TRL else 'QUEUE', boss='PATRON CANI DOLU' if TRL else 'BOSS HP FULL', hp='CAN' if TRL else 'HP',
+          bosslbl='BOSS', pow='POW!')
+if JAL: TX.update(defeated='ボス撃破！', over='残業', stars='スター', cov=('なぜレベルアップで', '1秒で全回復', 'するのか？'), lvl='レベルアップ！',
+                  queue='順番待ち', boss='ボスHP全回復！', hp='HP', bosslbl='ボス', pow='ドカッ！')
+for _s in [] if JAL else ['POW!', *TX['cov'], TX['lvl'], TX['boss'], TX['queue'] + ' 301', 'BOSS', 'HP 999', '1.00 s', TX['defeated'], TX['over'] + ' +0.00 s', TX['stars'] + ' 14', TX['stars'] + ' 1']: font.check(_s)
 WHT = (240, 236, 226); GOLD = (255, 214, 90)
 def banner(d, t):
     """LEVEL UP! bursts over the knight at 0.0 (the loop restarts it; the last shot has none)"""
@@ -744,7 +748,7 @@ def hp_bars(d, t):
     # the boss HP bar (right)
     bx0, bx1 = 560, 1032; bf = 0.18 if t < T_STAR else min(1.0, 0.18 + 0.82 * sm(seg01(t, T_STAR + 0.1, T_FULL)))
     d.rectangle([bx0 - 6, y0 - 6, bx1 + 6, y1 + 6], fill=(0, 0, 0)); d.rectangle([bx0, y0, bx1, y1], fill=(40, 20, 40)); d.rectangle([bx0, y0, bx0 + int((bx1 - bx0) * bf), y1], fill=(196, 36, 40))
-    ctext(d, 'BOSS', y0 - 70, 7, (255, 214, 190), x=bx0)
+    ctext(d, TX['bosslbl'], y0 - 70, 7, (255, 214, 190), x=bx0)
     if T_FULL <= t < T_FULL + 1.3 and int(t * 10) % 2 == 0: ctext(d, TX['boss'], 1330, 7, GOLD, o=5)
 def defeated(d, t):
     a0 = T_FLY[1] - 0.5
@@ -765,32 +769,32 @@ def pow_text(d, t, R, vi, kind, poses):
     if kind != 'arena' or not (0 <= t - T_FLY[0] < 0.45): return
     q = _proj(R, vi, V(poses[0]['base']) + V((0.0, 1.6, 0.0)))
     if q is None: return
-    u = seg01(t, T_FLY[0], T_FLY[0] + 0.1); sc = int(lerp(16, 10, sm(u))); w = tw('POW!', sc); x = int(min(1060 - w, max(20, q[0] - w / 2))); y = int(q[1] - 40)
-    d.rectangle([x - 18, y - 14, x + w + 18, y + 7 * sc + 14], fill=(70, 40, 6)); ctext(d, 'POW!', y, sc, GOLD, o=6, x=x)
+    u = seg01(t, T_FLY[0], T_FLY[0] + 0.1); sc = int(lerp(16, 10, sm(u))); w = tw(TX['pow'], sc); x = int(min(1060 - w, max(20, q[0] - w / 2))); y = int(q[1] - 40)
+    d.rectangle([x - 18, y - 14, x + w + 18, y + 7 * sc + 14], fill=(70, 40, 6)); ctext(d, TX['pow'], y, sc, GOLD, o=6, x=x)
 def shadow_sweep(d, t):
     """frame-1 hint: the axe's shadow slides over the knight's face in the close-up"""
     if scene(t) != 'knight': return
     u = seg01(t, S_KN, S_OFF); x = int(lerp(1300, -400, u)); d.polygon([(x, 0), (x + 380, 0), (x + 120, 1920), (x - 260, 1920)], fill=(0, 0, 0, 90))
 def cover(d, t):
     if not (T_COVER[0] <= t < T_COVER[1]): return
-    lines = TX['cov']; scs = [min(sc_, max(6, int(1000 / (len(l_) * 6 - 1)))) for l_, sc_ in zip(lines, (12, 12, 12))]
+    lines = TX['cov']; scs = [next((c for c in range(12, 5, -1) if tw(l_, c) <= 1000), 6) for l_ in lines]
     y = 250; w = max(tw(s, sc) for s, sc in zip(lines, scs)); yy = y
     for i, (s, sc) in enumerate(zip(lines, scs)):
         if i == 1: d.rectangle([540 - w / 2 - 30, yy - 18, 540 + w / 2 + 30, yy + 7 * sc + 18], fill=(150, 90, 16))
         ctext(d, s, yy, sc, GOLD if i == 1 else WHT, o=6); yy += 7 * sc + 30
 COL = {'N': (242, 238, 226), 'K': (150, 200, 255), 'L': (150, 255, 214), 'B': (255, 170, 150)}
 def _sub_scr():
-    if not TRL: return SCR
+    if not (TRL or JAL): return SCR
     import importlib.util as _iu
     sp_ = _iu.spec_from_file_location('lf_tts', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'tts', 'lf.py'))
-    m_ = _iu.module_from_spec(sp_); sp_.loader.exec_module(m_); TRS = m_.TR_SUB
+    m_ = _iu.module_from_spec(sp_); sp_.loader.exec_module(m_); TRS = m_.JA_SUB if JAL else m_.TR_SUB
     out = dict(SCR); sent = {}
     for k, v in SCR['sent'].items():
         if len(v) == len(TRS[k]): sent[k] = [[a, b, tx] for (a, b, _), tx in zip(v, TRS[k])]
-        else: sent[k] = [[v[0][0], v[-1][1], ' '.join(TRS[k])]]
+        else: sent[k] = [[v[0][0], v[-1][1], ('' if JAL else ' ').join(TRS[k])]]
     out['sent'] = sent
     return out
-SUBS = look.Subtitles(_sub_scr(), [x for x in LINES if x[0] != '00'], W, H, S, COL, title_key='none', n=17,
+SUBS = look.JpSubtitles(_sub_scr(), [x for x in LINES if x[0] != '00'], W, H, S, COL) if JAL else look.Subtitles(_sub_scr(), [x for x in LINES if x[0] != '00'], W, H, S, COL, title_key='none', n=17,
                       hil=({'BİR', 'ÖNCE', 'KAHVE', 'MESAİ!', 'YASAL'} if TRL else {'FIRST', 'ONE', 'OVERTIME!', 'LEGAL?', 'FAIRY?', 'TICKETS.'}))
 from nightkit import cta
 CTA = cta.Achievement(t0=T0['10'] + 0.3, lang=SUB_LANG, dur=F(1.5), y=300)

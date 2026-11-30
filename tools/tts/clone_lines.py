@@ -8,8 +8,9 @@ With --takes N it makes N seeds per line and keeps the one closest to the planne
 import os, sys, json, argparse, importlib.util
 import torch, torchaudio
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-ap = argparse.ArgumentParser(); ap.add_argument('name'); ap.add_argument('lang', choices=['en', 'tr'])
+ap = argparse.ArgumentParser(); ap.add_argument('name'); ap.add_argument('lang', choices=['en', 'tr', 'ja'])
 ap.add_argument('--takes', type=int, default=1); ap.add_argument('--seed', type=int, default=3000); ap.add_argument('--only', default='')
+ap.add_argument('--cfg', type=float, default=None)
 a = ap.parse_args()
 spec = importlib.util.spec_from_file_location(a.name, os.path.join(REPO, 'tools', 'tts', a.name + '.py'))
 sys.path.insert(0, os.path.join(REPO, 'tools', 'tts'))
@@ -22,9 +23,15 @@ if a.lang == 'en':
     tts = ChatterboxTTS.from_pretrained('cuda')
     def gen(text, ref, ex): return tts.generate(text, audio_prompt_path=ref, exaggeration=ex, cfg_weight=0.2)
 else:
+    # Japanese (30 Nov 2026): cross-lingual clone (English / Betul refs). Chatterbox's advice for a reference in another language is a LOW
+    # cfg (less accent transfer); 0.0 crashes, default 0.1. The text is kana, NFKD like the model's own pykakasi path (not installed here).
+    import unicodedata
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     tts = ChatterboxMultilingualTTS.from_pretrained(torch.device('cuda'))
-    def gen(text, ref, ex): return tts.generate(text, language_id='tr', audio_prompt_path=ref, exaggeration=ex, cfg_weight=0.5)
+    cfg = a.cfg if a.cfg is not None else (0.1 if a.lang == 'ja' else 0.5)
+    def gen(text, ref, ex):
+        if a.lang == 'ja': text = unicodedata.normalize('NFKD', text)
+        return tts.generate(text, language_id=a.lang, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
 log = {}
 for k, L in lines.items():
     if a.only and k not in a.only.split(','): continue
@@ -33,7 +40,7 @@ for k, L in lines.items():
         torch.manual_seed(a.seed + 17 * n)
         w = gen(L['text'], ref, L['exag']); w = w.unsqueeze(0) if w.dim() == 1 else w
         d = w.shape[-1] / tts.sr; torchaudio.save(os.path.join(OUT, f'{k}_take{n}.wav'), w.cpu(), tts.sr)
-        score = abs(d - plan[k] * (1.15 if a.lang == 'tr' else 1.0))
+        score = abs(d - plan[k] * (1.15 if a.lang in ('tr', 'ja') else 1.0))
         if best is None or score < best[0]: best = (score, n, d, w)
     torchaudio.save(os.path.join(OUT, f'{k}_all.wav'), best[3].cpu(), tts.sr)
     log[k] = dict(take=best[1], dur=round(best[2], 2), plan=round(plan[k], 2), spk=L['spk'], text=L['text']); print(k, log[k], flush=True)

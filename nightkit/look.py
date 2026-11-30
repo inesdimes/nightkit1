@@ -222,3 +222,38 @@ class WordPop:
             src=a[ya-y0:yb-y0,xa-x0:xb-x0]; al=al[ya-y0:yb-y0,xa-x0:xb-x0]
             arr[ya:yb,xa:xb]=arr[ya:yb,xa:xb]*(1-al)+src[...,:3]*al
         return arr
+
+class JpSubtitles:
+    """Japanese subtitles (30 Nov 2026): the same speaker-coloured box as Subtitles, in a TrueType font (font.jp_*), because the 5x7 cells
+    have no kana/kanji. Rows: '|' in the text forces a break, otherwise rows of at most n characters (break after 、。！？… when possible)."""
+    def __init__(self,scr,lines,W,H,S,colours,white=(242,238,226),px=60,n=11,sub_y=None):
+        self.W,self.H,self.S=W,H,S; self.col=colours; self.white=white; self.px=px; self.n=n; self.sub_y=sub_y; self.items=[]
+        for k,t0 in lines:
+            for i,(a,b,tx) in enumerate(scr['sent'][k]):
+                nxt=scr['sent'][k][i+1][0] if i+1<len(scr['sent'][k]) else b+0.25
+                self.items.append((t0+a-0.03,t0+nxt-0.02,self._rows(tx,n),k,scr.get('spk',{}).get(k,'N')))
+    @staticmethod
+    def _rows(text,n):
+        out=[]
+        for part in text.split('|'):
+            while len(part)>n:
+                cut=max((i+1 for i,c in enumerate(part[:n]) if c in '、。！？…'),default=n); out.append(part[:cut]); part=part[cut:]
+            if part: out.append(part)
+        return out
+    def at(self,t):
+        W,H,S=self.W,self.H,self.S
+        for a,b,rows,key,spk in self.items:
+            if a<=t<b:
+                px=self.px; o=max(3,px//14); lh=int(px*1.25); wmax=max(font.jp_width(r,px,o) for r in rows)
+                padx=int(px*0.6); pady=int(px*0.45); w=wmax+2*padx; h=(len(rows)-1)*lh+int(px*1.0)+2*pady
+                x0=(W*S-w)/2; y0=(H*S-130-h) if self.sub_y is None else (H*S*self.sub_y-h/2)
+                ov=Image.new('RGB',(W*S,H*S),(0,0,0)); m=Image.new('L',(W*S,H*S),0); do=ImageDraw.Draw(ov); dm=ImageDraw.Draw(m)
+                dm.rectangle([round(x0),round(y0),round(x0+w)-1,round(y0+h)-1],fill=255); col=self.col.get(spk,self.white)
+                for i,r in enumerate(rows):
+                    rw=font.jp_width(r,px,o); font.jp_text(do,r,round(x0+(w-rw)/2),round(y0+pady+i*lh),col,px,o)
+                return ov,m
+        return None
+    def apply(self,arr,t):
+        so=self.at(t)
+        if so: m=np.asarray(so[1])>0; arr[m]=np.asarray(so[0])[m].astype(np.float32)
+        return arr

@@ -18,7 +18,8 @@ from PIL import Image, ImageDraw
 from . import font
 
 TEXT = {'en': ('ACHIEVEMENT UNLOCKED', 'LIKE', '= +1 XP'),
-        'tr': ('BAŞARIM AÇILDI', 'BEĞEN', '= +1 XP')}
+        'tr': ('BAŞARIM AÇILDI', 'BEĞEN', '= +1 XP'),
+        'ja': ('実績解除', 'いいね', '= +1 XP')}                 # Japanese (30 Nov 2026): drawn with the TrueType path font.jp_*
 TROPHY = ["01111111110",
           "11011111011",
           "10011111001",
@@ -43,13 +44,16 @@ class Achievement:
         self.t0, self.dur, self.y, self.W, self.slide, self.alpha = t0, dur, y, W, slide, alpha
         self.on = enabled() if on is None else on
         h1, w_a, w_b = TEXT.get(lang, TEXT['en'])
-        for s in (h1, w_a, w_b): font.check(s)
+        self.jp = lang == 'ja'
+        for s in (h1, w_a, w_b):
+            if not self.jp: font.check(s)
         self.card = self._card(h1, w_a, w_b)
         cw = self.card[0].size[0]
         self.x = (W - cw) // 2 if x is None else x
     def _card(self, h1, w_a, w_b):
         s1, s2, si = 4, 6, 8                                       # header, main line, trophy cell size (sc 3 was unreadable on a phone)
-        tw1 = font.width(h1, s1); tw2 = font.width(w_a + ' ' + w_b, s2)
+        wd = (lambda s, sc: font.jp_width(s, font.jp_px(sc), 3)) if self.jp else font.width
+        tw1 = wd(h1, s1); tw2 = wd(w_a, s2) + font.width(' ', s2) + 2 * s2 + font.width(w_b, s2)
         icon = len(TROPHY[0]) * si; pad = 22; gap = 20
         w = pad + icon + gap + max(tw1, tw2) + pad; h = pad + 7 * s1 + 14 + 7 * s2 + pad
         im = Image.new('RGB', (w, h), BOX); m = Image.new('L', (w, h), int(255 * self.alpha)); d = ImageDraw.Draw(im); dm = ImageDraw.Draw(m)
@@ -66,6 +70,8 @@ class Achievement:
                     dm.rectangle([pad + i * si, iy + j * si, pad + i * si + si - 1, iy + j * si + si - 1], fill=255)
         tx = pad + icon + gap
         def txt(s, x, y, sc, col):
+            if any(c not in font.FONT for c in s.upper()):
+                font.jp_text(d, s, x, y, col, font.jp_px(sc), 3, h=7 * sc); font.jp_text(dm, s, x, y, 255, font.jp_px(sc), 3, h=7 * sc, sfill=255); return
             font.text(d, s, x, y, col, sc, shadow=(0, 0, 0))
             for k, ch in enumerate(s.upper()):
                 for j, row in enumerate(font.FONT[ch]):
@@ -73,7 +79,7 @@ class Achievement:
                         if bit == '1': X = x + (k * 6 + i) * sc; Y = y + j * sc; dm.rectangle([X, Y, X + 2 * sc - 1, Y + 2 * sc - 1], fill=255)
         txt(h1, tx, pad, s1, GOLD)
         y2 = pad + 7 * s1 + 14
-        txt(w_a, tx, y2, s2, WHITE); txt(w_b, tx + font.width(w_a + ' ', s2) + s2, y2, s2, GREEN)
+        txt(w_a, tx, y2, s2, WHITE); txt(w_b, tx + wd(w_a, s2) + font.width(' ', s2) + 2 * s2, y2, s2, GREEN)
         return im, m
     def offset(self, t):
         """vertical slide: None when hidden, else the y of the card's top edge"""

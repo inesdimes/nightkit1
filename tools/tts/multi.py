@@ -86,6 +86,6 @@ def build(D,name,mode):
 def main(D,VOICES,name,TR=None):
     if sys.argv[1]=='src': src(D,VOICES,name)
     else:
-        if TR and os.environ.get('SUB_LANG')=='tr':                   # Turkish take: find the sentence breaks from the TURKISH sentence lengths (26 Nov)
+        if TR and os.environ.get('SUB_LANG') in ('tr','ja'):           # Turkish / Japanese take: find the sentence breaks from the TURKISH sentence lengths (26 Nov)
             D=[(k,spk,[(t,)+tuple(x[1:]) for t,x in zip(TR[k],ss)] if len(TR[k])==len(ss) else ss) for k,spk,ss in D]
         build(D,name,sys.argv[2])
