@@ -266,6 +266,7 @@ def human(S, P):
     hc = neck + RH @ np.array([0, 0.125 * k, 0.014])
     P['_hk'] = k
     P['_hlw'] = Wd(np.asarray(g('hair_lag'), float)) if g('hair_lag') is not None else None   # opt-in hair follow-through (body.Performer), body-local -> world
+    P['_chest'] = chest; P['_RW'] = RW                                     # (30 Nov) known before the head: 'braids' lie on the chest
     if P.get('face') is not None:                                          # opt-in performance face (nightkit/face.py); old face otherwise
         from . import face as _face
         hk = k * P.get('head_scale', 1.0)                                  # bigger heads read at phone size (chibi-lite); grows up from the neck
@@ -455,16 +456,20 @@ def hair(hc, RH, S, P, k, rad, deform):
         Q += ellip(hc, RH, (rx_ * 1.03, ry_ * 1.02, rz_ * 1.03), 14, 8, hc_, deform=deform,
                    keep=lambda c: c[1] < 0.03 * k and c[1] > -0.06 * k and c[2] < 0.02 * k, closed=False)
     else:
-        front = {'short': 0.068, 'long': 0.07, 'pony': 0.078, 'bun': 0.078, 'messy': 0.062}.get(st, 0.05) * k
-        back = {'short': -0.07, 'long': -0.11, 'pony': -0.06, 'bun': -0.06, 'messy': -0.075}.get(st, -0.07) * k
+        front = {'short': 0.068, 'long': 0.07, 'pony': 0.078, 'bun': 0.078, 'messy': 0.062, 'braids': 0.074}.get(st, 0.05) * k
+        back = {'short': -0.07, 'long': -0.11, 'pony': -0.06, 'bun': -0.06, 'messy': -0.075, 'braids': -0.08}.get(st, -0.07) * k
         def keep(c):
             x, y, z = c
             if z > 0.03 * k: return y > front - 0.012 * k * abs(x) / (rx_) * 3 + (0.012 * k if abs(x) < 0.03 * k and st == 'messy' else 0)
             if z > -0.01 * k: return y > (front + back) / 2 + 0.03 * k
             return y > back
-        sc = {'short': 1.06, 'pony': 1.045, 'bun': 1.045, 'long': 1.07}.get(st, 1.08)
-        Q += ellip(hc, RH, (rx_ * sc, ry_ * (1.04 if st != 'bun' else 1.03), rz_ * sc), 18, 12, hc_, deform=deform, keep=keep,
-                   colfn=lambda i, j, cl: shade(hc_, 0.62) if (abs(cl[0]) < 0.006 * k and cl[2] > -0.02 * k and st in ('long', 'pony', 'bun')) else (hd if (j % 3 == 0) else hc_), closed=False)
+        sc = {'short': 1.06, 'pony': 1.045, 'bun': 1.045, 'long': 1.07, 'braids': 1.04}.get(st, 1.08)
+        tint = S.get('hair_tint')                                          # (30 Nov) dyed roots at the front hairline, e.g. teal
+        def hcol(i, j, cl):
+            if abs(cl[0]) < 0.006 * k and cl[2] > -0.02 * k and st in ('long', 'pony', 'bun', 'braids'): return shade(hc_, 0.62) if not tint else shade(tint, 0.55)
+            if tint and cl[2] > 0.05 * k and abs(cl[0]) < 0.034 * k: return mix(hd if j % 3 == 0 else hc_, tint, 0.45 + 0.4 * min(1.0, (cl[2] - 0.05 * k) / (0.035 * k)))
+            return hd if (j % 3 == 0) else hc_
+        Q += ellip(hc, RH, (rx_ * sc, ry_ * (1.04 if st != 'bun' else 1.03), rz_ * sc), 18, 12, hc_, deform=deform, keep=keep, colfn=hcol, closed=False)
         if st == 'messy':          # a few tufts
             for a_ in (-0.7, -0.15, 0.35, 0.85):                  # tufts lying forward over the brow, not spikes
                 p = hc + RH @ np.array([0.055 * k * math.sin(a_), ry_ * 0.86, 0.045 * k * math.cos(a_)])
@@ -496,6 +501,14 @@ def hair(hc, RH, S, P, k, rad, deform):
             Q += limb(a, b, 0.024 * k, 0.03 * k, hc_, n=7, m=2) + limb(b, c, 0.03 * k, 0.006 * k, hd, n=7, m=3)
         if st == 'bun':
             Q += ellip(hc + RH @ np.array([0, 0.06 * k, -rz_ * 0.92]), RH, (0.04 * k, 0.036 * k, 0.036 * k), 10, 6, hc_)
+        if st == 'braids':         # (30 Nov, Betul) two long plaits from behind the ears, over the shoulders, down the front of the chest
+            Q += braids(hc, RH, S, P, k, (rx_, ry_, rz_))
+    if S.get('earrings'):          # (30 Nov) small metal hoops: two per ear (lobe + higher up)
+        for sd in (1, -1):
+            for dy, r_ in ((-0.03, 0.009), (-0.012, 0.006)):
+                c = hc + RH @ np.array([sd * rx_ * 1.0, dy * k, 0.0])
+                pts = [c + RH @ np.array([sd * 0.002 * k, -r_ * k * (1 - math.cos(a)), r_ * k * math.sin(a)]) for a in np.linspace(0, 2 * PI, 9)]
+                for a_, b_ in zip(pts[:-1], pts[1:]): Q += limb(a_, b_, 0.0018 * k, 0.0018 * k, S['earrings'], n=4, m=1, cap0=False, cap1=False)
     if S['beard']:
         bc_ = S['beard']
         Q += ellip(hc, RH, (rx_ * 1.06, ry_ * 1.06, rz_ * 1.08), 16, 12, bc_, deform=deform,
@@ -503,6 +516,37 @@ def hair(hc, RH, S, P, k, rad, deform):
                    colfn=lambda i, j, cl: shade(bc_, 0.85) if j % 2 else bc_)
         mc = hc + RH @ np.array([0, -0.038 * k, rz_ * 0.98])               # moustache
         Q += bx(mc, RH, (0.026 * k, 0.006 * k, 0.008 * k), bc_)
+    return Q
+
+def braids(hc, RH, S, P, k, rad):
+    """two plaits: Catmull-Rom path root (behind the ear) -> neck side -> front of the shoulder -> down the chest; alternating tilted
+    beads read as the weave; a tint-coloured tie + a tuft at the end. P['braid_sway'] swings the lower ends sideways."""
+    rx_, ry_, rz_ = rad; hc_ = S['hair']; hd_ = shade(hc_, 0.78); Q = []
+    ch = P.get('_chest'); RW = P.get('_RW')
+    if ch is None: return Q
+    bw = S['build']; zf = (0.105 * bw + 0.012 * S['fem']) + 0.03; sw = P.get('braid_sway', 0.0)
+    for sd in (1, -1):
+        ctrl = [hc + RH @ np.array([sd * rx_ * 0.9, -0.02 * k, -0.03 * k]),
+                hc + RH @ np.array([sd * rx_ * 1.0, -0.085 * k, 0.0]),
+                ch + RW @ np.array([sd * 0.105, 0.11, zf * 0.55]),
+                ch + RW @ np.array([sd * 0.085 + sw * 0.02, -0.03, zf + 0.012]),
+                ch + RW @ np.array([sd * 0.075 + sw * 0.05, -0.2, zf + 0.004])]
+        ctrl = [ctrl[0] * 2 - ctrl[1]] + ctrl + [ctrl[-1] * 2 - ctrl[-2]]
+        pts = []
+        for i in range(1, len(ctrl) - 2):
+            p0, p1, p2, p3 = ctrl[i - 1], ctrl[i], ctrl[i + 1], ctrl[i + 2]
+            for u in np.linspace(0, 1, 6, endpoint=False):
+                pts.append(0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3))
+        pts.append(ctrl[-2]); n = len(pts)
+        for i in range(n - 1):
+            a, b = pts[i], pts[i + 1]; d = nz(b - a); L_ = float(np.linalg.norm(b - a)); f = 1 - 0.45 * i / n
+            side = nz(np.cross(d, RW @ np.array([0, 0, 1.0]))) if np.linalg.norm(np.cross(d, RW @ np.array([0, 0, 1.0]))) > 1e-6 else RW @ np.array([1.0, 0, 0])
+            nrm = np.cross(side, d); tw = 0.5 if i % 2 else -0.5
+            Rb = np.column_stack([side * math.cos(tw) + nrm * math.sin(tw), d, -side * math.sin(tw) + nrm * math.cos(tw)])
+            Q += ellip((a + b) / 2, Rb, (0.017 * k * f, L_ * 0.72, 0.012 * k * f), 7, 4, hc_ if i % 2 else hd_)
+        e = pts[-1]; d = nz(pts[-1] - pts[-2])
+        Q += limb(e - d * 0.004 * k, e + d * 0.006 * k, 0.009 * k, 0.009 * k, S.get('hair_tint') or (150, 40, 40), n=6, m=1)
+        Q += limb(e + d * 0.006 * k, e + d * 0.04 * k, 0.011 * k, 0.003 * k, hc_, n=6, m=1)
     return Q
 
 def hand(wr, d, palm_n, grip, col, k, ring=None, side=-1):

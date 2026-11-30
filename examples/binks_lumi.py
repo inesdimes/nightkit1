@@ -16,7 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from nightkit.engine import Renderer, Camera, refresh
 from nightkit.zraster import zrender
-from nightkit import post, look, hd, motion
+from nightkit import post, look, hd, motion, face
 
 W, H, S = 360, 640, 3; FPS = 30; PI = math.pi; V = np.array
 OUT = os.path.join(ROOT, 'out'); os.makedirs(OUT, exist_ok=True)
@@ -53,9 +53,13 @@ END = V1 + 0.1                                                                 #
 
 # ======================= Lumi (copied from levelup_fairy: hd.human scaled 0.2 + four wings) =======================
 LS = 0.2
-LUMI = hd.spec(h=1.5, build=0.78, fem=1.0, skin=(240, 208, 184), hair=(236, 178, 96), hair_style='bun', eye=(80, 120, 160), brow=(150, 100, 60),
-               tunic=(120, 214, 200), tunic2=(88, 176, 168), sleeves='long', skirt=0.5, pants=(88, 176, 168), boots=(236, 226, 190), belt=(222, 184, 92),
-               buckle=(250, 230, 120), lip=(214, 120, 120), collar=(250, 244, 226))
+# v2 (30 Nov night, Enes + Betul's photos): the fairy is now an ANIME BETUL - black hair pulled back, teal-dyed roots at the front parting,
+# two long plaits over the shoulders, dark brown almond eyes, strong dark arched brows, full pink lips, warm skin, small silver hoops,
+# a loose white blouse over black leggings. The face is the facerig performance face (big anime eyes, bold lashes, head x1.25).
+LUMI = hd.spec(h=1.5, build=0.76, fem=1.0, skin=(230, 184, 152), hair=(30, 26, 32), hair_style='braids', hair_tint=(46, 156, 170), eye=(92, 52, 34),
+               brow=(34, 26, 28), tunic=(246, 243, 236), tunic2=(222, 216, 206), sleeves='long', skirt=0.42, pants=(40, 38, 46), boots=(52, 44, 48),
+               belt=(246, 243, 236), buckle=(246, 243, 236), lip=(226, 122, 132), collar=None, earrings=(214, 216, 226))
+HEAD_SCALE = 1.25
 WING = (196, 236, 255)
 def lumi_canon(P, flap=0.0):
     Q = hd.human(LUMI, P); RW = P['_RW']; ch = P['_chest']
@@ -196,7 +200,7 @@ def lumi_pose(t):
     b = beat_pos(t); ph = PI * b                                                # two-beat sway
     mo = at_curve(MO, t) if V0 - 0.1 <= t <= V1 + 0.2 else 0.0; mw = at_curve(MW, t)
     eu = end_u(t); tu = toast_u(t); sing = min(1.0, seg01(t, V0 - 0.4, V0) * (1 - seg01(t, V1, V1 + 0.3)))
-    P = dict(base=(0.0, 0.0, 0.0), yaw=0.0, mouth='sing', mo=mo, mw=mw, brow=lerp(0.0, -0.35, sing) + 0.25 * eu)
+    P = dict(base=(0.0, 0.0, 0.0), yaw=0.0, head_scale=HEAD_SCALE)
     hip_h = 0.93 * LUMI['h'] / 1.78; P['crouch'] = hip_h - SEAT_C
     P['side'] = 0.1 * math.sin(ph) * (0.4 + 0.6 * sing); P['lean'] = 0.06 + 0.04 * mo - 0.1 * eu; P['twist'] = 0.05 * math.sin(ph * 0.5)
     P['head'] = (0.12 * math.sin(ph * 0.5 + 0.6), 0.08 + 0.1 * mo * sing + 0.28 * eu - 0.05 * tu, -0.16 * math.sin(ph + 0.4) * (0.4 + 0.6 * sing))
@@ -208,13 +212,22 @@ def lumi_pose(t):
     P['rh'] = lerp3((0.17, 0.62 + 0.02 * math.sin(ph * 2), 0.3), (0.2, 1.12 + 0.08 * eu, 0.42), up); P['rgrip'] = 0.7; P['rpalm'] = lerp3((0.0, 1.0, 0.0), (-0.7, 0.3, 0.2), up)
     bl = W2C(BOT + V((0.035, 0.12, 0.012)))
     P['lh'] = (bl[0] + 0.03, bl[1] + 0.03 * max(0.0, math.sin(ph * 2)), bl[2]); P['lgrip'] = 0.4; P['lpalm'] = (-1.0, -0.3, 0.0)
-    eyes = 'half' if sing > 0.5 else 'open'
-    if mo > 0.75: eyes = 'open'
-    if eu > 0.5 or (tu > 0.8): eyes = 'closed'
-    if blink(t) and eyes != 'closed': eyes = 'closed'
-    P['eyes'] = eyes; P['look'] = (0.0, 0.1)
-    if t > END + 0.4 and t < DUR - 0.6: P['mouth'] = 'smile'
-    if t < V0 - 0.4: P['mouth'] = 'smile'; P['mo'] = 0.0
+    # the face: dreamy half-lidded singing, eyes open on the loud notes, closed + big smile for the toasts; mouth from the vocal
+    op = 1.0 - 0.12 * sing + 0.25 * max(0.0, mo - 0.55)
+    E = face.expr('neutral', eye_size=1.8, bold=2.2, eyesR=op, eyesL=op, browR=0.12 + 0.35 * mo * sing, browL=0.12 + 0.35 * mo * sing,
+                  smR=0.3 - 0.2 * mo, smL=0.3 - 0.2 * mo, cheekR=0.25, cheekL=0.25, look=(0.0, 0.05))
+    if sing > 0.05 and mo > 0.02:
+        E['open'] = 0.05 + 0.85 * mo; E['round'] = 0.75 * mo * max(0.0, -mw); E['wide'] = 0.55 * mo * max(0.0, mw); E['teeth'] = 0.6 * max(0.0, mo - 0.35)
+        E['jaw'] = 0.3 * mo; E['press'] = 0.0
+    cl = max(eu, tu if tu > 0.8 else 0.0)
+    if cl > 0:
+        for kk in ('eyesR', 'eyesL'): E[kk] = lerp(E[kk], 0.08, cl)
+        for kk in ('smR', 'smL', 'cheekR', 'cheekL'): E[kk] = lerp(E[kk], 0.95, cl)
+        for kk in ('squintR', 'squintL'): E[kk] = lerp(E[kk], 1.0, cl)
+    if blink(t) and cl < 0.5: E['eyesR'] = E['eyesL'] = 0.05
+    if t < V0 - 0.3 or t > END + 0.35: E['open'] = 0.0
+    P['face'] = E; P['FX'] = ('blush',) if (cl > 0.5 or t < V0 - 0.3) else ()
+    P['braid_sway'] = 0.5 * math.sin(ph + 0.8)
     return P
 def lumi_world(t):
     P = lumi_pose(t); Q = lumi_canon(P, flap=0.22 * math.sin(t * 13) + 0.1)
