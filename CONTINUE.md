@@ -38,7 +38,13 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   (2) No closing question: line 27 + the morning epilogue dropped, the video cuts back to frame 0 0.55 s after Tobin's "Player 2."
   (3) "End with a question" REMOVED from the rules (GPT_STORY_RULES v30 Nov + copy, skill, ANALYTICS s21, memory); the A-or-B
   question stays only in the pinned comment. Master `renders/npc_line/why_cant_npcs_say_anything_new_v3.mp4` 64.3 s, -13.6 LUFS,
-  -1.3 dBTP, check 11/13 (frame-pop WARN now also from word pops). Motion unchanged (body_qa from v2 holds). Waiting for verdict.
+  -1.3 dBTP, check 11/13 (frame-pop WARN now also from word pops). Motion unchanged (body_qa from v2 holds). Enes: "harika".
+- npc_line v4 (30 Nov, Enes: make the Player 2 moment epic, CONTINUE? was covering him): new 'rise' cut at PRESS START (low hero
+  angle, push-in, villagers hidden), CONTINUE? shrinks to the top-left corner in the glitch + rise shots, blinking arcade PRESS START,
+  blue charge ring + rising sparks + blue light, at JOIN a blue-white flash, shockwave ring, screen shake, camera kick, fists + power
+  stance, big P2 JOINED; sound: riser (sweep + rising noise) -> boom + burst + shimmer. Join beat held 0.4 s longer (GAP 22 = 1.0).
+  Master `renders/npc_line/why_cant_npcs_say_anything_new_v4.mp4` 64.7 s, -13.6 LUFS, -1.5 dBTP, check 11/13; body_qa 61.5-66 s clean
+  for Tobin (hero ankle = known false positive). Thumbnails re-made at build 68.3 s. Waiting for verdict.
 
 ## Newest (29 Nov 2026, night) - "Roblox like" analysis -> brief: Why can't NPCs say anything new? (npc_line, NOT built)
 - Enes shared 4 Roblox-style TikToks ("these get good views now"). Analysis in `othercreators/roblox like/RAPOR.md` (outside the repo):

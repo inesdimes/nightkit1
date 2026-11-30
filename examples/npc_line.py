@@ -124,7 +124,7 @@ KEYS = ['%02d' % i for i in range(0, 27)]                        # 27 (the closi
 LEAD = {'00': 0.15, '08': 0.35, '13': 0.9, '18': 1.25, '20': 2.6, '23': 1.0, '25': 2.6}
 GAP = {'00': 0.35, '01': 0.1, '02': 0.95, '03': 0.25, '04': 0.1, '05': 1.25, '06': 0.3, '07': 0.15, '08': 0.55, '09': 0.15, '10': 0.6,
        '11': 0.3, '12': 0.2, '13': 0.15, '14': 0.1, '15': 0.2, '16': 1.5, '17': 0.25, '18': 0.1, '19': 0.0, '20': 0.2, '21': 0.2,
-       '22': 0.6, '23': 0.25, '24': 1.6, '25': 0.15, '26': 0.55, '27': 1.1}
+       '22': 1.0, '23': 0.25, '24': 1.6, '25': 0.15, '26': 0.55, '27': 1.1}
 def _lines():
     t = 0.0; out = []
     for k in KEYS:
@@ -150,6 +150,7 @@ T_BEAT = (tend('19') + 0.05, T0['20'] - 0.1)                    # wordless beat:
 T_GLITCH = ws('20', 0) + 0.9                                    # ??? glitches
 T_P2 = ws('21', 0) + 0.15                                       # PLAYER 2 - PRESS START
 T_JOIN = tend('22') + 0.05                                      # P2 JOINED
+T_RISE = T_P2 + 0.35                                            # cut to the low hero angle: the ring charges while PRESS START blinks
 T_PICK = T0['23'] + 0.2                                         # Tobin grabs the sword (after the run from the door)
 T_REAR = ws('23', 0) + 0.9                                      # the dragon rears up, fire in the throat
 T_DROP = ws('23', 1) + 0.2                                      # he drops it ...
@@ -168,7 +169,7 @@ def countdown(t):
     return max(1, 10 - int(9.999 * seg01(t, T_FALL, T_RING[1] - 0.15)))
 CUTS = [('open', 0.0), ('baker', tend('00') + 0.2), ('guard', T0['04'] - 0.1), ('mom', T0['07'] - 0.1), ('ignored', T0['09'] - 0.1),
         ('tag', T0['11'] - 0.1), ('land', T0['12'] - 0.1), ('dragon', T0['13'] - 0.2), ('charge', T0['16'] - 0.15), ('down', T_FALL - 0.15),
-        ('beg', T_RUN[0]), ('beat', T_BEAT[0]), ('glitch', T0['20'] - 0.05), ('sword', tend('22') + 0.6), ('revive', T_SLIDE[0] + 0.1),
+        ('beg', T_RUN[0]), ('beat', T_BEAT[0]), ('glitch', T0['20'] - 0.05), ('rise', T_RISE), ('sword', tend('22') + 1.0), ('revive', T_SLIDE[0] + 0.1),
         ('win', T_UP[0] - 0.05), ('who', T0['25'] - 0.15)]
 def scene(t):
     nm = CUTS[0][0]
@@ -249,7 +250,7 @@ def tobin(t):
             P['eyes'] = 'wide'; P['mouth'] = 'o'; P['brow'] = -0.6; P['head'] = (0.0, -0.25 if sc == 'land' else -0.1, 0.0); P['look'] = (0.0, 0.3)
             if sc == 'down': P['yaw'] = ang_to(TS5, H_DOWN); P['head'] = (0.0, 0.25, 0.0)
         return idle(P, t)
-    if sc in ('beg', 'beat', 'glitch'):
+    if sc in ('beg', 'beat', 'glitch', 'rise'):
         if sc == 'beg':
             m_ = (T_RUN[0] + T_RUN[1]) / 2                                                         # runs round the camera side, to the door
             u = walk(P, TS5, RUN_MID, t, T_RUN[0], m_, rate=5.0, stride=0.42) if t < m_ else walk(P, RUN_MID, TDOOR, t, m_, T_RUN[1], rate=4.0, stride=0.42)
@@ -265,11 +266,17 @@ def tobin(t):
         P['eyes'] = 'sad'; P['brow'] = -0.7; P['mouth'] = 'frown'; P['head'] = (0.0, -0.1, 0.0)
         up = sm(seg01(t, T_BEAT[0] + 1.0, T_BEAT[0] + 1.6))
         if up > 0: P['head'] = (0.0, -0.1 - 0.35 * up, 0.0); P['look'] = (0.0, 0.9 * up); P['eyes'] = 'wide' if up > 0.5 else 'sad'
-        if sc == 'glitch':
+        if sc in ('glitch', 'rise'):
             P['head'] = (0.0, -0.4, 0.0); P['look'] = (0.0, 0.9); P['eyes'] = 'wide'; P['brow'] = -0.2; P['mouth'] = 'o'
             if t >= T_P2 - 0.1: P['head'] = (0.0, lerp(-0.4, 0.05, sm(seg01(t, T_P2, T_P2 + 0.5))), 0.0); P['look'] = (0.0, 0.0); P['mouth'] = 'neutral'; P['brow'] = 0.3
             if talking(t, '22'): P['mouth'] = mouth(t, ['22']); P['brow'] = 0.6
             if t >= T_JOIN: P['mouth'] = 'grit'; P['brow'] = 0.7; P['eyes'] = 'open'
+            if sc == 'rise':                                                                       # fists close, then the power stance at JOIN
+                f_ = sm(seg01(t, T_RISE, T_RISE + 0.8)); P['rgrip'] = f_; P['lgrip'] = f_
+                k_ = sm(seg01(t, T_JOIN - 0.05, T_JOIN + 0.2))
+                P['rh'] = lerp3(REST_T, (0.3, 0.8, 0.1), k_); P['lh'] = lerp3(REST_TL, (-0.3, 0.8, 0.1), k_)
+                P['crouch'] = 0.07 * k_ * (1 - 0.4 * sm(seg01(t, T_JOIN + 0.25, T_JOIN + 0.7)))
+                P['rf'] = lerp3((0.11, 0.075, 0.02), (0.18, 0.075, 0.05), k_); P['lf'] = lerp3((-0.11, 0.075, 0.02), (-0.18, 0.075, -0.03), k_)
         return P
     if sc == 'sword':
         p0 = TDOOR; P['base'] = TDOOR; walk(P, TDOOR, TS_SW, t, cut_t('sword'), T_PICK - 0.05, rate=9.0, stride=0.42)
@@ -487,6 +494,13 @@ def cam_shot(t):
         if sc == 'beat': return tuple(hc + f * lerp(1.15, 0.95, u) + V((0, -0.05, 0))), tuple(hc + V((0, -0.32, 0))), 40.0
         z = sm(seg01(t, T0['20'], T_P2 + 0.3)); bk = sm(seg01(t, T_P2 + 0.3, T0['22']))                   # close on the tag, then pull back to Tobin
         p = hc + f * lerp(lerp(0.95, 0.75, z), 1.45, bk) + V((0, lerp(0.15, 0.05, bk), 0)); return tuple(p), tuple(hc + V((0, lerp(0.05, -0.32, bk), 0))), 40.0
+    if sc == 'rise':                                                                               # low hero angle, slow push-in; JOIN kicks it back + shakes
+        f = V((math.sin(PI + 0.45), 0, math.cos(PI + 0.45))); rt = V((f[2], 0, -f[0])); b0 = V(TDOOR)
+        kick = sm(seg01(t, T_JOIN, T_JOIN + 0.18)) * (1 - 0.5 * sm(seg01(t, T_JOIN + 0.3, b)))
+        dist = lerp(1.95, 1.55, sm(seg01(t, a, T_JOIN))) + 0.45 * kick; ang = lerp(-0.4, -0.2, u)
+        sh = 0.035 * max(0.0, 1 - (t - T_JOIN) / 0.45) if t >= T_JOIN else 0.0
+        p = b0 + (f * math.cos(ang) + rt * math.sin(ang)) * dist + V((sh * math.sin(t * 91), 0.42 + sh * math.cos(t * 77), 0))
+        return tuple(p), tuple(b0 + V((0, 1.22, 0))), 52.0
     if sc == 'sword':
         ang = lerp(2.45, 2.75, u); c = V(TS_SW); return tuple(c + V((2.0 * math.sin(ang), 0.55, 2.0 * math.cos(ang)))), tuple(c + V((0.3, 1.5, 1.4))), 54.0
     if sc == 'revive': return lerp3((-0.85, 1.3, -2.55), (-0.9, 1.25, -2.3), u), (-1.1, 0.6, 0.25), 48.0
@@ -544,6 +558,28 @@ def fire_glow(D):
     f = D['_fire']; Q = hd.ellip(tuple(p), RH, (0.16 * f, 0.08 * f, 0.3 * f), 8, 4, (255, 170, 60))
     for q in Q: q['emit'] = True
     return Q, (tuple(p + V((0, 0, -0.4))), (255, 150, 60), 1.8 * f)
+P2C = (120, 200, 255)
+def p2_power(t):
+    """0 before PRESS START, charges to ~0.6 while it blinks, 1.0 spike at JOIN, settles at 0.35 until the sword cut"""
+    if t < T_P2 or t >= cut_t('sword'): return 0.0
+    if t < T_JOIN: return 0.6 * sm(seg01(t, T_P2, T_JOIN))
+    return 0.35 + 0.65 * math.exp(-(t - T_JOIN) / 0.25)
+def p2_fx(t):
+    """the Player 2 transformation: charging ring + rising sparks, then the JOIN shockwave + dust (30 Nov, Enes: make it epic)"""
+    if scene(t) != 'rise': return []
+    Q = []; c = V(TDOOR, float); pw = p2_power(t)
+    Q += ring(tuple(c), 0.55, seg01(t, T_RISE, T0['22'] + 0.3) if t < T_JOIN else 1.0, P2C, n=32)
+    if t >= T_JOIN:
+        u = seg01(t, T_JOIN, T_JOIN + 0.55)
+        if u < 1: Q += ring(tuple(c), lerp(0.6, 4.2, 1 - (1 - u) ** 2), 1.0, mixc((235, 248, 255), P2C, u), n=48)
+    n_ = int(6 + 22 * min(1.0, pw * 1.4)); spd = 0.9 + 1.6 * max(0.0, pw - 0.5)
+    for i in range(n_):
+        a_ = 2 * PI * hsh(i, 41); r_ = 0.3 + 0.3 * hsh(i, 42) + (0.15 * seg01(t, T_JOIN, T_JOIN + 0.4) if t >= T_JOIN else 0.0)
+        h_ = ((t * spd * (0.6 + 0.5 * hsh(i, 43)) + hsh(i, 44)) % 1.0); sz = 0.022 * (1 - h_) + 0.008
+        q = hd.bx((c[0] + r_ * math.sin(a_), 0.05 + 2.1 * h_, c[2] + r_ * math.cos(a_)), hd.Ry(a_), (sz, sz, sz), mixc((200, 235, 255), P2C, h_))
+        for q_ in q: q_['emit'] = True
+        Q += q
+    return Q
 def world(t, cam, fov):
     C = cast(t); sc = scene(t)
     layers = [get_set('sq'), get_set('sky'), dtx.birds(t)]
@@ -553,7 +589,8 @@ def world(t, cam, fov):
         layers.append(fn(P) if fn else hd.human(spec, P))
     add(TOBIN, C['tobin']); add(None, C['hero'], hero_q); add(MOM, C['mom']); add(BAKER, C['baker']); add(GUARD, C['guard'])
     for i, P in enumerate(C['adv']): add(ADV[i], P)
-    for sp, P in C['vil']: add(sp, P)
+    for sp, P in C['vil']:
+        if sc != 'rise': add(sp, P)                                                                # (the low hero angle: no villager glued behind Tobin)
     # props held
     layers.append(baker_loaf(C['baker'], t))
     if '_rwrist' in C['guard']: layers.append(guard_spear(C['guard'], t))
@@ -566,6 +603,7 @@ def world(t, cam, fov):
     layers.append(dust(t, T_LAND[1] - 0.05, DR_P)); layers.append(smoke(t, D))
     fq, fl = fire_glow(D); layers.append(fq)
     if T_RING[0] - 0.05 <= t < T_UP[1] + 0.2: layers.append(ring((BODY_C[0], 0.0, BODY_C[2] + 0.25), 1.05, seg01(t, *T_RING) if t < T_RING[1] else 1.0, (120, 255, 150)))
+    layers.append(p2_fx(t))
     for t0 in (T_SH0, T_SH1):                                                                      # the dragon's shadow sweeps over the square
         sw = seg01(t, t0 - 0.1, t0 + 0.75)
         if 0 < sw < 1:
@@ -574,6 +612,7 @@ def world(t, cam, fov):
             q = hd.face([tuple(c + R @ V((x * 1.2, 0, z * 1.2))) for x, z in shp], (92, 80, 72)); layers.append([q] if q else [])
     L = [((40, 14, 50), (255, 222, 180), 2.5), ((-20, 18, -10), (176, 186, 226), 1.0), ((-2.0, 3.0, -3.0), (255, 236, 210), 0.5)]
     if fl: L.append(fl)
+    if p2_power(t) > 0: L.append((tuple(V(TDOOR) + V((0, 1.1, 0)) + V((math.sin(PI + 0.45), 0, math.cos(PI + 0.45))) * 0.7), P2C, 2.2 * p2_power(t)))
     if T_UP[0] <= t < T_SLASH + 1.0: L.append((tuple(V(HERO_STAND) + V((0, 1.4, -0.6))), (170, 255, 190), 0.6 * win(t, T_UP[0], T_SLASH + 1.0, 0.2)))
     if T_RING[0] <= t < T_UP[1]: L.append(((BODY_C[0], 0.7, BODY_C[2]), (120, 255, 150), 0.8 * seg01(t, *T_RING)))
     return layers, L
@@ -643,14 +682,14 @@ def overlays(d, t, cf):
     for i, P in enumerate(C['adv']):
         if P is not None and '_head' in P and sc in ('baker', 'guard'): tag(d, cf, P['_head'], TX['advn'], (230, 200, 120), sc=3)
     Hh = C['hero']
-    if Hh is not None and '_head' in Hh and (sc not in ('down', 'beg', 'beat', 'glitch', 'sword', 'revive') or t >= T_UP[1]): tag(d, cf, Hh['_head'], 'P1', BLU, WHT, sc=5, maxd=12)
+    if Hh is not None and '_head' in Hh and (sc not in ('down', 'beg', 'beat', 'glitch', 'rise', 'sword', 'revive') or t >= T_UP[1]): tag(d, cf, Hh['_head'], 'P1', BLU, WHT, sc=5, maxd=12)
     D = C['dragon']
     if D is not None and talking(t, '13'):
         hc = V(D['base']) + hd.Ry(D['yaw']) @ V(D['head']); tag(d, cf, tuple(hc), TX['dr'], (255, 140, 120), lift=0.7, box=TX['gold'])
     T = C['tobin']
     if '_head' in T:
         txt, bg, fg = tobin_tag(t); empty = sc in ('tag',) or (sc == 'ignored' and t >= tend('10') + 0.35)
-        r = tag(d, cf, T['_head'], txt, bg, fg, sc=5 if sc in ('tag', 'glitch', 'beat') else 4, box='...' if empty else None)
+        r = tag(d, cf, T['_head'], txt, bg, fg, sc=(5 if t < T_JOIN or t >= T_JOIN + 0.12 else 7) if sc in ('tag', 'glitch', 'beat', 'rise') else 4, box='...' if empty else None)
         if r is not None and T_JOIN <= t and sc != 'morning':                                       # small P2 HP bar under the tag
             x, y = r; d.rectangle([x - 70, y + 12, x + 70, y + 30], fill=(0, 0, 0)); d.rectangle([x - 64, y + 16, x - 64 + 128 * sm(seg01(t, T_JOIN, T_JOIN + 0.4)), y + 26], fill=GRN)
     # HUD
@@ -661,10 +700,16 @@ def overlays(d, t, cf):
         if f > 0: d.rectangle([x0, y0, x0 + (x1 - x0) * f, y1], fill=(214, 40, 44) if f < 0.5 else (70, 200, 90))
     v = countdown(t)
     if v is not None:
-        blink = (t - T_FALL) % 1.0 < 0.12; sc_ = 11; ctext(d, TX['cont'], 300, sc_, (255, 236, 120), o=7)
-        ctext(d, str(v), 420, 26 if not blink else 28, (255, 90, 70) if v <= 3 else WHT, o=9)
-    if T_JOIN <= t < T_JOIN + 1.3:
-        u = seg01(t, T_JOIN, T_JOIN + 0.15); ctext(d, TX['joined'], int(700 - 30 * (1 - u)), 8, (120, 200, 255), o=6)
+        blink = (t - T_FALL) % 1.0 < 0.12
+        if sc in ('glitch', 'rise'):                                                               # out of Tobin's way: small, top-left corner
+            ctext(d, TX['cont'], 92, 5, (255, 236, 120), o=4, x=56); ctext(d, str(v), 140, 12 if not blink else 13, (255, 90, 70) if v <= 3 else WHT, o=5, x=56)
+        else:
+            ctext(d, TX['cont'], 300, 11, (255, 236, 120), o=7); ctext(d, str(v), 420, 26 if not blink else 28, (255, 90, 70) if v <= 3 else WHT, o=9)
+    if sc == 'rise' and t < T_JOIN:                                                                # arcade PRESS START prompt; frantic blink while he says it
+        on = (t - T_RISE) % 0.6 < 0.4 if t < T0['22'] else int(t * 14) % 2 == 0
+        if on: ctext(d, TX['start'], 1480, 9, WHT, o=7)
+    if T_JOIN <= t < T_JOIN + 1.3 and sc == 'rise':
+        u = seg01(t, T_JOIN, T_JOIN + 0.15); ctext(d, TX['joined'], int(390 - 30 * (1 - u)), 13 if u < 1 else 10, (120, 200, 255), o=7)
     if T_RING[0] - 0.6 <= t < T_RING[1]:
         ctext(d, TX['revive'], 1500, 7, GRN, o=5)
         f = seg01(t, *T_RING); d.rectangle([300, 1590, 780, 1620], fill=(0, 0, 0)); d.rectangle([306, 1596, 306 + 468 * f, 1614], fill=GRN)
@@ -707,6 +752,7 @@ else:    # 30 Nov (Enes): one-word pop captions like the Roblox-story TikToks, n
                         hil={'SAME', 'PLAYER', 'START', 'ZERO', 'NPC'})
 from nightkit import cta
 CTA = cta.Achievement(t0=T_QUEST + 2.5, lang=SUB_LANG, dur=F(0.5), y=330)
+_yy, _xx = np.mgrid[0:H * S, 0:W * S]; _VIG = (1 - 0.5 * np.clip(((_xx / (W * S) - 0.5) / 0.62) ** 2 + ((_yy / (H * S) - 0.45) / 0.62) ** 2, 0, 1)).astype(np.float32)
 def frame_final(t):
     if t >= DUR: t = t - DUR
     img, cf = frame_low(t); arr = post.upscale(img, S)
@@ -715,7 +761,11 @@ def frame_final(t):
     arr = np.asarray(im).astype(np.float32)
     arr = SUBS.apply(arr, t); arr = CTA.apply(arr, t)
     if T_GLITCH <= t < T_P2 and int(t * 24) % 3 == 0: arr = np.roll(arr, 12, axis=1)                                 # tag glitch jitter
-    if T_JOIN - 0.02 <= t < T_JOIN + 0.14: arr = arr + (255 - arr) * 0.5 * (1 - seg01(t, T_JOIN, T_JOIN + 0.14))
+    if scene(t) == 'rise':                                                                         # focus: dark edges while he powers up
+        k = win(t, T_RISE, cut_t('sword') + 0.3, 0.3); arr = arr * (1 - (1 - _VIG) * k)[..., None]
+    if T_JOIN - 0.02 <= t < T_JOIN + 0.25: arr = arr + (V((215, 235, 255)) - arr) * 0.65 * (1 - seg01(t, T_JOIN, T_JOIN + 0.25))   # blue-white JOIN flash
+    if T_JOIN <= t < T_JOIN + 0.4:                                                                 # screen shake
+        a_ = 22 * (1 - seg01(t, T_JOIN, T_JOIN + 0.4)); arr = np.roll(arr, (int(a_ * math.sin(t * 97)), int(a_ * math.cos(t * 71))), axis=(0, 1))
     if T_UP[0] <= t < T_UP[0] + 0.2: arr = arr + (V((170, 255, 190)) - arr) * 0.45 * (1 - seg01(t, T_UP[0], T_UP[0] + 0.2))
     if T_SLASH <= t < T_SLASH + 0.1: arr = arr + (255 - arr) * 0.6
     if T_SWIPE <= t < T_SWIPE + 0.08: arr = arr + (255 - arr) * 0.3
@@ -822,6 +872,12 @@ def build_audio(path):
     nb(T_GLITCH, T_P2 - T_GLITCH, 2000, 9000, 0.03, 50, 0.3)
     tone(T_P2, 76, 0.14, 0.03, dec=10); tone(T_P2 + 0.14, 83, 0.3, 0.03, dec=6)
     tone(T_JOIN, 79, 0.12, 0.03, dec=10); tone(T_JOIN + 0.1, 84, 0.12, 0.03, dec=10); tone(T_JOIN + 0.2, 88, 0.4, 0.03, dec=5)
+    # 30 Nov: the power-up -> riser (sweep + rising noise) from PRESS START to JOIN, then a boom + burst + shimmer
+    d_ = T_JOIN - T_RISE; tt = s.T(d_); fq = 110 * 2 ** (2.0 * tt / d_); env = (tt / d_) ** 1.5
+    put(FX, (np.sin(2 * np.pi * np.cumsum(fq) / sr) + 0.4 * np.sin(4 * np.pi * np.cumsum(fq) / sr)) * env, T_RISE, 0.035)
+    for j in range(6): nb(T_RISE + d_ * j / 6, d_ / 6 + 0.05, 300 + 500 * j, 1500 + 1500 * j, 0.012 + 0.007 * j, 80 + j, 1.0)
+    thud(T_JOIN, 38, 0.38, 1.3); thud(T_JOIN + 0.02, 70, 0.16, 0.4); nb(T_JOIN, 0.8, 150, 6000, 0.12, 90, 0.5)
+    for j, m in enumerate((88, 91, 95, 100)): tone(T_JOIN + 0.3 + 0.07 * j, m, 0.5, 0.012, dec=5)
     # sword pick + drop, the dragon rears (fire build-up), slide
     nb(T_PICK, 0.15, 2000, 8000, 0.04, 60); nb(T_REAR - 0.2, T_DROP - T_REAR + 1.5, 80, 900, 0.07, 61, 0.6)
     tone(T_DROP + 0.15, 96, 0.4, 0.03, dec=8, harm=(1.0, 0.6)); nb(T_SLIDE[0], 0.5, 300, 2500, 0.05, 62)
