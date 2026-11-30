@@ -19,7 +19,17 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (30 Nov 2026, late night) - monsters_level v2 (Enes's notes on v1) - RENDERED, waiting for verdict
+## Newest (30 Nov 2026, latest) - monsters_level v3 = FINAL candidate (Enes: "fix these and the video is done")
+- Notes on v2: sound crackles from the Demon King's landing (25 s) to 57 s and again at 1:09; Pip's apron + the pot still look bad.
+- Crackle = the FIRE bed (T_LAND..T_QUEST+0.6, kitchen from T_KIT): it gated single noise SAMPLES (~170 digital clicks/s). Now sparse
+  wood-fire pops (~4/s, 3-12 ms bursts, 500-2500 Hz, soft). Lesson: never build crackle from per-sample random gates.
+- Pot remodelled: POT_PROF belly + neck, 24 sides, lighter iron + band, thick light rolled rim, loop handles (lug + half ring).
+- Apron: hd.py opt-in P['apron_wrap'] = cloth wrapped over the FRONT of the tunic hem (follows hips/crouch; no flat board for legs to poke
+  through); sitting keeps apron_sit (lies on the thighs). PIP_STIR z 2.93 (apron hem cleared the pot), T_GRAB 0.95 (slower turn).
+- ladle_solve margins (bowl 0.092, 5 shaft samples): props_ml clean, KLANG gaps 0.7 / 0.7 / 2.7 cm.
+- Master `renders/monsters_level/why_do_monsters_level_up_with_you_v3.mp4` 74.9 s, -13.5 LUFS, -1.7 dBTP, check 11/13. Thumbnails redone.
+
+## (30 Nov 2026, late night) - monsters_level v2 (Enes's notes on v1) - superseded by v3
 - Notes: day-3 knight out of frame; dragon + baby mixed; Pip's pot looked half + his legs odd; bully line rushed; TOWN HP fell before the fight;
   pot inside Pip while running; ladle through the pot on every KLANG; 'Three days' rushed; Pip not really sitting in the kitchen.
 - Fixes: day-3 camera wide (both fighters); baby scene restaged (dragon screen-right, head above/behind, baby faces it; the lizard lands on the

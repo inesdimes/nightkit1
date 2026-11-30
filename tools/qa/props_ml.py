@@ -18,7 +18,7 @@ def verts(Q):
     return np.concatenate(out) if out else np.zeros((0, 3))
 def in_pot(c, R, X, m=-0.01):
     L = (X - c) @ R; r = np.hypot(L[:, 0], L[:, 2]); y = L[:, 1]
-    prof = np.interp(y, [0.0, 0.07, 0.18, 0.29, M.POT_H], [0.17, 0.24, M.POT_R, 0.24, 0.235])
+    prof = np.interp(y, [p_[1] for p_ in M.POT_PROF], [p_[0] for p_ in M.POT_PROF])
     return (r < prof + m) & (y > 0.0 - m) & (y < M.POT_H + m)
 hits = {}
 def hit(name, t):

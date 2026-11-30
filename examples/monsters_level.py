@@ -166,23 +166,30 @@ def rat(P, s=1.0):
     return Q
 
 # ---------------- props ----------------
-IRON = (66, 64, 70); IRON_D = (44, 42, 48); WOOD = (130, 92, 58); WOOD_D = (98, 68, 42)
+IRON = (96, 94, 104); IRON_D = (62, 60, 68); IRON_L = (150, 148, 158); WOOD = (130, 92, 58); WOOD_D = (98, 68, 42)
 POT_R = 0.25; POT_H = 0.34
+POT_PROF = [(0.13, 0.0), (0.2, 0.035), (0.243, 0.1), (0.252, 0.17), (0.243, 0.245), (0.222, 0.3), (0.226, 0.322), (0.238, POT_H)]
 def pot(c, R=None, lid=None, chain=False, stew=True):
-    """the iron cooking pot: c = centre of the bottom, R = orientation (upside down = Rx(pi) about its middle)"""
+    """the iron cauldron: c = centre of the bottom, R = orientation (upside down = Rx(pi) about its middle).
+    v3 (Enes: 'the pot still looks bad'): round belly + neck + thick light rolled rim, 24 sides, lighter iron with a dark band, real loop handles"""
     R = np.eye(3) if R is None else R; c = V(c, float)
-    prof = [(0.17, 0.0), (0.24, 0.07), (POT_R, 0.18), (0.24, 0.29), (0.235, POT_H)]
-    Q = hd.lathe(tuple(c), R, prof, 16, IRON, colfn=lambda i, j: IRON_D if j in (0, 3) else IRON, cap1=False)
-    Q += hd.lathe(tuple(c), R, [(0.225, POT_H - 0.004), (0.2, 0.06)], 16, (26, 24, 28), cap0=False, cap1=True)             # the inside (dark)
+    def cf(i, j): return IRON_D if j in (0, 5) else (hd.shade(IRON, 1.12) if j in (2, 3) else IRON)
+    Q = hd.lathe(tuple(c), R, POT_PROF, 24, IRON, colfn=cf, cap0=True, cap1=False)
+    for k_ in range(24):                                                                                                   # rolled rim (a light ring)
+        a0 = 2 * PI * k_ / 24; a1 = 2 * PI * (k_ + 1) / 24
+        p0 = c + R @ V((0.236 * math.cos(a0), POT_H + 0.004, 0.236 * math.sin(a0))); p1 = c + R @ V((0.236 * math.cos(a1), POT_H + 0.004, 0.236 * math.sin(a1)))
+        Q += hd.limb(tuple(p0), tuple(p1), 0.017, 0.017, IRON_L, n=5, m=1)
+    Q += hd.lathe(tuple(c), R, [(0.222, POT_H - 0.004), (0.215, 0.2), (0.17, 0.05)], 24, (30, 28, 32), cap0=False, cap1=True)   # the inside (dark)
     if stew: Q += hd.poly_decal(tuple(c + R @ V((0, POT_H - 0.1, 0))), tuple(R @ V((0, 1.0, 0))), tuple(R @ V((0, 0, 1.0))),
-                                [(0.205 * math.cos(a), 0.205 * math.sin(a)) for a in np.linspace(0, 2 * PI, 15)[:-1]], (150, 96, 52), lift=0.0)
-    for sd in (1, -1):                                                                                                     # rim handles
-        h0 = c + R @ V((sd * 0.235, POT_H - 0.06, 0)); h1 = c + R @ V((sd * 0.32, POT_H - 0.02, 0)); h2 = c + R @ V((sd * 0.32, POT_H - 0.09, 0))
-        Q += hd.limb(h0, h1, 0.016, 0.016, IRON_D, n=5, m=1) + hd.limb(h1, h2, 0.016, 0.016, IRON_D, n=5, m=1)
+                                [(0.214 * math.cos(a), 0.214 * math.sin(a)) for a in np.linspace(0, 2 * PI, 19)[:-1]], (168, 104, 52), lift=0.0)
+    for sd in (1, -1):                                                                                                     # loop handles (lug + half ring)
+        Q += hd.bx(tuple(c + R @ V((sd * 0.24, POT_H - 0.045, 0))), R, (0.025, 0.028, 0.035), IRON_D)
+        pts = [c + R @ V((sd * (0.255 + 0.06 * math.sin(PI * u)), POT_H - 0.045, 0.05 * math.cos(PI * u))) for u in np.linspace(0, 1, 6)]
+        for p0, p1 in zip(pts[:-1], pts[1:]): Q += hd.limb(tuple(p0), tuple(p1), 0.014, 0.014, IRON_L, n=5, m=1)
     if lid is not None:                                                                                                    # lid lift (m) + tilt
         lc = c + R @ V((0, POT_H + 0.01 + lid[0], 0)); RL = R @ hd.Rz(lid[1])
-        Q += hd.lathe(tuple(lc), RL, [(0.25, 0.0), (0.2, 0.05), (0.04, 0.07)], 16, IRON, cap0=True, cap1=False)
-        Q += hd.ellip(tuple(lc + RL @ V((0, 0.085, 0))), RL, (0.04, 0.03, 0.04), 8, 4, IRON_D)
+        Q += hd.lathe(tuple(lc), RL, [(0.25, 0.0), (0.2, 0.05), (0.04, 0.07)], 24, IRON, cap0=True, cap1=False)
+        Q += hd.ellip(tuple(lc + RL @ V((0, 0.085, 0))), RL, (0.04, 0.03, 0.04), 8, 4, IRON_L)
     if chain:
         for sd in (1, -1):
             for j in range(6):
@@ -425,7 +432,7 @@ DEM_P = (0.9, 0.0, 3.2); DEM_YAW = PI                             # the Demon Ki
 KN_DUEL = (0.75, 0.0, 1.85)                                       # the knight in the duel (faces the demon, +z)
 KN_TAP = (1.5, 0.0, 3.55)
 RAT_LAST = [(1.85, 0.0, 3.9)]
-PIP_STIR = (-3.05, 0.0, 2.85)                                      # Pip at his pot by the inn door
+PIP_STIR = (-3.05, 0.0, 2.93)                                      # Pip at his pot by the inn door
 PIP_STOP = (-0.6, 0.0, 2.9)                                        # where he stops (wordless beat) and KLANGs
 PIP_TRAP = (0.45, 0.0, 2.35)                                       # beside the tiny demon (he slams the pot down)
 SIT_BASE = (DEM_P[0], 0.0, DEM_P[2])                               # right over the pot's axis (he can turn on it without his shins in the pot)
@@ -595,13 +602,13 @@ def demon_sword(P, t):
 
 HOLD_L = (-0.3, 0.84, 0.1); HOLD_LOW = (-0.3, 0.76, 0.08); HOLD_UP = (-0.05, 1.12, 0.4)                   # pot by its handle: at his side / lifted in front
 LAD_R = (0.2, 0.95, 0.25); LAD_UP = (0.36, 1.5, 0.08); LAD_HIT = (0.3, 1.12, 0.12); REST_R = (0.2, 0.74, 0.04); REST_L = (-0.2, 0.74, 0.04)
-T_GRAB = 0.7                                                                                         # seconds to pull the ladle out + lift the pot
+T_GRAB = 0.95                                                                                        # seconds to pull the ladle out + lift the pot
 def stir_hand(t): a = t * 3.2; return V(STOVE) + V((-0.09 + 0.045 * math.sin(a), STOVE_H + POT_H + 0.27, 0.1 + 0.045 * math.cos(a)))      # on his right side of the pot
 def wpt(P, loc): return V(P['base'], float) + hd.Ry(P['yaw']) @ V(loc, float)
 def pip_pose(t):
     """Pip + what he holds: (P, pot, ladle). pot: ('stove'|'held'|('slam',u)|('down',1)|None); ladle: 'stir'|'held'|None"""
     sc = scene(t)
-    P = dict(base=PIP_STIR, yaw=ang_to(PIP_STIR, (-1.0, 0, 1.0)), eyes='open', mouth='neutral', brow=0.1, head=(0.0, 0.05, 0.0), look=(0.0, 0.0))
+    P = dict(base=PIP_STIR, yaw=ang_to(PIP_STIR, (-1.0, 0, 1.0)), eyes='open', mouth='neutral', brow=0.1, head=(0.0, 0.05, 0.0), look=(0.0, 0.0), apron_wrap=1.0)
     if sc == 'pip':                                                                                         # stirs the pot on the fire
         P['yaw'] = ang_to(PIP_STIR, (STOVE[0], 0, STOVE[2])); P['lean'] = 0.06
         hp = stir_hand(t); P['rh_w'] = tuple(hp); P['rpole'] = (1.0, -0.3, -0.4); P['rgrip'] = 0.9; P['rpalm'] = (0, 0, 1.0); P['rpalm_local'] = False
@@ -617,11 +624,11 @@ def pip_pose(t):
             if gr < 1:                                                                                   # pulls the ladle out, grabs the pot's handle, lifts it to his side
                 y0 = ang_to(PIP_STIR, (STOVE[0], 0, STOVE[2])); P['yaw'] = angl(y0, ang_to(PIP_STIR, PIP_STOP), sm(seg01(gr, 0.6, 1.0)))
                 P['eyes'] = 'wide'; P['brow'] = 0.5; P['mouth'] = 'grit'
-                bend = math.sin(PI * min(1.0, gr / 0.8)); P['lean'] = 0.06 + 0.3 * bend; P['crouch'] = 0.1 * bend
+                bend = math.sin(PI * min(1.0, gr / 0.8)); P['lean'] = 0.06 + 0.16 * bend; P['crouch'] = 0.15 * bend
                 hp0 = stir_hand(T_RUN[0]); P['rgrip'] = 0.95; P['rpalm'] = (-1.0, 0, 0)
                 u1 = sm(seg01(gr, 0.0, 0.35)); u2 = sm(seg01(gr, 0.35, 0.8))
                 P['rh_w'] = tuple(lerp3(lerp3(hp0, hp0 + V((0, 0.3, 0)), u1), wpt(P, LAD_R), u2)); P['rpole'] = (1.0, -0.3, -0.4)
-                hnd = V(STOVE) + V((0.32, STOVE_H + POT_H - 0.055, 0.0)); P['lgrip'] = 0.9; P['lpalm'] = (1.0, 0, 0)
+                hnd = V(STOVE) + V((0.32, STOVE_H + POT_H - 0.055, 0.0)); P['lgrip'] = 0.9; P['lpalm'] = (1.0, 0, 0); P['lpole'] = (-1.0, -0.3, -0.4)
                 if gr < 0.4:
                     P['lh_w'] = tuple(lerp3(wpt(P, REST_L), hnd, sm(gr / 0.4))); return P, 'stove', ('pull', u1, u2)
                 v = sm(seg01(gr, 0.4, 1.0)); P['potk'] = v
@@ -836,14 +843,14 @@ def _pot_in(c, R, X, m):
     L = (X - c) @ R; r = np.hypot(L[..., 0], L[..., 2]); y = L[..., 1]
     return (r < POT_R + m) & (y > -m) & (y < POT_H + m)
 def _lad_bad(g, D, c, R):
-    bad = _pot_in(c, R, g + D * LAD_B, 0.075) | ((g + D * LAD_B)[..., 1] < 0.09)                       # (and never into the ground)
-    for s_ in (0.12, 0.24, 0.36): bad |= _pot_in(c, R, g + D * s_, 0.025)
+    bad = _pot_in(c, R, g + D * LAD_B, 0.092) | ((g + D * LAD_B)[..., 1] < 0.09)                       # (and never into the ground)
+    for s_ in (0.06, 0.15, 0.24, 0.33, 0.42): bad |= _pot_in(c, R, g + D * s_, 0.028)
     return bad
 def ladle_solve(g, d0, potp, strike=0.0):
     """handle direction near d0 whose shaft + bowl stay OUT of the pot; with strike > 0 the bowl is pulled onto the pot's wall"""
     c, R, _ = potp; g = V(g, float); d0 = nz(d0)
     if strike <= 0 and not _lad_bad(g, d0[None], c, R)[0]: return d0
-    Lg = R.T @ (g - c); h = nz(V((Lg[0], 0.0, Lg[2]))); W = c + R @ (h * (POT_R + 0.078) + V((0, POT_H * 0.62, 0)))
+    Lg = R.T @ (g - c); h = nz(V((Lg[0], 0.0, Lg[2]))); W = c + R @ (h * (POT_R + 0.094) + V((0, POT_H * 0.62, 0)))
     def cost(D):
         k = np.arccos(np.clip(D @ d0, -1, 1))
         if strike > 0: k = (1 - strike) * k + strike * 6.0 * np.linalg.norm(g + D * LAD_B - W, axis=1)
@@ -1256,7 +1263,14 @@ def build_audio(path):
             for j in range(2 + int(3 * hsh(k, 4))): tone(x + 0.09 * j, m0 + 3 * hsh(j, k), 0.07, 0.005, dec=30, glide=0.25 * (1 if j % 2 else -1), buf=BED)
         x += 0.5 + 1.3 * hsh(k, 5); k += 1
     fire = np.clip((t - T_LAND) / 0.6, 0, 1) * np.clip((T_QUEST + 0.6 - t) / 0.6, 0, 1)
-    cr = s.filt(s.rng.normal(0, 1, n), lo=400, hi=4000) * (s.rng.random(n) < 0.004) * 1.0
+    # v3 (Enes: 'the sound crackles' from the landing to QUEST COMPLETE + in the kitchen): the old crackle gated SINGLE SAMPLES of noise
+    # (~170 digital clicks a second). Now: sparse wood-fire pops (~6 a second), each a soft 3-12 ms filtered burst with a short decay.
+    cr = np.zeros(n); rg = np.random.default_rng(73); x_ = 0.0
+    while x_ < DUR:
+        x_ += rg.exponential(1 / 4.0); L_ = int(sr * rg.uniform(0.003, 0.012)); i_ = int(x_ * sr)
+        if i_ + L_ >= n: break
+        b_ = rg.normal(0, 1, L_) * np.exp(-np.arange(L_) / (L_ * 0.3)) * rg.uniform(0.25, 1.0); cr[i_:i_ + L_] += b_
+    cr = s.filt(cr, lo=500, hi=2500) * 0.15
     BED += (s.filt(s.rng.normal(0, 1, n), lo=60, hi=500) * 0.02 + cr * 0.25) * fire
     kit = (t >= T_KIT).astype(float)
     BED += (s.filt(s.rng.normal(0, 1, n), lo=80, hi=700) * 0.008 + cr * 0.12) * kit

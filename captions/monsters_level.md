@@ -1,6 +1,6 @@
 # Why do monsters level up with you? — captions (30 Nov 2026)
 
-Video: `renders/monsters_level/why_do_monsters_level_up_with_you_v2.mp4` (~75 s; v1 = 71.8 s, superseded) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
+Video: `renders/monsters_level/why_do_monsters_level_up_with_you_v3.mp4` (74.9 s; v1/v2 superseded) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/monsters_level.py` · brief `briefs/monsters_level.md` (v2) · voices: Enes's cloned voice (`tools/tts/ml.py`), no female lines.
 Second "Roblox like" format story (after npc_line); new: a flash-forward promise at 4 s + a semantic loop (the last look goes to the viewer).
 Judge on YouTube at 48 h: stayed % (>= 50 %), average view %.

@@ -249,7 +249,13 @@ def human(S, P):
         rs = [(0.158 * bw + 0.015 * fem, 0.108 * bw), (0.19 * bw + 0.02 * fem, 0.15 * bw + 0.03 * crouch), (0.215 * bw + 0.03 * fem, 0.175 * bw + 0.08 * crouch)]
         fold = lambda i, th: 1 + (0.06 * i / 2) * math.cos(9 * th + sw * 8) if det >= 1 else 1.0
         Q += loft(cs, us, vs, rs, 18, tun2, fold=fold, cap0=False, cap1=False, closed=False)
-    if S['apron']:
+        if S['apron'] and g('apron_wrap', 0.0) and g('apron_sit', 0.0) < 0.5:   # opt-in (monsters_level v3): cloth apron wrapped over the FRONT of the hem
+            ap_top = pel + (RP @ np.array([0, 0.01, 0])); ap_l = sk + 0.05     # (follows the hem, so the thighs never poke through a flat board)
+            acs = [ap_top + Wd(np.array([0, -ap_l * s_, 0])) for s_ in (0, 0.5, 1.0)]
+            ars = [(ru * 1.06 + 0.006, rv * 1.06 + 0.008 + 0.012 * i) for i, (ru, rv) in enumerate(rs)]
+            Q += loft(acs, us, vs, ars, 10, S['apron'], cap0=False, cap1=False, th0=PI / 2 - 1.0, th1=PI / 2 + 1.0, closed=False)
+            Q += loft(acs, us, vs, [(ru - 0.004, rv - 0.004) for ru, rv in ars], 10, shade(S["apron"], 0.8), cap0=False, cap1=False, th0=PI / 2 + 1.0, th1=PI / 2 - 1.0, closed=False)
+    if S['apron'] and not (g('apron_wrap', 0.0) and g('apron_sit', 0.0) < 0.5 and sk and sk > 0.02):
         sa = g('apron_sit', 0.0)                                           # opt-in (monsters_level, 30 Nov): 1 = the apron lies on the thighs when sitting
         ac = pel + (RP @ np.array([0, -0.12 * (1 - sa) + 0.07 * sa, 0.155 * bw + 0.09 * sa]))
         Q += bx(ac, RP @ Rx(-0.08 - 1.3 * sa), (0.15, 0.24 - 0.11 * sa, 0.006), S['apron'])
