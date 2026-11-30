@@ -271,6 +271,7 @@ def frame_final(t):
 
 AUDIO_NAME = os.environ.get('AUDIO_NAME', 'binks_lumi.wav')
 def vc_vocal():
+    if os.environ.get('VOCAL'): return os.environ['VOCAL']                    # v2: pick a fixed variant (renders/binks_sake/fixed/<A|B|C>.wav)
     f = sorted(glob.glob(os.path.join(SD, 'vc', '*.wav')), key=os.path.getmtime)
     return f[-1] if f else None
 def build_audio(path):
