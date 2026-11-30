@@ -19,6 +19,22 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
+## Newest (30 Nov 2026, night) - Why do monsters level up with you? (monsters_level, 2nd Roblox-format story) - v1 RENDERED
+- Brief `briefs/monsters_level.md` v2 (Enes approved; notes: late danger OK if the opening hooks curiosity -> line 2 = flash-forward promise;
+  the bully mocks Pip, never helps; clarity first, length may grow; new ending; "emphasise the flashbacks").
+- Rule: a monster is exactly as strong (= level = SIZE) as whoever it is looking at. Pip (LV 1, ladle + pot) KLANGs so the Demon King looks at
+  him -> LV 1, chicken size; the knight's charge makes him regrow; KLANG 2 + the pot traps him (LV 0 in the dark); KLANG 3 ends the 3-day rat
+  fight; everyone looks at Pip; night kitchen: the lid lifts, the eyes look at the VIEWER -> cut to frame 0 (semantic loop).
+- `examples/monsters_level.py`: new HD rat (rear 0..1, any scale), Demon King = boss_wanted boss recoloured (2.9 m, scale from the feet,
+  crown slips at LV 1), flame sword, ladle, iron pot (held / flipped / upside down / chained + lid), crib + baby (face rig, head_scale),
+  small dtx dragon scaled, barrels, roof fire, inn kitchen set; 2D red dashed LOOK LINES with the LV number flying along them; TOWN HP;
+  KLANG text + flash + shake; one shared tape look for both flashes (sepia, scanlines, wobble in/out, >> LATER / << LAST SPRING, PAUSE).
+  `scale_faces()` scales any face list about the feet (reusable).
+- Voice `tools/tts/ml.py` (25 lines, Enes clone, no female lines; 06 = take1 by hand: the auto pick read "Pit"). Word timings done.
+- body_qa: 240 -> 7 small pops (IK poles on every two-hand grip, continuous clash phase, yaw/pose blends at walk ends, sit blend).
+- Master `renders/monsters_level/why_do_monsters_level_up_with_you_v1.mp4` 71.8 s, -13.6 LUFS, -1.9 dBTP, check 11/13 (FAIL = 1.2x length,
+  WARN = word pops). Thumbnails EN/TR + `captions/monsters_level.md`. Waiting for Enes's verdict.
+
 ## Newest (30 Nov 2026, morning) - task list + analytics
 - Enes: all pending TR voice takes are OFF the task list (wrong_item, levelup_fairy, tutorial_jump, loading_tips, night_freeze, red_glow). TR sheets stay in briefs/.
 - New 48 h screenshots: `analysis 48 hours/night freeze/` + `tutorial jump/` (30kas_YT / 30kas_IG). Night Freeze (YT 28 Nov 23:00): 1,636 views, stayed 49.0 %, 18 likes, US 32 % TR 16 %; IG 1.8K, 16 s avg, 24 likes. Tutorial Jump (YT 29 Nov 01:00): 1,396, stayed 57.8 %, 6 likes, +1 sub; IG 2.1K, 17 s avg, 27 likes. Both pushed on IG.
