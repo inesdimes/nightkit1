@@ -419,13 +419,20 @@ def head(hc, RH, S, P, k):
     elif mouth in ('open', 'o'):
         w_ = 0.016 if mouth == 'open' else 0.009; h_ = 0.012 if mouth == 'open' else 0.011
         Q += poly_decal(mc, mn, up, [(-w_ * k, 0), (-w_ * 0.5 * k, -h_ * k), (w_ * 0.5 * k, -h_ * k), (w_ * k, 0), (w_ * 0.5 * k, h_ * 0.25 * k), (-w_ * 0.5 * k, h_ * 0.25 * k)], md)
+    elif mouth == 'sing':                                    # 30 Nov 2026 (binks_lumi): continuous lip-sync, P['mo'] 0..1 open, P['mw'] -1 round 'o' .. +1 wide 'i'
+        mo = min(1.0, max(0.0, g('mo', 0.0))); mw = min(1.0, max(-1.0, g('mw', 0.0)))
+        w_ = (0.014 + 0.004 * mw - 0.002 * mo) * k; h_ = (0.0025 + 0.0145 * mo * (1 - 0.3 * max(0.0, mw))) * k
+        Q += poly_decal(mc, mn, up, [(-w_, 0), (-w_ * 0.55, -h_), (w_ * 0.55, -h_), (w_, 0), (w_ * 0.55, h_ * 0.3), (-w_ * 0.55, h_ * 0.3)], md)
+        if mo > 0.35: Q += poly_decal(mc + up * h_ * 0.12, mn, up, [(-w_ * 0.5, 0), (w_ * 0.5, 0), (w_ * 0.42, h_ * 0.18), (-w_ * 0.42, h_ * 0.18)], (236, 230, 220), lift=0.0045)   # upper teeth
+        if mo > 0.5: Q += poly_decal(mc - up * h_ * 0.7, mn, up, [(-w_ * 0.35, -h_ * 0.15), (w_ * 0.35, -h_ * 0.15), (w_ * 0.2, h_ * 0.12), (-w_ * 0.2, h_ * 0.12)], (190, 90, 96), lift=0.0045)  # tongue
     elif mouth == 'frown':
         Q += poly_decal(mc, mn, up, [(-0.018 * k, -0.004 * k), (-0.008 * k, 0.002 * k), (0.008 * k, 0.002 * k), (0.018 * k, -0.004 * k), (0.008 * k, -0.0005 * k), (-0.008 * k, -0.0005 * k)], md)
     elif mouth == 'grit':
         Q += decal(mc, mn, up, 0.032 * k, 0.008 * k, (226, 220, 206)); Q += decal(mc, mn, up, 0.034 * k, 0.0018 * k, md, lift=0.004)
     else:
         Q += decal(mc, mn, up, 0.036 * k, 0.005 * k, md)
-    Q += decal(mc - up * 0.008 * k, mn, up, 0.026 * k, 0.006 * k, lip, lift=0.0015)
+    lip_y = (0.0025 + 0.0145 * min(1.0, max(0.0, g('mo', 0.0)))) * k + 0.003 * k if mouth == 'sing' else 0.008 * k   # sing: the lower lip rides the jaw
+    Q += decal(mc - up * lip_y, mn, up, 0.026 * k, 0.006 * k, lip, lift=0.0015)
     # ears
     for sd, nm in ((1, 'earR'), (-1, 'earL')):
         ec = hc + RH @ np.array([sd * rx_ * 0.96, -0.004 * k, -0.006 * k])
