@@ -19,7 +19,7 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (30 Nov 2026, latest) - monsters_level v3 = FINAL candidate (Enes: "fix these and the video is done")
+## Newest (30 Nov 2026, latest) - monsters_level v3 APPROVED by Enes ("harika olmuş") - ready to post
 - Notes on v2: sound crackles from the Demon King's landing (25 s) to 57 s and again at 1:09; Pip's apron + the pot still look bad.
 - Crackle = the FIRE bed (T_LAND..T_QUEST+0.6, kitchen from T_KIT): it gated single noise SAMPLES (~170 digital clicks/s). Now sparse
   wood-fire pops (~4/s, 3-12 ms bursts, 500-2500 Hz, soft). Lesson: never build crackle from per-sample random gates.
