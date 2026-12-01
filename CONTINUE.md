@@ -573,3 +573,4 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   Bram holds the frying pan from his first scene and Tam snatches it, runs around the AFK hero, the dragon lowers its head to sniff -> KLANG.
   New QA `tools/qa/overlap_qa.py` (layer-vs-layer voxel overlap; clean except dragon-vs-own-dust and the pan hand-off).
   Render: `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v2.mp4`.
+  **Enes 1 Dec: v2 APPROVED ("Ağzını yerim çok tatlı olmuş video").** Posting Wednesday 2 Dec with O1 boss_waits.
