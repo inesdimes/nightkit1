@@ -19,13 +19,13 @@ def shot(P, cam_pos, tgt, fov=50, fly=False):
     a = look.outline(np.asarray(img).astype(np.float32), zb)
     return Image.fromarray(np.clip(post.upscale(post.ps1(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), levels=6), 2), 0, 255).astype(np.uint8))
 def fly_pose(flap=0.0):
-    return dict(base=(0, 2.0, 0), fly=True, wing=1.0, flap=flap, head=(0.0, 2.3, 2.9), hpitch=0.1, tail=0.0, lie=0.3)
-def stand_pose(): return dict(base=(0, 0, 0), wing=0.15, head=(0.0, 2.9, 2.3), hpitch=0.1, tail=0.25, lie=0.55)
+    return dict(base=(0, 1.0, 0), fly=True, wing=1.0, flap=flap, head=(0.0, 2.3, 3.4), hpitch=0.05, tail=0.0, lie=0.3)
+def stand_pose(): return dict(base=(0, 0, 0), wing=0.1, head=(0.0, 3.5, 2.4), hpitch=0.1, tail=0.25, lie=0.5)
 def roar_pose():
-    P = dict(base=(0, 0, 0), wing=0.85, flap=0.25, head=(0.0, 2.6, 2.6), hpitch=0.45, jaw=1.0, lie=0.6, tail=-0.3)
+    P = dict(base=(0, 0, 0), wing=0.85, flap=0.25, head=(0.0, 3.6, 2.7), hpitch=0.45, jaw=1.0, lie=0.7, tail=-0.3)
     P['rpaw'] = (1.0, 0.6, 2.0); return P
 def run_pose(ph):
-    P = dict(base=(0, 0, 0), wing=0.25, head=(0.0, 2.2, 2.9), hpitch=-0.05, tail=0.0, jaw=0.3, lie=0.4); return DG.run(P, ph, 1.0)
+    P = dict(base=(0, 0, 0), wing=0.2, head=(0.0, 2.9, 3.1), hpitch=-0.05, tail=0.0, jaw=0.3, lie=0.3); return DG.run(P, ph, 1.0)
 cells = [
     ('FLY FRONT', fly_pose(0.0), (0, 3.2, 15.0), (0, 2.6, 0), 52),
     ('FLY TOP', fly_pose(0.25), (0.01, 17.0, -0.5), (0, 2.0, -0.6), 50),

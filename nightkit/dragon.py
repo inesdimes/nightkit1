@@ -54,37 +54,63 @@ def tube(pts, radii, col, belly, n=14, flat=1.0, cap0=True, cap1=True, band=0):
         return col if (j + 2 * i) % 7 else hd.shade(col, 0.9)
     return hd.loft(pts, us, vs, [(r, r * flat) for r in radii], n, col, colfn=cf, cap0=cap0, cap1=cap1)
 
+def _cr(pts, n_per=4):
+    """Catmull-Rom spline through pts (smooth, passes every point)"""
+    P = [V(p, float) for p in pts]; P = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]; out = []
+    for i in range(1, len(P) - 2):
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for k in range(n_per):
+            t = k / n_per; t2 = t * t; t3 = t2 * t
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+    out.append(P[-2]); return out
+def _interp(knots, s):
+    """piecewise-linear profile: knots [(s, (a, b))] at s 0..1"""
+    for (a, va), (b, vb) in zip(knots, knots[1:]):
+        if a <= s <= b:
+            u = (s - a) / max(1e-9, b - a); return tuple(x + (y - x) * u for x, y in zip(va, vb))
+    return knots[-1][1]
+
 def dragon(P, pal=None):
-    """P: base, yaw, head (local point of the skull centre), hyaw, hpitch, jaw 0..1, claw 0..1 (right front paw opens + lifts),
-    rpaw (local), wing 0 folded .. 1 spread, flap (rad), tail (sway), eye (glow 0..1), blink, lie (0 lying .. 1 standing tall)"""
+    """ONE continuous body (v2, 1 Dec 2026, Enes: 'the dragon has no unity'): neck + body + tail are a single lofted surface along a
+    smooth spine; shoulder and thigh muscle masses sink into it; digitigrade hind legs; the wing membrane runs into the flank.
+    P keys: base, yaw, pitch, roll, head (local skull centre), hyaw, hpitch, jaw, claw, rpaw/lpaw (local front paws), rfoot/lfoot
+    (local hind feet), wing 0 folded .. 1 spread, flap, tail (sway), eye, blink, lie (0 crouched .. 1 tall), fly"""
     g = lambda k, d=None: P.get(k, d)
     base = V(g('base', (0, 0, 0)), float); Rb = hd.Ry(g('yaw', 0.0)) @ hd.Rx(-g('pitch', 0.0)) @ hd.Rz(g('roll', 0.0))
     def Wp(p): return base + Rb @ V(p, float)
-    Q = []; lie = g('lie', 0.0); C = dict(RED, **(pal or {}))
-    by = 1.15 + 0.5 * lie
-    # ---- body
-    bc = Wp((0, by, -1.2))
-    Q += hd.ellip(bc, Rb @ hd.Rx(0.08), (1.25, 1.05, 2.1), 18, 11, C['scale'],
-                  colfn=lambda i, j, cl: (C['belly'] if i % 2 else C['belly2']) if cl[1] < -0.55 else (C['scale'] if (i + j) % 3 else C['scale2']))
-    # ---- tail: a curve back and round to the right, sways
-    sw = g('tail', 0.0); fly = g('fly', False)
-    tp = [V((0, by - 0.1, -3.0)), V((0.2 + sw * 0.4, 0.6, -5.0)), V((2.4 + sw, 0.35, -5.8)), V((3.6 + sw * 1.4, 0.25, -4.4))]
-    if fly: tp = [V((0, by - 0.05, -3.0)), V((0.35 + sw * 0.3, by + 0.05, -4.4)), V((-0.35 + sw * 0.8, by + 0.4, -5.8)), V((sw * 1.2, by + 0.75, -7.2))]
-    pts = [Wp(bez(*tp, u)) for u in np.linspace(0, 1, 16)]
-    Q += tube(pts, [0.62 * (1 - u) ** 1.15 + 0.03 for u in np.linspace(0, 1, 16)], C['scale'], C['belly'], n=12)
-    for i in range(1, 15, 2):                                                  # tail spikes
-        u = i / 15; c = Wp(bez(*tp, u)); r = 0.62 * (1 - u) ** 1.15 + 0.03
-        Q.append(hd.face([c + V((0, r * 0.9, -0.14)), c + V((0, r * 0.9 + 0.12 + 0.2 * (1 - u), 0.02)), c + V((0, r * 0.9, 0.14))], C['spine']))
-    # ---- neck: bezier from the shoulders to the head
-    hp = V(g('head', (0.0, 1.6, 2.4)), float)
-    sh = V((0, by + 0.55, 0.55)); n1 = sh + V((0, 0.9, 0.55)); n2 = hp + V((0, 0.1, -1.0))
-    pts = [Wp(bez(sh, n1, n2, hp + V((0, 0, -0.25)), u)) for u in np.linspace(0, 1, 11)]
-    Q += tube(pts, [0.78 - 0.46 * u for u in np.linspace(0, 1, 11)], C['scale'], C['belly'], n=16, flat=0.92, cap1=False)
-    for i in range(1, 11):                                                     # neck + back ridge
-        a = pts[i - 1]; b = pts[i]; d = hd.nz(b - a); u_ = hd.nz(V((0, 1.0, 0)) - d * d[1]); r = 0.78 - 0.46 * i / 10
-        c = (a + b) / 2 + u_ * r * 0.92; Q.append(hd.face([c - d * 0.12, c + u_ * (0.16 + 0.1 * (1 - i / 10)) - d * 0.02, c + d * 0.12], C['spine']))
-    for i in range(8):
-        c = Wp((0, by + 1.02 - 0.05 * i, 0.2 - 0.42 * i)); Q.append(hd.face([c + Rb @ V((0, 0, 0.16)), c + Rb @ V((0, 0.28, 0)), c + Rb @ V((0, 0, -0.16))], C['spine']))
+    Q = []; lie = g('lie', 0.4); C = dict(RED, **(pal or {})); fly = g('fly', False); sw = g('tail', 0.0)
+    by = 1.5 + 0.45 * lie                                                       # spine height at the back
+    hp = V(g('head', (0.0, by + 1.15, 2.6)), float)
+    # ---- the spine: head base -> neck -> shoulders -> back -> hips -> tail tip (local)
+    hb = hp + V((0, -0.12, -0.42))
+    if not fly:
+        tail_pts = [V((0, by - 0.25, -2.4)), V((0.15 + sw * 0.3, by - 0.7, -3.6)), V((0.9 + sw * 0.9, by - 1.0, -4.8)), V((2.0 + sw * 1.4, by - 1.1, -5.6)), V((3.0 + sw * 1.8, by - 1.15, -5.9))]
+    else:
+        tail_pts = [V((0, by - 0.1, -2.4)), V((sw * 0.3, by - 0.15, -3.7)), V((sw * 0.8, by - 0.1, -5.0)), V((sw * 1.2, by, -6.3)), V((sw * 1.5, by + 0.1, -7.4))]
+    ctrl = [hb, hb + V((0, -0.35, -0.45)), V((0, by + 0.45, 1.35)), V((0, by + 0.1, 0.6)), V((0, by, -0.4)), V((0, by - 0.05, -1.4))] + tail_pts
+    S = _cr(ctrl, 5); m = len(S)
+    L_ = np.cumsum([0.0] + [float(np.linalg.norm(S[i + 1] - S[i])) for i in range(m - 1)]); sN = L_ / L_[-1]
+    i_neck = 2 * 5; i_tail = 5 * 5
+    s_neck, s_tail = sN[min(i_neck, m - 1)], sN[min(i_tail, m - 1)]
+    prof = [(0.0, (0.3, 0.27)), (s_neck * 0.5, (0.4, 0.36)), (s_neck, (0.72, 0.62)), (s_neck + 0.06, (0.95, 0.88)), (s_neck + 0.13, (1.0, 0.95)),
+            (s_tail - 0.04, (0.86, 0.82)), (s_tail + 0.02, (0.62, 0.6)), (1.0, (0.035, 0.035))]
+    us, vs = [], []; up = V((0, 1.0, 0))
+    for i in range(m):
+        d = hd.nz(S[min(i + 1, m - 1)] - S[max(i - 1, 0)]); u = up - d * float(up @ d)
+        u = hd.nz(u) if np.linalg.norm(u) > 1e-6 else V((0, 0, 1.0)); vs.append(np.cross(d, u)); us.append(u)
+    rs = [_interp(prof, s) for s in sN]
+    n_ = 18
+    def cf(i, j):
+        th = 2 * PI * j / n_; c = math.cos(th)
+        if c < -0.5: return C['belly'] if i % 2 == 0 else C['belly2']
+        if c > 0.97 and i % 2 == 0: return C['spine']
+        return C['scale'] if (j + 2 * i) % 9 else C['scale2']
+    Q += hd.loft([Wp(c) for c in S], [Rb @ u for u in us], [Rb @ v for v in vs], rs, n_, C['scale'], colfn=cf, cap0=True, cap1=True)
+    for i in range(2, m - 2, 2):                                                # dorsal spikes along the whole top line
+        r_up = rs[i][0]; c = Wp(S[i] + us[i] * r_up * 0.92); d = Rb @ hd.nz(S[i + 1] - S[i - 1]); u = Rb @ us[i]
+        h = 0.08 + 0.22 * r_up
+        f = hd.face([c - d * (0.09 + 0.1 * r_up), c + u * h - d * 0.05, c + d * (0.09 + 0.1 * r_up)], C['spine'])
+        if f: Q.append(f)
     # ---- head
     RH = Rb @ hd.Ry(g('hyaw', 0.0)) @ hd.Rx(-g('hpitch', 0.0)); hc = Wp(hp)
     def HP(x, y, z): return hc + RH @ V((x, y, z))
@@ -145,60 +171,64 @@ def dragon(P, pal=None):
         for k in range(3):
             c = HP(sd * 0.38, -0.05 - 0.06 * k, -0.05 - 0.08 * k)
             Q.append(hd.face([c, c + RH @ V((sd * 0.2, 0.06 - 0.04 * k, -0.22)), c + RH @ V((0, -0.06, -0.1))], C['spine']))
-    # ---- legs (front: ik; the right paw is the claw that opens)
+    # ---- muscle masses that sink into the body (no seams): shoulders + thighs
+    for sd in (1, -1):
+        Q += hd.ellip(Wp((sd * 0.62, by - 0.05, 1.0)), Rb @ hd.Rz(-sd * 0.25), (0.42, 0.62, 0.55), 12, 7, C['scale'], colfn=lambda i, j, cl: C['scale2'] if (i + j) % 5 == 0 else C['scale'])
+        Q += hd.ellip(Wp((sd * 0.66, by - 0.15, -1.35)), Rb @ hd.Rz(-sd * 0.2), (0.48, 0.72, 0.7), 12, 7, C['scale'], colfn=lambda i, j, cl: C['scale2'] if (i + j) % 5 == 0 else C['scale'])
+    # ---- front legs: shoulder -> elbow (bends back) -> wrist -> paw with 4 talons
     claw = g('claw', 0.0)
     for sd, key in ((1, 'r'), (-1, 'l')):
-        s0 = Wp((sd * 0.95, by + 0.05, 0.25))
-        paw = V(g(key + 'paw', (sd * 1.05, 0.12, 1.55)), float); pw = Wp(paw)
+        s0 = Wp((sd * 0.78, by - 0.35, 1.05))
+        paw = V(g(key + 'paw', (sd * 0.95, 0.1, 1.45) if not fly else (sd * 0.7, by - 1.3, 0.8)), float); pw = Wp(paw)
         if key == 'r': pw = pw + V((0, 0.35 * claw, 0))
-        el, wr = hd.ik2(s0, pw, 1.0, 1.0, Rb @ V((sd * 0.3, 0.2, -1.0)))
-        Q += hd.ellip(s0, Rb, (0.42, 0.5, 0.5), 10, 6, C['scale'])
-        Q += tube([s0 + (el - s0) * u for u in np.linspace(0, 1, 4)], [0.36, 0.33, 0.3, 0.26], C['scale'], C['belly'], n=10, cap0=False)
-        Q += hd.ellip(el, Rb, (0.25, 0.25, 0.25), 8, 5, C['scale2'])
-        Q += tube([el + (wr - el) * u for u in np.linspace(0, 1, 4)], [0.24, 0.2, 0.18, 0.17], C['scale'], C['belly'], n=10, cap0=False)
-        Q += hd.ellip(wr + V((0, -0.02, 0)), Rb, (0.26, 0.14, 0.3), 10, 5, C['scale2'])
+        l1 = l2 = (max(0.55, 0.5 * float(np.linalg.norm(pw - s0)) * 1.05) if not fly else 0.62)
+        el, wr = hd.ik2(s0, pw + V((0, 0.12, 0)), l1, l2, Rb @ V((sd * 0.15, 0.1, -1.0)))
+        Q += hd.limb(s0, el, 0.37, 0.25, C['scale'], n=10, m=2, bulge=0.12) + hd.ellip(el, Rb, (0.24, 0.24, 0.24), 8, 5, C['scale'])
+        Q += hd.limb(el, wr, 0.24, 0.17, C['scale'], n=10, m=2)
+        Q += hd.ellip(wr + V((0, -0.04, 0)) + Rb @ V((0, 0, 0.08)), Rb, (0.2, 0.11, 0.26), 10, 5, C['scale2'])
         op = claw if key == 'r' else 0.0
-        for f in range(4):                                                     # talons: curl down onto the stone; open = lift + spread
-            a = (-0.6 + 0.4 * f) * (1 + 0.6 * op)
-            dirf = hd.nz(Rb @ V((math.sin(a), 0.0, math.cos(a))))
-            p0 = wr + dirf * 0.22 + V((0, -0.02, 0)); p1 = p0 + dirf * 0.18 + V((0, 0.05 * op - 0.02, 0)); p2 = p1 + dirf * (0.08 + 0.06 * op) + V((0, -0.12 * (1 - op) + 0.06 * op, 0))
-            Q += hd.limb(p0, p1, 0.065, 0.05, C['scale'], n=6, m=1) + hd.limb(p1, p2, 0.045, 0.006, C['claw'], n=6, m=1)
-        # hind leg haunch + foot
-        ft = Wp((sd * 0.85, by - 0.75, -3.0)) if fly else Wp(g(key + 'foot', (sd * 1.25, 0.12, -1.6)))
-        hc_ = Wp((sd * 1.05, by - 0.2, -2.3)); Q += hd.limb(hc_ + Rb @ V((0, -0.45, 0.25)), ft + V((0, 0.1, 0.05)), 0.2, 0.13, C['scale2'], n=8, m=2) if not fly else []; Q += hd.ellip(hc_, Rb, (0.5, 0.75, 0.85), 10, 6, C['scale'], colfn=lambda i, j, cl: C['scale2'] if j % 3 == 0 else C['scale'])
-        Q += hd.ellip(ft, Rb, (0.25, 0.13, 0.35), 8, 4, C['scale2'])
+        for f in range(4):
+            a = (-0.55 + 0.37 * f) * (1 + 0.6 * op); dirf = hd.nz(Rb @ V((math.sin(a), 0.0, math.cos(a))))
+            p0 = wr + dirf * 0.2 + V((0, -0.06, 0)); p1 = p0 + dirf * 0.13 + V((0, 0.04 * op - 0.02, 0)); p2 = p1 + dirf * (0.07 + 0.05 * op) + V((0, -0.08 * (1 - op) + 0.05 * op, 0))
+            Q += hd.limb(p0, p1, 0.05, 0.04, C['scale2'], n=6, m=1) + hd.limb(p1, p2, 0.035, 0.005, C['claw'], n=6, m=1)
+    # ---- hind legs: digitigrade (hip -> knee forward -> hock back -> long foot -> 3 toes)
+    for sd, key in ((1, 'r'), (-1, 'l')):
+        hip = Wp((sd * 0.85, by - 0.45, -1.3))
+        ft = V(g(key + 'foot', (sd * 0.95, 0.1, -1.25) if not fly else (sd * 0.6, by - 1.2, -2.6)), float); fw = Wp(ft)
+        hock = fw + Rb @ (V((0, 0.45, -0.35)) if not fly else V((0, 0.3, 0.3)))
+        kn, hk = hd.ik2(hip, hock, 0.75, 0.7, Rb @ V((0, 0.0, 1.0)))
+        Q += hd.limb(hip, kn, 0.44, 0.26, C['scale'], n=10, m=2, bulge=0.1) + hd.ellip(kn, Rb, (0.26, 0.26, 0.26), 8, 5, C['scale'])
+        Q += hd.limb(kn, hk, 0.26, 0.16, C['scale'], n=10, m=2) + hd.ellip(hk, Rb, (0.16, 0.16, 0.16), 8, 4, C['scale2'])
+        Q += hd.limb(hk, fw + V((0, 0.06, 0)), 0.16, 0.12, C['scale'], n=8, m=1)
+        Q += hd.ellip(fw + V((0, 0.02, 0)) + Rb @ V((0, 0, 0.08)), Rb, (0.17, 0.09, 0.24), 8, 4, C['scale2'])
         for f in range(3):
-            a = -0.35 + 0.35 * f; dirf = Rb @ V((math.sin(a), 0, math.cos(a))); p0 = ft + dirf * 0.3
-            Q += hd.limb(p0, p0 + dirf * 0.14 + V((0, -0.1, 0)), 0.045, 0.006, C['claw'], n=5, m=1)
-    # ---- wings: arm + 4 fingers + membranes. fold 0 = folded along the back, 1 = spread; flap = rotation about the body axis
+            a = -0.4 + 0.4 * f; dirf = Rb @ V((math.sin(a), 0, math.cos(a))); p0 = fw + dirf * 0.25 + V((0, 0.02, 0))
+            Q += hd.limb(p0, p0 + dirf * 0.14 + V((0, -0.06, 0)), 0.04, 0.005, C['claw'], n=5, m=1)
+    # ---- wings: shoulder blade -> elbow -> wrist, 4 finger bones, membrane fans that run into the flank
     wg = g('wing', 0.0); fl = g('flap', 0.0)
     for sd in (1, -1):
-        root = V((sd * 0.75, by + 0.85, -0.35)); Rf = hd.Rz(sd * fl)
-        wrist_f = root + V((sd * 0.55, 0.65, -1.2)); wrist_s = root + V((sd * 2.8, 1.5, 0.2))
-        wrist = root + Rf @ (lerp3(wrist_f, wrist_s, wg) - root); wrist = V(wrist)
-        elbow = root + Rf @ (V(lerp3(root + V((sd * 0.45, 0.85, -0.3)), root + V((sd * 1.4, 0.9, 0.35)), wg)) - root)
+        root = V((sd * 0.5, by + 0.7, 0.85)); Rf = hd.Rz(sd * fl)
+        wrist_f = root + V((sd * 0.45, 0.75, -1.25)); wrist_s = root + V((sd * 2.8, 1.4, 0.2))
+        wrist = root + Rf @ (V(lerp3(wrist_f, wrist_s, wg)) - root)
+        elbow = root + Rf @ (V(lerp3(root + V((sd * 0.35, 0.95, -0.35)), root + V((sd * 1.4, 0.9, 0.35)), wg)) - root)
         tips = []
         for f in range(4):
-            tf = wrist_f + V((sd * (0.15 + 0.1 * f), -0.55 - 0.2 * f, -1.0 - 0.45 * f))
-            a = 0.35 - 0.42 * f; ts = wrist_s + V((sd * 2.6 * math.cos(a), 2.4 * math.sin(a) - 0.2, -0.7 - 0.55 * f))
+            tf = wrist_f + V((sd * (0.12 + 0.08 * f), -0.65 - 0.18 * f, -1.05 - 0.45 * f))
+            a = 0.35 - 0.42 * f; ts = wrist_s + V((sd * 2.6 * math.cos(a), 2.3 * math.sin(a) - 0.2, -0.7 - 0.55 * f))
             tips.append(root + Rf @ (V(lerp3(tf, ts, wg)) - root))
-        Wr, El = Wp(wrist), Wp(elbow); Rt = Wp(root)
-        Q += hd.limb(Rt, El, 0.16, 0.12, C['scale'], n=8, m=1) + hd.limb(El, Wr, 0.12, 0.08, C['scale'], n=8, m=1) + hd.ellip(Wr, Rb, (0.1, 0.1, 0.1), 6, 4, C['scale2'])
-        Q += hd.limb(Wr, Wr + (Wr - El) * 0.18, 0.06, 0.01, C['claw'], n=5, m=1)
+        Wr, El, Rt = Wp(wrist), Wp(elbow), Wp(root)
+        Q += hd.ellip(Rt, Rb, (0.22, 0.2, 0.3), 8, 5, C['scale'])                                   # the wing's shoulder blends into the back
+        Q += hd.limb(Rt, El, 0.17, 0.12, C['scale'], n=8, m=1) + hd.limb(El, Wr, 0.12, 0.08, C['scale'], n=8, m=1) + hd.ellip(Wr, Rb, (0.1, 0.1, 0.1), 6, 4, C['scale'])
+        Q += hd.limb(Wr, Wr + (Wr - El) * 0.2, 0.06, 0.008, C['horn'], n=5, m=1)                   # thumb claw
         T = [Wp(tp_) for tp_ in tips]
-        for f in range(4): Q += hd.limb(Wr, T[f], 0.055, 0.015, C['scale2'], n=5, m=2)
-        trail = [Wr] + T + [Wp(root + V((0, -0.35, -1.6 - 0.3 * wg)))]
-        for f in range(len(trail) - 2):                                        # membrane fans (two-sided)
-            a_, b_ = trail[f + 1], trail[f + 2]; mid = (a_ + b_) / 2 + (Wr - (a_ + b_) / 2) * 0.12
+        for f in range(4): Q += hd.limb(Wr, T[f], 0.055, 0.015, C['scale'], n=5, m=2)
+        flank = Wp((sd * 0.75, by + 0.15, -1.55))                                                  # the membrane meets the body here
+        trail = [Wr] + T + [flank]
+        for f in range(len(trail) - 2):
+            a_, b_ = trail[f + 1], trail[f + 2]; mid = (a_ + b_) / 2 + (Wr - (a_ + b_) / 2) * 0.14
             col = C['mem'] if f % 2 == 0 else C['mem2']
             for q in (hd.face([Wr, a_, mid], col), hd.face([Wr, mid, b_], hd.shade(col, 0.92))): Q += [q] if q else []
-        q = hd.face([Wr, El, Rt, trail[-1]], C['mem2']); Q += [q] if q else []
-    # gold dorsal scutes: a row of small plates down the neck, the back and the tail (the reference's yellow stripe)
-    for i in range(9):
-        c = Wp((0, by + 1.08 - 0.05 * i, 0.35 - 0.42 * i)); Q += hd.ellip(c, Rb, (0.1, 0.05, 0.13), 6, 3, C['spine'])
-    for i in range(1, 14):
-        u = i / 15; c = Wp(bez(*tp, u)); r = 0.62 * (1 - u) ** 1.15 + 0.03
-        Q += hd.ellip(c + V((0, r * 0.92, 0)), Rb, (0.08 * (1 - u) + 0.02, 0.04, 0.1 * (1 - u) + 0.03), 6, 3, C['spine'])
+        q = hd.face([Wr, El, Rt, flank], C['mem2']); Q += [q] if q else []
     return [q for q in Q if q is not None]
 
 
@@ -206,10 +236,10 @@ def run(P, phase, k=1.0, stride=1.0):
     """gallop on top of a standing pose: front paws + hind feet swing in pairs, the body bobs, the head + tail counter-swing"""
     s = math.sin(phase); c = math.cos(phase); k = max(0.0, min(1.0, k)); st = 0.9 * stride
     def L(a, b): return lerp3(a, b, k)
-    P['rpaw'] = L(P.get('rpaw', (1.05, 0.12, 1.55)), (1.05, 0.12 + 0.35 * max(0.0, s), 1.55 + st * c))
-    P['lpaw'] = L(P.get('lpaw', (-1.05, 0.12, 1.55)), (-1.05, 0.12 + 0.35 * max(0.0, math.sin(phase + 0.5)), 1.55 + st * math.cos(phase + 0.5)))
-    P['rfoot'] = L(P.get('rfoot', (1.25, 0.12, -1.6)), (1.25, 0.12 + 0.3 * max(0.0, -s), -1.6 - st * c))
-    P['lfoot'] = L(P.get('lfoot', (-1.25, 0.12, -1.6)), (-1.25, 0.12 + 0.3 * max(0.0, math.sin(-phase - 0.5)), -1.6 - st * math.cos(phase + 0.5)))
+    P['rpaw'] = L(P.get('rpaw', (0.95, 0.1, 1.45)), (0.95, 0.1 + 0.35 * max(0.0, s), 1.45 + st * c))
+    P['lpaw'] = L(P.get('lpaw', (-0.95, 0.1, 1.45)), (-0.95, 0.1 + 0.35 * max(0.0, math.sin(phase + 0.5)), 1.45 + st * math.cos(phase + 0.5)))
+    P['rfoot'] = L(P.get('rfoot', (0.95, 0.1, -1.25)), (0.95, 0.1 + 0.3 * max(0.0, -s), -1.25 - st * c))
+    P['lfoot'] = L(P.get('lfoot', (-0.95, 0.1, -1.25)), (-0.95, 0.1 + 0.3 * max(0.0, math.sin(-phase - 0.5)), -1.25 - st * math.cos(phase + 0.5)))
     b = V(P.get('base', (0, 0, 0)), float); P['base'] = tuple(b + V((0, 0.12 * k * abs(math.sin(phase)), 0)))
     P['pitch'] = P.get('pitch', 0.0) + 0.05 * k * math.sin(phase * 2)
     P['tail'] = P.get('tail', 0.0) + 0.5 * k * math.sin(phase)
