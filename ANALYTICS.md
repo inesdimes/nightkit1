@@ -449,3 +449,18 @@ Reading (observations, not rules):
 - Both inside or above the normal YT band after three weak ones (Save Point Keeper, Bridge Troll, Mimic Shop); both pushed on IG.
 - Tutorial Jump (28 s, GPT-rules story) has the highest stayed % since Never Attack: short + tutorial trope everyone knows.
 - 30 Nov decisions (Enes): no question at the end of the video any more (pinned comment only); one-word pop subtitles (Roblox-story style) from npc_line on.
+
+## Update 1 Dec 2026 (07:12 snapshot) - Night Freeze + Tutorial Jump at ~3 days (files `1ara_YT` / `1ara_IG` in the same folders)
+
+| Video | Len | YT views (30 Nov -> 1 Dec) | Last-48 h views | YT stayed | Likes / like rate | Subs | Watch h / avg | Top regions | IG |
+|---|---|---|---|---|---|---|---|---|---|
+| Night Freeze ("Why do NPCs stand still at night?") | 33 s | 1,636 -> 2.0 K | 875 | 49.1 % | 22 / 1.1 % | 0 | 5.7 h / ~10 s | US 36, TR 11, UK 4 | 1.8 K / 16 s / 24 likes / 1 save (flat since day 1) |
+| Tutorial Jump ("Why do tutorials make you jump?") | 29 s | 1,396 -> 1.4 K | 261 | 58.4 % | 6 / 0.4 % | +1 | 4.8 h / ~12 s | US 35, TR 8, PH 8 | 2.1 K / 17 s / 27 likes (flat since day 1) |
+
+Reading (observations, not rules):
+- Night Freeze got a second push on YT (+~400 after 48 h) and sits clearly above the normal band; Tutorial Jump spiked in the first hours then went flat at the top of the band.
+- The one with the BETTER stayed % (TJ 58 %) stalled, the one with more likes (NF 1.1 % vs 0.4 %) kept growing. One pair only, but likes/engagement may decide the second wave more than stayed %.
+- Both retention curves start above 100 % (loop replays). IG: both stuck at their day-1 number, as always (pushed once, then flat).
+- Night Freeze = NPC/night world rule; Tutorial Jump = tutorial rule. Both "Why do <game rule>?" -> format still holds.
+
+Posted 30 Nov night (Enes): Wrong Item 30 Nov 22:00, NPC Line 1 Dec 01:00 (EN). Read them at 48 h (2-3 Dec morning). Slot test ends 2 Dec.
