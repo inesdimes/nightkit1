@@ -107,7 +107,7 @@ def wobble(t, t0, amp=0.12, life=0.22):
 def hold_pose(base, yaw, c, **kw):
     """two hands under / around the egg at world point c (as in A.sample('knight'), turned with the body)"""
     R = hd.Ry(yaw); c = V(c, float)
-    P = dict(base=tuple(base), yaw=yaw, lean=0.10, rgrip=0.35, lgrip=0.35, palm_local=False,
+    P = dict(base=tuple(base), yaw=yaw, lean=0.10, rgrip=0.35, lgrip=0.35, palm_local=False, rpalm_local=False, lpalm_local=False,
              rh_w=c + R @ V((0.25, -0.13, -0.06)), lh_w=c + R @ V((-0.25, -0.13, -0.06)),
              rpalm=tuple(R @ V((-1, 0.25, 0))), lpalm=tuple(R @ V((1, 0.25, 0))))
     P.update(kw); return P
@@ -121,8 +121,13 @@ def walk_keys(t, ks):
     return V((p[0], 0.0, p[1])), dist
 
 # ------------------------------------------------------------------ rendering (A.draw_scene, keeping the projection for overlays)
+CUR_T = None                                                          # the episode sets the reel time here: a slow handheld drift keeps holds alive
 def render(layers, pos, target, fov, outdoor=True, sun_x=0.78, grade=None):
     target, pos = V(target, float), V(pos, float)
+    if CUR_T is not None:
+        t_ = CUR_T; d_ = float(np.linalg.norm(pos - target)) / 4.0
+        pos = pos + d_ * V((0.07 * math.sin(0.83 * t_), 0.05 * math.sin(0.61 * t_ + 1.3), 0.07 * math.sin(0.71 * t_ + 2.1)))
+        target = target + d_ * V((0.03 * math.sin(0.57 * t_ + 0.4), 0.025 * math.sin(0.93 * t_ + 2.7), 0.03 * math.sin(0.67 * t_ + 1.1)))
     across = hd.nz(np.cross(hd.nz(pos - target), V((0, 1, 0))))
     key = target + hd.nz(pos - target) * 2.5 + across * 2.5 + V((0, 3.2, 0))
     rim = target - hd.nz(pos - target) * 2.3 - across * 2.1 + V((0, 2.1, 0))
@@ -194,6 +199,21 @@ for _s in ("WHY CAN'T YOU", 'DROP QUEST ITEMS?', 'REACH THE CITY GATE', 'GATE CL
     font.check(_s)
 
 # ------------------------------------------------------------------ the gate (shared by the opening and the gate beat)
+KNIGHT_SHIELD = False                                                 # the full episode (quest_egg_episode.py) sets it: shield on his back
+def shield_back(P):
+    """the round-top shield slung on his back (P must already be posed by A.knight)"""
+    RW, ch = P['_RW'], P['_chest']
+    return shield_full(ch + RW @ V((0.0, -0.12, -0.20)), RW @ hd.Ry(PI) @ hd.Rz(0.08) @ hd.Rx(-0.10))
+def shield_full(c, r):
+    """A.shield + a wooden back board (the asset is a single painted plate: from behind it read as a grey slab)"""
+    c = V(c, float); border = [(-0.35, 0.34), (-0.24, 0.43), (0.24, 0.43), (0.35, 0.34), (0.32, -0.19), (0, -0.49), (-0.32, -0.19)]
+    q = A.shield(c, r)
+    f = hd.face([c + r @ V((x * 0.97, y * 0.97, -0.012)) for x, y in border], (104, 74, 52), inside=c + r @ V((0, 0, 0.3)))
+    if f is not None: q.append(f)
+    return q
+def KN(P, helmet_on=True):
+    q = A.knight(P, helmet_on)
+    return q + shield_back(P) if KNIGHT_SHIELD else q
 def gate_layers(open_amount, brake):
     return [A.gate_approach(), A.gate_walls(), A.gate(open_amount), A.gate_mechanism(open_amount, brake)]
 
@@ -308,7 +328,7 @@ def open_frame(t):
     """returns (lowres image, projection, overlay function)"""
     if t < O_B:                                                       # A: the road outside the gate, side-on
         P, eg, _ = o_knight(t)
-        layers = gate_layers(1.0, 0.0) + [A.knight(P), eg, A.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.2, y=0.006)]
+        layers = gate_layers(1.0, 0.0) + [KN(P), eg, A.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.2, y=0.006)]
         if O_LAND <= t < O_GONE + 0.45: layers.append(A.contact_shadow(O_LAND_P[0], O_LAND_P[2], 0.22, 0.2, y=0.007))
         k = motion.creep(t, 0.0, rate=0.0012)
         pos = V((3.45, 1.55, 4.15)); tgt = V((-0.75, 1.0, 6.55))
@@ -318,7 +338,7 @@ def open_frame(t):
             card(im, 'cannot_drop', t, O_CARD, O_B + 1.3)
         return img, cf, ov
     if t < O_C:                                                       # B: the gate's brake lets go, the drum unwinds
-        br = ss(t, O_B + 0.10, O_B + 0.24); op = 1 - 0.30 * kf(t, [(O_B + 0.25, 0.0), (O_C + 0.6, 1.0)], ease=motion.ease_in)
+        br = ss(t, O_B + 0.10, O_B + 0.24); op = 1 - 0.14 * kf(t, [(O_B + 0.25, 0.0), (O_C, 1.0)], ease=motion.ease_in)
         layers = gate_layers(op, br)
         u = seg01(t, O_B, O_C)
         pos = lerpv((3.1, 2.7, 8.6), (2.7, 2.75, 7.6), sm(u)); tgt = V((0.25, 3.05, 0.3))
@@ -327,8 +347,8 @@ def open_frame(t):
             card(im, 'cannot_drop', t, O_CARD, O_B + 1.3)
         return img, cf, ov
     if t < O_D:                                                       # C: behind him, the gate far ahead coming down
-        P, eg, _ = o_knight(t); op = 0.75 - 0.12 * seg01(t, O_C, O_D)
-        layers = gate_layers(op, 1.0) + [A.knight(P), eg, A.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.2, y=0.006)]
+        P, eg, _ = o_knight(t); op = 0.86 - 0.03 * seg01(t, O_C, O_D)
+        layers = gate_layers(op, 1.0) + [KN(P), eg, A.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.2, y=0.006)]
         pos = V((1.25, 2.35, 10.4)) + V((0, 0, -0.4 * seg01(t, O_C, O_D))); tgt = V((-0.1, 1.45, 3.0))
         img, cf = render(layers, pos, tgt, 52)
         def ov(im, d):
@@ -386,7 +406,7 @@ def g_knight(t):
     return P, egg_at(c, yaw)
 def gate_frame(t):
     op, br = g_gate(t); P, eg = g_knight(t)
-    layers = gate_layers(op, br) + [A.knight(P), eg, A.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.2, y=0.006)]
+    layers = gate_layers(op, br) + [KN(P), eg, A.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.2, y=0.006)]
     if t >= G_DROP[1]: layers.append(fx.puff(t, G_DROP[1], (0, 0.10, 0.35), life=0.8, n=16, r=0.8, col=(150, 138, 116)))
     k = seg01(t, 0, G_END)
     pos = lerpv((5.6, 1.95, 7.1), (5.2, 1.8, 6.7), sm(k)); tgt = lerpv((-0.35, 1.45, 0.6), (0.45, 1.35, 1.7), ss(t, G_TURN[0], G_END))
@@ -437,7 +457,7 @@ def h_knight(t):
     reach = ss(t, H_GRAB[0], H_GRAB[1] - 0.2)
     rest_r = K_BASE + R @ V((0.27, 0.86, 0.06)); rest_l = K_BASE + R @ V((-0.27, 0.86, 0.06))
     rh = lerpv(rest_r, helm + R @ V((0.15, -0.02, -0.02)), reach); lh = lerpv(rest_l, helm + R @ V((-0.15, -0.02, -0.02)), reach)
-    P.update(rh_w=rh, lh_w=lh, rgrip=0.4, lgrip=0.4, palm_local=False, rpalm=tuple(R @ V((-1, 0.3, 0))), lpalm=tuple(R @ V((1, 0.3, 0))))
+    P.update(rh_w=rh, lh_w=lh, rgrip=0.4, lgrip=0.4, palm_local=False, rpalm_local=False, lpalm_local=False, rpalm=tuple(R @ V((-1, 0.3, 0))), lpalm=tuple(R @ V((1, 0.3, 0))))
     if t >= H_POINT[0]:                                              # the left hand takes the helmet from below, the right one points
         u = ss(t, *H_POINT)
         P['lh_w'] = lerpv(helm + R @ V((-0.15, -0.02, -0.02)), helm + R @ V((-0.03, -0.11, 0.0)), u)

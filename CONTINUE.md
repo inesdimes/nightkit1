@@ -589,4 +589,15 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   full 4-6 min episode (Enes asked): open (0:00-0:10 cold open: thrown egg snaps back, CANNOT DROP, gate brake releases, run,
   bird shadow over the bridge, feather, title), gate (2:35 beat in one shot: gap still open, mother calls x2, egg clicks x2, he turns
   back, gate slams), hatch (ending: clicks, lid tips over, chick hops into the helmet, NEW QUEST: BABYSIT, he presses ACCEPT).
-  `renders/quest_egg/quest_egg_preview_v1.mp4` (36.2 s, 1920x1080, -14.2 LUFS, -1.4 dBTP, check.py 7/7). Waiting for Enes.
+  `renders/quest_egg/quest_egg_preview_v1.mp4` (36.2 s, 1920x1080, -14.2 LUFS, -1.4 dBTP, check.py 7/7). Enes approved the preview (1 Dec).
+- 1-2 Dec: Quest Egg FULL EPISODE v1 (Claude): `examples/quest_egg_episode.py` (imports the approved pieces from quest_egg.py),
+  `renders/quest_egg/quest_egg_v1.mp4` (4:19, 1920x1080, 24 fps, -14.0 LUFS, -1.0 dBTP, check.py 9/11: warns = end fade + cuts).
+  Pieces: open, flash (sepia EARLIER THAT DAY on the bridge: finds egg, RETURN TO OWNER, sets it down, it returns; >> NOW, two clicks),
+  merchant (RPG text boxes: "MY EGG!", crate, the egg returns, "IT'S A VERY LOYAL EGG.", shadow, "NOPE!"), bird (lands on the road,
+  shield up, two calls / two clicks, shield down, offer, bell scares her off), gate (approved), after (FAILED, OWNER: THE MOTHER),
+  span (board drops, shield laid over the gap), give (hand + egg + beak insert, she draws it in, QUEST COMPLETE, helmet off and set
+  down), hatch (approved), end (BABYSIT DAY 1 timer, INSERT DISC 2). Knight = silent hero; shield on his back until the bridge.
+  New tech: Q.CUR_T handheld camera drift (no frozen holds), pose smoothing of hand/head targets over 0.2 s (SM/KNX/MER) against
+  snaps, font glyphs < >, fast filt_short inside build_audio (Sound.filt_short pads to the whole buffer: 50+ min for a 4-min mix).
+  Mastering: compressor + two-pass loudnorm (render_seq's one-pass undershoots). Thumbnails thumbnail_en/tr.png, captions/quest_egg.md.
+  Codex cross-review still to do (Enes asked to see it; preview rule).
