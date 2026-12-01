@@ -575,3 +575,7 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   Render: `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v2.mp4`.
   **Enes 1 Dec: v2 APPROVED ("Ağzını yerim çok tatlı olmuş video").** Posting Wednesday 2 Dec with O1 boss_waits.
 - 1 Dec: Codex joins the repo. AGENTS.md + WORKING.md lock board. Role split = option 1 (each agent owns whole videos in parallel, the other cross-reviews before Enes).
+- Village Respawn v3 (Codex, two requested fixes): the opening uses a flared wrapped apron for Bram. The chase stays on the
+  dragon through its pixel dissolve for eight more frames before Tam reassembles in bed. s1, s3 and s4 were rendered again.
+  Master `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v3.mp4` (41.8 s, 1080x1920, 24 fps, -13.3 LUFS, -2.0 dBTP).
+  Opening apron clearance checked on every pre-dissolve build frame. The chase overlap scan found 0 windows. EN/TR thumbnails retain the v2 designs.

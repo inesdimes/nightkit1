@@ -1,4 +1,4 @@
-"""WHY CAN'T NPCS LEAVE THEIR VILLAGE? v2 "RESPAWN" (Insert Disc 2, 1 Dec 2026) ~50 s final (x1.2 after), nightkit HD, 9:16.
+"""WHY CAN'T NPCS LEAVE THEIR VILLAGE? v3 "RESPAWN" (Insert Disc 2, 1 Dec 2026) ~42 s final (x1.2 after), nightkit HD, 9:16.
 Brief: briefs/village_respawn.md (plot A, approved by Enes). Rule: an NPC who walks past the MILLBROOK sign breaks into pixels and
 RESPAWNS in his own bed. Baker Bram has tried 4012 times. A dragon lands, the hero is AFK, nobody can flee. Tam (useless, the
 smallest) bonks the dragon with Bram's frying pan and lures it past the sign: both respawn - Tam in his bed, the dragon on its gold
@@ -6,7 +6,7 @@ hoard three mountains away. The player comes back: SLAY THE DRAGON, 3 MOUNTAINS 
 Lessons from v1 (village_edge, rejected): everything named is on screen, new timber-frame houses, a real carved sign (text mapped
 onto the board), no helmet over a face, flowing narration, a plot.
 VOICE=vr (Betul's clone narrates, default) | vrm (Enes's clone narrates). Dragon = nightkit/dragon.py (red, Enes's refs).
-Render:  VOICE=vr  python tools/render_seq.py examples/village_respawn.py --prefix vrb --project village_respawn_betul --seqs s1,s2,s3,s4,s5 --master <out>
+Render:  VOICE=vr  python tools/render_seq.py examples/village_respawn.py --prefix vrb_v3 --project village_respawn/v3 --seqs s1,s2,s3,s4,s5 --master <out>
          VOICE=vrm python tools/render_seq.py examples/village_respawn.py --prefix vre --project village_respawn_enes ...
 Stills:  TEST=seq python examples/village_respawn.py -> test_vr.png"""
 import os, sys, math, json
@@ -74,7 +74,7 @@ T_BONK = tend('07') + 0.05                                # KLANG
 T_CHASE = (T_BONK + 0.45, T0['09'] - 1.1)                 # the gallop to the sign
 T_X3 = T_CHASE[1] - 0.25                                  # Tam crosses; the dragon right after
 T_X4 = None                                              # set below (dragon nose under the arch)
-T_BED2 = (T0['09'] - 0.8, T0['09'] - 0.1)                 # Tam re-assembles in bed
+T_BED2 = (T0['09'] - 0.4, T0['09'] + 0.3)                 # hold the chase through the dragon's dissolve before Tam re-assembles
 T_WIN = wt('09', 'dragon') - 0.3                          # cut to the cave
 T_HOARD = (T_WIN + 0.05, T_WIN + 0.75)                    # the dragon re-assembles on its hoard
 T_QUEST = T0['10'] + 0.3
@@ -328,6 +328,7 @@ def bram_pose(t):
     if sc == 'run1':
         z = path_z(BRAM_V, T_X1, t); P = dict(base=(0.3, 0.0, z), yaw=0.0, eyes='wide', mouth='grit', brow=-0.4, head=(0.0, 0.05, 0.0), look=(0.0, 0.0))
         P['walk'] = (z - path_z(BRAM_V, T_X1, 0.0)) * 9.0; P['stride'] = 0.42; P['lift'] = 0.15; P['lean'] = 0.15
+        P['apron_wrap'] = True; P['apron_flare'] = 0.24
         sw = math.sin(P['walk'])
         P['rh'] = (0.4, 0.86, 0.02); P['rgrip'] = 1.0                                  # the suitcase hangs at his side
         P['lh'] = (-0.3, 1.12 + 0.08 * sw, 0.12 + 0.22 * sw); P['lgrip'] = 0.6           # the free arm pumps
@@ -562,7 +563,7 @@ def world(t, cam, fov):
         DP = dragon_pose(t)
         if DP is not None:
             Q = DG.dragon(DP)
-            if sc == 'chase': Q = respawn_out(Q, t, T_X4, life=0.8)
+            if sc == 'chase': Q = respawn_out(Q, t, T_X4, life=0.58)
             layers.append(Q)
             if sc in ('land',) and T_LAND <= t < T_LAND + 1.2: layers.append(fx.dust(t, T_LAND, D_LAND, life=1.2, n=26, r0=1.5, r1=3.8, size=0.3))
         for i in range(2):

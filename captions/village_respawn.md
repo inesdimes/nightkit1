@@ -1,6 +1,8 @@
 # Why can't NPCs leave their village? (RESPAWN) — captions (1 Dec 2026)
 
-Videos: `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v1.mp4` (41.8 s, Betül's clone narrates) and
+Latest render: `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v3.mp4` (41.8 s, Betül's clone narrates). Thumbnails `thumbnail_en_v3.png` / `thumbnail_tr_v3.png`.
+
+Earlier versions: `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v1.mp4` (41.8 s) and
 `..._enes_v1.mp4` (36.4 s, Enes's clone narrates) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/village_respawn.py` (VOICE=vr|vrm) · brief `briefs/village_respawn.md` · voices `tools/tts/vr.py`, `tools/tts/vrm.py`.
 
