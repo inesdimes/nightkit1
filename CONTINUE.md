@@ -553,3 +553,8 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   S shopkeeper, K hero). Thumbnails EN/TR, captions `captions/boss_waits.md`. TR subtitles not wired (WordPop EN only).
 - boss_waits v2 = FINAL (Enes: "harika olmuş hikaye", short is OK): 17 s eye slip fixed (look -0.85 slid the iris out; looks now <= 0.4 +
   head turn, blended). `renders/boss_waits/why_do_bosses_wait_while_you_heal_v2.mp4` 28.6 s. Posting Wednesday 2 Dec.
+- R2 village_edge v1 rendered (Enes approved the brief 1 Dec; narrator = Betul's clone): `renders/village_edge/why_cant_npcs_leave_their_village_v1.mp4`
+  58.9 s, -13.2 LUFS, check 9/13 (FAIL script length = x1.2 master; WARN black/frozen = the planned void + the 1.3 s black after QUIT).
+  Voices `tools/tts/ve.py`: refs from `vocal/betül's vocals/` (T Tam <- child.m4a, M Mom <- warm.m4a, X Mom tense <- scared.m4a, G guard <- Enes K -2.5 st).
+  One rule drives every picture: `fx.render_zones` (village radius R around VC + the hero's ring; the band crumbles into cubes).
+  Thumbnails EN/TR + `captions/village_edge.md`. Waiting for verdict. Known weak: Tam is small in frame 1 (~20 % height).
