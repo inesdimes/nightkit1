@@ -9,6 +9,10 @@ Two agents work in this repo on Enes's PC: **Claude** (Claude Code) and **Codex*
 3. `.claude/skills/nightkit-short/` - the full recipe for a short (stop at every gate: brief -> Enes OK -> build -> stills -> render).
 4. `WORKING.md` - **who is working on what right now** (the lock board below).
 
+## Role split (Enes, 1 Dec 2026): option 1
+Each agent owns whole videos end-to-end (brief -> build -> render -> thumbnails + captions), in parallel. The OTHER agent
+cross-reviews every video before Enes sees it. Write the owner of each video in `WORKING.md` and the `CONTINUE.md` video table.
+
 ## Working together (set up 1 Dec 2026)
 - **Lock board:** before you edit a script, brief, tool or shared module, add a line to `WORKING.md`
   (`agent | file(s) / video | since | what`). Remove it when you are done. Never edit a file the other agent has locked;
