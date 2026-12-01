@@ -6,6 +6,10 @@ Enes writes in Turkish; answer in Turkish.
 1. Read `CONTINUE.md` (video table, open work, next steps) and `PIPELINE.md` (production + QA). Nothing else unless needed.
 2. For a new short or a revision, follow the skill `.claude/skills/nightkit-short` (stop at every STOP gate).
 
+## Two agents (since 1 Dec 2026)
+Codex works in this repo too. Follow `AGENTS.md` (lock board `WORKING.md`, `[claude]`/`[codex]` commit prefix, one render at a time,
+backward-compatible changes to `nightkit/*.py`, cross-review before a video goes to Enes).
+
 ## This PC (local, not a cloud container)
 - Windows 10, NVIDIA RTX 4060 8 GB. Shell: PowerShell (Bash also available).
 - Blender 5.3: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`
