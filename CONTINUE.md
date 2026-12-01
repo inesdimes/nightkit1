@@ -532,6 +532,12 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   `renders/forget_potion/thumbnail.png` (26.75 s: raised potion under the bridge, "ONE POTION / SAVES HER / HE FORGETS HER").
 - `captions/dragon_taxes.md` + `captions/forget_potion.md` now full packages (YouTube, TikTok, Instagram, pinned comment).
 
+## 1 Dec 2026 - Quest Egg horizontal pilot asset handoff
+- Codex built and rendered the v2 assets for the 5:10 horizontal pilot. The story and integration notes are in
+  briefs/quest_egg.md and the reusable models and preview commands are in examples/quest_egg_assets.py.
+- v2 shows an opaque closed shell before the hatch, clean rock-bird feathers, and a gate that descends in guides
+  as its brake releases and the chains unwind. Claude will stage the episode from these assets.
+
 ## 1 Dec 2026 - effects library + two briefs (PC)
 - NEW `nightkit/fx.py` (Enes: "efekt üretelim, repoya ekleyelim"): one shared module for effects that every short re-wrote before.
   WORLD (face lists, put in a layer): sparks, puff, dust, flames, embers, shock_ring, pillar, coins, heal, dissolve (breaks into
