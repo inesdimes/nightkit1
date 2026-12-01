@@ -531,3 +531,18 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   alt `thumbnail_b.png` (31.1 s: knight stands in front of the dragon; dragon head front-on reads as a blob);
   `renders/forget_potion/thumbnail.png` (26.75 s: raised potion under the bridge, "ONE POTION / SAVES HER / HE FORGETS HER").
 - `captions/dragon_taxes.md` + `captions/forget_potion.md` now full packages (YouTube, TikTok, Instagram, pinned comment).
+
+## 1 Dec 2026 - effects library + two briefs (PC)
+- NEW `nightkit/fx.py` (Enes: "efekt üretelim, repoya ekleyelim"): one shared module for effects that every short re-wrote before.
+  WORLD (face lists, put in a layer): sparks, puff, dust, flames, embers, shock_ring, pillar, coins, heal, dissolve (breaks into
+  glowing pixels), render_distance (world only exists near a point, edge crumbles into cubes), rain, snow, fireflies, lightning,
+  magic_circle, slash, fireball. SCREEN (final float frame): flash, shake (edge-held, no roll wrap), zoom/zoom_punch, speed_lines,
+  impact frames, glitch, dither_wipe, iris, vignette + heartbeat, tape, freeze, hold_time (hit-stop time remap), ripple, pixelate,
+  letterbox, fade, chroma, outline_text, popnum. All pure functions of t + seed (PART-safe, loop-safe with loop=DUR).
+- NEW `nightkit/sfx.py`: matching 48 kHz sounds (whoosh, slash, impact, boom, poof, sparkle, heal, coin(s), level_up, magic,
+  dissolve, riser, zap, rain_bed, glitch, rewind, scratch, heartbeat, shockwave), all with ramped edges (no clicks).
+- Demo reel `examples/fx_demo.py` (32 labelled effects + sounds, 87.2 s, -13.6 LUFS) ->
+  `renders/fx_demo/nightkit_fx_demo_87s.mp4` (+ `_telefon.mp4` 720p for the phone). Waiting for Enes's picks/notes.
+- Briefs for Wednesday 2 Dec (waiting for OK): `briefs/village_edge.md` (R2 "Why can't NPCs leave their village?", Roblox format
+  ~60 s, darker open ending, no "part 2" text) and `briefs/boss_waits.md` (O1 "Why do bosses wait while you heal?", ~33 s).
+- Wrong Item posted 30 Nov 22:00, NPC Line 1 Dec 01:00 (EN). One "AI slop" comment on NPC Line (Enes deleted + blocked).
