@@ -550,4 +550,6 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   SP timecode; ripple: strong refraction band + bright rim + RGB split). Enes OK'd the rest of the catalogue ("başka zaman yenilerini ekleriz").
 - O1 boss_waits v1 rendered: `renders/boss_waits/why_do_bosses_wait_while_you_heal_v1.mp4` 28.6 s, -13.4 LUFS, check 11/13
   (FAIL = script length (x1.2 master, expected), WARN = planned pops). Voices `tools/tts/bh.py` (G goblin +4 st, B boss -6 st + echo,
-  S shopkeeper, K hero). Thumbnails EN/TR, captions `captions/boss_waits.md`. TR subtitles not wired (WordPop EN only). Waiting for verdict.
+  S shopkeeper, K hero). Thumbnails EN/TR, captions `captions/boss_waits.md`. TR subtitles not wired (WordPop EN only).
+- boss_waits v2 = FINAL (Enes: "harika olmuş hikaye", short is OK): 17 s eye slip fixed (look -0.85 slid the iris out; looks now <= 0.4 +
+  head turn, blended). `renders/boss_waits/why_do_bosses_wait_while_you_heal_v2.mp4` 28.6 s. Posting Wednesday 2 Dec.

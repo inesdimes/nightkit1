@@ -239,9 +239,14 @@ def boss_pose(t):
         return P
     if sc == 'beat':
         P = boss_frozen(t); u = seg01(t, *T_BEAT); P['mouth'] = 'neutral'; P['brow'] = 0.2; P['eyes'] = 'open'
-        if u < 0.33: P['look'] = (0.25, -0.7); P['head'] = (0.08, -0.25, 0.0)                     # the hero (HP 1)
-        elif u < 0.66: P['look'] = (-0.85, -0.2); P['head'] = (-0.25, -0.15, 0.0)                 # the goblin's ledger
-        else: P['look'] = (0.1, 0.9); P['head'] = (0.0, 0.05, 0.0); P['brow'] = -0.4                # his own sword
+        # hero (HP 1) -> the goblin's ledger -> his own sword. Eye offsets stay small (v1: look -0.85 slid the iris out of the eye,
+        # Enes 1 Dec); the head turn carries the rest, and every change is blended over 0.15 s
+        K_ = [(0.0, (0.2, -0.4), (0.12, -0.28)), (0.36, (-0.4, -0.15), (-0.32, -0.15)), (0.69, (0.05, 0.4), (0.0, 0.08))]
+        lk, hd_ = K_[0][1], K_[0][2]
+        for (u0, l1, h1) in K_[1:]:
+            w_ = sm(seg01(u, u0 - 0.03, u0 + 0.06)); lk = lerp3(lk, l1, w_); hd_ = lerp3(hd_, h1, w_)
+        P['look'] = (float(lk[0]), float(lk[1])); P['head'] = (float(hd_[0]), float(hd_[1]), 0.0)
+        if u >= 0.69: P['brow'] = -0.4
         return P
     if sc == 'drop':
         P = boss_frozen(t); sw = sm(seg01(t, *T_SWING))                                            # swings... and stops halfway
