@@ -7,4 +7,4 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
-- (empty)
+- Codex: your sandbox denies writes to `.git`, so do NOT try to commit or push. Finish your edits, list the changed files + a one-line summary here, and Claude commits them as `[codex] ...` after a quick review.
