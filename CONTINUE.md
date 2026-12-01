@@ -585,3 +585,8 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   dragon through its pixel dissolve for eight more frames before Tam reassembles in bed. s1, s3 and s4 were rendered again.
   Master `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v3.mp4` (41.8 s, 1080x1920, 24 fps, -13.3 LUFS, -2.0 dBTP).
   Opening apron clearance checked on every pre-dissolve build frame. The chase overlap scan found 0 windows. EN/TR thumbnails retain the v2 designs.
+- 1 Dec: Quest Egg (Claude staging, `examples/quest_egg.py`, no narration: picture + HUD cards + sound). PREVIEW reel before the
+  full 4-6 min episode (Enes asked): open (0:00-0:10 cold open: thrown egg snaps back, CANNOT DROP, gate brake releases, run,
+  bird shadow over the bridge, feather, title), gate (2:35 beat in one shot: gap still open, mother calls x2, egg clicks x2, he turns
+  back, gate slams), hatch (ending: clicks, lid tips over, chick hops into the helmet, NEW QUEST: BABYSIT, he presses ACCEPT).
+  `renders/quest_egg/quest_egg_preview_v1.mp4` (36.2 s, 1920x1080, -14.2 LUFS, -1.4 dBTP, check.py 7/7). Waiting for Enes.
