@@ -558,3 +558,9 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   Voices `tools/tts/ve.py`: refs from `vocal/betül's vocals/` (T Tam <- child.m4a, M Mom <- warm.m4a, X Mom tense <- scared.m4a, G guard <- Enes K -2.5 st).
   One rule drives every picture: `fx.render_zones` (village radius R around VC + the hero's ring; the band crumbles into cubes).
   Thumbnails EN/TR + `captions/village_edge.md`. Waiting for verdict. Known weak: Tam is small in frame 1 (~20 % height).
+- R2 v2 = plot A "RESPAWN" (village_edge v1 rejected: no plot, unreadable animals/sign/houses, named-unseen Uncle Bram, helmet face,
+  choppy voice). New red dragon `nightkit/dragon.py` v2 (one lofted neck-body-tail, muscle masses, digitigrade legs, membrane into the
+  flank; Enes's sprite refs; sheet `examples/dragon_sheet.py`). `examples/village_respawn.py` (VOICE=vr Betul narrator / vrm Enes narrator):
+  `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v1.mp4` 41.8 s + `..._enes_v1.mp4` 36.4 s, both -13.3/-13.4 LUFS, no silence.
+  New timber-frame `house2()`, carved MILLBROOK sign (text mapped in perspective), bedroom set, dragon cave + hoard, respawn = dissolve
+  out + reversed dissolve in. Thumbnails EN/TR + `captions/village_respawn.md`. Waiting for Enes's pick (Betul vs Enes) + notes.
