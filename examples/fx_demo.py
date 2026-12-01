@@ -194,7 +194,7 @@ def frame_final(t):
         k = sm(seg(tl, TRIG, TRIG + 0.3)); hb = fx.heartbeat(t - T); arr = fx.vignette(arr, k * (0.45 + 0.55 * hb)); arr = fx.zoom(arr, 1 + 0.015 * hb * k, hx / 1080, hy / 1920)
     if key == 'tape' and tl > TRIG: arr = fx.tape(arr, t, T, T0[i] + SEGS[i][2], 'REWIND')
     if key == 'freeze' and tl > 0.42: arr = fx.freeze(arr, sm(seg(tl, 0.42, 0.5)))
-    if key == 'ripple': arr = fx.ripple(arr, t, T, hx / 1080, hy / 1920 + 0.1, life=0.8)
+    if key == 'ripple': arr = fx.ripple(arr, t, T, hx / 1080, hy / 1920 + 0.12)
     if key == 'pixelate':
         b = 48 if tl < TRIG + 0.5 else (24 if tl < TRIG + 0.9 else (12 if tl < TRIG + 1.2 else 1))
         if tl > TRIG: arr = fx.pixelate(arr, b, (int(hx - 230), int(hy - 140), int(hx + 230), int(hy + 980)))

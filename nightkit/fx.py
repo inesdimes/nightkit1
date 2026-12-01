@@ -417,30 +417,56 @@ def heartbeat(t, bpm=80):
     """0..1 pulse with a lub-dub shape (drive vignette / zoom with it; sfx.heartbeat() matches)"""
     ph = (t * bpm / 60.0) % 1.0; return max(math.exp(-((ph - 0.0) / 0.05) ** 2), 0.7 * math.exp(-((ph - 0.22) / 0.05) ** 2))
 
-def tape(arr, t, a, b, label=None, fwd=False, paused=False, S=4):
-    """VHS flashback / rewind look (sepia, scanlines, jitter, tracking wobble at the ends, << label)"""
-    H, W = arr.shape[:2]; g = lum(arr)
-    out = np.stack([g * 1.08 + 18, g * 0.9 + 6, g * 0.66 - 4], -1)
-    out = out * (1 - 0.28 * ((np.arange(H) // 3) % 2)).astype(np.float32)[:, None, None]
-    out[..., 0] = np.roll(out[..., 0], 5, axis=1)
-    if not paused: out = np.roll(out, int(3 * math.sin(t * 61)), axis=1)
-    w = max(1 - seg(t, a, a + 0.3), seg(t, b - 0.25, b))
+def tape(arr, t, a, b, label=None, fwd=False, paused=False, S=4, sepia=False):
+    """VHS tape look for flashbacks / rewinds / flash-forwards (v2, 1 Dec: Enes asked for a stronger rewind).
+    Washed VHS colour with chroma bleed, scanlines, the torn tracking band at the bottom, white dropout streaks racing
+    across, a vertical roll on the way in/out, << REWIND / >> label with a running timecode. sepia=True = old-photo tint."""
+    H, W = arr.shape[:2]; g = lum(arr)[..., None]; key = int(t * 24)
+    run = not paused; spd = (1.0 if run else 0.0)
+    if sepia: out = np.concatenate([g * 1.08 + 18, g * 0.9 + 6, g * 0.66 - 4], -1)
+    else:                                                                        # VHS colour: washed, cyan-ish shadows, warm highlights
+        out = g + (arr - g) * 0.55; out = out * V((1.02, 1.0, 1.06), np.float32) + V((6, 4, 14), np.float32)
+        c = np.ascontiguousarray(out - g)                                        # chroma bleed: smear colour sideways, keep luma sharp
+        k = 14; cs = np.cumsum(np.pad(c, ((0, 0), (k, 0), (0, 0)), mode='edge'), axis=1); c = (cs[:, k:] - cs[:, :-k]) / k
+        out = g + c; out[..., 0] = np.roll(out[..., 0], 6, axis=1); out[..., 2] = np.roll(out[..., 2], -4, axis=1)
+    out = out * (1 - 0.22 * ((np.arange(H) // 3) % 2)).astype(np.float32)[:, None, None]
+    if run:                                                                      # line jitter: every row slips a little
+        rng = np.random.default_rng(key); off = (rng.normal(0, 1.5, H // 8 + 1).repeat(8)[:H]).astype(int)
+        out = out[np.arange(H)[:, None], (np.arange(W)[None, :] - off[:, None]) % W]
+    w = max(1 - seg(t, a, a + 0.35), seg(t, b - 0.3, b))                         # in / out: vertical roll + heavy wobble
     if w > 0:
-        rows = np.arange(H); off = (w * 60 * np.sin(rows / 37.0 + t * 40)).astype(int); cols = (np.arange(W)[None, :] - off[:, None]) % W
-        out = out[rows[:, None], cols]
-        by = int(((t - a) * 2400) % H); out[max(0, by - 60):by + 60] = out[max(0, by - 60):by + 60] * 0.4 + 150 * w
-    out = np.clip(out, 0, 255)
-    if label and (int(t * 2.5) % 2 == 0 or paused):
-        im = Image.fromarray(out.astype(np.uint8)); d = ImageDraw.Draw(im); x0, y0 = 60, 70
-        for k_ in range(2):
-            xo = x0 + k_ * 40
-            tri = [(xo, y0), (xo + 38, y0 + 30), (xo, y0 + 60)] if fwd else [(xo + 38, y0), (xo, y0 + 30), (xo + 38, y0 + 60)]
-            d.polygon(tri, fill=(250, 248, 240), outline=(0, 0, 0))
-        outline_text(d, label, x0 + 100, y0 + 6, (250, 248, 240), 7)
+        out = np.roll(out, int(w * w * H * 0.6), axis=0)
+        rows = np.arange(H); off = (w * 70 * np.sin(rows / 41.0 + t * 37)).astype(int); out = out[rows[:, None], (np.arange(W)[None, :] - off[:, None]) % W]
+    if run:
+        hb = int(H * 0.86); band = out[hb:].copy()                              # torn tracking band at the bottom (the rewind look)
+        rng = np.random.default_rng(key + 7); sh = np.cumsum(rng.normal(0, 9, H - hb)).astype(int) + int(40 * math.sin(t * 13))
+        band = band[np.arange(H - hb)[:, None], (np.arange(W)[None, :] - sh[:, None]) % W]
+        band = band * 0.7 + rng.normal(110, 60, (H - hb, W // 6 + 1, 1)).repeat(6, 1)[:, :W] * 0.3
+        out[hb:] = band
+        for i in range(5):                                                       # dropout streaks racing down the frame
+            y0 = int(((t * (900 + 300 * hsh(i, 3)) * (1 if not fwd else 1.4) + hsh(i, 5) * H) % H)); x0 = int(hsh(i + key, 9) * W * 0.7); ln = int(W * (0.15 + 0.4 * hsh(i + key, 11)))
+            out[y0:y0 + 4, x0:x0 + ln] = out[y0:y0 + 4, x0:x0 + ln] * 0.2 + 235
+    out = np.clip(out * (1 - 0.35 * _vig(H, W))[..., None], 0, 255)
+    if label is not None and (int(t * 2.5) % 2 == 0 or paused):
+        im = Image.fromarray(out.astype(np.uint8)); d = ImageDraw.Draw(im); x0, y0 = 60, 70; wc = (250, 248, 240)
         if paused:
-            d.rectangle([930, 70, 950, 130], fill=(250, 248, 240), outline=(0, 0, 0)); d.rectangle([970, 70, 990, 130], fill=(250, 248, 240), outline=(0, 0, 0))
+            d.rectangle([x0, y0, x0 + 22, y0 + 60], fill=wc, outline=(0, 0, 0)); d.rectangle([x0 + 40, y0, x0 + 62, y0 + 60], fill=wc, outline=(0, 0, 0))
+        else:
+            for k_ in range(2):
+                xo = x0 + k_ * 40
+                tri = [(xo, y0), (xo + 38, y0 + 30), (xo, y0 + 60)] if fwd else [(xo + 38, y0), (xo, y0 + 30), (xo + 38, y0 + 60)]
+                d.polygon(tri, fill=wc, outline=(0, 0, 0))
+        if label: outline_text(d, label, x0 + 100, y0 + 6, wc, 7)
         out = np.asarray(im).astype(np.float32)
-    return out
+    im = Image.fromarray(out.astype(np.uint8)); d = ImageDraw.Draw(im)           # timecode, always on, runs fast while the tape moves
+    sec = 754 + (t - a) * (-37 if not fwd else 37) * spd; sec = max(0, int(sec))
+    tc = f'SP {sec // 3600}:{(sec // 60) % 60:02d}:{sec % 60:02d}'; outline_text(d, tc, W - 60 - font.width(tc, 6), int(H * 0.80), (250, 248, 240), 6)
+    return np.asarray(im).astype(np.float32)
+_VIGC = {}
+def _vig(H, W):
+    if (H, W) not in _VIGC:
+        gy, gx = _grid(H, W); _VIGC[(H, W)] = np.clip(((gx / W - 0.5) / 0.55) ** 2 + ((gy / H - 0.5) / 0.55) ** 2, 0, 1).astype(np.float32)
+    return _VIGC[(H, W)]
 
 def freeze(arr, k=1.0, tint=(1.06, 1.0, 0.9), zoom_by=0.04):
     """'record scratch' freeze-frame look: desaturated, punchier, slightly pushed in. Hold the world time yourself
@@ -459,12 +485,20 @@ def hold_time(t, events):
         elif t >= t0: src -= (t - t0)
     return src
 
-def ripple(arr, t, t0, cx=0.5, cy=0.5, life=0.6, amp=18, width=90, speed=1700):
-    """shockwave distortion ring spreading over the screen"""
+def ripple(arr, t, t0, cx=0.5, cy=0.5, life=0.7, amp=46, width=150, speed=1500, rim=(255, 240, 210)):
+    """shockwave ring spreading over the screen (v2, 1 Dec: v1 was too faint): strong refraction in a wide band,
+    a bright leading rim, RGB split inside the band and a short flash at the centre"""
     if not (t0 <= t < t0 + life): return arr
     H, W = arr.shape[:2]; gy, gx = _grid(H, W); dx = gx - cx * W; dy = gy - cy * H; r = np.sqrt(dx * dx + dy * dy) + 1e-3
-    R = speed * (t - t0); band = np.clip(1 - np.abs(r - R) / width, 0, 1); d = amp * (1 - seg(t, t0, t0 + life)) * np.sin(PI * (r - R) / width) * band
-    return _remap(arr, gy - dy / r * d, gx - dx / r * d)
+    u = seg(t, t0, t0 + life); R = speed * (t - t0) + 40; fall = (1 - u) ** 1.3
+    x = (r - R) / width; band = np.clip(1 - np.abs(x), 0, 1) ** 0.7
+    d = amp * fall * np.sin(PI * x) * band; ux, uy = dx / r, dy / r
+    o = _remap(arr, gy - uy * d, gx - ux * d)
+    sp = (10 * fall * band); o[..., 0] = _remap(arr, gy - uy * (d + sp), gx - ux * (d + sp))[..., 0]; o[..., 2] = _remap(arr, gy - uy * (d - sp), gx - ux * (d - sp))[..., 2]
+    lead = np.clip(1 - np.abs(r - R - width * 0.55) / 18, 0, 1)[..., None] * 0.55 * fall
+    o = o + (V(rim, np.float32) - o) * lead
+    if u < 0.15: o = o + (V(rim, np.float32) - o) * (np.clip(1 - r / (W * 0.35), 0, 1)[..., None] * 0.6 * (1 - u / 0.15))
+    return np.clip(o, 0, 255)
 
 def pixelate(arr, block=24, box=None):
     """mosaic (a bugged / censored / loading area). box = (x0, y0, x1, y1) or the whole frame"""

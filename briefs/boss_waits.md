@@ -28,7 +28,7 @@ Logic check:
 ## Shot table (FINAL seconds, approx.)
 | time | camera | what happens + FX | line | game text |
 |---|---|---|---|---|
-| S1 0.0-3.5 | medium, low angle, slow push-in; boss big behind, hero front-left | FRAME 1: the boss mid-swing, sword over the hero, FROZEN (slight desat + a pause flicker on him). The hero has the ITEM menu open, drinks: `fx.heal` plus signs, `+50` pop number (`fx.popnum`). PLANT: the potion label has a small SKULL. | GOB (N): Every boss waits while you heal. Even mid-swing. | HP 12/400 -> 62/400 |
+| S1 0.0-3.5 | medium, low angle, slow push-in; boss big behind, hero front-left | FRAME 1: the boss mid-swing, sword over the hero, FROZEN (slight desat + a pause flicker on him). The hero has the ITEM menu open, drinks: `fx.heal` plus signs, `+50` pop number (`fx.popnum`). PLANT: the potion label has a small SKULL. | GOB (N): Every boss waits while you heal. Even mid-swing. | HP 1/400 -> 51/400 |
 | S2 3.5-7.0 | medium on the boss, then a whip to the pillar | The boss even nods politely while frozen (eyes follow the bottle). HEAD FAKE: noble music swell... record scratch (`sfx.scratch`, `fx.freeze`) -> whip pan (`sfx.whoosh`) to the goblin behind a pillar, ticking his ledger; coins clink into a chest (`fx.coins` small). | GOB: Heroes think it's honour. It's business. | POTIONS SOLD: 312 |
 | S3 7.0-15.0 | flashback (`fx.tape` look, label "LAST WEEK"), medium over the counter | The potion shop. The shopkeeper (huge hat, moustache) slides 99 potions across. Gold pours into a skull-marked chest. The door opens, wind lifts the hat: HORNS (`fx.zoom_punch` + `sfx.impact`). He slaps the hat back on. | GOB: Every potion in this kingdom comes from one shop. · HERO: Ninety-nine, please. · SHOP (boss, fake accent): Excellent choice, brave hero. · GOB: Guess who owns the shop. | -999 GOLD |
 | S4 15.0-21.0 | back in the arena, medium two-shot, low angle | The hero opens the menu again: POTIONS x0 (buzzer). HP 1 blinks red (`fx.vignette` red pulse + `sfx.heartbeat`). The boss raises his sword high (`fx.speed_lines`) — we expect the kill. | GOB: But today, the hero ran out. | POTIONS x0 · HP 1/400 |
@@ -40,7 +40,7 @@ Logic check:
 - Wordless beat: 21.0-23.0 (the boss doing the maths).
 - Head fakes: 3.5 noble music -> scratch, it's business; 15.0 sword raised for the kill -> he drops a potion.
 - Loop: S7 ends on the frozen mid-swing + open ITEM menu = frame 1.
-- Stakes + urgency: HP 12/400 under a raised sword in frame 1; HP 1 + POTIONS x0 at 15 s.
+- Stakes + urgency: HP 1/400 under a raised sword in frame 1; HP 1 + POTIONS x0 at 15 s.
 - Re-hooks: 3.5, 7.0, 11.0 (horns), 15.0, 21.0, 23.0, 29.0.
 
 ## Lines (EN; all male = Enes clone)
@@ -78,7 +78,7 @@ SHOP = the same boss voice, higher and with a silly accent; HERO = clone natural
 ## Self-check
 [x] mould: "Why do bosses wait while you heal?" (boss trope everyone noticed) + lore twist (he owns the shop)
 [x] frame 1 big + moving (frozen boss over a drinking hero), hook by 2 s, one game text (HP)
-[x] stakes in 3 s (HP 12 under the sword), re-hooks every 3-6 s, two head fakes
+[x] stakes in 3 s (HP 1 under the sword), re-hooks every 3-6 s, two head fakes
 [x] BUT / THEREFORE every beat; every gap closed (skull, ledger, horns)
 [x] ~33 s, ~62 words + beats
 [x] planted skull + ledger, wordless beat 21-23 s, loop to frame 1
