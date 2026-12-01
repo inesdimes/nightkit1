@@ -546,3 +546,8 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
 - Briefs for Wednesday 2 Dec (waiting for OK): `briefs/village_edge.md` (R2 "Why can't NPCs leave their village?", Roblox format
   ~60 s, darker open ending, no "part 2" text) and `briefs/boss_waits.md` (O1 "Why do bosses wait while you heal?", ~33 s).
 - Wrong Item posted 30 Nov 22:00, NPC Line 1 Dec 01:00 (EN). One "AI slop" comment on NPC Line (Enes deleted + blocked).
+- 1 Dec later: fx 26 (tape) + 28 (ripple) redone per Enes (VHS rewind: chroma bleed, torn bottom band, dropout streaks, running
+  SP timecode; ripple: strong refraction band + bright rim + RGB split). Enes OK'd the rest of the catalogue ("başka zaman yenilerini ekleriz").
+- O1 boss_waits v1 rendered: `renders/boss_waits/why_do_bosses_wait_while_you_heal_v1.mp4` 28.6 s, -13.4 LUFS, check 11/13
+  (FAIL = script length (x1.2 master, expected), WARN = planned pops). Voices `tools/tts/bh.py` (G goblin +4 st, B boss -6 st + echo,
+  S shopkeeper, K hero). Thumbnails EN/TR, captions `captions/boss_waits.md`. TR subtitles not wired (WordPop EN only). Waiting for verdict.
