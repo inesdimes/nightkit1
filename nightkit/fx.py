@@ -226,6 +226,24 @@ def render_distance(Q, centre, r, band=1.0, voxel=0.12, t=0.0, glow=(120, 200, 2
         out += cube(pp, s_, mixc(q['col'], glow, u))
     return out
 
+def render_zones(Q, zones, band=1.0, voxel=0.12, t=0.0, glow=(120, 200, 255), drift=0.35, seed=0):
+    """render_distance with several loaded zones (the village patch + the hero's ring ...): a face exists if it is inside ANY zone.
+    zones = [(centre, r), ...] (flat distance). The band before the nearest edge crumbles into rising glowing cubes."""
+    Z = [(V(c, float), float(r)) for c, r in zones if r > 0.01]; out = []
+    if not Z: return out
+    for i, q in enumerate(Q):
+        if not q: continue
+        p = V(q['c'], float); m = min(math.hypot(p[0] - c[0], p[2] - c[2]) - r for c, r in Z)     # signed: < 0 inside the nearest zone
+        if m < -band: out.append(q); continue
+        if m >= 0: continue
+        u = (m + band) / band
+        if u < 0.25:
+            g = dict(q); g['col'] = mixc(q['col'], glow, u * 2.4); out.append(g); continue
+        s_ = voxel * (1 - u) + 0.01
+        pp = p + V((0, drift * u + 0.06 * math.sin(t * 3 + i), 0))
+        out += cube(pp, s_, mixc(q['col'], glow, u))
+    return out
+
 def rain(t, c, box=(8.0, 6.0, 8.0), n=140, speed=9.0, loop=None, col=(130, 150, 190), wind=0.15, seed=0, streak=0.35):
     """falling rain streaks in a box around c (put c at the camera's subject). Loop-safe."""
     per = _cyc(box[1] / speed, loop); c = V(c, float); Q = []; dirn = hd.nz(V((wind, -1.0, 0.0)))
