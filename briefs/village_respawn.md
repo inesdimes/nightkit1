@@ -10,6 +10,14 @@ Enes-clone narrator. Dragon = new `nightkit/dragon.py` (red, from Enes's sprite 
 - the narration flows: few long lines, gaps 0.1-0.2 s, no inserted pauses
 - a real plot: goal (save the village) -> danger (dragon, hero AFK) -> exploit the rule -> payoff -> twist
 
+## v2 fixes (Enes 1 Dec evening: Betül's voice wins; "everything goes through everything")
+- the sign stood ON the road (everyone + the dragon walked through it, its text faced away in the opening) -> a MILLBROOK
+  GATE ARCH over the road (posts at x=+-2.8, board bottom 3.62 m > the dragon), text on both faces, depth-tested
+- every crossing is filmed the same way: from outside the village looking back through the arch (one visual rule)
+- paths are solved so each body passes under the arch exactly on its respawn beat; the dragon's nose stays >= 1 m behind Tam
+- suitcase hangs at Bram's side (long side along the walk), barrel = a disguise up to his armpits, head peeking, eyes darting
+- new QA: tools/qa/overlap_qa.py (layer-vs-layer voxel overlap per frame)
+
 ## Cover (first 1.5-2 s)
 WHY CAN'T NPCS / LEAVE THEIR / VILLAGE?   ·   TR: NPC'LER NEDEN / KÖYDEN / ÇIKAMAZ?
 

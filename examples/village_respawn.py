@@ -67,12 +67,13 @@ T_LAND = T0['04'] + 0.2                                   # the dragon lands
 T_ROAR = wt('04', 'came', end=True) + 0.1
 T_AFK = wt('04', 'hero') - 0.1
 T_RUN = (T0['05'] - 1.0, T0['05'] - 0.05)                 # villagers run for the sign (and respawn: Bram in bed says 05)
+FLEE_X = (T_RUN[1] - 0.5, T_RUN[1] - 0.32, T_RUN[1] - 0.12)   # villager 0, villager 1, Bram pass under the arch
 T_BEAT = (tend('05') + GAP['05'], T0['06'] - 0.05)        # wordless: Tam looks at the sign, then at the dragon
 T_GRAB = T0['07'] - 0.55                                  # grabs the frying pan
 T_BONK = tend('07') + 0.05                                # KLANG
 T_CHASE = (T_BONK + 0.45, T0['09'] - 1.1)                 # the gallop to the sign
 T_X3 = T_CHASE[1] - 0.25                                  # Tam crosses; the dragon right after
-T_X4 = T_X3 + 0.35
+T_X4 = None                                              # set below (dragon nose under the arch)
 T_BED2 = (T0['09'] - 0.8, T0['09'] - 0.1)                 # Tam re-assembles in bed
 T_WIN = wt('09', 'dragon') - 0.3                          # cut to the cave
 T_HOARD = (T_WIN + 0.05, T_WIN + 0.75)                    # the dragon re-assembles on its hoard
@@ -84,7 +85,7 @@ T_X5 = T_STROLL[1] - 0.1
 T_BED3 = (T0['13'] - 0.75, T0['13'] - 0.05)
 def fr(x): return int(round(x * FPS))
 CUTS = [('run1', 0.0), ('bed1', T_BED1[0] - 0.05), ('barrel', T0['02'] - 0.25), ('bed1b', T_X2 + 0.35), ('tam', T0['03'] - 0.3),
-        ('land', T0['04'] - 0.05), ('afk', T_AFK - 0.35), ('flee', T_RUN[0] - 0.1), ('bed1c', T_RUN[1]), ('beat', T_BEAT[0]),
+        ('land', T0['04'] - 0.05), ('afk', T_AFK - 0.35), ('flee', T_RUN[0] - 0.1), ('bed1c', T_RUN[1]), ('beat', T_BEAT[0]), ('pov_arch', T_BEAT[0] + 0.95), ('pov_drag', T0['06'] - 0.1), ('beat2', wt('06', 'from')),
         ('bonk', T_GRAB - 0.25), ('chase', T_BONK + 0.4), ('bed2', T_BED2[0] - 0.05), ('cave', T_WIN), ('quest', T0['10'] - 0.2),
         ('cheer', T_CHEER - 0.15), ('stroll', T0['12'] - 0.35), ('bed3', T_BED3[0] - 0.05)]
 _CN = [n for n, _ in CUTS]
@@ -153,21 +154,41 @@ def house2(x, z, yaw, w, d, h, k=0):
         Q += hd.bx(P_(0, top + (ridge - top) * 0.35, s_ * (d / 2 + 0.03)), R, (0.06, (ridge - top) * 0.35, 0.03), TIMBER)
     Q += hd.bx(P_(-w * 0.28, ridge - 0.1, d * 0.2), R, (0.24, 0.85, 0.24), (128, 118, 110)) + hd.bx(P_(-w * 0.28, ridge + 0.8, d * 0.2), R, (0.3, 0.07, 0.3), (100, 92, 86))
     return [q for q in Q if q]
-SIGN_P = V((1.05, 0.0, 9.0)); SIGN_Z = 9.0
+SIGN_Z = 9.0                                               # v2 (Enes 1 Dec): a village GATE ARCH over the road - everyone passes UNDER it
+ARCH_X = 2.8; BOARD_Y = 3.98; BOARD_HW = 1.4; BOARD_HH = 0.36; BOARD_T = 0.07     # board bottom 3.62 > the dragon (3.55)
+WOOD = (96, 64, 40); WOOD_D = (64, 42, 26)
 def sign_q():
-    """two posts, a crossbar, a hanging board (text mapped on in post: sign_text())"""
-    p = SIGN_P; Q = []
-    for sx in (-0.62, 0.62): Q += hd.bx(tuple(p + V((sx, 1.05, 0))), np.eye(3), (0.06, 1.05, 0.06), (100, 70, 44))
-    Q += hd.bx(tuple(p + V((0, 2.05, 0))), np.eye(3), (0.78, 0.06, 0.07), (100, 70, 44))
-    for sx in (-0.4, 0.4): Q += hd.bx(tuple(p + V((sx, 1.88, 0))), np.eye(3), (0.012, 0.12, 0.012), (60, 56, 52))
-    Q += hd.bx(tuple(p + V((0, 1.52, 0))), np.eye(3), (0.58, 0.24, 0.045), (176, 128, 80)) + hd.bx(tuple(p + V((0, 1.52, 0))), np.eye(3), (0.62, 0.27, 0.035), (120, 84, 52))
-    return Q
-BOARD = [SIGN_P + V((-0.52, 1.72, -0.05)), SIGN_P + V((0.52, 1.72, -0.05)), SIGN_P + V((0.52, 1.32, -0.05)), SIGN_P + V((-0.52, 1.32, -0.05))]   # TL TR BR BL (village side)
+    """the MILLBROOK gate: two log posts on stone footings, knee braces, a crossbar with a little shingle roof, a dark board hanging
+    on chains (the text is mapped on in post, both faces, depth-tested: sign_text()), two lanterns"""
+    z = SIGN_Z; Q = []
+    for sx in (-1, 1):
+        x = sx * ARCH_X
+        Q += hd.bx((x, 0.2, z), np.eye(3), (0.3, 0.2, 0.3), STONE)
+        Q += hd.limb((x, 0.35, z), (x, 4.75, z), 0.15, 0.13, WOOD, n=8, m=1)
+        Q += hd.limb((x, 3.7, z), (x - sx * 0.75, 4.42, z), 0.07, 0.07, WOOD, n=6, m=1)                       # knee brace
+        Q += hd.bx((x - sx * 0.26, 3.25, z), np.eye(3), (0.11, 0.025, 0.025), (40, 40, 44))                      # lantern arm
+        Q += hd.bx((x - sx * 0.36, 3.08, z), np.eye(3), (0.075, 0.12, 0.075), (40, 40, 44))
+        lamp = [q for q in hd.bx((x - sx * 0.36, 3.08, z), np.eye(3), (0.085, 0.1, 0.06), (255, 200, 110)) if q]
+        for q in lamp: q['emit'] = True
+        Q += lamp
+        for zz in (-0.08, 0.08): Q += hd.bx((sx * 1.05, 4.42, z + zz), np.eye(3), (0.012, 0.06, 0.012), (50, 48, 46))   # chains
+    Q += hd.bx((0, 4.5, z), np.eye(3), (ARCH_X + 0.5, 0.13, 0.15), WOOD)
+    for s_ in (-1, 1): Q += hd.bx((0, 4.76, z + s_ * 0.2), hd.Rx(s_ * 0.55), (ARCH_X + 0.62, 0.045, 0.27), (150, 66, 48))
+    Q += hd.bx((0, 4.88, z), np.eye(3), (ARCH_X + 0.64, 0.05, 0.05), (120, 54, 40))
+    Q += hd.bx((0, BOARD_Y, z), np.eye(3), (BOARD_HW + 0.07, BOARD_HH + 0.07, BOARD_T - 0.015), WOOD_D)              # frame
+    Q += hd.bx((0, BOARD_Y, z), np.eye(3), (BOARD_HW, BOARD_HH, BOARD_T), (92, 58, 34))
+    return [q for q in Q if q]
+_bz = BOARD_T + 0.004
+BOARDS = [[V((-BOARD_HW, BOARD_Y + BOARD_HH, SIGN_Z - _bz)), V((BOARD_HW, BOARD_Y + BOARD_HH, SIGN_Z - _bz)), V((BOARD_HW, BOARD_Y - BOARD_HH, SIGN_Z - _bz)), V((-BOARD_HW, BOARD_Y - BOARD_HH, SIGN_Z - _bz))],
+          [V((BOARD_HW, BOARD_Y + BOARD_HH, SIGN_Z + _bz)), V((-BOARD_HW, BOARD_Y + BOARD_HH, SIGN_Z + _bz)), V((-BOARD_HW, BOARD_Y - BOARD_HH, SIGN_Z + _bz)), V((BOARD_HW, BOARD_Y - BOARD_HH, SIGN_Z + _bz))]]
 def _sign_tex():
-    t = Image.new('RGB', (208, 80), (176, 128, 80)); d = ImageDraw.Draw(t)
-    for i in range(6): d.line([(0, 12 + i * 13), (208, 14 + i * 13)], fill=(160, 114, 70), width=1)
-    s = 'MILLBROOK'; sc = 3; x = (208 - font.width(s, sc)) // 2
-    font.text(d, s, x + 1, 30, (60, 36, 20), sc, shadow=None); font.text(d, s, x, 29, (86, 52, 28), sc, shadow=None)
+    """dark stained board, a cream painted border, big cream carved letters with a dark inset shadow: readable at any distance"""
+    tw_, th_ = 392, 100; t = Image.new('RGB', (tw_, th_), (92, 58, 34)); d = ImageDraw.Draw(t)
+    for i in range(8): d.line([(0, 6 + i * 12 + (i % 3)), (tw_, 8 + i * 12)], fill=(84, 52, 30), width=2)
+    d.rectangle([7, 7, tw_ - 8, th_ - 8], outline=(226, 204, 150), width=3)
+    for (x, y) in ((14, 14), (tw_ - 18, 14), (14, th_ - 18), (tw_ - 18, th_ - 18)): d.rectangle([x, y, x + 3, y + 3], fill=(226, 204, 150))
+    s = 'MILLBROOK'; sc = 6; x = (tw_ - font.width(s, sc)) // 2; y = (th_ - 7 * sc) // 2
+    font.text(d, s, x + 3, y + 3, (40, 24, 14), sc, shadow=None); font.text(d, s, x, y, (244, 226, 176), sc, shadow=None)
     return t
 SIGN_TEX = _sign_tex()
 HOUSES = [(-5.6, -0.6, -PI / 2, 4.2, 3.4, 2.6, 0), (5.8, -1.2, PI / 2, 4.0, 3.2, 2.5, 1), (-4.0, -7.6, 0.0, 4.4, 3.4, 2.7, 2),
@@ -191,8 +212,10 @@ def village_static():
 BR = V((60.0, 0.0, 0.0))                                   # the bedroom (one small room, reused for Bram and Tam)
 def bedroom_static():
     Q = dtx.ground(BR[0] - 2.5, BR[0] + 2.5, -2.5, 2.5, 0.5, [(120, 86, 56), (112, 80, 52), (128, 92, 60)], seed=3)
-    Q += hd.bx(tuple(BR + V((0, 1.5, 2.55))), np.eye(3), (2.6, 1.5, 0.05), (214, 200, 172)) + hd.bx(tuple(BR + V((-2.55, 1.5, 0))), np.eye(3), (0.05, 1.5, 2.6), (206, 192, 164))
-    Q += hd.bx(tuple(BR + V((2.55, 1.5, 0))), np.eye(3), (0.05, 1.5, 2.6), (206, 192, 164))
+    Q += hd.bx(tuple(BR + V((0, 1.5, 2.55))), np.eye(3), (2.6, 1.5, 0.05), (176, 150, 120)) + hd.bx(tuple(BR + V((-2.55, 1.5, 0))), np.eye(3), (0.05, 1.5, 2.6), (168, 142, 112))
+    Q += hd.bx(tuple(BR + V((2.55, 1.5, 0))), np.eye(3), (0.05, 1.5, 2.6), (168, 142, 112))
+    for x in (-1.6, 0.0, 1.6): Q += hd.bx(tuple(BR + V((x, 1.5, 2.49))), np.eye(3), (0.06, 1.5, 0.02), TIMBER)          # wall planks
+    Q += hd.bx(tuple(BR + V((-0.9, 1.7, 2.48))), np.eye(3), (0.32, 0.24, 0.02), (110, 76, 50)) + hd.decal(tuple(BR + V((-0.9, 1.7, 2.455))), (0, 0, -1.0), (0, 1, 0), 0.5, 0.36, (120, 150, 110), lift=0.0)   # a little painting
     for x in (-2.0, -0.7, 0.6, 1.9): Q += hd.bx(tuple(BR + V((x, 2.85, 0))), np.eye(3), (0.1, 0.1, 2.6), TIMBER)
     Q += hd.bx(tuple(BR + V((-2.5, 1.6, 0.2))), np.eye(3), (0.06, 0.5, 0.55), TIMBER)
     Q += hd.decal(tuple(BR + V((-2.49, 1.6, 0.2))), (1.0, 0, 0), (0, 1, 0), 0.9, 0.8, (255, 220, 160), emit=True, lift=0.0)
@@ -207,7 +230,11 @@ def bed_q(quilt):
     Q += hd.bx(tuple(BED_C + V((0, 0.62, 0.55))), np.eye(3), (0.62, 0.62, 0.06), (110, 74, 46))
     Q += hd.bx(tuple(BED_C + V((0, 0.56, -0.6))), np.eye(3), (0.55, 0.08, 1.08), (240, 236, 226))
     Q += hd.bx(tuple(BED_C + V((0, 0.67, 0.3))), np.eye(3), (0.36, 0.08, 0.16), (250, 248, 240))
-    Q += hd.bx(tuple(BED_C + V((0, 0.7, -0.95))), np.eye(3), (0.6, 0.14, 0.75), quilt, )
+    Q += hd.bx(tuple(BED_C + V((0, 0.69, -0.95))), np.eye(3), (0.6, 0.055, 0.75), quilt, )
+    for i in range(3):                                                         # patchwork squares on top
+        for j in range(4):
+            if (i + j) % 2: Q += hd.decal(tuple(BED_C + V((-0.4 + 0.4 * i, 0.749, -1.6 + 0.375 * j + 0.19))), (0, 1.0, 0), (0, 0, 1.0), 0.36, 0.33, hd.shade(quilt, 1.25), lift=0.0)
+    Q += hd.bx(tuple(BED_C + V((0, 0.755, -0.25))), np.eye(3), (0.6, 0.025, 0.06), (246, 242, 232))           # turned-down sheet
     return [q for q in Q if q]
 CAVE = V((-60.0, 0.0, 0.0))
 def cave_static():
@@ -263,8 +290,14 @@ def barrel(c, a):
     prof = [(0.32, 0.0), (0.38, 0.3), (0.4, 0.5), (0.38, 0.7), (0.32, 1.0)]
     return hd.lathe(tuple(V(c) + V((-0.5, 0.4, 0))), R, prof, 14, (140, 98, 60), colfn=lambda i, j: (90, 80, 76) if j in (0, 3) else ((140, 98, 60) if i % 2 else (124, 86, 52)))
 def upright_barrel(c):
-    c = V(c, float); prof = [(0.4, 0.0), (0.46, 0.3), (0.48, 0.5), (0.46, 0.75), (0.42, 1.0)]
-    return hd.lathe(tuple(c), np.eye(3), prof, 16, (140, 98, 60), colfn=lambda i, j: (90, 80, 76) if j in (0, 3) else ((140, 98, 60) if i % 2 else (124, 86, 52)), cap1=False)
+    """a tall barrel worn like a disguise: up to Bram's shoulders, four iron hoops, dark inside"""
+    c = V(c, float); prof = [(r, y * 0.84) for r, y in [(0.47, 0.0), (0.48, 0.08), (0.53, 0.32), (0.54, 0.4), (0.57, 0.75), (0.55, 1.1), (0.54, 1.18), (0.5, 1.42), (0.49, 1.5)]]
+    Q = hd.lathe(tuple(c), np.eye(3), prof, 18, (140, 98, 60), colfn=lambda i, j: (70, 66, 64) if j in (0, 2, 5, 7) else ((146, 102, 62) if i % 2 else (126, 88, 54)), cap1=False)
+    Q += hd.lathe(tuple(c + V((0, 1.16, 0))), np.eye(3), [(0.0, 0.0), (0.48, 0.0)], 18, (34, 24, 18), cap1=False)
+    return [q for q in Q if q]
+BARREL_V = 1.9
+def barrel_c(t):
+    z = path_z(BARREL_V, T_X2, t); hop = 0.16 * abs(math.sin((t - T_BARREL[0]) * 7.5)); return V((0.15, hop, z))
 def sword_back(P):
     ch = V(P['_chest'], float); RW = P['_RW']
     return hd.limb(tuple(ch + RW @ V((-0.12, -0.25, -0.13))), tuple(ch + RW @ V((0.14, 0.32, -0.13))), 0.025, 0.018, (170, 130, 80), n=5, m=1) + hd.bx(tuple(ch + RW @ V((0.08, 0.18, -0.13))), RW @ hd.Rz(-0.75), (0.08, 0.015, 0.02), (110, 80, 50))
@@ -279,6 +312,8 @@ def run_pose(P, p0, p1, t, a, b, stride=0.45):
     u = seg01(t, a, b); P['base'] = lerp3(p0, p1, u); d = math.hypot(p1[0] - p0[0], p1[2] - p0[2])
     if 0 < u < 1: P['walk'] = u * d * 9.0; P['stride'] = stride; P['lift'] = 0.16; P['yaw'] = ang_to(p0, p1); P['lean'] = 0.18
     return u
+def zpath(v, tx, a, b): return SIGN_Z - v * (tx - a), SIGN_Z + v * (b - tx)      # (z at a, z at b) for speed v crossing at tx
+def path_z(v, tx, t): return SIGN_Z + v * (t - tx)
 def in_bed(P, spec_h):
     """sitting up in bed (legs under the quilt): pelvis at the mattress, torso up"""
     P['base'] = tuple(BED_C + V((0.0, 0.62 - 0.93 * spec_h / 1.78 + 0.06, -0.15))); P['yaw'] = PI; P['crouch'] = 0.0
@@ -287,12 +322,15 @@ def in_bed(P, spec_h):
 # =====================================================================================================================
 #                                                      POSES
 # =====================================================================================================================
-BRAM_RUN = ((0.25, 0.0, 4.0), (0.3, 0.0, 10.2))
+BRAM_V = 2.6                                               # m/s; Bram passes under the arch exactly at T_X1
 def bram_pose(t):
     sc = scene(t)
     if sc == 'run1':
-        P = dict(base=BRAM_RUN[0], yaw=0.0, eyes='wide', mouth='grit', brow=-0.4, head=(0.0, 0.05, 0.0), look=(0.0, 0.0))
-        run_pose(P, BRAM_RUN[0], BRAM_RUN[1], t, 0.0, T_X1 + 0.35); P['rh'] = (0.3, 0.95, 0.1); P['rgrip'] = 0.9; P['lh'] = (-0.3, 1.25, 0.35); P['lgrip'] = 0.3
+        z = path_z(BRAM_V, T_X1, t); P = dict(base=(0.3, 0.0, z), yaw=0.0, eyes='wide', mouth='grit', brow=-0.4, head=(0.0, 0.05, 0.0), look=(0.0, 0.0))
+        P['walk'] = (z - path_z(BRAM_V, T_X1, 0.0)) * 9.0; P['stride'] = 0.42; P['lift'] = 0.15; P['lean'] = 0.15
+        sw = math.sin(P['walk'])
+        P['rh'] = (0.4, 0.86, 0.02); P['rgrip'] = 1.0                                  # the suitcase hangs at his side
+        P['lh'] = (-0.3, 1.12 + 0.08 * sw, 0.12 + 0.22 * sw); P['lgrip'] = 0.6           # the free arm pumps
         return P
     if sc in ('bed1', 'bed1b', 'bed1c'):
         P = dict(eyes='open', mouth='frown', brow=0.6, head=(0.0, -0.05, 0.0), look=(0.0, -0.1), lean=0.05)
@@ -303,19 +341,34 @@ def bram_pose(t):
         return P
     if sc == 'tam':
         P = dict(base=(-3.6, 0.0, 3.2), yaw=1.0, eyes='half', mouth='smile', brow=-0.2, head=(0.0, 0.0, 0.0), look=(0.3, -0.2))
-        P['rh'] = (0.25, 1.05, 0.2); P['lh'] = (-0.25, 1.05, 0.2); return P
+        P['rh'] = (0.38, 0.95, 0.15); P['lh'] = (-0.25, 1.05, 0.2); return P
     if sc in ('land', 'afk', 'flee'):
         P = dict(base=(-3.0, 0.0, 2.6), yaw=0.6, eyes='wide', mouth='o', brow=-0.7, head=(0.0, 0.15, 0.0), look=(0.0, 0.3))
-        if sc == 'flee': run_pose(P, (-0.1, 0.0, 5.0), (-0.2, 0.0, 10.0), t, T_RUN[0], T_RUN[1] + 0.3)
+        if sc == 'flee':
+            z0, z1 = zpath(3.2, FLEE_X[2], T_RUN[0] - 0.1, T_RUN[1] + 0.6); run_pose(P, (-0.4, 0.0, z0), (-0.3, 0.0, z1), t, T_RUN[0] - 0.1, T_RUN[1] + 0.6)
         P['rh'] = (0.3, 1.45, 0.25); P['lh'] = (-0.3, 1.45, 0.25); return P
-    if sc in ('beat', 'bonk'):
+    if sc in ('beat', 'pov_arch', 'pov_drag', 'beat2', 'bonk'):
         P = dict(base=(-3.4, 0.0, 3.0), yaw=0.9, eyes='wide', mouth='o', brow=-0.7, head=(0.0, 0.05, 0.0), look=(0.0, 0.0))
-        P['rh'] = (0.3, 1.0, 0.25); P['lh'] = (-0.3, 1.0, 0.25); return P
+        P['rh'] = (0.38, 0.95, 0.15); P['lh'] = (-0.3, 1.0, 0.25); return P
     if sc == 'cheer':
-        P = dict(base=(-1.4, 0.0, 2.2), yaw=0.9, eyes='open', mouth=mouth_for(t, ('11',), 'smile'), brow=-0.4, head=(0.0, 0.15, 0.0), look=(0.3, 0.0))
+        P = dict(base=(-1.4, 0.0, 2.2), yaw=1.1, eyes='open', mouth=mouth_for(t, ('11',), 'smile'), brow=-0.4, head=(0.0, 0.15, 0.0), look=(0.3, 0.0))
         b = abs(math.sin(t * 6)); P['rh'] = (0.35, 1.7 + 0.1 * b, 0.15); P['lh'] = (-0.35, 1.7 + 0.1 * b, 0.15); P['rpalm'] = (0, 0, 1.0); P['lpalm'] = (0, 0, 1.0); return P
     return None
 TAM_BUCKET = (-2.6, 0.0, 3.8)
+NOSE_BONK = V((1.21, 1.48, 1.0))                            # the sniffing dragon's nose (dragon.py, bonk pose head (0, 1.6, 3.2))
+TAM_BONK_PATH = [V(TAM_BUCKET), V((-0.6, 0.0, 2.6)), V((1.05, 0.0, 1.75))]   # around the AFK hero (-1.6, 1.2), >= 1.5 m clear
+TAM_BONK_YAW = math.atan2(NOSE_BONK[0] - 1.05, NOSE_BONK[2] - 1.75)
+def poly(pts, u):
+    """position + heading at fraction u of a polyline (heading blends over the corners); also returns its length"""
+    Ls = [float(np.linalg.norm(b - a)) for a, b in zip(pts, pts[1:])]; L = sum(Ls); d = u * L
+    hs = [math.atan2(b[0] - a[0], b[2] - a[2]) for a, b in zip(pts, pts[1:])]
+    for i, l in enumerate(Ls):
+        if d <= l or i == len(Ls) - 1:
+            f = min(1.0, d / l) if l > 0 else 1.0; pos = pts[i] + (pts[i + 1] - pts[i]) * f; h = hs[i]
+            if i > 0 and d < 0.35: h = hs[i - 1] + (hs[i] - hs[i - 1]) * (0.5 + 0.5 * d / 0.35)
+            if i < len(Ls) - 1 and l - d < 0.35: h = hs[i] + (hs[i + 1] - hs[i]) * 0.5 * (1 - (l - d) / 0.35)
+            return pos, h, L
+        d -= l
 def tam_pose(t):
     sc = scene(t)
     P = dict(base=TAM_BUCKET, yaw=0.5, eyes='open', mouth='neutral', brow=0.0, head=(0.0, 0.05, 0.0), look=(0.0, 0.0))
@@ -327,21 +380,28 @@ def tam_pose(t):
         return P
     if sc in ('land', 'afk', 'flee'):
         P['yaw'] = 0.0 if sc != 'flee' else 2.6; P['eyes'] = 'wide'; P['mouth'] = 'o'; P['brow'] = -0.7; P['look'] = (0.0, 0.3); P['head'] = (0.0, 0.15, 0.0); return P
-    if sc == 'beat':
-        u = seg01(t, *T_BEAT); P['yaw'] = 0.0; P['eyes'] = 'open'; P['brow'] = 0.2
-        if u < 0.45: P['head'] = (-0.5, 0.1, 0.0); P['look'] = (-0.3, 0.1)                            # the sign
-        else: P['head'] = (0.25, 0.1, 0.0); P['look'] = (0.3, 0.1); P['brow'] = 0.6                     # the dragon
-        return P
+    if sc == 'beat':                                                                                  # looks at the arch
+        u = sm(seg01(t, cut_t('beat') + 0.2, cut_t('beat') + 0.6)); P['yaw'] = 0.0; P['eyes'] = 'open'; P['brow'] = 0.2
+        P['head'] = (0.4 * u, 0.12, 0.0); P['look'] = (0.3 * u, 0.1); return P
+    if sc in ('pov_arch', 'pov_drag'): return P                                                       # (not drawn: we see through his eyes)
+    if sc == 'beat2':                                                                                 # turned to the dragon: decided
+        P['yaw'] = 2.7; P['eyes'] = 'open'; P['brow'] = 0.75; P['mouth'] = 'grit'; P['head'] = (0.0, 0.08, 0.0); P['look'] = (0.0, 0.05); return P
     if sc == 'bonk':
-        g_ = sm(seg01(t, T_GRAB, T_GRAB + 0.3)); P['base'] = lerp3(TAM_BUCKET, (-0.4, 0.0, 0.2), sm(seg01(t, T_GRAB + 0.2, T_BONK - 0.3)))
-        P['yaw'] = 2.4 * (1 - g_) + 3.0 * g_; P['eyes'] = 'open'; P['brow'] = 0.7; P['mouth'] = mouth_for(t, ('07',), 'grit')
-        if T_GRAB + 0.2 < t < T_BONK - 0.3: P['walk'] = (t - T_GRAB) * 14; P['stride'] = 0.3; P['lift'] = 0.1
+        P['eyes'] = 'open'; P['brow'] = 0.75; P['mouth'] = mouth_for(t, ('07',), 'grit')
+        a0 = cut_t('bonk')
+        if t < T_GRAB + 0.25:                                                                         # turn to Bram, snatch his pan
+            P['yaw'] = 2.7 + 1.25 * sm(seg01(t, a0, a0 + 0.3)); P['rh'] = lerp3((0.2, 0.62, 0.15), (0.18, 0.95, 0.42), sm(seg01(t, a0 + 0.1, T_GRAB)))
+            P['rgrip'] = 0.95; P['_pan'] = t >= T_GRAB; return P
+        w = seg01(t, T_GRAB + 0.25, T_BONK - 0.3); pos, yw, L = poly(TAM_BONK_PATH, w)
+        P['base'] = tuple(pos); P['yaw'] = yw
+        if 0 < w < 1: P['walk'] = L * w * 8.0; P['stride'] = 0.4; P['lift'] = 0.14; P['lean'] = 0.12
+        if w >= 1: P['yaw'] = TAM_BONK_YAW
         sw = sm(seg01(t, T_BONK - 0.25, T_BONK))
-        P['rh'] = lerp3((0.25, 1.0, 0.2), (0.25, 1.65, -0.1), g_ * (1 - sw)) if sw < 1 else (0.2, 1.2, 0.55); P['rgrip'] = 0.95
-        if sw > 0: P['rh'] = lerp3((0.25, 1.65, -0.1), (0.15, 1.15, 0.6), sw)
+        P['rh'] = lerp3((0.25, 1.55, -0.1), (0.12, 1.0, 0.6), sw) if t > T_BONK - 0.45 else (0.25, 1.0, 0.25); P['rgrip'] = 0.95
         P['_pan'] = True; return P
     if sc == 'chase':
-        run_pose(P, (-0.2, 0.0, 0.8), (0.0, 0.0, 11.5), t, T_CHASE[0], T_X3 + (T_X3 - T_CHASE[0]) * (2.5 / 9.0)); P['eyes'] = 'wide'; P['mouth'] = 'o'; P['brow'] = -0.6
+        z = tam_chase_z(t); P['base'] = (lerp(1.05, -0.2, sm(seg01(t, T_CHASE[0], T_CHASE[0] + 1.0))), 0.0, z); P['yaw'] = 0.0; P['walk'] = (z - 1.75) * 10.0; P['stride'] = 0.45; P['lift'] = 0.16; P['lean'] = 0.2
+        P['eyes'] = 'wide'; P['mouth'] = 'o'; P['brow'] = -0.6
         P['rh'] = (0.25, 1.0, 0.3); P['lh'] = (-0.25, 1.0, -0.1); P['_pan'] = True; return P
     if sc in ('bed2', 'bed3'):
         P = dict(eyes='wide' if sc == 'bed2' else 'open', mouth='o' if sc == 'bed2' else 'smile', brow=-0.4, head=(0.0, 0.05, 0.0), look=(0.0, 0.0), lean=0.05)
@@ -351,16 +411,22 @@ def tam_pose(t):
     if sc == 'quest':
         P['base'] = (-2.0, 0.0, 3.0); P['yaw'] = 1.2; P['eyes'] = 'open'; P['mouth'] = 'smile'; return P
     if sc == 'cheer':
-        P['base'] = (-0.6, 0.0, 2.6); P['yaw'] = 3.0; P['eyes'] = 'open'; P['mouth'] = 'smile'; P['brow'] = -0.3
+        P['base'] = (-0.6, 0.0, 2.6); P['yaw'] = 0.6; P['eyes'] = 'open'; P['mouth'] = 'smile'; P['brow'] = -0.3; P['look'] = (0.0, 0.05)
         b = abs(math.sin(t * 6)); P['base'] = (-0.6, 0.12 * b, 2.6); P['rh'] = (0.3, 1.25, 0.1); P['lh'] = (-0.3, 1.25, 0.1); P['rpalm'] = (0, 0, 1.0); P['lpalm'] = (0, 0, 1.0); return P
     if sc == 'stroll':
-        walk(P, (-0.3, 0.0, 6.4), (0.1, 0.0, 10.4), t, *T_STROLL); P['eyes'] = 'half'; P['mouth'] = 'o'; P['brow'] = -0.2; P['head'] = (0.15, 0.2, 0.0)
+        z0, z1 = zpath(1.25, T_X5, T_STROLL[0], T_STROLL[1] + 0.6); walk(P, (-0.1, 0.0, z0), (0.0, 0.0, z1), t, T_STROLL[0], T_STROLL[1] + 0.6); P['eyes'] = 'half'; P['mouth'] = 'o'; P['brow'] = -0.2; P['head'] = (0.15, 0.2, 0.0)
         P['rh'] = (0.15, 0.95, -0.15); P['lh'] = (-0.15, 0.95, -0.15); return P
     return P
+TAM_CV = (SIGN_Z - 1.75) / (T_X3 - T_CHASE[0])              # Tam's sprint speed: from the bonk spot to the arch
+def tam_chase_z(t): return 1.75 + TAM_CV * max(0.0, t - T_CHASE[0])
+D_NOSE = 4.45                                              # dragon nose ahead of its base (run pose, head low)
+def dragon_chase_z(t):
+    gap = 5.45 + 1.2 * (1 - sm(seg01(t, T_CHASE[0], T_X3)))  # nose stays >= 1 m behind Tam's back
+    return max(D_LAND[2], tam_chase_z(t) - gap)
 HERO_P = (-1.6, 0.0, 1.2)
 def hero_pose(t):
     sc = scene(t)
-    if sc not in ('land', 'afk', 'flee', 'beat', 'bonk', 'quest', 'cheer'): return None
+    if sc not in ('land', 'afk', 'flee', 'beat', 'pov_arch', 'pov_drag', 'beat2', 'bonk', 'quest', 'cheer'): return None
     P = dict(base=HERO_P, yaw=0.35, eyes='half', mouth='neutral', brow=0.0, head=(0.0, -0.1, 0.0), look=(0.0, -0.2), cape_sway=0.06 * math.sin(t * 1.3))
     P['rh'] = (0.25, 0.98, 0.15); P['lh'] = (-0.25, 0.98, 0.15)
     if sc == 'quest':
@@ -370,26 +436,30 @@ def hero_pose(t):
     if sc == 'cheer': return None
     return P
 D_LAND = V((0.6, 0.0, -3.2))
+T_X4 = next(T_X3 + k / 200 for k in range(800) if dragon_chase_z(T_X3 + k / 200) + D_NOSE >= SIGN_Z)
 def dragon_pose(t):
     sc = scene(t)
-    if sc in ('land', 'afk', 'flee', 'beat'):
+    if sc in ('land', 'afk', 'flee', 'beat', 'pov_arch', 'pov_drag', 'beat2'):
         u = seg01(t, T_LAND - 0.6, T_LAND); y = 6.0 * (1 - sm(u)) if u < 1 else 0.0
         P = dict(base=tuple(D_LAND + V((0, y, 0))), yaw=0.15, head=(0.0, 3.4, 2.5), hpitch=0.1, wing=1.0 - 0.7 * sm(seg01(t, T_LAND, T_LAND + 0.6)),
                  flap=0.35 * math.sin(t * 9) * (1 - sm(seg01(t, T_LAND, T_LAND + 0.5))), lie=0.55, tail=0.2 * math.sin(t * 1.3), eye=1.0)
         r = win(t, T_ROAR - 0.1, T_ROAR + 1.1, 0.25)
         if r > 0: P['jaw'] = r; P['hpitch'] = 0.1 + 0.35 * r; P['head'] = (0.0, 3.4 + 0.3 * r, 2.5); P['wing'] = max(P['wing'], 0.7 * r)
-        if sc == 'beat': P['head'] = (0.0, 3.1, 2.6); P['hpitch'] = 0.0; P['blink'] = 1.0 if int(t * 3) % 4 == 0 else 0.0
+        if sc in ('beat', 'pov_arch', 'pov_drag', 'beat2'):
+            lo = sm(seg01(t, cut_t('pov_drag') + 0.2, cut_t('beat2') + 0.4))
+            P['head'] = (0.0, 3.1 - 1.5 * lo, 2.6 + 0.6 * lo); P['hpitch'] = -0.1 * lo; P['hyaw'] = 0.25 * math.sin(t * 2.2) * lo
+            P['blink'] = 1.0 if int(t * 3) % 4 == 0 else 0.0
         return P
     if sc == 'bonk':
-        P = dict(base=tuple(D_LAND), yaw=0.15, head=(0.0, 2.1, 3.0), hpitch=-0.1, wing=0.3, lie=0.5, tail=0.2 * math.sin(t * 1.3))
-        hit = win(t, T_BONK, T_BONK + 0.6, 0.08)
-        if hit > 0: P['head'] = (0.0, 2.25 + 0.2 * hit, 2.7); P['hpitch'] = 0.25 * hit; P['blink'] = 1.0 if hit > 0.6 else 0.0
-        if t > T_BONK + 0.25: P['jaw'] = 0.8; P['hpitch'] = 0.3
+        P = dict(base=tuple(D_LAND), yaw=0.15, head=(0.0, 1.6, 3.2), hpitch=-0.1, wing=0.3, lie=0.5, tail=0.2 * math.sin(t * 1.3),
+                 hyaw=0.2 * math.sin(t * 2.2) * (1 - sm(seg01(t, T_BONK - 0.6, T_BONK - 0.3))))
+        hit = sm(seg01(t, T_BONK, T_BONK + 0.12)) * (1 - 0.5 * sm(seg01(t, T_BONK + 0.4, T_BONK + 0.9)))
+        if hit > 0: P['head'] = (0.0, 1.6 + 0.7 * hit, 3.2 - 0.6 * hit); P['hpitch'] = 0.3 * hit; P['blink'] = 1.0 if t < T_BONK + 0.3 else 0.0
+        if t > T_BONK + 0.3: P['jaw'] = 0.8; P['hpitch'] = 0.3
         return P
     if sc == 'chase':
-        a, b = T_CHASE; u = seg01(t, a, T_X4 + 0.5); p = lerp3(D_LAND + V((0, 0, 0)), (0.3, 0.0, 12.0), sm(u) * 0.3 + u * 0.7)
-        P = dict(base=tuple(p), yaw=0.0, head=(0.0, 2.6, 3.1), hpitch=-0.05, wing=0.25, lie=0.35, jaw=0.6 + 0.3 * math.sin(t * 7))
-        DG.run(P, t * 11.0, 1.0); return P
+        z = dragon_chase_z(t); P = dict(base=(D_LAND[0], 0.0, z), yaw=0.0, head=(0.0, 2.3, 3.3), hpitch=-0.1, wing=0.0, lie=0.35, jaw=0.6 + 0.3 * math.sin(t * 7))
+        DG.run(P, (z - D_LAND[2]) * 2.6, 1.0 if z > D_LAND[2] + 0.05 else 0.0); return P
     if sc == 'cave':
         P = dict(base=tuple(CAVE + V((0, 0.55, -0.6))), yaw=0.35, head=(0.0, 2.6, 2.4), hpitch=0.0, wing=0.1, lie=0.3, tail=0.3)
         u = seg01(t, T_HOARD[1], T_HOARD[1] + 1.4)
@@ -404,9 +474,11 @@ def vil_pose(i, t):
     if sc in ('land', 'afk'):
         P = dict(base=spots[i], yaw=PI - 0.3, eyes='wide', mouth='o', brow=-0.7, head=(0.0, 0.2, 0.0), look=(0.0, 0.3)); P['rh'] = (0.3, 1.5, 0.2); P['lh'] = (-0.3, 1.5, 0.2); return P
     if sc == 'flee':
-        st_ = ((-0.6, 0.0, 6.2), (0.7, 0.0, 5.6))[i]; P = dict(base=st_, yaw=0.0, eyes='wide', mouth='o', brow=-0.7); run_pose(P, st_, (0.4 * (i - 0.5), 0.0, 10.0), t, T_RUN[0] + 0.1 * i, T_RUN[1] + 0.3); return P
+        x_ = (0.9, -1.2)[i]; z0, z1 = zpath(3.4, FLEE_X[i], T_RUN[0] - 0.1, T_RUN[1] + 0.6)
+        P = dict(base=(x_, 0.0, z0), yaw=0.0, eyes='wide', mouth='o', brow=-0.7, head=(0.0, 0.1, 0.0))
+        run_pose(P, (x_, 0.0, z0), (x_ * 0.8, 0.0, z1), t, T_RUN[0] - 0.1, T_RUN[1] + 0.6); P['rh'] = (0.3, 1.5, 0.2); P['lh'] = (-0.3, 1.5, 0.2); return P
     if sc == 'cheer':
-        b = abs(math.sin(t * 6 + i)); P = dict(base=(0.4 + 1.2 * i, 0.0, 1.6 + 0.8 * i), yaw=-2.2, eyes='open', mouth='smile', brow=-0.3)
+        b = abs(math.sin(t * 6 + i)); P = dict(base=(0.4 + 1.2 * i, 0.0, 1.6 + 0.8 * i), yaw=(-0.785, -1.48)[i], eyes='open', mouth='smile', brow=-0.3)
         P['rh'] = (0.3, 1.65 + 0.1 * b, 0.1); P['lh'] = (-0.3, 1.65 + 0.1 * b, 0.1); P['rpalm'] = (0, 0, 1.0); P['lpalm'] = (0, 0, 1.0); return P
     return None
 
@@ -416,24 +488,33 @@ def vil_pose(i, t):
 def cam_shot(t):
     sc = scene(t); a = cut_t(sc); b = cut_end(sc); u = sm(seg01(t, a, b))
     if sc == 'run1':                                                           # Bram runs at the lens; the sign behind him on the right
-        bp = V(bram_pose(min(t, T_X1 - 0.05))['base']); return bp + V((-0.9, 1.35, 3.0)), bp + V((0.25, 1.25, 0.0)), 50.0
+        bz = path_z(BRAM_V, T_X1, min(t, T_X1 + 0.15)); cz = min(bz + 2.9, 12.3); ty = 2.05 + 1.1 * sm(seg01(t, T_X1 - 0.9, T_X1 + 0.1))           # tilt up: MILLBROOK as he passes under
+        return V((0.75, 1.45, cz)), V((0.2, ty, cz - 6.0)), 40.0
     if sc in ('bed1', 'bed1b', 'bed1c', 'bed2', 'bed3'):
-        z = 0.12 * u; return BR + V((0.75, 1.55, -1.05 + z)), BED_C + V((0.0, 1.3, -0.2)), 42.0
-    if sc == 'barrel': return lerp3((2.8, 1.3, 6.0), (2.7, 1.3, 6.4), u), V((0.1, 1.0, 8.4)), 50.0
-    if sc == 'tam': return lerp3((-1.2, 1.1, 5.9), (-1.35, 1.05, 5.6), u), V((-2.8, 0.75, 3.6)), 46.0
-    if sc == 'land': return lerp3((3.8, 2.6, 8.2), (3.6, 2.5, 7.8), u), V((0.2, 2.6, -2.0)), 60.0
+        ty = 1.12 if sc in ('bed1', 'bed1b', 'bed1c') else 0.92                    # side 3/4, close: the sleeper is half the frame
+        return BR + V((0.62, 1.72, -0.95)) + V((-0.06, -0.04, 0.12)) * u, BED_C + V((0.0, ty - 0.12, -0.3)), 29.0
+    if sc == 'barrel': return lerp3((1.3, 1.5, 12.4), (1.1, 1.5, 11.9), u), V((0.1, 2.15, 6.6)), 38.0
+    if sc == 'tam': return lerp3((-1.4, 1.05, 5.8), (-1.55, 1.0, 5.5), u), V((-2.75, 0.95, 3.6)), 36.0
+    if sc == 'land': return lerp3((2.2, 1.0, 5.0), (2.0, 1.0, 4.6), u), V((0.6, 3.4, -3.2)), 50.0              # low, the dragon drops in
     if sc == 'afk': return lerp3((-0.6, 1.65, 4.0), (-0.7, 1.65, 3.7), u), V((-0.9, 2.0, -0.5)), 50.0
-    if sc == 'flee': return V((3.5, 1.4, 6.5)), V((0.0, 1.0, 9.2)), 56.0
-    if sc == 'beat': return lerp3((-2.2, 1.0, 5.0), (-2.4, 1.0, 4.75), u), V((-2.6, 0.85, 3.8)), 34.0
-    if sc == 'bonk': return lerp3((2.0, 1.4, 3.4), (1.8, 1.4, 3.1), u), V((0.2, 1.8, 0.0)), 56.0
+    if sc == 'flee': return V((0.6, 1.55, 12.9)), V((-0.3, 2.2, 5.0)), 52.0
+    if sc == 'beat': return lerp3((-2.75, 1.0, 5.3), (-2.8, 1.0, 5.05), u), V((-2.6, 0.9, 3.8)), 34.0
+    if sc == 'pov_arch': return lerp3((-2.55, 1.2, 4.0), (-2.2, 1.25, 4.6), u), V((0.0, 2.7, 9.0)), 44.0       # his eyes: the gate
+    if sc == 'pov_drag': return lerp3((-2.6, 1.2, 3.6), (-2.45, 1.2, 3.25), u), V((0.5, 2.0, -3.0)), 46.0      # his eyes: AFK hero + dragon
+    if sc == 'beat2': return lerp3((-1.95, 1.05, 2.45), (-2.05, 1.05, 2.65), u), V((-2.6, 0.95, 3.8)), 32.0
+    if sc == 'bonk':
+        if t < T_GRAB + 0.3: return V((-1.6, 1.15, 5.4)), V((-3.0, 1.05, 3.4)), 40.0                      # the snatch
+        k = sm(seg01(t, T_GRAB + 0.3, T_BONK - 0.35)); return V((2.7, 1.2, 3.6)), lerp3((-0.6, 1.0, 2.6), (0.9, 1.35, 1.3), k), 46.0
     if sc == 'chase':
-        tp = V(tam_pose(min(t, T_X3 - 0.05))['base']); return V((2.7, 1.5, tp[2] + 1.6)), V((-0.1, 1.5, tp[2] - 2.0)), 64.0
+        cz = min(tam_chase_z(min(t, T_X3 + 0.1)) + 3.6, 13.2); return V((0.9, 1.45, cz)), V((0.2, 2.1, cz - 6.0)), 58.0
     if sc == 'cave': return CAVE + V((1.3, 3.0, 4.4)) + V((0.0, 0.0, -0.3)) * u, CAVE + V((0, 1.5, 0.0)), 64.0
     if sc == 'quest':
         if t < T_TRUDGE[0]: return V((-0.7, 1.65, 3.7)), V((-1.3, 1.6, 0.8)), 42.0
         return V((2.8, 2.2, 0.0)), V((-0.8, 1.2, 9.0)), 54.0
     if sc == 'cheer': return lerp3((1.6, 1.5, 5.6), (1.4, 1.45, 5.2), u), V((-0.6, 1.2, 2.2)), 50.0
-    if sc == 'stroll': return V((2.6, 1.3, 7.0)), V((0.0, 1.0, 9.2)), 50.0
+    if sc == 'stroll':
+        z = path_z(1.25, T_X5, min(t, T_X5 + 0.1)); cz = min(z + 2.5, 11.8); ty = 1.55 + 1.5 * sm(seg01(t, T_X5 - 1.2, T_X5 + 0.1))
+        return V((0.7, 1.35, cz)), V((0.0, ty, cz - 6.0)), 38.0
     return BR + V((0.9, 1.45, -1.3)), BED_C + V((0.0, 1.05, -0.2)), 50.0
 
 # =====================================================================================================================
@@ -459,12 +540,16 @@ def world(t, cam, fov):
             Q = bram_q(BP)
             if sc == 'run1':
                 g = grip_pt(BP, 'r', 0.05, 0.0) if '_rwrist' in BP else None
-                if g is not None: Q += suitcase(g + V((0, -0.22, 0)), hd.Ry(BP.get('yaw', 0.0)))
+                if g is not None:
+                    Rs = hd.Ry(BP.get('yaw', 0.0)) @ hd.Rx(0.18 * math.sin(BP['walk'] - 0.6)) @ hd.Ry(PI / 2)
+                    Q += suitcase(g + Rs @ V((0, -0.21, 0)) + hd.Ry(BP.get('yaw', 0.0)) @ V((0.05, 0, 0)), Rs)
                 Q = respawn_out(Q, t, T_X1)
-            if sc == 'flee': Q = respawn_out(Q, t, T_RUN[1] - 0.05)
+            if sc == 'flee': Q = respawn_out(Q, t, FLEE_X[2])
+            if sc in ('tam', 'beat', 'pov_arch', 'pov_drag', 'beat2') or (sc == 'bonk' and t < T_GRAB):      # his frying pan (planted)
+                Q += pan(grip_pt(BP, 'r', 0.05, 0.0), hd.Ry(BP['yaw']) @ V((0.15, -0.9, 0.35)))
             layers.append(Q)
         TP = tam_pose(t)
-        if TP is not None and sc not in ('run1', 'barrel'):
+        if TP is not None and sc not in ('run1', 'barrel', 'pov_arch', 'pov_drag'):
             Q = hd.human(TAM, TP); Q += sword_back(TP)
             if TP.get('_pan'): g = grip_pt(TP, 'r', 0.05, 0.0); Q += pan(g, hd.Ry(TP['yaw']) @ V((0.0, 0.35, 1.0)) if sc == 'bonk' else hd.Ry(TP['yaw']) @ V((0.2, -0.3, -1.0)))
             if sc == 'tam': Q += bucket(tuple(V(TP['base']) + hd.Ry(TP['yaw']) @ V((0.0, 0.0, 0.32)) + V((0, 0.0, 0))))
@@ -479,24 +564,26 @@ def world(t, cam, fov):
             Q = DG.dragon(DP)
             if sc == 'chase': Q = respawn_out(Q, t, T_X4, life=0.8)
             layers.append(Q)
-            if sc in ('land',) and T_LAND <= t < T_LAND + 1.2: layers.append(fx.dust(t, T_LAND, D_LAND, life=1.2, n=26, r0=1.5, r1=6.0, size=0.45))
+            if sc in ('land',) and T_LAND <= t < T_LAND + 1.2: layers.append(fx.dust(t, T_LAND, D_LAND, life=1.2, n=26, r0=1.5, r1=3.8, size=0.3))
         for i in range(2):
             vp = vil_pose(i, t)
             if vp is not None:
                 Q = hd.human(VILS[i], vp)
-                if sc == 'flee': Q = respawn_out(Q, t, T_RUN[1] + 0.05 + 0.1 * i)
+                if sc == 'flee': Q = respawn_out(Q, t, FLEE_X[i])
                 layers.append(Q)
         if sc == 'barrel':
-            u = seg01(t, *T_BARREL); hop = 0.25 * abs(math.sin(u * PI * 7)); c = V((0.2, hop, lerp(5.6, 10.0, u)))
-            Q = upright_barrel(c) + bram_q(dict(base=tuple(c + V((0, -0.2, 0))), yaw=0.0, eyes='wide', mouth='grit', brow=-0.5, rh=(0.35, 1.35, 0.2), lh=(-0.35, 1.35, 0.2), rpalm=(0, 0, 1.0), lpalm=(0, 0, 1.0)))
+            c = barrel_c(t); dart = max(-1.0, min(1.0, 2.2 * math.sin((t - T_BARREL[0]) * 4.2)))
+            Q = upright_barrel(c) + bram_q(dict(base=tuple(c), yaw=0.0, crouch=0.08, eyes='wide', mouth='grit', brow=-0.5, head=(0.45 * dart, 0.0, 0.0),
+                                                look=(0.35 * dart, 0.0), rh=(0.24, 0.95, 0.12), lh=(-0.24, 0.95, 0.12)))
             layers.append(respawn_out(Q, t, T_X2))
-        if sc == 'bonk' and T_BONK <= t < T_BONK + 0.4: layers.append(fx.sparks(t, T_BONK, (0.2, 2.2, 0.0), life=0.4, n=14, r=0.6, seed=4))
+        if sc == 'bonk' and T_BONK <= t < T_BONK + 0.4: layers.append(fx.sparks(t, T_BONK, tuple(NOSE_BONK + V((0, 0.15, 0.1))), life=0.4, n=14, r=0.6, seed=4))
         if sc == 'flee': layers.append(fx.sparks(t, T_RUN[1], (0.0, 1.0, 9.2), life=0.4, n=10, r=0.6, hot=(220, 240, 255), cool=(120, 180, 255)))
         sun = 0.35 if eve else 1.0
         L = [((40, 22, -40), (255, 210, 160), 2.6 * sun), ((-20, 18, 20), (176, 186, 226), 0.9), ((-1.5, 3.5, 6.0), (255, 226, 190), 0.7 * sun)]
         if eve:
             for hs in HOUSES[:4]: L.append(((hs[0] * 0.8, 1.6, hs[1] * 0.8), (255, 190, 120), 0.8))
-        if sc == 'bonk' and T_BONK <= t < T_BONK + 0.2: L.append(((0.2, 2.2, 0.6), (255, 240, 200), 2.0))
+            for sx in (-1, 1): L.append(((sx * (ARCH_X - 0.36), 3.0, SIGN_Z + 0.4), (255, 196, 120), 1.3))    # the gate lanterns
+        if sc == 'bonk' and T_BONK <= t < T_BONK + 0.2: L.append((tuple(NOSE_BONK + V((0, 0.4, 0.5))), (255, 240, 200), 2.0))
     elif pl == 'bed':
         who = 'b' if sc in ('bed1', 'bed1b', 'bed1c') else 't'
         layers += [get_set('b'), bed_q(QUILT_B if who == 'b' else QUILT_T)]
@@ -508,7 +595,7 @@ def world(t, cam, fov):
         if sc == 'bed2': Q = respawn_in(Q, t, *T_BED2)
         if sc == 'bed3': Q = respawn_in(Q, t, *T_BED3)
         layers.append(Q)
-        L = [(tuple(BR + V((-2.2, 1.8, 0.2))), (255, 220, 170), 1.6), (tuple(BR + V((1.4, 1.3, 1.5))), (255, 190, 110), 1.0), (tuple(BR + V((0.5, 2.4, -2.0))), (220, 210, 230), 0.7)]
+        L = [(tuple(BR + V((-2.2, 1.8, 0.2))), (255, 220, 170), 1.15), (tuple(BR + V((1.4, 1.3, 1.5))), (255, 190, 110), 1.0), (tuple(BR + V((0.5, 2.4, -2.0))), (220, 210, 230), 0.7)]
     else:
         layers += [get_set('c')]
         DP = dragon_pose(t); Q = DG.dragon(DP); Q = respawn_in(Q, t, *T_HOARD); layers.append(Q)
@@ -525,7 +612,7 @@ def frame_low(t):
     a = look.outline(np.asarray(img).astype(np.float32), zb)
     a = np.clip((a * np.array([1.04, 1.0, 0.96]) - 120) * 1.22 + 122, 0, 255)
     if scene(t) == 'stroll': a = a * np.array([0.82, 0.78, 0.95])
-    return post.ps1(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), levels=6), (R, vi)
+    return post.ps1(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), levels=6), (R, vi, cam, fov, zb)
 
 # =====================================================================================================================
 #                                                      OVERLAYS (1080 x 1920)
@@ -546,19 +633,31 @@ def cover(d, t):
     d.rectangle([540 - w / 2 - 30, ys[2] - 14, 540 + w / 2 + 30, ys[2] + 8 * sc[2] + 18], fill=(150, 40, 40))
     for s, c, yy, col in zip(TX['cov'], sc, ys, (WHT, WHT, (255, 240, 120))): ctext(d, s, yy, c, col, o=6)
 def sign_text(im, cf):
-    """the carved MILLBROOK board, mapped in perspective onto the board quad"""
-    R, vi = cf; pts = []
-    for p in BOARD:
-        q = R.project(tuple(p), vi)
-        if q is None: return im
-        pts.append((q[0] * S, q[1] * S))
-    xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
-    if max(xs) < 0 or min(xs) > 1080 or max(ys) < 0 or min(ys) > 1920 or (max(xs) - min(xs)) < 20: return im
-    a = (pts[1][0] - pts[0][0]) * (pts[3][1] - pts[0][1]) - (pts[1][1] - pts[0][1]) * (pts[3][0] - pts[0][0])
-    if a <= 0: return im                                                                           # seen from behind
-    return post.map_texture(im, pts, SIGN_TEX, Image.NEAREST)
+    """the MILLBROOK lettering, mapped in perspective onto whichever board face looks at the camera. Depth-tested: the board face
+    alone is z-rendered and the text shows only where nothing stands in front of it (no text painted over Bram or the dragon)."""
+    R, vi, cam, fov, zb = cf
+    for BOARD in BOARDS:
+        pts = []
+        for p in BOARD:
+            q = R.project(tuple(p), vi)
+            if q is None: pts = None; break
+            pts.append((q[0] * S, q[1] * S))
+        if pts is None: continue
+        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+        if max(xs) < 0 or min(xs) > 1080 or max(ys) < 0 or min(ys) > 1920 or (max(xs) - min(xs)) < 20: continue
+        a = (pts[1][0] - pts[0][0]) * (pts[3][1] - pts[0][1]) - (pts[1][1] - pts[0][1]) * (pts[3][0] - pts[0][0])
+        if a <= 0: continue                                                                          # this face looks away
+        f = hd.face(BOARD, (255, 0, 255))
+        _, _, zb_b = zrender(Renderer(W, H), cam, [[f]], [], fov=fov, fog_start=40, fog_end=300, ambient=1.0, cull=False, return_z=True)
+        zb_b = np.asarray(zb_b, np.float32); zf = np.asarray(zb, np.float32)
+        m = (zb_b > 0) & (zf <= zb_b * 1.003 + 1e-7)
+        if not m.any(): continue
+        mapped = post.map_texture(im.copy(), pts, SIGN_TEX, Image.BILINEAR)
+        mk = Image.fromarray((m * 255).astype(np.uint8)).resize(im.size, Image.NEAREST)
+        im = Image.composite(mapped, im, mk)
+    return im
 def bubble(d, cf, head, text, col=(250, 248, 240), fg=(20, 20, 24), sc=6):
-    R, vi = cf; q = R.project(tuple(V(head) + V((0, 0.55, 0))), vi)
+    R, vi = cf[:2]; q = R.project(tuple(V(head) + V((0, 0.55, 0))), vi)
     if q is None: return
     x, y = q[0] * S, q[1] * S; w = tw(text, sc) + 40; h = 7 * sc + 30
     d.rectangle([x - w / 2 - 5, y - h - 5, x + w / 2 + 5, y + 5], fill=(0, 0, 0)); d.rectangle([x - w / 2, y - h, x + w / 2, y], fill=col)
@@ -573,7 +672,7 @@ def overlays(im, t, cf):
         d.rectangle([540 - tw(TX['att'], s_) / 2 - 30, 360, 540 + tw(TX['att'], s_) / 2 + 30, 360 + 7 * s_ + 40], fill=(16, 14, 34), outline=GLD, width=6)
         ctext(d, TX['att'], 380, s_, GLD, o=0)
     HP_ = hero_pose(t)
-    if HP_ is not None and (sc in ('afk', 'beat', 'bonk') or (sc == 'quest' and t < T_QUEST - 0.1)):
+    if HP_ is not None and (sc in ('afk', 'beat', 'pov_arch', 'pov_drag', 'beat2', 'bonk') or (sc == 'quest' and t < T_QUEST - 0.1)):
         bubble(d, cf, V(HP_['base']) + V((0, 1.95, 0)), TX['afk'], sc=7)
     if sc == 'quest' and t >= T_QUEST:
         op = sm(seg01(t, T_QUEST, T_QUEST + 0.15)); y0 = 330; s1 = 7; s2 = 8
@@ -598,7 +697,7 @@ def frame_final(t):
     if sc == 'chase': arr = fx.speed_lines(arr, t, 0.35, 0.5, 0.45)
     for tx_ in (T_X1, T_X2, T_X3, T_X5):
         arr = fx.flash(arr, t, tx_, 0.08, (200, 236, 255), 0.35)
-    if sc == 'beat': arr = fx.vignette(arr, 0.3, (30, 20, 10))
+    if sc in ('beat', 'pov_arch', 'pov_drag', 'beat2'): arr = fx.vignette(arr, 0.3, (30, 20, 10))
     if SUBS: arr = SUBS.apply(arr, t)
     arr = CTA.apply(arr, t)
     return arr

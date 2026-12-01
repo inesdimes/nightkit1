@@ -564,3 +564,12 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v1.mp4` 41.8 s + `..._enes_v1.mp4` 36.4 s, both -13.3/-13.4 LUFS, no silence.
   New timber-frame `house2()`, carved MILLBROOK sign (text mapped in perspective), bedroom set, dragon cave + hoard, respawn = dissolve
   out + reversed dissolve in. Thumbnails EN/TR + `captions/village_respawn.md`. Waiting for Enes's pick (Betul vs Enes) + notes.
+- 1 Dec evening, RESPAWN v1 verdict: **Betül narrator wins**, but "the story is choppy and everything goes through everything":
+  suitcase upright inside Bram, everyone + the dragon walked THROUGH the sign (it stood on the road), barrel looked silly, dragon ran
+  through Tam. v2 (Betül only, `VOICE=vr`): MILLBROOK **gate arch** over the road (board bottom 3.62 m > dragon, text both faces,
+  depth-tested), every crossing filmed from outside looking back through the arch, paths solved to cross on the respawn beat, dragon
+  nose locked >= 1 m behind Tam, suitcase at his side, barrel = disguise to the armpits (eyes darting), bed shots reframed frontal +
+  patchwork quilt, low landing shot, wordless beat = 4 shots (Tam looks -> POV arch -> POV AFK hero + dragon -> Tam decides),
+  Bram holds the frying pan from his first scene and Tam snatches it, runs around the AFK hero, the dragon lowers its head to sniff -> KLANG.
+  New QA `tools/qa/overlap_qa.py` (layer-vs-layer voxel overlap; clean except dragon-vs-own-dust and the pan hand-off).
+  Render: `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v2.mp4`.
