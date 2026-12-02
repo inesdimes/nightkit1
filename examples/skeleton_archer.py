@@ -1,5 +1,6 @@
-"""WHY DO SKELETON ARCHERS NEVER RUN OUT OF ARROWS? (Insert Disc 2, 2 Dec 2026) ~31 s final (x1.1 after, Enes 2 Dec), nightkit HD, 9:16.
+"""WHY DO SKELETON ARCHERS NEVER RUN OUT OF ARROWS? (Insert Disc 2, 2 Dec 2026) ~34 s final (x1.1 after, Enes 2 Dec), nightkit HD, 9:16.
 Brief: briefs/skeleton_archer.md (Enes approved; story + camera plan by GPT/Codex, assets by Codex: examples/skeleton_archer_assets.py).
+v2 (Enes 2 Dec, "kurallardan saptik mi?"): the title question is spoken first (key 'q') under a WHY DO cover (rule: title in frame 1).
 Rule: a skeleton can make arrows as long as it has bones it can spare. The empty quiver is the plant; the last bone it pulls is the leg
 it stands on. The knight (1 HP, voice-over, Enes's clone) hides behind a wooden shield on a stone bridge.
 Rib count (Enes 2 Dec): 6 ribs. Before the video 1 arrow is already in the shield and 1 is in the air at frame 0 (left ribs low+mid, the
@@ -39,9 +40,9 @@ SCR = json.load(open(os.path.join(TTS_DIR, 'sa', 'script.json'), encoding='utf-8
 # =====================================================================================================================
 #                                                      TIMELINE (build seconds; the master is x1.1)
 # =====================================================================================================================
-KEYS = ['%02d' % i for i in range(7)]
-LEAD = {'00': 0.35}
-GAP = {'00': 0.4, '01': 0.95, '02': 1.35, '03': 1.0, '04': 1.0, '05': 1.4, '06': 0.0}
+KEYS = ['q'] + ['%02d' % i for i in range(7)]          # v2 (Enes 2 Dec): 'q' = the spoken title question, under the question cover
+LEAD = {'q': 0.1}
+GAP = {'q': 0.3, '00': 0.4, '01': 0.95, '02': 1.35, '03': 1.0, '04': 1.0, '05': 1.4, '06': 0.0}
 def _lines():
     t = 0.0; out = []
     for k in KEYS:
@@ -463,7 +464,7 @@ def tw(s, sc): return font.width(s, sc)
 def ctext(d, s, y, sc, col, o=4, x=None):
     x = int(540 - tw(s, sc) / 2) if x is None else x
     look.draw_cells(d, look.text_cells(s, x, y, sc, col), o)
-TX = dict(cov=('EMPTY QUIVER', 'ENDLESS ARROWS'), hp='1 HP')
+TX = dict(cov=('WHY DO SKELETONS', 'NEVER RUN OUT', 'OF ARROWS?'), hp='1 HP')
 for _s in [*TX['cov'], TX['hp']]: font.check(_s)
 WHT = (246, 242, 230); RED = (232, 58, 52); BONE_C = (238, 228, 196)
 def heart(d, x, y, s=7, col=RED):
@@ -479,12 +480,12 @@ def hud(d, t):
     heart(d, x0, y0 + 4, 8, RED if blink else (150, 30, 30))
     ctext(d, TX['hp'], y0 + 4, 7, WHT, x=x0 + 80)
 def cover(d, t):
-    if not (0 <= t < 1.9): return
-    sc = (10, 10); y = 330; cols = (BONE_C, (255, 222, 96))
-    for s, c, col in zip(TX['cov'], sc, cols): ctext(d, s, y, c, col, o=6); y += 8 * c + 26
+    if not (0 <= t < tend('q') + 0.15): return                                  # the question cover while the question is spoken
+    sc = [min(c_, max(6, int(1000 / (len(l_) * 6 - 1)))) for l_, c_ in zip(TX['cov'], (10, 11, 13))]; y = 300
+    for s, c, col in zip(TX['cov'], sc, (BONE_C, BONE_C, (255, 222, 96))): ctext(d, s, y, c, col, o=6); y += 8 * c + 24
 def overlays(d, t):
     cover(d, t); hud(d, t)
-SUBS = look.WordPop(SCR, LINES, W, H, S, {'K': (244, 240, 58)}, sub_y=0.76,
+SUBS = look.WordPop(SCR, [x for x in LINES if x[0] != 'q'], W, H, S, {'K': (244, 240, 58)}, sub_y=0.76,
                     hil={'EMPTY', 'RIBS', 'EVERY', 'LAST', 'LOAD-BEARING', 'SHIELD', 'QUIVER'}) if 'words' in SCR else None
 CTA = cta.Achievement(t0=cta.default_time(DUR / SPEED) * SPEED, lang='en', dur=F(0.5), y=330)
 def frame_final(t):
@@ -496,6 +497,7 @@ def frame_final(t):
     if sc == 'fall' and t >= T_HIT_END: arr = fx.shake(arr, t, T_HIT_END, 0.12, 16); arr = fx.flash(arr, t, T_HIT_END, 0.08, (255, 240, 210), 0.25)
     if sc == 'step' and SHOTS[1]['hit'] - 0.2 <= t < SHOTS[1]['hit'] + 0.1: arr = fx.speed_lines(arr, t, 0.35, 0.5, 0.4)
     if sc == 'step': arr = fx.zoom_punch(arr, t, SHOTS[1]['hit'] - 0.12, 0.5, 0.12, 0.5, 0.33)
+    if sc == 'open': arr = fx.zoom_punch(arr, t, wt('00', 'empty') - 0.05, 0.6, 0.14, 0.15, 0.40)   # v2 re-hook in the longer opening: the empty quiver
     if sc == 'fall' and T_YANK <= t < T_YANK + 0.1: arr = fx.flash(arr, t, T_YANK, 0.08, (255, 250, 230), 0.18)
     if SUBS: arr = SUBS.apply(arr, t)
     arr = CTA.apply(arr, t)

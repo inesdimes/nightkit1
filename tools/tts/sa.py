@@ -10,19 +10,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import multi
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VOICES = {'K': ('am_adam', 'en-us')}
-D = [('00', 'K', [("His quiver was empty.", 1.0, 0, 0, 0), ("So what just hit my shield?", 1.0, 0, 0, 0.2)]),
+D = [('q', 'K', [("Why do skeleton archers never run out of arrows?", 1.0, 0, 0, 0)]),      # v2 (Enes 2 Dec): the title question first
+     ('00', 'K', [("His quiver was empty.", 1.0, 0, 0, 0), ("So what just hit my shield?", 1.0, 0, 0, 0.2)]),
      ('01', 'K', [("I was halfway across with one hit point left.", 1.0, 0, 0, 0), ("Surely he'd stop shooting now.", 1.0, 0, 0, 0.2)]),
      ('02', 'K', [("He didn't need a quiver.", 1.0, 0, 0, 0), ("He was making arrows out of his own ribs.", 1.0, 0, 0, 0.2)]),
      ('03', 'K', [("I still had to cross that bridge.", 1.0, 0, 0, 0), ("So I let the shield take every shot.", 1.0, 0, 0, 0.2)]),
      ('04', 'K', [("The next arrow would go through.", 1.0, 0, 0, 0), ("I saw him reach for his last one.", 1.0, 0, 0, 0.2)]),
      ('05', 'K', [("He had one last shot.", 1.0, 0, 0, 0)]),
      ('06', 'K', [("It was load-bearing.", 1.0, 0, 0, 0)])]
-EXAG = {'00': 0.55, '01': 0.5, '02': 0.55, '03': 0.5, '04': 0.5, '05': 0.45, '06': 0.4}
+EXAG = {'q': 0.5, '00': 0.55, '01': 0.5, '02': 0.55, '03': 0.5, '04': 0.5, '05': 0.45, '06': 0.4}
 # planned sentence lengths in seconds at 1x (~2.7 words/s calm, dry read; the master is 1.1x)
-PLAN = {'00': [1.4, 1.5], '01': [2.4, 1.7], '02': [1.5, 2.3], '03': [1.6, 2.0], '04': [1.6, 1.9], '05': [1.3], '06': [1.4]}
+PLAN = {'q': [2.6], '00': [1.4, 1.5], '01': [2.4, 1.7], '02': [1.5, 2.3], '03': [1.6, 2.0], '04': [1.6, 1.9], '05': [1.3], '06': [1.4]}
 REF = {'K': 'K'}
 TEMPO = {'K': 1.0}
-LTEMPO = {'06': 0.92}                       # the punchline a touch slower
+LTEMPO = {'q': 1.08, '06': 0.92}                       # the punchline a touch slower
 PAUSE = {'00': 0.2, '02': 0.25}
 def refs():
     src = os.path.join(REPO, 'tts', 'sp_refs'); out = os.path.join(REPO, 'tts', 'sa_refs'); os.makedirs(out, exist_ok=True)

@@ -19,7 +19,13 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (2 Dec 2026) - Skeleton Archer v1 RENDERED (EN only, 1.1x master - Enes 2 Dec: "1,1x hizlandirmaya duselim")
+## Newest (2 Dec 2026) - Skeleton Archer v2 RENDERED (rules fix: spoken "Why do" question + WHY DO cover)
+- Enes: "kurallardan saptik mi? Why do sorusu olmayacak miydi" - v1 followed the Codex brief's cover (EMPTY QUIVER / ENDLESS ARROWS) with no
+  spoken title. v2: new voice key 'q' "Why do skeleton archers never run out of arrows?" (take1, Whisper exact, tempo 1.08) at 0.1 s under the
+  cover WHY DO SKELETONS / NEVER RUN OUT / OF ARROWS? (subs skip 'q'); everything else shifts +3.43 s; zoom punch on the empty quiver at
+  "empty" (opening is now ~8 s). Master `..._v2.mp4` 34.0 s, -13.2 LUFS, -2.0 dBTP, check 11/13 (same FAIL/WARN as v1). Thumbnails re-made.
+
+## (2 Dec 2026) - Skeleton Archer v1 RENDERED (EN only, 1.1x master - Enes 2 Dec: "1,1x hizlandirmaya duselim")
 - Brief `briefs/skeleton_archer.md` (Enes approved; Codex wrote brief + assets `examples/skeleton_archer_assets.py`, committed as [codex] 8e5e8d9
   after Claude's review). Rib count (Enes OK): 6 ribs = 1 arrow already in the shield + 1 in the air at frame 0 + S2 (pillar) + S3 (on camera)
   + S4/S5 -> empty chest at 0:20 -> the femur. Script `examples/skeleton_archer.py`, voice `tools/tts/sa.py` (Enes clone, K ref, 7 lines, 03 = take3

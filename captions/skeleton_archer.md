@@ -1,6 +1,6 @@
 # Why do skeleton archers never run out of arrows? — captions (2 Dec 2026)
 
-Video: `renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v1.mp4` (1.1x master) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
+Video: `renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v2.mp4` (1.1x master; v2 = spoken "Why do" question + question cover) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/skeleton_archer.py` · brief `briefs/skeleton_archer.md` · assets by Codex `examples/skeleton_archer_assets.py` · voice: Enes's cloned voice (`tools/tts/sa.py`).
 
 ## English channel (Insert Disc 2, @pleaseinsertdisc2)
