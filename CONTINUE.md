@@ -600,4 +600,8 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   New tech: Q.CUR_T handheld camera drift (no frozen holds), pose smoothing of hand/head targets over 0.2 s (SM/KNX/MER) against
   snaps, font glyphs < >, fast filt_short inside build_audio (Sound.filt_short pads to the whole buffer: 50+ min for a 4-min mix).
   Mastering: compressor + two-pass loudnorm (render_seq's one-pass undershoots). Thumbnails thumbnail_en/tr.png, captions/quest_egg.md.
-  Codex cross-review still to do (Enes asked to see it; preview rule).
+  Codex cross-review done 2 Dec (WORKING.md).
+- 2 Dec: Quest Egg v2 (Claude, Codex review fixes): `renders/quest_egg/quest_egg_v2.mp4` (+ `_720p_phone.mp4` sent to Enes), same 4:19 timing.
+  Fixed: listening arm (0:46), merchant handoff egg jump (1:14), merchant run arm pop (1:38), mother's takeoff flip (2:13: hop back,
+  turn on the ground), far-bank crowding + turn (3:15), helmet reach elbows (3:45). Re-rendered s1-s4. check.py --size 1920x1080 9/11,
+  -14.0 LUFS, -1.5 dBTP. Mastering now ends with alimiter=limit=0.79 (loudnorm alone left TP -0.8). Waiting for Enes's verdict.

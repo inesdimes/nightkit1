@@ -259,6 +259,9 @@ def flash_frame(t):
                   head=(-0.35 * ear + 1.1 * lb, -0.1 * ear - 0.35 * ss(t, F_CLICK[0], F_CLICK[0] + 0.2) * (1 - ss(t, *F_EAR)), -0.35 * ear),
                   twist=0.35 * lb, brow=-0.4 if t > F_CLICK[0] else 0.3, lean=0.18 if running else 0.08)
     if running: P.update(walk=-bz * 7.0, stride=0.5, lift=0.18)
+    # v2: listening, the left hand goes under the shell and the left elbow out to the side (v1 folded the arm into his chest)
+    P['lh_w'] = lerpv(P['lh_w'], c + R @ V((-0.08, -0.30, 0.10)), ear); P['lpalm'] = tuple(R @ lerpv(V((1, 0.25, 0)), V((0.3, 1, 0)), ear))
+    P['lpole_c'] = tuple(lerpv(V((-0.5, -0.3, -1.0)), V((-1.0, -0.3, 0.4)), ear))
     ew = Q.wobble(t, F_CLICK[0], 0.10) @ Q.wobble(t, F_CLICK[1], 0.10)
     lay = Q.gate_layers(0.83, 1.0) + [KNX(P), egg_at(c, yaw, tumble=ew), shadow(P)]
     if t < F_EAR[0]:
@@ -286,7 +289,7 @@ DZ = 2.6                                                              # the merc
 M_POS = V((1.95, 0.0, 1.45 + DZ)); CRATE = V((3.0, 0.0, 1.05 + DZ)); CRATE_YAW = -0.35; K_M = V((0.35, 0.0, 2.05 + DZ)); CRATE_SC = 1.35
 M_ARRIVE = 4.0; M_NOTICE = 3.0; M_WALK = (6.0, 7.2); M_MEET = V((1.18, 0.0, 1.85 + DZ))
 M_TURN_P = V((2.25, 0.0, 1.55 + DZ)); M_BACK_P = V((1.75, 0.0, 1.6 + DZ))
-M_HAND = (21.6, 23.0); M_TURN = (23.4, 24.2); M_PUT = (25.0, 26.4); M_LID = (26.6, 27.2); M_PAT = (27.6, 28.0)
+M_HAND = (21.6, 23.0); M_TAKE = 0.6; M_KYAW = yaw_to(K_M, M_MEET) - 0.3; M_GIVE_END = K_M + hd.Ry(M_KYAW) @ V((0.0, 1.22, 0.75)); M_TURN = (23.4, 24.2); M_PUT = (25.0, 26.4); M_LID = (26.6, 27.2); M_PAT = (27.6, 28.0)
 M_BACK = (28.4, 29.0); M_KGO = (31.6, 32.6); M_GONE = 34.6; M_RET = (35.1, 35.6)
 M_OPEN = (37.9, 38.5); M_CARD = 38.7; M_SCREECH = 45.2; M_SHADOW = (45.5, 46.7); M_FLEE = (47.2, 49.6); M_END = 50.0
 M_LINES = [(7.3, 11.4, 'MERCHANT', 'AH, THERE IT IS! MY EGG!'), (11.6, 16.4, 'MERCHANT', 'IT ROLLED OFF MY CART|THIS MORNING.'),
@@ -363,7 +366,9 @@ def m_merchant(t, k_egg):
     walking = (M_WALK[0] < t < M_WALK[1]) or (M_TURN[0] < t < M_TURN[1]) or (M_BACK[0] < t < M_BACK[1]) or t > M_FLEE[0]
     R = hd.Ry(yaw)
     P = dict(base=tuple(base), yaw=yaw, mouth='smile', eyes='half', brow=0.0, head=(0.0, 0.0, 0.0))
-    if walking: P.update(walk=t * (9.0 if t > M_FLEE[0] else 5.5), stride=0.5 if t > M_FLEE[0] else 0.3, lift=0.15 if t > M_FLEE[0] else 0.08)
+    if walking:
+        if t > M_FLEE[0]: g_ = ss(t, M_FLEE[0], M_FLEE[0] + 0.35); P.update(walk=t * 9.0, stride=0.12 + 0.38 * g_, lift=0.04 + 0.11 * g_)   # run ramps up, no arm pop
+        else: P.update(walk=t * 5.5, stride=0.3, lift=0.08)
     eg = []
     # talking hands: open palms forward while selling the story
     talk = ss(t, M_LINES[0][0], M_LINES[0][0] + 0.4) * (1 - ss(t, M_LINES[2][1] - 0.6, M_LINES[2][1]))
@@ -375,20 +380,26 @@ def m_merchant(t, k_egg):
             rr, ll = rest_hands(base, yaw); P['rh_w'] = lerpv(rr, P['rh_w'], talk); P['lh_w'] = lerpv(ll, P['lh_w'], talk)
         P['eyes'] = 'open' if t < M_LINES[1][0] else 'half'
     elif t < M_PUT[1]:                                                  # receives the egg, carries it to the crate, puts it in
+        # one continuous egg path: the knight's give point -> the merchant's carry (v1 jumped ~40 cm at M_HAND[1])
+        take = ss(t, M_HAND[1], M_HAND[1] + M_TAKE)
         if t < M_HAND[1]: c = k_egg
-        elif t < M_PUT[0]: c = egg_hold_c(base, yaw)
+        elif t < M_PUT[0]: c = lerpv(M_GIVE_END, egg_hold_c(base, yaw), take)
         else: c = lerpv(egg_hold_c(base, yaw), EGG_CRATE, ss(t, *M_PUT))
         tum = hd.Ry(CRATE_YAW) @ hd.Rz(PI / 2 * ss(t, *M_PUT)) if t >= M_PUT[0] else None
+        R = hd.Ry(yaw)
+        cup_r = c + R @ V((0.22, -0.20, -0.16)); cup_l = c + R @ V((-0.22, -0.20, -0.16))     # under the shell on his side, clear of it
         if t < M_HAND[1]:
             u = ss(t, M_HAND[0] - 0.2, M_HAND[1] - 0.4)
-            P2 = hold_pose(base, yaw, c)
             rr, ll = rest_hands(base, yaw)
-            P.update({k: v for k, v in P2.items() if k in ('rh_w', 'lh_w', 'rpalm', 'lpalm', 'rpalm_local', 'lpalm_local', 'rgrip', 'lgrip')})
-            P['rh_w'] = lerpv(rr, P['rh_w'], u); P['lh_w'] = lerpv(ll, P['lh_w'], u)
+            P.update(rgrip=0.35, lgrip=0.35, rpalm=tuple(R @ V((-0.4, 1, 0))), lpalm=tuple(R @ V((0.4, 1, 0))), rpalm_local=False, lpalm_local=False)
+            P['rh_w'] = lerpv(rr, cup_r, u); P['lh_w'] = lerpv(ll, cup_l, u)
         else:
             P2 = hold_pose(base, yaw, c, lean=0.1 + 0.45 * ss(t, *M_PUT), crouch=0.15 * ss(t, *M_PUT))
             P.update({k: v for k, v in P2.items() if k not in ('base', 'yaw')}); P['mouth'] = 'smile'
-            eg = egg_at(c, yaw) if tum is None else egg_at(c, 0.0, tumble=tum)
+            if take < 1:
+                P['rh_w'] = lerpv(cup_r, P['rh_w'], take); P['lh_w'] = lerpv(cup_l, P['lh_w'], take)
+            ey = M_KYAW + take * (((yaw - M_KYAW + PI) % TAU) - PI)               # the shell turns with the hands, no spin
+            eg = egg_at(c, ey) if tum is None else egg_at(c, 0.0, tumble=tum)
     elif t < M_BACK[0]:                                                 # shuts the lid, two pats
         lean = 0.45 * (1 - ss(t, M_PAT[1], M_BACK[0]))
         pat = 0.06 * abs(math.sin(PI * seg01(t, M_PAT[0], M_PAT[1]) * 2))
@@ -451,8 +462,11 @@ def merchant_frame(t):
 B_LAND_P = V((0.35, 0.0, 6.4)); B_STEP_P = V((0.35, 0.0, 5.55)); K_B = V((0.35, 0.0, 2.75))
 B_FLY = (0.0, 4.4); B_LAND = 4.4; B_KBACK = (5.0, 5.8); B_SWAP = (9.2, 10.0); B_REACH = (10.0, 10.6); B_DRAW = (10.6, 11.4); B_STEPS = (12.0, 13.4)
 B_CALLS = (17.0, 17.6); B_CUT_EGG = 18.6; B_CLICKS = (19.3, 19.6); B_LOWER = (23.4, 25.4); B_SOFT = 26.4; B_STOW = (27.0, 28.2)
-B_OFFER = (28.6, 30.0); B_BOW = (30.0, 31.4); B_BELL = 31.6; B_TAKEOFF = (32.0, 35.5); B_RUN = (35.8, 37.4); B_END = 43.2
+B_OFFER = (28.6, 30.0); B_BOW = (30.0, 31.4); B_BELL = 31.6; B_TAKEOFF = (32.7, 36.2); B_RUN = (35.8, 37.4); B_END = 43.2
 B_TRACK = 38.4; B_GO = 41.6
+# after the bell she hops back off the egg, then turns round on the ground (v1 flipped 180 deg in one frame, tail through the egg)
+B_HOP = (B_BELL + 0.15, B_BELL + 0.7); B_SPIN = (B_BELL + 0.35, B_TAKEOFF[0]); B_HOP_P = B_STEP_P + V((0.3, 0.0, 1.05))
+B_FLY_P = (V((0.8, 3.5, 9.5)), V((4.0, 7.5, 22.0))); B_FLY_YAW = yaw_to(B_HOP_P, B_FLY_P[1])
 K_OFFER = V((0.35, 0.0, 3.8))
 def bird_state(t):
     """(faces, head point) of the mother"""
@@ -463,21 +477,23 @@ def bird_state(t):
         yaw = yaw_to(p0, p2) * (1 - u) + PI * u
         return bird_fly(p, yaw, t, pitch=0.25 * (1 - u) - 0.25 * ss(t, B_LAND - 0.8, B_LAND), rate=1.2 + 1.6 * u, bank=0.2 * math.sin(u * PI)), p
     if t < B_TAKEOFF[0]:
-        pos = keys(t, [(B_STEPS[0], B_LAND_P), (B_STEPS[1], B_STEP_P)], ease=lambda u: u)
+        pos = keys(t, [(B_STEPS[0], B_LAND_P), (B_STEPS[1], B_STEP_P), (B_HOP[0], B_STEP_P), (B_HOP[1], B_HOP_P)], ease=lambda u: u if t < B_HOP[0] else sm(u))
         step = None if not (B_STEPS[0] < t < B_STEPS[1]) else seg01(t, *B_STEPS) * TAU * 1.5
+        if B_HOP[0] < t < B_TAKEOFF[0]: step = seg01(t, B_HOP[0], B_TAKEOFF[0]) * TAU * 2.0
+        byaw = PI + ((((B_FLY_YAW - PI) + PI) % TAU) - PI) * ss(t, *B_SPIN)
         wings = kf(t, [(B_LAND, 1.0), (B_LAND + 1.0, 0.15), (B_BELL, 0.15), (B_BELL + 0.3, 0.8)])
         bow = kf(t, [(B_LAND, 0.1), (B_LAND + 1.0, 0.0), (B_STEPS[0], 0.0), (B_STEPS[1], 0.35), (B_CALLS[0] - 0.4, 0.45), (B_LOWER[1], 0.3),
                      (B_SOFT, 0.15), (B_BOW[0], 0.15), (B_BOW[1], 0.32), (B_BELL, 0.32), (B_BELL + 0.25, 0.0)])
         turn = kf(t, [(B_LAND + 0.6, 0.0), (B_LAND + 1.4, 0.35), (B_LAND + 2.6, 0.35), (B_LAND + 3.2, 0.0), (B_SOFT - 0.6, 0.0), (B_SOFT - 0.2, 0.25), (B_SOFT + 0.8, 0.25),
-                     (B_SOFT + 1.4, 0.0), (B_BELL, 0.0), (B_BELL + 0.3, -0.6)])
+                     (B_SOFT + 1.4, 0.0), (B_BELL, 0.0), (B_BELL + 0.3, -0.6), (B_TAKEOFF[0] - 0.1, 0.0)])
         call = 0.0
         for c0 in B_CALLS: call = max(call, 0.6 * math.sin(PI * seg01(t, c0, c0 + 0.3)))
         call = max(call, 0.35 * math.sin(PI * seg01(t, B_SOFT, B_SOFT + 0.35)), 0.8 * math.sin(PI * seg01(t, B_BELL + 0.2, B_BELL + 0.7)))
-        return A.rock_bird(pos, PI, turn=turn, bow=bow, call=call, wings=wings, step=step), pos
+        return A.rock_bird(pos, byaw, turn=turn, bow=bow, call=call, wings=wings, step=step), pos
     u = seg01(t, *B_TAKEOFF)
-    p0 = B_STEP_P + V((0, 1.16, 0)); p1 = V((0.8, 3.5, 9.5)); p2 = V((4.0, 7.5, 22.0))
+    p0 = B_HOP_P + V((0, 1.16, 0)); p1, p2 = B_FLY_P
     p = (1 - u) ** 2 * p0 + 2 * u * (1 - u) * p1 + u ** 2 * p2
-    return bird_fly(p, yaw_to(p0, p2) + 0.0, t, pitch=0.35, rate=2.4, bank=-0.15 * math.sin(u * PI)), p
+    return bird_fly(p, B_FLY_YAW, t, pitch=0.35 * ss(t, B_TAKEOFF[0], B_TAKEOFF[0] + 0.5), rate=2.4, bank=-0.15 * math.sin(u * PI)), p
 def b_knight(t):
     """(P, egg faces, shield faces)"""
     base = keys(t, [(B_KBACK[0], K_B), (B_KBACK[1], K_B + V((0, 0, -0.35))), (B_OFFER[0], K_B + V((0, 0, -0.35))), (B_OFFER[1], K_OFFER),
@@ -547,7 +563,7 @@ def bird_frame(t):
     if t >= B_LAND: lay.append(A.contact_shadow(bp[0], bp[2], 0.75, 0.6, y=0.007) if t < B_TAKEOFF[0] else [])
     if t < B_LAND: lay.append(Q.bird_shadow(t, 0.0, B_LAND + 0.01, V((-3.0, 0, 13.0)), V((B_LAND_P[0], 0, B_LAND_P[2] + 0.6)), lambda x, z: 0.0))
     if t >= B_LAND: lay.append(fx.puff(t, B_LAND, (B_LAND_P[0], 0.1, B_LAND_P[2]), life=0.9, n=14, r=1.0, col=(196, 184, 160)))
-    if t >= B_TAKEOFF[0]: lay.append(fx.puff(t, B_TAKEOFF[0] + 0.2, (B_STEP_P[0], 0.1, B_STEP_P[2]), life=0.9, n=14, r=1.1, col=(196, 184, 160)))
+    if t >= B_TAKEOFF[0]: lay.append(fx.puff(t, B_TAKEOFF[0] + 0.2, (B_HOP_P[0], 0.1, B_HOP_P[2]), life=0.9, n=14, r=1.1, col=(196, 184, 160)))
     if t < B_LAND:                                                     # A: low behind him, looking up: she comes in out of the sun
         pos = V((1.45, 1.15, 1.7)); tgt = lerpv(V((-1.5, 4.5, 14.0)), V((0.3, 1.6, 6.4)), ss(t, 1.0, B_LAND)); fov = 60
     elif t < B_SWAP[0]:                                                # B: side wide, she lands, he steps back
@@ -598,7 +614,7 @@ SH_LAID_C = V((-0.02, 0.012, 0.0)); SH_LAID_R = hd.Ry(PI / 2) @ hd.Rx(-PI / 2)
 def s_knight(t):
     yaw = PI / 2; R = hd.Ry(yaw)
     x = kf(t, [(0.0, -5.0), (S_ARRIVE, S_GAP_X), (S_TEST[0], S_GAP_X), (S_TEST[1], S_GAP_X + 0.14), (S_BACK[0], S_GAP_X + 0.14), (S_BACK[1], S_GAP_X - 0.12),
-               (S_CROSS[0], S_GAP_X - 0.12), (S_CROSS[1], 0.95), (S_FAR[1], 3.5), (S_LEAD + 1.0, 3.5), (S_END, 4.9)], ease=lambda u: u)
+               (S_CROSS[0], S_GAP_X - 0.12), (S_CROSS[1], 0.95), (S_FAR[1], 2.6), (S_LEAD + 1.0, 2.6), (S_END, 4.6)], ease=lambda u: u)
     dip = 0.025 * math.sin(PI * seg01(x, -0.45, 0.45)) if S_CROSS[0] < t < S_CROSS[1] else 0.0
     base = V((x, -dip, 0.05)); hold = egg_hold_c(base, yaw)
     walking = t < S_ARRIVE or S_TEST[0] < t < S_TEST[1] or S_BACK[0] < t < S_BACK[1] or t > S_CROSS[0]
@@ -643,12 +659,21 @@ def s_knight(t):
         sq = Q.shield_full(cc, SH_LAID_R if u > 0.95 else (R @ hd.Rx(-PI / 2 * (0.5 + 0.5 * u))))
     else: sq = Q.shield_full(SH_LAID_C, SH_LAID_R)
     return P, egg_at(c, yaw), q, sq
+SB_P2 = SB_P + V((0.85, 0.0, 0.0)); S_BBACK = (S_FAR[0] + 1.0, S_FAR[0] + 2.6); S_BTURN = (S_LEAD - 1.3, S_LEAD)
 def s_bird(t):
+    # v2: she backs off as he arrives (her beak crowded the egg), then turns on the spot facing the camera (v1 flipped in one frame)
     if t < S_LEAD:
         call = max(0.6 * math.sin(PI * seg01(t, 1.2, 1.5)), 0.6 * math.sin(PI * seg01(t, 1.7, 2.0)), 0.4 * math.sin(PI * seg01(t, 20.0, 20.4)))
-        return A.rock_bird(SB_P, -PI / 2, turn=0.15 * math.sin(t * 0.7), bow=0.2 + 0.25 * ss(t, S_CROSS[0], S_CROSS[1]), call=call, wings=0.15), SB_P
-    x = SB_P[0] + 1.1 * (t - S_LEAD); yaw = kf(t, [(S_LEAD - 0.6, -PI / 2), (S_LEAD, PI / 2)])
-    p = V((min(x, SB_P[0] + 2.2), 0, SB_P[2])); return A.rock_bird(p, yaw, step=(t - S_LEAD) * 5.0, turn=-0.9 * ss(t, S_LEAD + 1.5, S_LEAD + 2.2), wings=0.15), p
+        pos = keys(t, [(S_BBACK[0], SB_P), (S_BBACK[1], SB_P2)])
+        yaw = -PI / 2 + PI * ss(t, *S_BTURN)
+        step = None
+        if S_BBACK[0] < t < S_BBACK[1]: step = seg01(t, *S_BBACK) * TAU * 1.0
+        if S_BTURN[0] < t < S_BTURN[1]: step = seg01(t, *S_BTURN) * TAU * 1.5
+        bow = (0.2 + 0.25 * ss(t, S_CROSS[0], S_CROSS[1])) * (1 - 0.6 * ss(t, *S_BBACK))
+        return A.rock_bird(pos, yaw, turn=0.15 * math.sin(t * 0.7) * (1 - ss(t, *S_BBACK)), bow=bow, call=call, wings=0.15, step=step), pos
+    tt = t - S_LEAD; d = 1.1 * (tt * tt / 0.8 if tt < 0.4 else tt - 0.2)          # she eases into her walk
+    p = V((min(SB_P2[0] + d, SB_P2[0] + 2.2), 0, SB_P[2]))
+    return A.rock_bird(p, PI / 2, step=TAU * 1.5 + tt * 5.0, bow=0.18, turn=-0.9 * ss(t, S_LEAD + 1.5, S_LEAD + 2.2), wings=0.15), p
 def span_frame(t):
     P, eg, kq, sq = s_knight(t)
     bq, bp = s_bird(t)
@@ -668,7 +693,7 @@ def span_frame(t):
     elif t < S_FAR[0]:                                                 # D: low under the deck edge: he crosses on the shield
         pos = V((0.35, 0.45, 3.7)); tgt = V((0.1, 0.8, 0.0)); fov = 56
     else:                                                              # E: from the far side: she turns and leads the way
-        pos = V((2.0, 1.65, 4.6)); tgt = V((2.9, 0.95, 0.0)); fov = 54
+        pos = V((2.9, 1.7, 5.2)); tgt = V((3.7, 1.0, 0.0)); fov = 56
     img, cf = render(lay, pos, tgt, fov, sun_x=0.28, grade=(0.9, 0.86, 0.95))
     def ov(im, d):
         objectives(d, t, 0.0, [('RETURN TO OWNER', GLD, None, 'OWNER: THE MOTHER')], t_out=4.0)
@@ -735,7 +760,11 @@ def gv_knight(t):
     flip = ss(t, GV_HELM_DN[0], GV_HELM_DN[1] - 0.3)
     if u_dn < 1 or t < GV_STAND[0]:
         rr0, ll0 = rest_hands(base, yaw)
-        P['rh_w'] = lerpv(rr0, c_h + R @ V((0.15, -0.02, 0.0)), reach); P['lh_w'] = lerpv(ll0, c_h + R @ V((-0.15, -0.02, 0.0)), reach)
+        arc = math.sin(PI * reach)                                    # hands swing up in front (a straight line ran through the shoulder)
+        P['rh_w'] = lerpv(rr0, c_h + R @ V((0.17, -0.02, 0.02)), reach) + R @ V((0.20, 0.0, 0.22)) * arc
+        P['lh_w'] = lerpv(ll0, c_h + R @ V((-0.17, -0.02, 0.02)), reach) + R @ V((-0.20, 0.0, 0.22)) * arc
+        el = reach * (1 - u_dn)                                       # elbows out to the sides while the helmet comes off
+        P['rpole_c'] = tuple(lerpv(V((0.5, -0.3, -1.0)), V((1.0, -0.4, -0.2)), el)); P['lpole_c'] = tuple(lerpv(V((-0.5, -0.3, -1.0)), V((-1.0, -0.4, -0.2)), el))
         P['rpalm'] = tuple(R @ V((-1, 0.2, 0))); P['lpalm'] = tuple(R @ V((1, 0.2, 0))); P['rgrip'] = P['lgrip'] = 0.4
         if u_dn >= 1:
             rr, ll = rest_hands(base, yaw); v = ss(t, GV_HELM_DN[1], GV_STAND[0])
