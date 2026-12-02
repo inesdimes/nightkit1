@@ -619,3 +619,5 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   mountains, pines, basalt lookout) + a crane-down establishing shot with an OWNER'S NEST marker; HUD box fits its sub rows; the end
   mirrors the cold open (chick set down by the road, snaps back, CANNOT DROP) so the reel loops. 8 new lines + 3 changed (qe.py keys
   21-28). `renders/quest_egg/quest_egg_v4.mp4`, 3:08.
+  POSTED 2 Dec ~12:00 TR by Enes on YouTube (EN, long-form 16:9) and TikTok. Read it at 48 h and ~7 days (long-form: watch time, CTR,
+  search/browse share). Enes after v4: no more horizontal renders, every new video native vertical 9:16; no vertical cut of Quest Egg.

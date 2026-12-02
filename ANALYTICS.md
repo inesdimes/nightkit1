@@ -464,3 +464,7 @@ Reading (observations, not rules):
 - Night Freeze = NPC/night world rule; Tutorial Jump = tutorial rule. Both "Why do <game rule>?" -> format still holds.
 
 Posted 30 Nov night (Enes): Wrong Item 30 Nov 22:00, NPC Line 1 Dec 01:00 (EN). Read them at 48 h (2-3 Dec morning). Slot test ends 2 Dec.
+
+Posted 2 Dec ~12:00 TR (Enes): Quest Egg / "Why Can't You Drop Quest Items?" - the first LONG-FORM (16:9, 3:08) on the EN YouTube channel,
+also on TikTok. Not a Short (horizontal). Read at 48 h (4 Dec) and ~7 days: views, avg view duration / % viewed, CTR, traffic sources.
+Enes's expectation is low; it decides whether long-form continues. Decision 2 Dec: no more horizontal videos.
