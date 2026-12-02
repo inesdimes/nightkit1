@@ -57,14 +57,17 @@ def wt(k, word):
     return 0.5 * (T0[k] + tend(k))
 FLY = 0.36                                                   # arrow flight (5.6 m)
 # shots
+T_R = ws('00', 1) - 0.25                                     # v4: knight close-up - "what just hit my shield?" (he inspects the bone arrow)
 T_B = T0['01'] - 0.25                                        # knight close: steps out
 T_C = T0['02'] - 0.3                                         # archer close: quiver head fake -> rib
 T_D = T0['03'] - 0.55                                        # side: the shield takes every shot
 T_E = tend('03') + 0.45                                      # over the shoulder: empty chest -> the leg
 T_F = tend('04') + 0.6                                       # back to frame 0's framing: collapse + femur lob
-T_HIT_END = tend('06') + 0.6                                 # the femur lands on the shield -> cut to frame 0
-DUR = round(T_HIT_END + 0.12, 3); N = int(round(DUR * FPS))
-CUTS = [('open', 0.0), ('step', T_B), ('ribs', T_C), ('volley', T_D), ('leg', T_E), ('fall', T_F)]
+T_FLICK = tend('06') + 0.1                                   # v4: the pile's bony hand flicks the femur ("one last shot"), low visible lob
+FLY_F = 0.85
+T_HIT_END = T_FLICK + FLY_F                                  # the femur hits the shield -> hold a few frames -> cut to frame 0
+DUR = round(T_HIT_END + 0.3, 3); N = int(round(DUR * FPS))
+CUTS = [('open', 0.0), ('react', T_R), ('step', T_B), ('ribs', T_C), ('volley', T_D), ('leg', T_E), ('fall', T_F)]
 def fr(x): return int(round(x * FPS))
 SEQS = [('s1', 0, fr(T_B)), ('s2', fr(T_B), fr(T_C)), ('s3', fr(T_C), fr(T_D)), ('s4', fr(T_D), fr(T_E)), ('s5', fr(T_E), N)]
 _CN = [n for n, _ in CUTS]
@@ -91,7 +94,7 @@ def ribs_gone(t):
 # archer timing per shot after S1: pull (hand at rib .. rib out), straighten, nock, draw, release
 def pull_window(s):
     r = s['rel']
-    if s['id'] == 'S2': return (T_B - 1.9, T_B - 1.4)       # small, in the back of shot A
+    if s['id'] == 'S2': return (T_B - 1.0, T_B - 0.5)       # v4: off camera during the react close-up - the knight hears the crack
     if s['id'] == 'S3': return (wt('02', 'making') - 0.25, wt('02', 'making') + 0.3)
     return (r - 1.45, r - 1.05)
 def cycle(s):
@@ -112,7 +115,6 @@ T_YANK = tend('05') + 0.35                                   # wordless beat: th
 EB = 1.3                                                    # v3: the ending beats 30 % slower (Enes: the end felt rushed)
 T_WOB = (T_YANK + 0.05 * EB, T_YANK + 0.5 * EB)              # wobble
 T_FALL = (T_YANK + 0.45 * EB, T_YANK + 1.05 * EB)            # collapse
-T_FLING = T_YANK + 0.72 * EB                                 # the femur leaves the hand, high lob
 T_KRAISE = (T_YANK + 0.3 * EB, T_YANK + 0.75 * EB)                     # the knight raises the shield, expecting the last shot
 DMG = [(0.0, 0.22), (0.5, 0.34), (SHOTS[2]['hit'], 0.5), (SHOTS[3]['hit'], 0.66), (SHOTS[4]['hit'], 0.84)]
 def damage(t):
@@ -146,12 +148,42 @@ LAYERS_NO_NEAR = A.bridge_layers(near_parapet=False)
 # =====================================================================================================================
 def kfwd(yaw): return V((math.sin(yaw), 0.0, math.cos(yaw)))
 def archer_aim_pt(): return A0 + V((0, 1.45, 0))
+# v4 (Enes 2 Dec: "bizimki sadece bekliyor" - the knight must never stand idle): from the volley on he drives the shield across the
+# bridge in short shuffle steps; every hit kicks the shield back and costs him RECOIL metres, then he pushes on. Opening: hit kick + peeks.
+ADIR = nz(V((A0[0] - K0[0], 0.0, A0[2] - K0[2])))
+STEP_LEN = 0.24; RECOIL = 0.12
+HITS_SH = [s['hit'] for s in SHOTS if s['at'] != 'pillar']
+def _steps():
+    out = []; t = T_D + 0.15
+    while t < T_BEND[0] - 0.45:
+        if any(h - 0.45 < t < h + 0.4 for h in HITS_SH): t += 0.05; continue
+        out.append(round(t, 3)); t += 0.6 if t < T_E else 0.85
+    return out
+STEPS = _steps()
+def prog(t, lag=0.0, dur=0.3):
+    """metres advanced along ADIR (lag/dur: per-foot / body timing of each shuffle step)"""
+    p = STEP_LEN * sum(sm(seg01(t, s + lag, s + lag + dur)) for s in STEPS)
+    return p - RECOIL * sum(sm(seg01(t, h, h + 0.12)) for h in HITS_SH[1:])
+def kick(t):
+    """0..1 shield knock-back on every hit (fast in, slow out)"""
+    k = 0.0
+    for h in HITS_SH + [T_HIT_END]:
+        if h - 0.02 <= t < h + 0.6: k = max(k, min(1.0, (t - h + 0.02) / 0.05) * math.exp(-(t - h) / 0.16))
+    return k
+PUSH = lambda t: sm(seg01(t, T_D, T_D + 0.35))             # shield-push stance from the volley on
+def peek(t):
+    """0..1: head + shoulders lean out past the shield edge (opening), 0 behind it"""
+    return max(win(t, 1.45, 3.15, 0.35), win(t, 4.35, T_R + 0.02, 0.3)) if t < T_R else 0.0
+T_INSP = (T_R + 0.1, T_B - 0.95)                             # tips the shield face up and looks at the bone arrow ...
+T_SNAP = T_B - 0.86                                          # ... until the crack of a rib off camera: head snaps to the archer
+def insp(t): return sm(seg01(t, T_INSP[0], T_INSP[0] + 0.45)) * (1 - sm(seg01(t, T_SNAP + 0.08, T_SNAP + 0.42))) if scene(t) == 'react' else 0.0
 def knight_base(t):
     sc = scene(t)
     if sc == 'step':
         u_out = sm(seg01(t, ws('01', 1) - 0.25, ws('01', 1) + 0.55)); u_back = sm(seg01(t, SHOTS[1]['hit'] + 0.12, SHOTS[1]['hit'] + 0.55))
         return lerp3(K0, K_OUT, u_out * (1 - u_back)), u_out, u_back
-    return K0, 0.0, 0.0
+    return K0 + ADIR * prog(t, 0.06), 0.0, 0.0
+K_END = K0 + ADIR * prog(DUR, 0.06)                          # where the push ends (the fall shot follows him there)
 def shield_state(t):
     """(centre, rotation, knight pose extras): raised in front / lowered at his left side in B"""
     base, u_out, u_back = knight_base(t); yaw = K_YAW; Wk = hd.Ry(yaw)
@@ -162,12 +194,18 @@ def shield_state(t):
     if sc == 'open': raise_ = 0.75 + 0.25 * sm(seg01(t, 0.0, 0.3))
     if sc == 'step':
         raise_ = 1 - sm(seg01(t, T0['01'] + 0.3, T0['01'] + 0.9)) * (1 - sm(seg01(t, SHOTS[1]['hit'] + 0.1, SHOTS[1]['hit'] + 0.45)))
-    if sc == 'volley': crouch = 0.06 + 0.06 * sm(seg01(t, T_D + 0.3, T_D + 0.7))
+    pu = PUSH(t); crouch = 0.06 + 0.06 * pu
     if sc == 'leg': raise_ = 1 - 0.35 * win(t, T0['04'] + 0.2, T_E + 99, 0.5)
-    if sc == 'fall': raise_ = 0.75 + 0.25 * sm(seg01(t, *T_KRAISE)); crouch = 0.08
-    hi_c = base + Wk @ V((-0.12, 1.06 - crouch * 0.6, 0.46)); lo_c = base + Wk @ V((-0.36, 0.86, 0.22))
+    if sc == 'fall': raise_ = 0.75 + 0.25 * sm(seg01(t, *T_KRAISE)); crouch = 0.12
+    hi_c = base + Wk @ V((-0.12, 1.06 - crouch * 0.6, 0.46 + 0.05 * pu)); lo_c = base + Wk @ V((-0.36, 0.86, 0.22))
     c = lerp3(lo_c, hi_c, raise_)
     lo_n = nz(Wk @ V((-0.45, 0.05, 1.0))); n = nz(lerp3(lo_n, up_n, raise_))
+    ui = insp(t)                                                                  # v4: turned out to his left like a plate (he reads the arrow)
+    if ui > 0:
+        c = c + Wk @ V((-0.06, -0.06, -0.06)) * ui; n = nz(lerp3(n, nz(Wk @ V((-0.8, 0.12, 0.6))), ui))
+    k = kick(t)                                                                   # v4: every hit knocks the shield back + tips it
+    if k > 0:
+        c = c - fwd * 0.10 * k; n = nz(n + V((0, 0.35 * k, 0)))
     R = A.axis_frame(n)
     return c, R, dict(base=base, yaw=yaw, crouch=crouch, raise_=raise_, out=u_out * (1 - u_back))
 def knight_pose(t):
@@ -182,6 +220,20 @@ def knight_pose(t):
     P['rpole_c'] = (1.0, -0.25, -0.15); P['lpole_c'] = (-1.0, -0.3, -0.3)       # elbows out: the right arm crosses to the far grip
     look_a = nz(archer_aim_pt() - (st['base'] + V((0, 1.6, 0))))
     hy = math.atan2(look_a[0], look_a[2]) - yaw; P['head'] = (max(-0.5, min(0.5, hy)), -0.05, 0.0)
+    # v4: never idle - push stance, hit flinches, peeks past the shield edge, reading the arrow, a breath
+    pu = PUSH(t); k = kick(t); pk = peek(t); ui = insp(t)
+    P['lean'] = 0.08 + 0.16 * pu - 0.22 * k + 0.012 * math.sin(t * 2 * PI / 2.6)
+    P['side'] = -0.16 * pk; P['twist'] = -0.12 * pk + 0.05 * pu
+    P['head'] = (P['head'][0] + 0.15 * pk - 0.2 * k, P['head'][1] + 0.12 * pk - 0.18 * k, 0.0)
+    if k > 0.25: P['brow'] = 0.8; P['mouth'] = 'o'
+    if scene(t) == 'react':
+        sc_, sR, _ = shield_state(t); pt = A.shield_socket(sc_, sR, *SHOTS[0]['at']) + sR[:, 2] * 0.3       # the S1 arrow's shaft
+        dv = nz(pt - (st['base'] + V((0, 1.62, 0)))); ly = math.atan2(dv[0], dv[2]) - yaw; lp = math.asin(max(-1.0, min(1.0, dv[1])))
+        P['head'] = (lerp(P['head'][0], max(-0.9, min(0.9, ly)), ui), lerp(P['head'][1], lp, ui), 0.0)
+        P['side'] = 0.12 * ui; P['lean'] = P['lean'] + 0.06 * ui
+        snap = win(t, T_SNAP, T_B + 0.5, 0.12)                                    # the crack: eyes wide at the archer
+        if ui > 0.5: P['brow'] = 0.1; P['mouth'] = 'grit'
+        if snap > 0.3: P['brow'] = 0.9; P['mouth'] = 'o'
     if scene(t) == 'step':
         flinch = win(t, SHOTS[1]['hit'] - 0.05, SHOTS[1]['hit'] + 0.6, 0.12)
         P['lean'] = 0.08 - 0.18 * flinch; P['brow'] = 0.6; P['mouth'] = 'o' if flinch > 0.3 else 'grit'
@@ -189,11 +241,13 @@ def knight_pose(t):
     if scene(t) == 'fall' and t > T_FALL[1] + 0.3: P['mouth'] = 'o'; P['brow'] = -0.2
     # feet: planted; B steps out / back with lifted feet
     b = st['base']
-    for sd, key in ((1, 'r'), (-1, 'l')):
-        P[key + 'f_w'] = b + Wk @ V((sd * 0.13, 0.078, 0.02 - sd * 0.06))
+    for sd, key, lag in ((1, 'r', 0.16), (-1, 'l', 0.0)):                      # v4: left (shield side) foot leads each shuffle step
+        off = lerp3(V((sd * 0.13, 0.078, 0.02 - sd * 0.06)), V((sd * 0.15, 0.078, 0.01 - sd * 0.16)), pu)
+        lift = sum(0.07 * math.sin(PI * seg01(t, s + lag, s + lag + 0.25)) for s in STEPS if s + lag < t < s + lag + 0.25)
+        P[key + 'f_w'] = K0 + ADIR * prog(t, lag, 0.25) + Wk @ off + V((0, lift, 0))
     if scene(t) == 'step':                                                      # each foot: planted at K0 -> step -> planted at K_OUT -> step back
         for sd, key, dt in ((1, 'r', 0.0), (-1, 'l', 0.22)):
-            off = Wk @ V((sd * 0.13, 0.078, 0.02 - sd * 0.06)); w1 = (ws('01', 1) - 0.25 + dt, ws('01', 1) + 0.25 + dt)
+            off = Wk @ V((sd * 0.16, 0.078, 0.02 - sd * 0.06)); w1 = (ws('01', 1) - 0.25 + dt, ws('01', 1) + 0.25 + dt)
             w2 = (SHOTS[1]['hit'] + 0.12 + dt, SHOTS[1]['hit'] + 0.45 + dt); u1 = seg01(t, *w1); u2 = seg01(t, *w2)
             pos = lerp3(lerp3(K0, K_OUT, sm(u1)), K0, sm(u2)) + off
             lift = 0.09 * (math.sin(PI * u1) if 0 < u1 < 1 else 0) + 0.09 * (math.sin(PI * u2) if 0 < u2 < 1 else 0)
@@ -242,7 +296,7 @@ def archer_state(t):
         rest = anchor + rig0['root'] @ V((0.10, -0.12, -0.10))
         out_dir = nz(rig0['root'] @ V((0.7 if 'r_' in s['rib'] else -0.7, 0.1, 0.7)))
         pulled = grab + out_dir * 0.30 + V((0, 0.06, 0))
-        if s['id'] == 'S3': pulled = grab + out_dir * 0.26 + V((0, -0.04, 0)) + rig0['root'] @ V((0, 0, 0.22))
+        if s['id'] == 'S3': pulled = grab + out_dir * 0.08 + V((0, 0.08, 0)) + rig0['root'] @ V((0, 0, 0.30))   # v4 (Codex): held up in front of the chest, in frame
         nock0 = A.bow_nock(grip, aim, 0.0)
         if t < cy['reach'][1]:
             u = sm(seg01(t, *cy['reach'])); rh = lerp3(rest, grab, u)
@@ -344,37 +398,50 @@ def collapse_plan():
         delay = 0.12 * rng.random() + (0.18 if name == 'head' else 0.0) + (0.1 if name in ('arm_l', 'hand_l', 'bow') else 0.0)
         plan.append((name, faces, piv, Rf, dest, delay))
     _COL['plan'] = plan; return plan
+def piece_xf(name, t):
+    """(pivot, rotation, translation) of one collapse piece at time t"""
+    for nm, faces, piv, Rf, dest, delay in collapse_plan():
+        if nm != name: continue
+        u = seg01(t, T_FALL[0] + delay, T_FALL[1] + delay); ue = u * u                 # falls (accelerates)
+        bounce = 0.05 * math.sin(PI * seg01(t, T_FALL[1] + delay, T_FALL[1] + delay + 0.18)) if u >= 1 else 0.0
+        Rt = np.eye(3)
+        cosang = max(-1.0, min(1.0, (np.trace(Rf) - 1) / 2)); th = math.acos(cosang)    # interpolate rotation via axis-angle of Rf
+        if th > 1e-6:
+            ax = V((Rf[2, 1] - Rf[1, 2], Rf[0, 2] - Rf[2, 0], Rf[1, 0] - Rf[0, 1])) / (2 * math.sin(th)); Rt = rot(ax, th * sm(u))
+        pos = lerp3(piv, V((dest[0], piv[1], dest[2])), sm(u)); pos[1] = lerp(piv[1], dest[1], ue) + bounce
+        if name == 'hand_r':                                                       # v4: the bony hand twitches, then flicks the femur
+            fl = math.sin(PI * seg01(t, T_FLICK - 0.3, T_FLICK + 0.1)) + 0.4 * win(t, T_FLICK - 0.9, T_FLICK - 0.55, 0.1) * math.sin(t * 40)
+            Rt = rot(V((0, 0, 1.0)), 0.6 * fl) @ Rt; pos = pos + V((0, 0.06 * max(0.0, fl), 0))
+        return piv, Rt, pos - piv
+    return V((0, 0, 0.0)), np.eye(3), V((0, 0, 0.0))
 def collapse(t, st):
     q = []
     for name, faces, piv, Rf, dest, delay in collapse_plan():
-        if name in ('arm_r', 'hand_r') and t < T_FLING: pass
-        u = seg01(t, T_FALL[0] + delay, T_FALL[1] + delay); ue = u * u                 # falls (accelerates)
-        bounce = 0.05 * math.sin(PI * seg01(t, T_FALL[1] + delay, T_FALL[1] + delay + 0.18)) if u >= 1 else 0.0
-        ang = sm(u)
-        Rt = rot(V((0, 0, 1.0)), 0.0)
-        # interpolate rotation via axis-angle of Rf
-        cosang = max(-1.0, min(1.0, (np.trace(Rf) - 1) / 2)); th = math.acos(cosang)
-        if th > 1e-6:
-            ax = V((Rf[2, 1] - Rf[1, 2], Rf[0, 2] - Rf[2, 0], Rf[1, 0] - Rf[0, 1])) / (2 * math.sin(th)); Rt = rot(ax, th * ang)
-        pos = lerp3(piv, V((dest[0], piv[1], dest[2])), sm(u)); pos[1] = lerp(piv[1], dest[1], ue) + bounce
-        q += xform(faces, piv, Rt, pos - piv)
-    if t < T_FLING:
-        rig = A.archer_rig(**st['kw']); h = st['held']
-        if h is not None and h[0] == 'femur': q += A.bone_segment(h[1] - h[2] * 0.06, h[1] + h[2] * 0.40, 0.047)
+        c_, R_, d_ = piece_xf(name, t); q += xform(faces, c_, R_, d_)
     return q
-# femur lob: ballistic from the hand at T_FLING to the shield spot of S1 at T_HIT_END
+def femur_held_pts():
+    """femur ends in the hand just before the collapse (it rides the hand piece into the pile)"""
+    if 'fem' not in _COL:
+        h = archer_state(T_FALL[0] - 1e-3)['held']; _COL['fem'] = (V(h[1], float) - h[2] * 0.06, V(h[1], float) + h[2] * 0.40)
+    return _COL['fem']
+def femur_in_pile(t):
+    a, b = femur_held_pts(); c_, R_, d_ = piece_xf('hand_r', t)
+    return c_ + R_ @ (a - c_) + d_, c_ + R_ @ (b - c_) + d_
+# v4: low lob from the pile's hand to the shield spot of S1 (Codex v3: the old high lob was off screen for 2.75 s)
+LOB_H = 0.75
 def femur_flight(t):
-    st = archer_state(T_FLING - 1e-3); h = st['held']; p0 = V(h[1], float) + V((-0.25, 0.35, 0.30))      # leaves clear of the falling ribcage
-    c, R, _ = shield_state(T_HIT_END); p1 = A.shield_socket(c, R, *SHOTS[0]['at']) + R[:, 2] * 0.03
-    T = T_HIT_END - T_FLING; g = V((0, -9.8, 0)); v0 = (p1 - p0 - 0.5 * g * T * T) / T
-    tau = min(t, T_HIT_END) - T_FLING; p = p0 + v0 * tau + 0.5 * g * tau * tau
-    p = p + (V(h[1], float) - p0) * (1 - sm(min(1.0, tau / 0.22)))                # no jump out of the hand
-    vel_end = v0 + g * T; d_end = nz(vel_end); axis = nz(np.cross(d_end, V((0, 0, 1.0))))
-    d = rot(axis, 2.6 * 2 * PI / T * (tau - T)) @ d_end
+    a, b = femur_in_pile(T_FLICK); p0 = 0.5 * (a + b); d0 = nz(b - a)
+    c, R, _ = shield_state(T_HIT_END); p1 = A.shield_socket(c, R, *SHOTS[0]['at']) + R[:, 2] * 0.06
+    u = seg01(t, T_FLICK, T_HIT_END); p = lerp3(p0, p1, u) + V((0, 4 * LOB_H * u * (1 - u), 0))
+    d_end = nz(V((0, 1.0, 0)) + 0.3 * R[:, 0]); axis = nz(np.cross(d_end, -R[:, 2]))
+    d = nz(lerp3(d0, rot(axis, 1.75 * 2 * PI * (u - 1)) @ d_end, sm(min(1.0, u / 0.15))))
+    if t > T_HIT_END:                                                           # bounces off the oak, drops a little (the held frames)
+        v = seg01(t, T_HIT_END, T_HIT_END + 0.3); p = p1 + R[:, 2] * 0.22 * math.sin(PI * 0.5 * v) + V((0, -0.35 * v * v, 0)); d = rot(axis, 2.5 * v) @ d_end
     return p, d
 def femur_faces(t):
-    if not (T_FLING <= t <= DUR): return []
-    p, d = femur_flight(t); return A.bone_segment(p - d * 0.425, p, 0.047)
+    if t < T_FALL[0]: return []
+    if t < T_FLICK: a, b = femur_in_pile(t); return A.bone_segment(a, b, 0.047)
+    p, d = femur_flight(t); return A.bone_segment(p - d * 0.23, p + d * 0.23, 0.047)
 
 # arrows in flight
 def flight(s, t):
@@ -403,10 +470,11 @@ def pillar_arrow(t):
 # (shot, t-start pos, target, fov) -> (end pos, target, fov); positions are filled by eye on TEST stills
 CAM = {
     'open':   (((8.50, 1.80, 0.60), (-1.20, 0.95, -0.05), 16), ((8.25, 1.80, 0.62), (-1.20, 0.97, -0.05), 15.5)),
+    'react':  (((-1.70, 1.48, 1.62), (-2.62, 1.36, 0.05), 46), ((-1.78, 1.46, 1.52), (-2.64, 1.36, 0.05), 41)),
     'step':   (((-0.70, 1.62, 1.85), (-2.80, 1.42, -0.35), 46), ((-0.95, 1.60, 1.55), (-2.85, 1.45, -0.45), 44)),
-    'ribs':   (((1.65, 1.62, 1.35), (2.85, 1.30, -0.15), 46), ((1.95, 1.55, 1.05), (2.80, 1.34, -0.12), 34)),
+    'ribs':   (((1.65, 1.62, 1.35), (2.85, 1.30, -0.05), 52), ((1.95, 1.55, 1.05), (2.90, 1.40, 0.02), 47)),   # v4 (Codex): aimed left so the pulling hand + rib stay in
     'volley': (((-1.05, 1.40, 2.35), (-2.70, 1.12, 0.05), 50), ((-1.25, 1.42, 2.20), (-2.72, 1.12, 0.05), 47)),
-    'leg':    (((-3.60, 1.78, 0.62), (2.90, 1.28, -0.20), 17), ((-3.58, 1.76, 0.60), (2.90, 1.22, -0.20), 16)),
+    'leg':    (((-3.75, 1.90, -0.03), (2.90, 1.28, -0.20), 24), ((-3.72, 1.88, -0.03), (2.90, 1.22, -0.20), 23)),   # v4: right behind his helmet
     'fall':   (((8.40, 1.80, 0.60), (-1.20, 0.95, -0.05), 16), ((8.25, 1.80, 0.62), (-1.20, 0.95, -0.05), 15.5)),
 }
 def cam_shot(t):
@@ -414,8 +482,12 @@ def cam_shot(t):
     u = sm(seg01(t, a, b)); pos = lerp3(p0, p1, u); tgt = lerp3(g0, g1, u); fov = lerp(f0, f1, u)
     if sc == 'leg':                                                             # the lens follows the hand down to the thigh
         k = sm(seg01(t, T_BEND[0], T_GRAB[1] + 0.2)); tgt = tgt + V((0, -0.45 * k, 0)); fov = fov + 2 * k
-    if sc == 'fall' and t >= T_FLING:                                           # a small tilt up as the femur leaves the top, back down for the end
-        k = win(t, T_FLING, T_HIT_END, 0.6); tgt = tgt + V((0, 0.10 * k, 0))
+    if sc == 'volley': d = ADIR * prog(t, 0.1, 0.45); pos = pos + d; tgt = tgt + d    # v4: tracks the push (smoothed body timing)
+    if sc == 'leg': pos = pos + ADIR * prog(t, 0.1, 0.45)                       # v4: over his shoulder as he creeps closer
+    if sc == 'fall':                                                            # v4: he is closer now -> widen the lens so knight + shield keep
+        d0 = np.linalg.norm((K0 - V(pos))[[0, 2]]); d1 = np.linalg.norm((K_END - V(pos))[[0, 2]])     # frame 0's size + spot (loop)
+        fov = math.degrees(2 * math.atan(math.tan(math.radians(fov) / 2) * d0 / d1))
+    return pos, tgt, fov
     return pos, tgt, fov
 
 # =====================================================================================================================
@@ -489,6 +561,7 @@ def overlays(d, t):
 SUBS = look.WordPop(SCR, [x for x in LINES if x[0] != 'q'], W, H, S, {'K': (244, 240, 58)}, sub_y=0.76,
                     hil={'EMPTY', 'RIBS', 'EVERY', 'LAST', 'LOAD-BEARING', 'SHIELD', 'QUIVER'}) if 'words' in SCR else None
 CTA = cta.Achievement(t0=cta.default_time(DUR / SPEED) * SPEED, lang='en', dur=F(0.5), y=330)
+CTA.x = 1080 - CTA.card[0].size[0] - 36                                        # v4 (Codex): right-aligned, never slides over the 1 HP box
 def frame_final(t):
     if t >= DUR: t = t - DUR
     sc = scene(t); img, cf = frame_low(t); arr = post.upscale(img, S)
@@ -577,13 +650,23 @@ def build_audio(path):
     crack(T_YANK, 0.35, 30); knock(T_YANK + 0.04, 380, 0.2, 31)
     rr = np.random.default_rng(40)
     for k_ in range(14): knock(T_FALL[0] + 0.15 + 0.6 * rr.random(), 300 + 900 * rr.random(), 0.06 + 0.06 * rr.random(), 41 + k_)
-    put(FX, sfx.whoosh(0.6, 300, 1400, 13), T_FLING, 0.12)
     for k_ in range(5): knock(T_FALL[1] + 0.25 + 0.2 * k_ + 0.03 * k_ * k_, 340 + 60 * k_, 0.11 * 0.72 ** k_, 70 + k_)   # v3: the skull rolls to a stop
     tt = s.T(T0['06'] - T_FALL[1]); dd = len(tt) / sr                                                   # v3: low swell through the wordless beat (no dead air)
     put(MUS, (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 41.2 * tt)) * np.minimum(1, tt / 0.4) * np.minimum(1, (dd - tt) / 0.25), T_FALL[1], 0.035)
-    tt = s.T(T_HIT_END - T_FLING - 0.2); spin = 0.5 + 0.5 * np.sin(2 * np.pi * 7 * tt)                    # the spinning femur, faint
-    put(FX, sfx.bandpass(np.random.default_rng(50).normal(0, 1, len(tt)), 600, 2500) * spin * np.exp(-tt * 0.8), T_FLING + 0.1, 0.02)
-    put(FX, sfx.impact(0.3, 170, 80, 4, 0.6), T_HIT_END, 0.35); knock(T_HIT_END, 260, 0.35, 60)
+    # v4: the knight never idles - shuffle steps (boot scrape + plate clink), shield creak when he tips it, the pile's hand twitch + flick
+    def scrape(t0, v=0.05, seed=0):
+        tt = s.T(0.22); r = np.random.default_rng(seed); put(FX, sfx.bandpass(r.normal(0, 1, len(tt)), 250, 1800) * np.sin(np.pi * tt / 0.22) ** 2, t0, v)
+    for i_, st_ in enumerate(STEPS):
+        scrape(st_ + 0.02, 0.06, 100 + i_); thud(st_ + 0.24, 70, 0.05, 0.2); knock(st_ + 0.12, 2400, 0.025, 120 + i_)
+        if i_ % 2 == 0: knock(st_ + 0.16, 3100, 0.018, 140 + i_)
+    for h_ in HITS_SH[1:]: scrape(h_ + 0.01, 0.08, 160 + int(h_))                                            # boots skid back on each hit
+    for a_, v_ in ((1.45, 0.03), (4.35, 0.03)): knock(a_ + 0.05, 2200, v_, 170 + int(a_)); scrape(a_, 0.025, 175 + int(a_))   # peeks
+    tt = s.T(0.5); put(FX, sfx.bandpass(np.random.default_rng(180).normal(0, 1, len(tt)), 300, 900) * np.sin(np.pi * tt / 0.5) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * tt)), T_INSP[0], 0.05)   # wood creak
+    for k_ in range(4): knock(T_FLICK - 0.9 + 0.09 * k_, 900 + 150 * k_, 0.05, 190 + k_)                   # the bony fingers twitch
+    put(FX, sfx.whoosh(0.5, 400, 2000, 13), T_FLICK - 0.05, 0.14)
+    tt = s.T(FLY_F); spin = 0.5 + 0.5 * np.sin(2 * np.pi * 9 * tt)                                         # the spinning femur
+    put(FX, sfx.bandpass(np.random.default_rng(50).normal(0, 1, len(tt)), 600, 2500) * spin * np.minimum(1, tt / 0.1), T_FLICK, 0.03)
+    put(FX, sfx.impact(0.3, 170, 80, 4, 0.6), T_HIT_END, 0.35); knock(T_HIT_END, 260, 0.35, 60); knock(T_HIT_END + 0.27, 600, 0.08, 61)
     if CTA.on: put(FX, cta.chime(sr), CTA.t0, 1.0)
     # voice
     NB = np.zeros(n); wins = []

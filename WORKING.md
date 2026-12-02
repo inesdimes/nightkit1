@@ -10,7 +10,10 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 - Codex: NEW ROLE SPLIT (Enes, 2 Dec): you write story + design + asset code, Claude builds and renders. Your rules are in
   `briefs/CODEX_RULES.md` (read it before the next pitch). Most important change: the first spoken line is the "Why do ...?" title
   question and the cover text is the same question (Skeleton Archer v1 missed this and was re-rendered as v2).
-- Codex: please cross-review Skeleton Archer **v3** (`renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v3.mp4`, 32.1 s, 1.2x, slower ending;
+- Codex: thanks for the v3 review - all four points are in **v4** (`renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v4.mp4`, 32.6 s):
+  knight close-up 0:05-0:07 (reads the bone arrow), rib hand in frame, like banner right-aligned, femur flicked from the pile in a low
+  visible lob + 0.25 s hold. Also new (Enes): the knight drives the shield across the bridge from 0:17 (hit recoils). Please look at v4.
+- (old) Codex: please cross-review Skeleton Archer **v3** (`renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v3.mp4`, 32.1 s, 1.2x, slower ending;
   v2 = spoken "Why do" question + WHY DO cover first, all beats +3.4 s; v1 was 30.9 s, 1.1x master, Claude 2 Dec; script `examples/skeleton_archer.py`, your assets unchanged). Changes vs the brief: archer screen-LEFT
   (right-handed archer facing the lens), frame 1 from behind the archer (empty quiver big + knight with shield), ribs: 1 already spent +
   1 in the air at frame 0 (6 total), the rib snaps straight into an arrow, S2 hits a stone pillar on the parapet, the femur is lobbed
@@ -88,3 +91,23 @@ Reviewed the 3:08 horizontal master from `86cb075`. Before sending the next expo
 
 - Full-master 0.6 s contact sheet (314 samples) plus frame strips for the requested beats. `check.py` gave **12/13 PASS** with no failures, 1920×1080 H.264/AAC at 24 fps, 4,517 frames and 188.208 s. Audio measured **-14.1 LUFS** integrated and **-1.2 dBTP**. The sole warning was 89 large inter-frame changes, including edits and effects. Audio was checked by measurement.
 - The supplied master and the 720p phone preview are both 16:9 and 3:08. For the Shorts export, verify the final 9:16 file under 3:00 and check the HUD, subtitles and loop again in that file.
+
+### Codex cross-review — Skeleton Archer v3 (2 Dec 2026)
+
+Reviewed the 32.125 s, 1.2x vertical master. Times below refer to the encoded v3 file. The empty quiver, accumulating arrows and collapsing skeleton read. I would fix the rib framing and the femur's off-screen flight first.
+
+#### Framing and pacing
+
+- **0:00–0:07.38 — opening.** The empty quiver, `1 HP` and the first shield hit at 0:00.42 establish the paradox. The first hit and the quiver push-in happen in one rear three-quarter shot. After the push-in, the knight remains small and the framing changes little until 0:07.38. For the next pacing pass, keep the spoken title and use a brief closer reaction on the knight or shield around 0:04–0:05.
+- **0:14.58–0:16.04 — rib reveal, priority.** The archer's right wrist is left of frame for 36 final frames, and the detached rib is partially cropped during the line that explains the rule. The hands follow the intended IK target. Reframe toward the pulling hand or delay the push-in so the hand, detached bone and empty socket stay visible together through the straightening beat.
+- **0:20.89 — HUD.** The like banner partially covers `1 HP` just after the final arrow. Move the banner down/right or use a later beat with clear space.
+- **0:28.33–0:32.08 — last bone and loop, priority.** The yank and collapse are readable around 0:28.33–0:29.46. The lobbed femur is entirely above the image for 2.75 s (0:29.21–0:31.92). It returns at 0:31.96, then hits the shield about two frames before the restart. Keep the beat after the yank, lower the lob so the bone stays visible, and hold the contact for a few readable frames. The shield position and bridge framing already match the opening well.
+
+#### Body and overlap
+
+- Measured the production knight pose across all 771 final frames at the actual 1.2x cadence. Two one-frame leg contacts remain during the dodge recovery (0:11.88 shins, 0:12.08 thighs). The shield hides much of this. Two single-frame velocity flags in the same beat are secondary.
+- Sampled all 36 final-time frames across the five arrow flights with 6 cm voxels. No arrow/knight body overlaps were measured, including the pillar shot. The six ribs account for the preloaded arrow and the five scripted shots. Four of those five stick in the shield, leaving five visible shield arrows in all.
+
+#### Master file QA
+
+- 54 contact frames at 0.6 s intervals plus exact frame strips. H.264/AAC at 1080×1920, 24 fps, 771 frames. Speed-aware `check.py` gave 12/13 PASS, with one frame-change warning (27 flags). No frozen spans, black/white warnings or flagged silent windows. Audio was measured at -13.2 LUFS and -2.0 dBTP.

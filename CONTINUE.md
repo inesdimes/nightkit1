@@ -19,7 +19,22 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (2 Dec 2026) - Skeleton Archer v3 RENDERED (back to 1.2x + slower ending)
+## Newest (2 Dec 2026, evening) - Skeleton Archer v4 RENDERED (Enes: "bizimki sadece bekliyor" + Codex v3 review)
+- Enes's note on v3: the archer attacks but the knight only waits -> constant movement so the viewer gets curious. Codex v3 notes (WORKING.md):
+  closer knight beat at 0:04-0:05, rib hand cropped 0:14.6-0:16, like banner over 1 HP, femur off screen 2.75 s.
+- v4 in `examples/skeleton_archer.py`: S1 hit KICKS the shield back (kick(), every shield hit + the femur), two peeks past the shield edge in
+  the opening; NEW cut 'react' (T_R, 5.0-7.4 s final): he turns the shield out like a plate and reads the bone arrow, the off-camera crack
+  of S2's rib (pull moved to T_B-1.0) snaps his head to the archer; from the volley on he DRIVES the shield across the bridge (STEPS
+  shuffle, left foot leads, RECOIL 0.12 m per hit, 1.8 m total), volley camera tracks him, 'leg' = over-the-shoulder right behind his
+  helmet as he creeps closer; 'fall' widens the lens by distance so knight + shield sit on frame 0's spot (loop holds); the femur rides
+  the hand piece into the pile and the bony hand FLICKS it after "load-bearing" (T_FLICK, low lob 0.75 m, 0.85 s, visible), bounce +
+  0.3 s hold, then cut. Rib S3 held up in front of the chest + 'ribs' camera re-aimed (hand in frame). CTA right-aligned.
+  Sound: shuffle scrapes / plate clinks / step thuds, skid on hits, peek clinks, shield creak, finger twitch knocks, flick whoosh.
+- Master `renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v4.mp4` 32.6 s, -13.2 LUFS, -2.0 dBTP, check 11/13
+  (FAIL = 1.2x length, WARN = pops). body_qa: 7 hit flinches only (the step-back leg contacts are gone). Thumbnails re-made (build 20.1).
+- Note: render_seq's 1.2x step calls `sh` -> run it from Bash, not PowerShell. Waiting for Enes + Codex.
+
+## (2 Dec 2026) - Skeleton Archer v3 RENDERED (back to 1.2x + slower ending)
 - Enes: "1,2x'e donelim mi? cok yavas hissettirdi, ama sonu da acele". v3: SPEED 1.2; ending beats x1.3 (EB), yank 0.35 s after
   "one last shot", wordless gap before "load-bearing" 2.4 s (was 1.4), femur lands 0.6 s after it (flight 3.5 s); skull-roll knocks +
   low swell fill the wordless beat (check.py flagged dead air). Master `..._v3.mp4` 32.1 s, -13.2 LUFS, -2.0 dBTP, check 11/13.
