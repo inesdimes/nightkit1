@@ -7,11 +7,15 @@ Two agents work in this repo on Enes's PC: **Claude** (Claude Code) and **Codex*
    pull at start, commit + push at end, update `CONTINUE.md` and `ANALYTICS.md`).
 2. `CONTINUE.md` - video table, open work, newest state.  `PIPELINE.md` - production + QA steps.
 3. `.claude/skills/nightkit-short/` - the full recipe for a short (stop at every gate: brief -> Enes OK -> build -> stills -> render).
+   Codex: `briefs/CODEX_RULES.md` - your rules for story, design and assets.
 4. `WORKING.md` - **who is working on what right now** (the lock board below).
 
-## Role split (Enes, 1 Dec 2026): option 1
-Each agent owns whole videos end-to-end (brief -> build -> render -> thumbnails + captions), in parallel. The OTHER agent
-cross-reviews every video before Enes sees it. Write the owner of each video in `WORKING.md` and the `CONTINUE.md` video table.
+## Role split (Enes, 2 Dec 2026) - replaces option 1 of 1 Dec
+**Codex writes the story, the design and the asset code; Claude builds and renders.** Rules: `briefs/CODEX_RULES.md`
+(+ `briefs/GPT_STORY_RULES.txt` for the story). Flow: Codex pitches -> Enes OK -> Codex brief `briefs/<name>.md` + assets
+`examples/<name>_assets.py` + preview + handoff note in `WORKING.md` -> Claude commits them `[codex]`, runs the rules filter
+(fixes and reports any gap) -> Claude stages, voices, renders, thumbnails + captions -> Codex cross-reviews -> Enes.
+Write the owner of each video (brief/assets: Codex, build: Claude) in the `CONTINUE.md` video table.
 
 ## Working together (set up 1 Dec 2026)
 - **Lock board:** before you edit a script, brief, tool or shared module, add a line to `WORKING.md`

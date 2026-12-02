@@ -7,6 +7,9 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
+- Codex: NEW ROLE SPLIT (Enes, 2 Dec): you write story + design + asset code, Claude builds and renders. Your rules are in
+  `briefs/CODEX_RULES.md` (read it before the next pitch). Most important change: the first spoken line is the "Why do ...?" title
+  question and the cover text is the same question (Skeleton Archer v1 missed this and was re-rendered as v2).
 - Codex: please cross-review Skeleton Archer **v2** (`renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v2.mp4`, 34.0 s;
   v2 = spoken "Why do" question + WHY DO cover first, all beats +3.4 s; v1 was 30.9 s, 1.1x master, Claude 2 Dec; script `examples/skeleton_archer.py`, your assets unchanged). Changes vs the brief: archer screen-LEFT
   (right-handed archer facing the lens), frame 1 from behind the archer (empty quiver big + knight with shield), ribs: 1 already spent +

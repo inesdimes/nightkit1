@@ -1,5 +1,6 @@
-INSERT DISC 2 - STORY RULES FOR GPT  (version 30 Nov 2026: 30 shorts, Instagram + YouTube data; no end question)
+INSERT DISC 2 - STORY RULES FOR GPT  (version 2 Dec 2026: 30 shorts, Instagram + YouTube data; no end question; spoken title question first)
 Paste this whole file at the start of a new chat, then ask for ideas.
+CODEX (since 2 Dec 2026 Codex also writes the design + asset code): read briefs/CODEX_RULES.md as well.
 =====================================================================
 
 0. WHO DOES WHAT (read this first)
@@ -62,9 +63,12 @@ These are the reasons for the rules. Do not break them without saying why.
 - FRAME 1: the trope visible at a glance. The main character is big (at least half the frame height), already moving,
   well lit. Never open on a dark screen, an empty dialogue box, a tiny figure in a wide shot, or a character's back.
   Claude puts the cover title (max 3 short lines) over the first 1.5-2 s, so leave a clear area next to the action.
+- OPENING STANDARD (Enes, 2 Dec): the FIRST SPOKEN LINE IS THE TITLE QUESTION itself ("Why do ...?"), over frame 1,
+  and the COVER TEXT IS THE SAME QUESTION (max 3 lines), never a slogan. The first story line follows right after it,
+  so the opening shot needs a second beat around 4-5 s (a reveal, a hit, a push-in on the planted detail) or a cut.
 - HOOK BY 2 SECONDS: the question or the strange thing must be clear within the first 2 s.
   (One video only made its joke clear at ~3 s, and 91 % of viewers swiped away.)
-- The first spoken sentence already tells the story. No intro, no "Have you ever...", no setup line.
+- The first story sentence (right after the title question) already tells the story. No intro, no "Have you ever...", no setup line.
 - STAKES IN THE FIRST 3 SECONDS: a character the viewer roots for, something he can LOSE, and urgency
   (a timer, a closing gate, a counter running out, someone coming). "He just wants to get through" is not enough.
 - RE-HOOK EVERY 5-7 SECONDS: when a question is answered, open the next one at once (a new problem, a new rule,
@@ -86,7 +90,9 @@ These are the reasons for the rules. Do not break them without saying why.
 - LOOP (must): the last shot connects back to frame 1 (same framing or the same action starting again).
   Say exactly how the last frame matches the first.
 - At most 4 characters and 3 places.
-- SPOKEN WORDS: the finished video is sped up 1.2x. Enes reads male lines, Betul reads female lines.
+- COUNT what the story uses up (arrows, potions, coins, HP, lives): count at frame 0, every use with its second, what is left;
+  it must match the screen, also at the loop point.
+- SPOKEN WORDS: the finished video is sped up 1.2x by default (Enes may pick 1.1x per video). Count the title question too. Enes reads male lines, Betul reads female lines.
   About 70-85 words for 30 s, 90-115 for 40 s, 35-45 for 15-20 s. No line over ~16 words. Every line has a speaker.
 - On-screen game text: short, UPPER-CASE (e.g. VILLAGE 9/10, SELL: HERO?).
 - FIRST 2 SECONDS: at most ONE game text besides the cover title (one counter OR one prompt, not both): too much text
@@ -101,6 +107,8 @@ For every shot give:
   - WHO is in frame and where (left / centre / right), and where they look
 Guidelines:
   - The camera always moves slowly. Hard cut only when the place changes or the size changes a lot.
+  - 9:16 IS NARROW: two characters more than ~2 m apart side by side cannot both be readable. Put them in depth (near/far)
+    or in separate shots, and say for each shot who must be readable and how big.
   - The main subject stays in the middle third. Mostly close-ups and medium shots. A wide shot only for a reveal, ~2 s max.
   - Eyes are always visible (no helmet over the eyes, no face hidden at key moments).
   - Prefer actions at a clear distance: pointing, handing over, holding up, turning away, falling, a sword swing.
@@ -112,7 +120,7 @@ Guidelines:
 ---------------------------------------------------------------------
 STEP 1 - IDEAS: 5-10 one-line pitches: title + what frame 1 shows + the twist + tone (creepy / funny / sad / surprise).
 STEP 2 - PITCH (after I pick one), short, in Turkish, then WAIT for my OK:
-  title + cover text (max 3 lines, ~14 characters each), the story in 5-6 sentences, frame 1,
+  title + cover text (= the title question, max 3 lines, ~16 characters each), the story in 5-6 sentences, frame 1,
   planted detail -> twist, wordless beat, loop ending, final length + word count.
 STEP 3 - STORY + CAMERA SCRIPT (after my OK), in this order:
   1. Title, final length (s), total word count, cover text
@@ -125,8 +133,9 @@ STEP 3 - STORY + CAMERA SCRIPT (after my OK), in this order:
   6. Stakes + urgency (what can he lose, why now) and the re-hook moments with their seconds
   7. One question for the pinned comment (one word or A-or-B)
 
-SELF-CHECK before sending step 3 (answer in 7 lines):
+SELF-CHECK before sending step 3 (answer in 8 lines):
   [ ] proven mould: "Why do <game rule>?" about bosses/enemies/inventory/shops + lore twist; logic holds in every scene
+  [ ] the first spoken line is the title question and the cover text is the same question
   [ ] frame 1 big + moving + bright, hook clear within 2 s, at most one game text besides the cover
   [ ] stakes + urgency in the first 3 s, a re-hook every 5-7 s, at least one head fake
   [ ] every beat linked by BUT or THEREFORE (no "and then"), every opened question answered, a trope everyone knows
