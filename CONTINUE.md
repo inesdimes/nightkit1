@@ -19,6 +19,16 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
+## Newest (2 Dec 2026) - Skeleton Archer v1 RENDERED (EN only, 1.1x master - Enes 2 Dec: "1,1x hizlandirmaya duselim")
+- Brief `briefs/skeleton_archer.md` (Enes approved; Codex wrote brief + assets `examples/skeleton_archer_assets.py`, committed as [codex] 8e5e8d9
+  after Claude's review). Rib count (Enes OK): 6 ribs = 1 arrow already in the shield + 1 in the air at frame 0 + S2 (pillar) + S3 (on camera)
+  + S4/S5 -> empty chest at 0:20 -> the femur. Script `examples/skeleton_archer.py`, voice `tools/tts/sa.py` (Enes clone, K ref, 7 lines, 03 = take3
+  for the breath between the sentences).
+- Master `renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v1.mp4` 30.9 s, -13.0 LUFS, -2.0 dBTP, check 11/13 (FAIL = sped-up
+  length, WARN = planned impact pops). Thumbnails EN/TR, captions `captions/skeleton_archer.md`. Waiting for Enes + Codex cross-review.
+- Tools: `render_seq.py --speed` now reaches `speedup_raw.sh` (5th arg, default 1.2; before 2 Dec the raw path always ran 1.2x).
+  `bh.tighten(name=...)` reusable. ffmpeg 9.1 is on PATH (Chocolatey).
+
 ## Newest (30 Nov 2026, night) - levelup_fairy JAPANESE version (Enes: "benim ve Betul'un sesini klonlayarak japonca versiyonu")
 - `renders/levelup_fairy/why_do_you_heal_when_you_level_up_ja.mp4` = 29.9 s, check.py 12/0 failed (-13.2 LUFS, -2.0 dBTP). Thumbnail `thumbnail_ja.png`
   (`tools/thumb_lf_ja.py 22.6`), JA captions appended to `captions/levelup_fairy.md`. Waiting for Enes's verdict (Claude cannot listen; native-speaker check advised).

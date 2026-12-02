@@ -14,7 +14,7 @@ backward-compatible changes to `nightkit/*.py`, cross-review before a video goes
 - Windows 10, NVIDIA RTX 4060 8 GB. Shell: PowerShell (Bash also available).
 - Blender 5.3: `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`
   run scripts with `blender -b --factory-startup --python <script>`; settings via env vars (`$env:MODE=...`).
-- No ffmpeg on PATH: mux video + audio with Blender's sequencer (see `mux()` in `blender/misty_pilot.py`).
+- ffmpeg 9.1 + ffprobe on PATH since 2 Dec 2026 (Chocolatey, `C:\ProgramData\chocolatey\bin\`). Older scripts still mux with Blender's sequencer (`mux()` in `blender/misty_pilot.py`).
 - System Python has numpy + Pillow (contact sheets, checks).
 - Renders and MP4s live outside the repo in `C:\Users\USER\Documents\blender-shorts\renders\<project>\` (never commit them).
 

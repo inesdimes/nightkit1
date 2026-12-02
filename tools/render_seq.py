@@ -57,7 +57,7 @@ if a.master:
     subprocess.run([sys.executable, a.script], env=dict(os.environ, PART='audio', AUDIO_NAME=wav), cwd=ROOT, check=True)
     dur = round(N / FPS / a.speed, 3)
     if abs(a.speed - 1.0) > 1e-6:
-        subprocess.run(['sh', os.path.join(ROOT, 'tools', 'speedup_raw.sh'), video, os.path.join(OUT, wav), os.path.abspath(a.master), str(dur)], cwd=ROOT, check=True)
+        subprocess.run(['sh', os.path.join(ROOT, 'tools', 'speedup_raw.sh'), video, os.path.join(OUT, wav), os.path.abspath(a.master), str(dur), str(a.speed)], cwd=ROOT, check=True)
     else:
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', video, '-i', os.path.join(OUT, wav), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5',
                         '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', os.path.abspath(a.master)], check=True)
