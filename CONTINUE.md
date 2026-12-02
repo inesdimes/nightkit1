@@ -19,7 +19,7 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (2 Dec 2026, evening) - Skeleton Archer v4 RENDERED (Enes: "bizimki sadece bekliyor" + Codex v3 review)
+## Newest (2 Dec 2026, evening) - Skeleton Archer v4 APPROVED by Enes (posting 2 Dec evening; incl. the femur flick from the pile)
 - Enes's note on v3: the archer attacks but the knight only waits -> constant movement so the viewer gets curious. Codex v3 notes (WORKING.md):
   closer knight beat at 0:04-0:05, rib hand cropped 0:14.6-0:16, like banner over 1 HP, femur off screen 2.75 s.
 - v4 in `examples/skeleton_archer.py`: S1 hit KICKS the shield back (kick(), every shield hit + the femur), two peeks past the shield edge in
