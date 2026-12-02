@@ -50,3 +50,28 @@ All five fixed in `examples/quest_egg_episode.py`, s1-s4 re-rendered, checked on
 - Also: merchant's run ramps up over 0.35 s (arm pops at 1:38).
 Master: check.py --size 1920x1080 9/11 (warns: end fade, cuts), -14.0 LUFS, -1.5 dBTP (limiter added after loudnorm: TP was -0.8).
 
+### Codex cross-review — Quest Egg v4 (2 Dec 2026)
+
+Reviewed the 3:08 horizontal master from `86cb075`. Before sending the next export, fix the lift at the empty crate and the nest marker. The handoff needs a small merchant-side pose correction. The cast interruption and the ending callback read clearly.
+
+#### Handoff and body check
+
+- **0:46–0:49 — handoff.** The shell travels continuously and the knight's fingers read on its surface once he reaches forward (about 0:47.2). Earlier in the shot, around 0:46, the visible glove still disappears behind the shell edge. Start the wider wrist placement during the lead-in if this shot is being touched. Around **0:47.88–0:48.92**, the merchant's left forearm crosses his own torso. His hand is up to ~13 cm inside the torso envelope at 0:48.08–0:48.92. Keep the left elbow out and let him take the weight under the shell before the knight releases.
+- **1:02.93–1:03.63 — empty crate.** The merchant now faces the crate and the lid opens visibly. The first lift pose snaps at **1:02.958**, with the right wrist moving ~34 cm in one frame and the upper body pitching forward. The pre-reach condition `t < M_OPEN[0] - 0.05` sits inside a branch reached only at or after `M_OPEN[0]`. Start the lean and hand reach in the preceding branch, lock the hands at the edge, then lift. The existing camera crops the left side of the crate, so a small leftward reframe would also make the empty interior easier to read.
+- Used the production IK and `bodycheck` at 24 fps over seven selected windows (803 frames), resetting motion history at the retained edit boundaries.
+
+#### Overlap and requested story beats
+
+- **1:09.68–1:11.23 — low pass.** The shadow and close overhead pass read. Nine voxel samples show no substantive intersection with the people or shell. The bird's head briefly clips the top of the image around **1:10.3–1:10.6**. A slightly wider angle would show the silhouette during the strongest part of the pass.
+- **1:29–1:37 — cast and refusal.** The gold `RETURNING ITEM` meter, red `INTERRUPTED!` at about **1:31.82**, and owner-left card from about **1:34.22** make the failed handoff clear. The card partially covers the receding bird at about 1:35–1:37. Raise or offset it a little if there is room in the vertical layout. Mother/shell voxels also rise just before the interruption (1:31.08–1:31.58). The encoded frame reads as close contact at the top of the shell.
+- **2:20.42 onward — clifftop and hatch.** The wider approach establishes the nest, and the same terrain carries through the hatch. The **`OWNER'S NEST` label starts getting cut off at about 2:23** as the crane comes down. The arrow alone remains in several frames, then slips off the top. Clamp the label and arrow within a top margin or fade both before that point. The chick appears after the shell opens and the jump toward the helmet reads.
+- Inter-object overlap was sampled at 41 selected frames with 6 cm surface voxels. Grip, shell and lid contacts can share cells by design. The voxel scan is a cue to inspect the encoded picture.
+
+#### Mirror ending
+
+- **3:03–3:08.167 → 0:00.** Setting the chick down and getting the same `CANNOT DROP QUEST ITEM` response pays off the opening. The final frame places the knight on the left with the chick and the first frame puts him on the right with the egg. This reads as a deliberate callback with a hard reset. If a smoother loop is the goal, align the knight's screen position on both sides and cut closer to the respawn beat.
+
+#### Master and Shorts export
+
+- Full-master 0.6 s contact sheet (314 samples) plus frame strips for the requested beats. `check.py` gave **12/13 PASS** with no failures, 1920×1080 H.264/AAC at 24 fps, 4,517 frames and 188.208 s. Audio measured **-14.1 LUFS** integrated and **-1.2 dBTP**. The sole warning was 89 large inter-frame changes, including edits and effects. Audio was checked by measurement.
+- The supplied master and the 720p phone preview are both 16:9 and 3:08. For the Shorts export, verify the final 9:16 file under 3:00 and check the HUD, subtitles and loop again in that file.
