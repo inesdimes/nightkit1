@@ -1,4 +1,4 @@
-"""Voice for QUEST EGG v3 (qe, 2 Dec 2026). Sheet: briefs/quest_egg_voice_sheet.md (approved by Enes 2 Dec).
+"""Voice for QUEST EGG v3/v4 (qe, 2 Dec 2026). Sheet: briefs/quest_egg_voice_sheet.md (approved by Enes 2 Dec).
 N = narrator, Betul's clone <- 'nötr.m4a' (13.9 s). M = the merchant, Enes's clone <- K ref -1 st. The knight is silent.
 Steps: python tools/tts/qe.py refs / <chatterbox python> tools/tts/clone_lines.py qe en --takes 4 /
        <chatterbox python> tools/tts/asr_check.py qe --pick / python tools/tts/qe.py build own
@@ -9,10 +9,10 @@ import multi
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VOICES = {s: ('af_heart', 'en-us') for s in 'NM'}
 _L = [('N', "You can't drop a quest item. Every player knows that rule.", 'Görev eşyası atılamaz. Bunu her oyuncu bilir.', 0.5, 3.4),
-      ('N', "But this quest item is an egg... and the city gate closes at sunset.", 'Ama bu görev eşyası bir yumurta... ve şehir kapısı gün batımında kapanıyor.', 0.55, 4.2),
-      ('N', "This morning he found it on a bridge. Return to owner. Owner: unknown.", 'Bu sabah onu bir köprüde buldu. Sahibine geri ver. Sahibi: bilinmiyor.', 0.5, 4.6),
+      ('N', "But this one is an egg. And the city gate closes at sunset.", 'Ama bu bir yumurta. Ve şehir kapısı gün batımında kapanıyor.', 0.55, 3.4),
+      ('N', "He found it on a bridge.", 'Onu bir köprüde buldu.', 0.5, 1.5),
       ('N', "So he set it down and walked away. It didn't take the hint.", 'O da yere bıraktı ve yürüdü gitti. Yumurta bunu kabul etmedi.', 0.55, 3.6),
-      ('N', "And now... it's knocking.", 'Ve şimdi... içeriden tıklıyor.', 0.55, 1.8),
+      ('N', "...and it's knocking.", '...ve içeriden tıklıyor.', 0.55, 1.3),
       ('M', "Ah, there it is! My egg!", 'Aa, işte burada! Benim yumurtam!', 0.7, 1.8),
       ('M', "It rolled off my cart this morning.", 'Bu sabah arabamdan düşmüş.', 0.55, 2.0),
       ('M', "I'll take it from here, sir.", 'Gerisini ben hallederim, efendim.', 0.55, 1.6),
@@ -28,7 +28,16 @@ _L = [('N', "You can't drop a quest item. Every player knows that rule.", 'Göre
       ('N', "Good thing a knight's shield is basically a plank.", 'Neyse ki şövalye kalkanı aslında bir tahta.', 0.55, 2.8),
       ('N', "You can't drop a quest item...", 'Görev eşyası atılamaz...', 0.5, 1.8),
       ('N', "...but you can give it back.", '...ama sahibine geri verilebilir.', 0.55, 1.8),
-      ('N', "Of course, in an RPG, every finished quest starts a new one.", "Tabii, RPG'de biten her görev yenisini başlatır.", 0.55, 3.6)]
+      ('N', "Of course, in an RPG, every finished quest starts a new one.", "Tabii, RPG'de biten her görev yenisini başlatır.", 0.55, 3.6),
+      # v4 (2 Dec, Enes's notes): the flashback / now cards spoken, the title spoken, the card lines apart, the merchant's two silent boxes voiced
+      ('N', "Earlier that day.", 'Aynı günün sabahı.', 0.5, 1.2),
+      ('N', "Back to now.", 'Şimdiye dönelim.', 0.5, 1.0),
+      ('N', "Return to owner.", 'Sahibine geri ver.', 0.5, 1.1),
+      ('N', "Owner... unknown.", 'Sahibi... bilinmiyor.', 0.5, 1.4),
+      ('N', "Why can't you drop quest items?", 'Görev eşyaları neden atılamaz?', 0.55, 1.8),
+      ('M', "Pleasure doing business!", 'Sizinle iş yapmak bir zevkti!', 0.7, 1.5),
+      ('N', "The owner flew off... and the gate was closing.", 'Sahibi uçup gitti... ve kapı kapanıyordu.', 0.55, 2.8),
+      ('M', "The gate opens at dawn, sir!", 'Kapı şafakta açılır, efendim!', 0.6, 1.7)]
 D = [(f'{i:02d}', s, [(en, 1.0, 0, 0, 0)]) for i, (s, en, tr, ex, pl) in enumerate(_L)]
 TR = {f'{i:02d}': [tr] for i, (s, en, tr, ex, pl) in enumerate(_L)}
 def tr_upper(s): return s.replace('i', 'İ').replace('ı', 'I').replace('â', 'A').upper()

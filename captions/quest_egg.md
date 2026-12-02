@@ -1,7 +1,7 @@
 # Why Can't You Drop Quest Items? (QUEST EGG / Görev Yumurtası) — captions (1 Dec 2026)
 
-Horizontal 16:9 episode, 3:01 (v3, 2 Dec): narrator (Betül clone) + merchant (Enes clone), burned EN narrator subtitles, PS1 HUD + RPG text boxes.
-TR upload needs Enes's own TR takes (briefs/quest_egg_voice_sheet.md). Render: `renders/quest_egg/quest_egg_v3.mp4` · thumbnails `renders/quest_egg/thumbnail_en.png` / `thumbnail_tr.png`
+Horizontal 16:9 episode, 3:08 (v4, 2 Dec): narrator (Betül clone) + merchant (Enes clone), burned EN narrator subtitles, PS1 HUD + RPG text boxes; the ending mirrors 0:00 (loops).
+TR upload needs Enes's own TR takes (briefs/quest_egg_voice_sheet.md). Render: `renders/quest_egg/quest_egg_v4.mp4` · thumbnails `renders/quest_egg/thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/quest_egg_episode.py` (+ approved preview pieces in `examples/quest_egg.py`) · brief `briefs/quest_egg.md` · assets `examples/quest_egg_assets.py` (Codex v2).
 
 ## English channel (Insert Disc 2, @pleaseinsertdisc2)
@@ -14,18 +14,18 @@ Who does a quest item really belong to?
 
 0:00 CANNOT DROP
 0:10 Earlier that day
-0:32 The merchant's crate
-1:08 The mother
-1:36 The gate
-1:53 The broken bridge
-2:15 Return to owner
-2:40 New quest
+0:34 The merchant's crate
+1:13 The mother
+1:41 The gate
+1:58 The broken bridge
+2:20 Return to owner
+2:47 New quest
 
 #pleaseinsertdisc2 #ps1 #retrogaming #rpg #questitem
 
 **Pinned comment:** Which quest item would you never have picked up? 👇
 
-**Short cut-down (optional, from 0:00–0:10 + 2:15–2:35):** You can't drop it. You can only give it back. #pleaseinsertdisc2 #ps1 #rpg
+**Short cut-down (optional, from 0:00–0:10 + 2:20–2:40):** You can't drop it. You can only give it back. #pleaseinsertdisc2 #ps1 #rpg
 
 ## Turkish channel (İkinci Diski Takınız, @ikincidiskitakiniz)
 
@@ -37,12 +37,12 @@ Bir görev eşyası gerçekte kime aittir?
 
 0:00 ATILAMAZ
 0:10 O sabah
-0:32 Tüccarın sandığı
-1:08 Anne
-1:36 Kapı
-1:53 Kırık köprü
-2:15 Sahibine teslim
-2:40 Yeni görev
+0:34 Tüccarın sandığı
+1:13 Anne
+1:41 Kapı
+1:58 Kırık köprü
+2:20 Sahibine teslim
+2:47 Yeni görev
 
 #ikincidiskitakiniz #ps1 #retrooyun #rpg #görevesyası
 

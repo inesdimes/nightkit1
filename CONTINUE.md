@@ -610,4 +610,12 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   KEEP = kept source spans per piece (new2src/src2new), VO = (line, piece, source time); every stem is built on the source clock and cut
   with the same list (20 ms crossfades), voices laid on the new clock with ducking (voice/bg >= 10.3 dB, median 16.7; STEMS=1 exports
   stems). Burned narrator subtitles (balanced 2 rows); merchant keeps his RPG box. `renders/quest_egg/quest_egg_v3.mp4` (+ phone copy
-  sent), check.py 9/11, -14.0 LUFS, -1.7 dBTP. Chapters updated in captions/quest_egg.md. Waiting for Enes's verdict. TR needs his own takes.
+  sent), check.py 9/11, -14.0 LUFS, -1.7 dBTP. Chapters updated in captions/quest_egg.md. Enes: 12 notes -> TR needs his own takes.
+- 2 Dec: Quest Egg v4 (Claude), Enes's 12 notes on v3: EARLIER / NOW / the title spoken; the card lines apart (He found it on a bridge /
+  Return to owner / Owner... unknown); knight's hands outside the shell in the handoff (wide_hands); merchant turns to the crate and lifts
+  the lid with both hands (lid_edge); PLEASURE DOING BUSINESS kept + voiced; the mother sweeps low over the road with heavy wingbeats
+  (M_PASS); the refusal reads: a RETURNING ITEM cast bar INTERRUPTED by the bell, THE OWNER LEFT THE AREA, GATE CLOSING!, gate drops for
+  real; the gate line voiced (muffled); the nest on a clifftop (nest_world replaces A.ridge: meadow into the haze, rim, cliff, valley,
+  mountains, pines, basalt lookout) + a crane-down establishing shot with an OWNER'S NEST marker; HUD box fits its sub rows; the end
+  mirrors the cold open (chick set down by the road, snaps back, CANNOT DROP) so the reel loops. 8 new lines + 3 changed (qe.py keys
+  21-28). `renders/quest_egg/quest_egg_v4.mp4`, 3:08.

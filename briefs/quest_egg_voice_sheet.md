@@ -51,3 +51,24 @@ lines flow (gaps 0.1-0.2 s, no chopped narration), no question at the end.
 | 21 | hatch, BABYSIT | N | Of course, in an RPG, every finished quest starts a new one. | Tabii, RPG'de biten her görev yenisini başlatır. |
 
 The "...THE GATE OPENS AT DAWN, SIR!" line behind the gate stays a muffled text box (no voice) or becomes a muffled Enes line (cheap).
+
+## v4 changes (2 Dec, Enes's notes on v3)
+
+Changed lines: 2 -> "But this one is an egg. And the city gate closes at sunset." / "Ama bu bir yumurta. Ve şehir kapısı gün batımında kapanıyor."
+3 -> "He found it on a bridge." / "Onu bir köprüde buldu." (the card lines are separate lines now, with pauses)
+5 -> "...and it's knocking." / "...ve içeriden tıklıyor."
+
+New lines (key in tools/tts/qe.py):
+
+| key | where | who | EN | TR |
+|---|---|---|---|---|
+| 25 | open, the title card | N | Why can't you drop quest items? | Görev eşyaları neden atılamaz? |
+| 21 | flash, << EARLIER THAT DAY | N | Earlier that day. | Aynı günün sabahı. |
+| 23 | flash, the RETURN TO OWNER card | N | Return to owner. | Sahibine geri ver. |
+| 24 | flash, OWNER: ??? | N | Owner... unknown. | Sahibi... bilinmiyor. |
+| 22 | flash, >> NOW | N | Back to now. | Şimdiye dönelim. |
+| 26 | merchant, the box after the crate | M | Pleasure doing business! | Sizinle iş yapmak bir zevkti! |
+| 27 | bird, she flies off (THE OWNER LEFT THE AREA) | N | The owner flew off... and the gate was closing. | Sahibi uçup gitti... ve kapı kapanıyordu. |
+| 28 | after, behind the shut gate (muffled) | M | The gate opens at dawn, sir! | Kapı şafakta açılır, efendim! |
+
+The end is now a mirror of the cold open (no voice): he sets the chick down by the road, it snaps back - CANNOT DROP - and the reel loops to 0:00.
