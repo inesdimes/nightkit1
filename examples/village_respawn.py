@@ -88,6 +88,15 @@ CUTS = [('run1', 0.0), ('bed1', T_BED1[0] - 0.05), ('barrel', T0['02'] - 0.25), 
         ('land', T0['04'] - 0.05), ('afk', T_AFK - 0.35), ('flee', T_RUN[0] - 0.1), ('bed1c', T_RUN[1]), ('beat', T_BEAT[0]), ('pov_arch', T_BEAT[0] + 0.95), ('pov_drag', T0['06'] - 0.1), ('beat2', wt('06', 'from')),
         ('bonk', T_GRAB - 0.25), ('chase', T_BONK + 0.4), ('bed2', T_BED2[0] - 0.05), ('cave', T_WIN), ('quest', T0['10'] - 0.2),
         ('cheer', T_CHEER - 0.15), ('stroll', T0['12'] - 0.35), ('bed3', T_BED3[0] - 0.05)]
+# ENDING=cheer (v4, default since 2 Dec, Enes: "the story is already over after 'Tam saved us!'"): the video ends on the cheer, then
+# a LOOP_LEN tail = the opening shot BEFORE frame 0 (Bram grabs his suitcase and runs at the sign again), so the last frame flows
+# into frame 0. ENDING=full = v3 (shortcut twist + Tam in bed).
+ENDING = os.environ.get('ENDING', 'cheer'); LOOP_LEN = 1.25
+if ENDING == 'cheer':
+    T_TAIL = round(tend('11') + 0.55, 3)
+    CUTS = [c for c in CUTS if c[0] not in ('stroll', 'bed3')] + [('tail', T_TAIL)]
+    N = int(round((T_TAIL + LOOP_LEN) * FPS)); DUR = N / FPS
+    LINES = [(k, a) for k, a in LINES if k <= '11']
 _CN = [n for n, _ in CUTS]
 def scene(t):
     nm = CUTS[0][0]
@@ -688,9 +697,10 @@ def overlays(im, t, cf):
 SUBS = look.WordPop(SCR, LINES, W, H, S, {'T': (244, 240, 58), 'B': (250, 248, 240), 'M': (255, 200, 220)}, sub_y=0.64,
                     hil={'SIGN', 'BED', 'FOUR', 'USELESS', 'DRAGON', 'AFK', 'LIZARD', 'CHASE', 'HIS', 'MOUNTAINS', 'LONG', 'SHORTCUT', 'AGAIN'}) if 'words' in SCR and not TRL else None
 from nightkit import cta
-CTA = cta.Achievement(t0=T_CHEER + 0.4, lang=SUB_LANG, dur=F(0.5), y=560)
+CTA = cta.Achievement(t0=T_CHEER + 0.4, lang=SUB_LANG, dur=F(1.5) if ENDING == 'cheer' else F(0.5), y=560)
 def frame_final(t):
     if t >= DUR: t = t - DUR
+    if ENDING == 'cheer' and t >= T_TAIL: t = t - DUR             # the loop tail: the opening shot at t < 0
     sc = scene(t); img, cf = frame_low(t); arr = post.upscale(img, S)
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)); im = overlays(im, t, cf); arr = np.asarray(im).astype(np.float32)
     if sc == 'land': arr = fx.shake(arr, t, T_LAND, 0.45, 26); arr = fx.shake(arr, t, T_ROAR, 0.6, 12)
@@ -739,8 +749,8 @@ def build_audio(path):
     for k in range(int(DUR / 1.6)):
         x = 0.4 + k * 1.6 + 0.6 * hsh(k, 3)
         if not (T_LAND - 0.5 < x < T0['10']): tone(x, 88 + int(5 * hsh(k, 4)), 0.08, 0.005, dec=30); tone(x + 0.09, 91 + int(4 * hsh(k, 5)), 0.07, 0.004, dec=30)
-    def jig(a, b, v=1.0, bpm=132):
-        bt = 60 / bpm; x = a; k = 0; mel = [72, 76, 79, 76, 74, 77, 81, 77, 72, 76, 79, 84, 83, 79, 76, 74]; bass = [48, 48, 43, 43, 45, 45, 43, 43]
+    def jig(a, b, v=1.0, bpm=132, k0=0):
+        bt = 60 / bpm; x = a; k = k0; mel = [72, 76, 79, 76, 74, 77, 81, 77, 72, 76, 79, 84, 83, 79, 76, 74]; bass = [48, 48, 43, 43, 45, 45, 43, 43]
         while x < b:
             tone(x, mel[k % 16], bt * 0.9, 0.016 * v, dec=7, harm=(1.0, 0.0, 0.3), buf=MUS)
             if k % 2 == 0: tone(x, bass[(k // 2) % 8], bt * 1.8, 0.022 * v, dec=4, harm=(1.0, 0.5, 0.25), buf=MUS)
@@ -752,8 +762,13 @@ def build_audio(path):
             if k % 2: put(MUS, s.filt_short(s.noise(0.08, 300 + k), lo=2000, hi=8000) * np.exp(-s.T(0.08) * 40), x, 0.02 * v)
             tone(x, [38, 38, 41, 36][(k // 2) % 4], bt * 0.9, 0.03 * v, dec=5, harm=(1.0, 0.5, 0.33), buf=MUS); x += bt; k += 1
     jig(0.0, T_LAND - 0.4); drums(T_LAND - 0.2, T_BEAT[0] - 0.05); drums(T_GRAB, T_X3 + 0.2, v=1.1, bpm=172)
-    jig(T0['10'] - 0.2, DUR + 0.5, v=1.5)
+    CH = ENDING == 'cheer'
+    jig(T0['10'] - 0.2, T_TAIL if CH else DUR + 0.5, v=1.5)
+    if CH:                                                       # the tail: the opening jig's bars BEFORE beat 0 + Bram's steps -> seamless loop
+        bt = 60 / 132; m_ = int(LOOP_LEN / bt); jig(DUR - m_ * bt, DUR - 0.5 * bt, v=1.0, k0=-m_)
+        for k in range(1, int(LOOP_LEN / 0.22) + 1): thud(DUR + 0.1 - k * 0.22, 80, 0.03, 0.12)
     a0 = T0['10'] - 0.3; tt = s.T(DUR - a0); env = np.minimum(1, tt / 0.5)                                   # warm pad under the whole ending (no dips)
+    if CH: env = env * (1 - np.clip((tt + a0 - T_TAIL) / 0.4, 0, 1))
     put(MUS, (np.sin(2 * np.pi * 130.8 * tt) + 0.7 * np.sin(2 * np.pi * 196 * tt) + 0.5 * np.sin(2 * np.pi * 261.6 * tt)) * env * (0.85 + 0.15 * np.sin(2 * np.pi * 0.5 * tt)), a0, 0.012)
     d_ = T_BEAT[1] - T_BEAT[0] + 0.2; tt = s.T(d_); env = np.minimum(1, tt / 0.2) * np.minimum(1, (d_ - tt) / 0.2)
     put(MUS, (np.sin(2 * np.pi * 110 * tt) + 0.5 * np.sin(2 * np.pi * 164.8 * tt)) * env, T_BEAT[0], 0.02)
@@ -769,7 +784,7 @@ def build_audio(path):
     put(FX, sfx.coins(5, 1.0, 12), T_HOARD[1], 0.15)
     tone(T_QUEST, 79, 0.15, 0.02, dec=8); tone(T_QUEST + 0.12, 84, 0.3, 0.02, dec=5)
     put(FX, sfx.level_up(1.2, 13), T_CHEER, 0.12)
-    for k in range(6): tone(T_STROLL[0] + 0.2 + k * 0.28, [84, 86, 88, 84, 91, 88][k], 0.22, 0.012, dec=6)       # whistle
+    for k in range(6 if not CH else 0): tone(T_STROLL[0] + 0.2 + k * 0.28, [84, 86, 88, 84, 91, 88][k], 0.22, 0.012, dec=6)       # whistle
     if CTA.on: put(FX, cta.chime(sr), CTA.t0, 1.0)
     NB = np.zeros(n); wins = []
     for k_, t0 in LINES:

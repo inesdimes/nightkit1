@@ -622,6 +622,10 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
   dragon through its pixel dissolve for eight more frames before Tam reassembles in bed. s1, s3 and s4 were rendered again.
   Master `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v3.mp4` (41.8 s, 1080x1920, 24 fps, -13.3 LUFS, -2.0 dBTP).
   Opening apron clearance checked on every pre-dissolve build frame. The chase overlap scan found 0 windows. EN/TR thumbnails retain the v2 designs.
+- Village Respawn v4 (Claude, 2 Dec, Enes: "after 'Tam saved us!' the story is over, viewers leave"): `ENDING=cheer` (default; `ENDING=full` = v3)
+  ends on the cheer, drops the shortcut twist + bed3, then a 1.25 s tail = the opening shot BEFORE frame 0 (Bram runs at the sign with
+  his suitcase again, opening jig bars + footsteps before beat 0) -> seamless loop. Like toast 1.5 s (was 0.5). Only s5 re-rendered
+  (s1-s4 copied from v3 into `renders/village_respawn/v4/seq`). Master `renders/village_respawn/why_cant_npcs_leave_respawn_betul_v4.mp4` 37.1 s.
 - 1 Dec: Quest Egg (Claude staging, `examples/quest_egg.py`, no narration: picture + HUD cards + sound). PREVIEW reel before the
   full 4-6 min episode (Enes asked): open (0:00-0:10 cold open: thrown egg snaps back, CANNOT DROP, gate brake releases, run,
   bird shadow over the bridge, feather, title), gate (2:35 beat in one shot: gap still open, mother calls x2, egg clicks x2, he turns
