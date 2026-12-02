@@ -17,7 +17,7 @@ No narrator: picture, PS1 HUD (quest cards, objective tracker) and RPG text boxe
 Render: TEST=flash:3,merchant:10 python examples/quest_egg_episode.py  (stills)
         python tools/render_seq.py examples/quest_egg_episode.py --prefix qe --project quest_egg --speed 1.0 --seqs s1,s2,s3,s4,s5
 """
-import os, sys, math, subprocess
+import os, sys, math, json, subprocess
 import numpy as np
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
@@ -31,7 +31,7 @@ Q.KNIGHT_SHIELD = True
 PI, TAU, V, FPS, W, H, S = Q.PI, Q.TAU, Q.V, Q.FPS, Q.W, Q.H, Q.S
 sm, seg01, ss, lerpv, keys, kf, yaw_to, xform = Q.sm, Q.seg01, Q.ss, Q.lerpv, Q.keys, Q.kf, Q.yaw_to, Q.xform
 hold_pose, egg_hold_c, egg_at, walk_keys, to_screen, card, KN = Q.hold_pose, Q.egg_hold_c, Q.egg_at, Q.walk_keys, Q.to_screen, Q.card, Q.KN
-OUT = Q.OUT
+OUT = Q.OUT; ROOT = Q.ROOT
 WHT, GLD = Q.WHT, Q.GLD
 RED = (232, 130, 111); GRY = (150, 150, 150)
 
@@ -844,21 +844,98 @@ for _i in range(10): font.check(f'DAY 1   00:00:0{_i}')
 PIECES = [('open', Q.O_END, Q.open_frame), ('flash', F_END, flash_frame), ('merchant', M_END, merchant_frame), ('bird', B_END, bird_frame),
           ('gate', Q.G_END, Q.gate_frame), ('after', A_END, after_frame), ('span', S_END, span_frame), ('give', GV_END, give_frame),
           ('hatch', Q.H_END, Q.hatch_frame), ('end', E_END, end_frame)]
-T0 = {}; _a = 0.0
-for _n, _d, _f in PIECES: T0[_n] = _a; _a += _d
+T0S = {}; _a = 0.0                                                     # SOURCE timeline (v1/v2 cut, 4:19): the animation clocks
+for _n, _d, _f in PIECES: T0S[_n] = _a; _a += _d
+DUR_S = round(_a, 3)
+
+# ---- v3 (2 Dec, Enes: "too slow", add voices): voice lines + an edit list of kept source spans per piece (no re-timing of the animation)
+# VO: (key, piece, source-local start). Narrator N = Betul clone, merchant M = Enes clone (tools/tts/qe.py, briefs/quest_egg_voice_sheet.md)
+VO_DIR = os.path.join(ROOT, 'tts', 'qe')
+try: _VJ = json.load(open(os.path.join(VO_DIR, 'script.json'), encoding='utf-8'))
+except Exception: _VJ = None
+VO_TEXT = ["You can't drop a quest item. Every player knows that rule.", "But this quest item is an egg... and the city gate closes at sunset.",
+           "This morning he found it on a bridge. Return to owner. Owner: unknown.", "So he set it down and walked away. It didn't take the hint.",
+           "And now... it's knocking.", "Ah, there it is! My egg!", "It rolled off my cart this morning.", "I'll take it from here, sir.",
+           "Quest items only stay with their real owner.", "It's... a very loyal egg.", "Nope!", "The real owner had come looking.",
+           "She called twice. The egg answered twice.", "One step from finishing the quest... and then the sunset bell rang.",
+           "He could still make it inside. Alone.", "Quest failed. But now he knew the owner.", "Her nest was across the old bridge. Half of it was gone.",
+           "Good thing a knight's shield is basically a plank.", "You can't drop a quest item...", "...but you can give it back.",
+           "Of course, in an RPG, every finished quest starts a new one."]
+VO_SPK = 'NNNNNMMMNMMNNNNNNNNNN'
+VO_PLAN = [3.4, 4.2, 4.6, 3.6, 1.8, 1.8, 2.0, 1.6, 2.6, 1.8, 0.6, 2.0, 2.8, 4.0, 2.4, 2.6, 3.4, 2.8, 1.8, 1.8, 3.6]
+def vo_dur(i):
+    k = f'{i:02d}'
+    return float(_VJ['dur'][k]) if _VJ and k in _VJ.get('dur', {}) else VO_PLAN[i]
+_BELL_END = B_BELL + 0.25                                              # line 13 ends on the bell
+VO = [(0, 'open', 0.15), (1, 'open', 4.35), (2, 'flash', 12.9), (3, 'flash', 20.4), (4, 'flash', 34.75),
+      (5, 'merchant', M_LINES[0][0] + 0.15), (6, 'merchant', M_LINES[1][0] + 0.15), (7, 'merchant', M_LINES[2][0] + 0.15), (8, 'merchant', 35.3),
+      (9, 'merchant', M_LINES[4][0] + 0.55), (10, 'merchant', M_LINES[6][0] + 0.05),
+      (11, 'bird', 5.0), (12, 'bird', B_CLICKS[1] + 0.3), (13, 'bird', _BELL_END - vo_dur(13)),
+      (14, 'gate', 0.5), (15, 'after', A_FAIL + 0.1), (16, 'span', 2.0), (17, 'span', S_LAY[1] + 0.2),
+      (18, 'give', GV_OUT[0] + 0.1), (19, 'give', GV_CARD - 0.15 - vo_dur(19)), (20, 'hatch', Q.H_CARD + 0.05)]
+def _vend(i, pad=0.3):                                                  # a span that holds a line runs until the line is over
+    k, p, s0 = VO[i]; return s0 + vo_dur(k) + pad
+KEEP = {
+    'flash': [(0.0, 2.0), (F_CROUCH[0], 17.2), (19.2, max(24.6, _vend(3))), (30.8, F_END)],
+    'merchant': [(2.6, M_LINES[0][0] + 0.1), (M_LINES[0][0] + 0.1, max(M_LINES[0][0] + 2.1, _vend(5))), (M_LINES[1][0] - 0.1, max(M_LINES[1][0] + 2.2, _vend(6))),
+                 (M_LINES[2][0] - 0.1, max(M_LINES[2][0] + 1.9, _vend(7))), (M_HAND[0] - 0.2, 28.2), (31.8, max(41.8, _vend(9))), (M_LINES[5][0] - 0.1, 49.4)],
+    'bird': [(1.4, max(7.0, _vend(11, 0.2))), (9.4, 11.6), (16.6, 18.4), (19.0, max(22.6, _vend(12, 0.2))), (min(27.6, VO[13][2] - 0.3), 37.0), (39.4, B_END)],
+    'after': [(0.8, max(4.6, _vend(15, 0.2))), (A_LINE[0] - 0.1, A_LINE[0] + 2.4)],
+    'span': [(1.6, max(6.2, _vend(16, 0.2))), (6.6, 9.8), (13.2, 19.2), (S_CROSS[0], S_FAR[0]), (27.0, 32.4)],
+    'give': [(2.4, 14.4), (15.8, 21.6), (22.2, 29.4)],
+    'end': [(0.0, 2.0), (5.0, E_END)]}
+def _merge(sp):
+    out = []
+    for a, b in sp:
+        if out and a <= out[-1][1] + 1e-6: out[-1] = (out[-1][0], max(out[-1][1], b))
+        else: out.append((a, b))
+    return out
+_D_S = dict((n, d) for n, d, _ in PIECES)
+for _n in _D_S: KEEP[_n] = _merge(KEEP.get(_n, [(0.0, _D_S[_n])]))
+T0 = {}; _a = 0.0                                                      # NEW (cut) timeline
+for _n, _d, _f in PIECES: T0[_n] = _a; _a += sum(b - a for a, b in KEEP[_n])
 DUR = round(_a, 3); N = int(round(DUR * FPS))
+_D = dict((n, sum(b - a for a, b in KEEP[n])) for n, _, _ in PIECES)
+def new2src(n, nl):
+    x = nl
+    for a, b in KEEP[n]:
+        if x < b - a: return a + x
+        x -= b - a
+    a, b = KEEP[n][-1]; return b - 1e-3
+def src2new(n, sl):
+    x = 0.0
+    for a, b in KEEP[n]:
+        if a - 1e-6 <= sl < b: return T0[n] + x + (sl - a)
+        x += b - a
+    raise ValueError(f'{n} {sl:.2f} is cut')
+VO_T = [(k, src2new(p, s0)) for k, p, s0 in VO]                         # line key, start on the new timeline
 def fr(x): return int(round(x * FPS))
 GROUPS = [('s1', 'open', 'flash'), ('s2', 'merchant', 'merchant'), ('s3', 'bird', 'after'), ('s4', 'span', 'give'), ('s5', 'hatch', 'end')]
-_D = dict((n, d) for n, d, _ in PIECES)
 SEQS = [(g, fr(T0[a]), fr(T0[b] + _D[b])) for g, a, b in GROUPS]
 def _qa_frame(t):
     n_, lt, f_ = piece(t)
     smoothed(f_, lt) if n_ in NEW else f_(lt)
 QA = dict(fps=FPS, dur=DUR, frame=_qa_frame, scenes=[dict(id=n_, t0=T0[n_]) for n_, _, _ in PIECES])
 def piece(t):
+    """new time -> (piece, SOURCE local time, frame function)"""
     for n, d, f in PIECES:
-        if t < T0[n] + d: return n, t - T0[n], f
+        if t < T0[n] + _D[n]: return n, new2src(n, t - T0[n]), f
     n, d, f = PIECES[-1]; return n, d - 1e-3, f
+def subtitle(d, t):
+    """the narrator's line, plain outlined pixel text at the bottom (the merchant has his RPG box)"""
+    for k, t0 in VO_T:
+        if VO_SPK[k] != 'N' or not (t0 - 0.05 <= t < t0 + vo_dur(k) + 0.25): continue
+        words = VO_TEXT[k].upper().split(); rows = [' '.join(words)]
+        if font.width(rows[0], 4) > 1500:                              # two balanced rows (no orphan word)
+            i = min(range(1, len(words)), key=lambda i: max(font.width(' '.join(words[:i]), 4), font.width(' '.join(words[i:]), 4)))
+            rows = [' '.join(words[:i]), ' '.join(words[i:])]
+        y0 = 1000 - 40 * len(rows)
+        for j, r in enumerate(rows):
+            x = (1920 - font.width(r, 4)) // 2; y = y0 + 40 * j
+            for ox in (-4, 0, 4):
+                for oy in (-4, 0, 4): font.text(d, r, x + ox, y + oy, (0, 0, 0), 4, None)
+            font.text(d, r, x, y, (255, 255, 255), 4, None)
+for _s in VO_TEXT: font.check(_s)
 NEW = ('flash', 'merchant', 'bird', 'after', 'span', 'give')
 def smoothed(f, lt):
     global _CAP, _HIST
@@ -893,12 +970,14 @@ def frame_final(t):
     if n == 'flash': flash_ov2(d, lt)
     if n == 'end' and lt > 7.6:
         a = 1 - ss(lt, 8.2, E_END); Q.ctext(d, 'INSERT DISC 2', 960, 520, 8, tuple(int(c * a) for c in WHT), o=4)
+    subtitle(d, t)
     return np.asarray(im).astype(np.float32)
 
 # ================================================================== sound (no voices: footsteps, wings, bell, chains, clicks, calls, RPG text blips, a small chiptune)
 def build_audio(path):
     import soundfile as sf_
-    s = Sound(DUR + 0.5, loop=False, seed=17); sr = s.sr; n = s.n
+    T0 = T0S                                                           # every sound below is placed on the SOURCE clock, then cut (KEEP)
+    s = Sound(DUR_S + 0.5, loop=False, seed=17); sr = s.sr; n = s.n
     def _fshort(x, lo=None, hi=None):                                  # Sound.filt_short pads every short sound to the whole 4-min buffer
         N_ = 1 << int(np.ceil(np.log2(2 * len(x) + 1))); X = np.fft.rfft(np.concatenate([x, np.zeros(N_ - len(x))])); fr = np.fft.rfftfreq(N_, 1 / sr); m_ = np.ones_like(fr)
         if lo: m_ *= 1 / (1 + (lo / np.maximum(fr, 1e-3)) ** 4)
@@ -1028,6 +1107,7 @@ def build_audio(path):
     steps(m, m + M_ARRIVE, 0.2, 0.04, seed=200)
     music(m + 5.0, m + M_GONE - 0.3, v=0.75, bpm=116, mel=(72, 76, 79, 76, 74, 77, 79, 77), bass=(48, 55, 53, 55), harm=(1.0, 0.0, 0.4, 0.0, 0.2), dec=6)
     for a_, b_, nm, tx in M_LINES:
+        if nm == 'MERCHANT' and tx not in ('PLEASURE DOING BUSINESS!',): continue          # v3: his lines are voiced (Enes clone)
         if nm == 'MERCHANT': speak(m + a_, tx, f0=165, v=0.045, seed=int(a_))
         else:
             for k_ in range(3): tone(m + a_ + 0.12 + k_ / CPS, 76, 0.05, 0.02, dec=30)
@@ -1134,9 +1214,34 @@ def build_audio(path):
     env = np.ones(n); tt = s.t
     for c0 in dips:
         env *= 1 - 0.85 * np.clip(np.minimum((tt - (c0 - 0.35)) / 0.2, ((c0 + 0.9) - tt) / 0.3), 0, 1)
-    mix = BED + FX + MUS * env
-    mix = mix / max(1e-9, np.abs(mix).max()); mix = np.tanh(mix * 2.2) / np.tanh(2.2)
-    st = np.stack([mix, mix], 1); st = st / max(1e-9, np.abs(st).max()) * 0.85
+    MUS = MUS * env
+    # cut every stem with the edit list (20 ms crossfade at each join)
+    nn = int((DUR + 0.5) * sr); xf = int(0.02 * sr); ramp = np.linspace(0, 1, xf)
+    def cut(buf):
+        o_ = np.zeros(nn + xf); pos = 0
+        for name, _, _ in PIECES:
+            for a_, b_ in KEEP[name]:
+                i0 = int(round((T0S[name] + a_) * sr)); i1 = int(round((T0S[name] + b_) * sr)); seg = buf[i0:min(n, i1 + xf)].copy()
+                if len(seg) > xf: seg[:xf] *= ramp; seg[-xf:] *= ramp[::-1]
+                j0 = int(round(pos * sr)); o_[j0:j0 + len(seg)] += seg[:len(o_) - j0]; pos += b_ - a_
+        return o_[:nn]
+    BED, FX, MUS = cut(BED), cut(FX), cut(MUS); n = nn
+    # voices on the new clock; music, air and effects duck under them
+    VOX = np.zeros(n); act = np.zeros(n)
+    for k, t0 in VO_T:
+        y, ysr = sf_.read(os.path.join(VO_DIR, f'{k:02d}.wav'))
+        if y.ndim > 1: y = y.mean(1)
+        if ysr != sr: y = np.interp(np.arange(int(len(y) * sr / ysr)) / sr, np.arange(len(y)) / ysr, y)
+        y = y / max(1e-9, np.abs(y).max()) * (0.70 if VO_SPK[k] == 'N' else 0.72)
+        i = int(round(t0 * sr)); j = min(n, i + len(y)); VOX[i:j] += y[:j - i]; act[i:j] = 1.0
+    w_ = int(0.15 * sr); act = np.convolve(act, np.ones(2 * w_) / (2 * w_), mode='same')
+    mix = BED * (1 - 0.6 * act) + FX * (1 - 0.5 * act) + MUS * (1 - 0.75 * act)
+    o_end = int((globals()['T0']['open'] + _D['open']) * sr); mix[:o_end] *= 1 - 0.55 * act[:o_end]                # the open is dense (bell, chains, screech): duck more
+    mix = mix / max(1e-9, np.abs(mix).max()) * 0.75; mix = np.tanh(mix * 2.2) / np.tanh(2.2) * 0.62
+    mix = mix + VOX
+    g_ = 0.85 / max(1e-9, np.abs(mix).max()); st = np.stack([mix, mix], 1) * g_
+    if os.environ.get('STEMS'):                                        # voice / background stems at the final gain (level checks; Claude can't listen)
+        sf_.write(os.path.join(OUT, 'qe_stem_vox.wav'), VOX * g_, sr); sf_.write(os.path.join(OUT, 'qe_stem_bg.wav'), (mix - VOX) * g_, sr)
     sf_.write(path, st, sr); return path
 
 # ================================================================== thumbnails (16:9, 1920x1080): a clean frame + big outlined pixel text
@@ -1164,7 +1269,7 @@ TEST = os.environ.get('TEST')
 if TEST and __name__ == '__main__':
     ts = []
     for tok in TEST.split(','):
-        n_, x = tok.split(':'); ts.append(T0[n_] + float(x))
+        n_, x = tok.split(':'); ts.append(src2new(n_, float(x)))                 # piece:source-local time
     tw_ = int(os.environ.get('TW', '480')); th = tw_ * 9 // 16
     ims = [Image.fromarray(np.clip(frame_final(x), 0, 255).astype(np.uint8)).resize((tw_, th), Image.LANCZOS) for x in ts]
     per_ = int(os.environ.get('PER', '4')); rows = (len(ims) + per_ - 1) // per_

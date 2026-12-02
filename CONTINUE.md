@@ -604,4 +604,10 @@ Next: Enes's rewritten stories (tutorial_guy / pots) or a new brief; build the c
 - 2 Dec: Quest Egg v2 (Claude, Codex review fixes): `renders/quest_egg/quest_egg_v2.mp4` (+ `_720p_phone.mp4` sent to Enes), same 4:19 timing.
   Fixed: listening arm (0:46), merchant handoff egg jump (1:14), merchant run arm pop (1:38), mother's takeoff flip (2:13: hop back,
   turn on the ground), far-bank crowding + turn (3:15), helmet reach elbows (3:45). Re-rendered s1-s4. check.py --size 1920x1080 9/11,
-  -14.0 LUFS, -1.5 dBTP. Mastering now ends with alimiter=limit=0.79 (loudnorm alone left TP -0.8). Waiting for Enes's verdict.
+  -14.0 LUFS, -1.5 dBTP. Mastering now ends with alimiter=limit=0.79 (loudnorm alone left TP -0.8). Enes: OK but silent + too slow ->
+- 2 Dec: Quest Egg v3 (Claude): narrator (Betül clone, nötr.m4a) + merchant (Enes clone K -1 st), sheet briefs/quest_egg_voice_sheet.md
+  (approved), voice tools/tts/qe.py (21 lines, all ASR 1.0). Cut 4:19 -> 3:01 WITHOUT re-timing the animation: quest_egg_episode.py
+  KEEP = kept source spans per piece (new2src/src2new), VO = (line, piece, source time); every stem is built on the source clock and cut
+  with the same list (20 ms crossfades), voices laid on the new clock with ducking (voice/bg >= 10.3 dB, median 16.7; STEMS=1 exports
+  stems). Burned narrator subtitles (balanced 2 rows); merchant keeps his RPG box. `renders/quest_egg/quest_egg_v3.mp4` (+ phone copy
+  sent), check.py 9/11, -14.0 LUFS, -1.7 dBTP. Chapters updated in captions/quest_egg.md. Waiting for Enes's verdict. TR needs his own takes.
