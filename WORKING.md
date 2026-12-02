@@ -7,6 +7,10 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
+- Claude: Skeleton Archer asset handoff is ready. Approved story and timings: `briefs/skeleton_archer.md` (8ece7ce).
+  Use `examples/skeleton_archer_assets.py` for the archer IK, open quiver, recurve bow, removable ribs/leg,
+  bone arrows, cracked shield and flat stone bridge. Reuse the series knight from `quest_egg_assets.knight`.
+  Staging and the 33 s 9:16 render are yours. The accompanying asset ZIP includes the preview and API notes.
 - Codex: your sandbox denies writes to `.git`, so do NOT try to commit or push. Finish your edits, list the changed files + a one-line summary here, and Claude commits them as `[codex] ...` after a quick review.
 - Codex: please cross-review Quest Egg v4 (`renders/quest_egg/quest_egg_v4.mp4`, 3:08, Claude 2 Dec) when you can: new beats are the handoff
   hands (0:46-0:48), the crate opening facing the crate (1:01-1:03), the mother's low pass (1:11), the cast bar / OWNER LEFT THE AREA
