@@ -1,4 +1,4 @@
-"""WHY DO SKELETON ARCHERS NEVER RUN OUT OF ARROWS? (Insert Disc 2, 2 Dec 2026) ~34 s final (x1.1 after, Enes 2 Dec), nightkit HD, 9:16.
+"""WHY DO SKELETON ARCHERS NEVER RUN OUT OF ARROWS? (Insert Disc 2, 2 Dec 2026) ~32 s final (x1.2 after; v3 Enes 2 Dec: back to 1.2x, more air in the ending), nightkit HD, 9:16.
 Brief: briefs/skeleton_archer.md (Enes approved; story + camera plan by GPT/Codex, assets by Codex: examples/skeleton_archer_assets.py).
 v2 (Enes 2 Dec, "kurallardan saptik mi?"): the title question is spoken first (key 'q') under a WHY DO cover (rule: title in frame 1).
 Rule: a skeleton can make arrows as long as it has bones it can spare. The empty quiver is the plant; the last bone it pulls is the leg
@@ -8,7 +8,7 @@ side away from the main camera); S2 = left high (pulled small in the background 
 (on camera in C, it straightens into an arrow); S4/S5 = right mid/low in D. At E the chest is empty -> he pulls his right femur.
 Loop: the flung femur lobs high and lands on the shield at the spot where frame 0's arrow lands -> cut to frame 0.
 Screen: archer LEFT-back, knight centre (mirror of the brief: a right-handed archer facing the camera points his bow arm to screen-right).
-Voice: tools/tts/sa.py.  Render: python tools/render_seq.py examples/skeleton_archer.py --prefix sa --seqs s1,s2,s3,s4,s5 --speed 1.1
+Voice: tools/tts/sa.py.  Render: python tools/render_seq.py examples/skeleton_archer.py --prefix sa --seqs s1,s2,s3,s4,s5 --speed 1.2
 Stills: TEST=seq python examples/skeleton_archer.py -> test_sa.png (TEST=1.0,2.0 = build seconds)"""
 import os, sys, math, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -23,7 +23,7 @@ import quest_egg_assets as QE
 from quest_egg import xform
 
 W, H, S = 270, 480, 4
-PI = math.pi; V = np.array; FPS = 24; SPEED = 1.1
+PI = math.pi; V = np.array; FPS = 24; SPEED = 1.2
 sm = motion.smooth
 def F(x): return round(x * SPEED, 4)
 def seg01(t, a, b): return max(0.0, min(1.0, (t - a) / (b - a))) if b > a else (1.0 if t >= b else 0.0)
@@ -38,11 +38,11 @@ TTS_DIR = os.environ.get('TTS_DIR', os.path.join(os.path.dirname(os.path.abspath
 SCR = json.load(open(os.path.join(TTS_DIR, 'sa', 'script.json'), encoding='utf-8'))
 
 # =====================================================================================================================
-#                                                      TIMELINE (build seconds; the master is x1.1)
+#                                                      TIMELINE (build seconds; the master is x1.2)
 # =====================================================================================================================
 KEYS = ['q'] + ['%02d' % i for i in range(7)]          # v2 (Enes 2 Dec): 'q' = the spoken title question, under the question cover
 LEAD = {'q': 0.1}
-GAP = {'q': 0.3, '00': 0.4, '01': 0.95, '02': 1.35, '03': 1.0, '04': 1.0, '05': 1.4, '06': 0.0}
+GAP = {'q': 0.3, '00': 0.4, '01': 0.95, '02': 1.35, '03': 1.0, '04': 1.0, '05': 2.4, '06': 0.0}   # v3: '05' 1.4 -> 2.4 = longer wordless beat (collapse) before the punchline
 def _lines():
     t = 0.0; out = []
     for k in KEYS:
@@ -62,7 +62,7 @@ T_C = T0['02'] - 0.3                                         # archer close: qui
 T_D = T0['03'] - 0.55                                        # side: the shield takes every shot
 T_E = tend('03') + 0.45                                      # over the shoulder: empty chest -> the leg
 T_F = tend('04') + 0.6                                       # back to frame 0's framing: collapse + femur lob
-T_HIT_END = tend('06') + 0.42                                # the femur lands on the shield -> cut to frame 0
+T_HIT_END = tend('06') + 0.6                                 # the femur lands on the shield -> cut to frame 0
 DUR = round(T_HIT_END + 0.12, 3); N = int(round(DUR * FPS))
 CUTS = [('open', 0.0), ('step', T_B), ('ribs', T_C), ('volley', T_D), ('leg', T_E), ('fall', T_F)]
 def fr(x): return int(round(x * FPS))
@@ -108,11 +108,12 @@ T_PAT = (T_E + 0.15, T0['04'] + 0.9)                         # pats the empty ri
 T_BEND = (wt('04', 'saw') - 0.35, wt('04', 'saw') + 0.05)    # sudden, decided bend (head fake: as if he found the next arrow)
 T_GRAB = (T_BEND[1], wt('04', 'last') + 0.1)                 # hand to the weight-bearing (right) thigh
 T_LOOSE = (T0['05'] + 0.2, tend('05') + 0.05)                # works the femur loose, bow coming up
-T_YANK = tend('05') + 0.15                                   # wordless beat: the femur comes out
-T_WOB = (T_YANK + 0.05, T_YANK + 0.5)                        # wobble
-T_FALL = (T_YANK + 0.45, T_YANK + 1.05)                      # collapse
-T_FLING = T_YANK + 0.72                                      # the femur leaves the hand, high lob
-T_KRAISE = (T_YANK + 0.3, T_YANK + 0.75)                     # the knight raises the shield, expecting the last shot
+T_YANK = tend('05') + 0.35                                   # wordless beat: the femur comes out
+EB = 1.3                                                    # v3: the ending beats 30 % slower (Enes: the end felt rushed)
+T_WOB = (T_YANK + 0.05 * EB, T_YANK + 0.5 * EB)              # wobble
+T_FALL = (T_YANK + 0.45 * EB, T_YANK + 1.05 * EB)            # collapse
+T_FLING = T_YANK + 0.72 * EB                                 # the femur leaves the hand, high lob
+T_KRAISE = (T_YANK + 0.3 * EB, T_YANK + 0.75 * EB)                     # the knight raises the shield, expecting the last shot
 DMG = [(0.0, 0.22), (0.5, 0.34), (SHOTS[2]['hit'], 0.5), (SHOTS[3]['hit'], 0.66), (SHOTS[4]['hit'], 0.84)]
 def damage(t):
     d = DMG[0][1]
@@ -577,6 +578,9 @@ def build_audio(path):
     rr = np.random.default_rng(40)
     for k_ in range(14): knock(T_FALL[0] + 0.15 + 0.6 * rr.random(), 300 + 900 * rr.random(), 0.06 + 0.06 * rr.random(), 41 + k_)
     put(FX, sfx.whoosh(0.6, 300, 1400, 13), T_FLING, 0.12)
+    for k_ in range(5): knock(T_FALL[1] + 0.25 + 0.2 * k_ + 0.03 * k_ * k_, 340 + 60 * k_, 0.11 * 0.72 ** k_, 70 + k_)   # v3: the skull rolls to a stop
+    tt = s.T(T0['06'] - T_FALL[1]); dd = len(tt) / sr                                                   # v3: low swell through the wordless beat (no dead air)
+    put(MUS, (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 41.2 * tt)) * np.minimum(1, tt / 0.4) * np.minimum(1, (dd - tt) / 0.25), T_FALL[1], 0.035)
     tt = s.T(T_HIT_END - T_FLING - 0.2); spin = 0.5 + 0.5 * np.sin(2 * np.pi * 7 * tt)                    # the spinning femur, faint
     put(FX, sfx.bandpass(np.random.default_rng(50).normal(0, 1, len(tt)), 600, 2500) * spin * np.exp(-tt * 0.8), T_FLING + 0.1, 0.02)
     put(FX, sfx.impact(0.3, 170, 80, 4, 0.6), T_HIT_END, 0.35); knock(T_HIT_END, 260, 0.35, 60)

@@ -1,5 +1,5 @@
 """Voice for "Why Do Skeleton Archers Never Run Out of Arrows?" (sa = skeleton archer, 2 Dec 2026). Brief: briefs/skeleton_archer.md.
-English only. One voice: the knight tells what happened to him = Enes's CLONED voice (K reference). The master runs 1.1x (Enes 2 Dec).
+English only. One voice: the knight tells what happened to him = Enes's CLONED voice (K reference). The master runs 1.2x (v3; v1/v2 were 1.1x).
   python tools/tts/sa.py refs
   <chatterbox python> tools/tts/clone_lines.py sa en --takes 4
   <chatterbox python> tools/tts/asr_check.py sa --pick
@@ -19,7 +19,7 @@ D = [('q', 'K', [("Why do skeleton archers never run out of arrows?", 1.0, 0, 0,
      ('05', 'K', [("He had one last shot.", 1.0, 0, 0, 0)]),
      ('06', 'K', [("It was load-bearing.", 1.0, 0, 0, 0)])]
 EXAG = {'q': 0.5, '00': 0.55, '01': 0.5, '02': 0.55, '03': 0.5, '04': 0.5, '05': 0.45, '06': 0.4}
-# planned sentence lengths in seconds at 1x (~2.7 words/s calm, dry read; the master is 1.1x)
+# planned sentence lengths in seconds at 1x (~2.7 words/s calm, dry read; the master is 1.2x)
 PLAN = {'q': [2.6], '00': [1.4, 1.5], '01': [2.4, 1.7], '02': [1.5, 2.3], '03': [1.6, 2.0], '04': [1.6, 1.9], '05': [1.3], '06': [1.4]}
 REF = {'K': 'K'}
 TEMPO = {'K': 1.0}

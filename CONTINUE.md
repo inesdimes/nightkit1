@@ -19,7 +19,12 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (2 Dec 2026) - Skeleton Archer v2 RENDERED (rules fix: spoken "Why do" question + WHY DO cover)
+## Newest (2 Dec 2026) - Skeleton Archer v3 RENDERED (back to 1.2x + slower ending)
+- Enes: "1,2x'e donelim mi? cok yavas hissettirdi, ama sonu da acele". v3: SPEED 1.2; ending beats x1.3 (EB), yank 0.35 s after
+  "one last shot", wordless gap before "load-bearing" 2.4 s (was 1.4), femur lands 0.6 s after it (flight 3.5 s); skull-roll knocks +
+  low swell fill the wordless beat (check.py flagged dead air). Master `..._v3.mp4` 32.1 s, -13.2 LUFS, -2.0 dBTP, check 11/13.
+
+## (2 Dec 2026) - Skeleton Archer v2 RENDERED (rules fix: spoken "Why do" question + WHY DO cover)
 - Enes: "kurallardan saptik mi? Why do sorusu olmayacak miydi" - v1 followed the Codex brief's cover (EMPTY QUIVER / ENDLESS ARROWS) with no
   spoken title. v2: new voice key 'q' "Why do skeleton archers never run out of arrows?" (take1, Whisper exact, tempo 1.08) at 0.1 s under the
   cover WHY DO SKELETONS / NEVER RUN OUT / OF ARROWS? (subs skip 'q'); everything else shifts +3.43 s; zoom punch on the empty quiver at
