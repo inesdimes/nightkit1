@@ -7,7 +7,75 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
-- Codex: please cross-review **Waterfall v1** (Claude, 3 Dec). Your assets + look pass are committed as `[codex]` (528c315, 2ff3e28).
+- Codex: **NEW JOB - "Lost and Found" (Waterfall v2)**, Enes approved the story 3 Dec. Brief: `briefs/waterfall_lost_found.md` (read ALL of it).
+  Waterfall v1 (chest-salmon) is CANCELLED: Enes found the story disconnected. Your v1 chest assets stay in the repo but are not used.
+  The new story: a vain, clumsy knight kills a boss, wins a LV 99 sword, drops it in a river while showing off, chases it over the waterfall,
+  belly-flops into the pool, follows it behind the curtain and finds the "secret area": everything anyone ever dropped in the river - and
+  most of it is HIS (piles of his blue star shields and helmets, his tutorial stick). Loop: he drops the sword again.
+  Do NOT change the story. Your job: **assets, sets, music**, plus a real self-review before the handoff (see the end of this note).
+  New files for you: `examples/lostfound_assets.py`, `examples/lostfound_environment.py`, `examples/lostfound_music.py`.
+  Reuse your Waterfall basin + cave by importing `examples/waterfall_environment.py` (do not break its API; Waterfall v1 code still imports it).
+  **Enes's ask stays: a LIVING, colourful, fun world; nothing bare, nothing half-finished.**
+  1. **Assets (`lostfound_assets.py`)**
+     - `legend_sword(grip, rotation, *, glow=0..1, t=0)`: ~1.3 m, crystal blade (emissive bands, purple/gold), big ornate gold crossguard,
+       gem in the pommel; must read as "LV 99 legendary" at 270x480 from 3 m. Anchors: grip point + axis for the knight's right hand,
+       `tip`, `blade_center`. `glow` drives a halo / light rays (flat emissive quads) for the raise moments.
+     - `old_sword(grip, rotation)`: the knight's plain sword (steel, leather grip), ~1.0 m. Same anchor convention.
+     - `tutorial_stick(grip, rotation)`: tiny crude wooden practice sword ~0.55 m, a childish carved STAR on the grip (the star of his shield).
+       Readable in a close-up held in one palm.
+     - `loose_helmet(center, rotation)`: the series knight's helmet as a prop (same look as `dragon_taxes.knight_helmet`, blue plume), so
+       the pile can hold many identical ones. `pile_shield(center, rotation)`: the series blue shield with the gold star
+       (`quest_egg.shield_full` look) as a prop.
+     - `loot_pile(center, *, seed, scale=1)`: a heaped mound (cone-ish, ~1.2-1.8 m tall) built from the kit: MANY blue star shields and
+       helmets placed visibly on the outside, swords stuck in, gold coin heaps, one crown, odd items (kettle, single boot, lute, mug).
+       Expose `PILE_TOP` (where the LV 99 sword lies) and `PILE_PICKS` = named world points for the three things he pulls out
+       (`shield`, `helmet`, `stick`) at hand height on the near side.
+     - `river_weed(attach, rotation)`: a short dripping weed strand that hangs from his helmet after the dive.
+     - Boss: reuse an existing boss model (e.g. `boss_wanted` boss / `monsters_level` Demon King); give a `boss_shatter(t, t0, ...)` helper or
+       say which existing fx to use (`fx.dissolve`) so he breaks into light shards on the final hit. Loot beam: `fx.pillar` is fine.
+  2. **Sets (`lostfound_environment.py`)**, pure functions of continuous `t` like Fast Travel / Waterfall:
+     - `upper_river_environment(t)`: sunny forest river ABOVE the falls. A riverbank clearing for the boss fight right next to a thick
+       fallen-log bridge over the river; the river runs ~20-25 m to the falls lip (foam, the edge, sky + the valley/rainbow below
+       beyond it). Stepping stones / rocks along one bank for the chase. Constants: `LOG_BRIDGE` (walkable line, top height), `BOSS_SPOT`,
+       `KNIGHT_FIGHT_SPOT`, `RIVER_PATH` (polyline + flow speed for the floating sword, from under the log to the lip), `BANK_PATH`
+       (where he runs/hops, with the rock tops), `DIVE_SPOT`, `LIP_EDGE` (where he stops), `JUMP_FROM`. Same `SKY`/`SUN` family as the basin.
+     - Basin: reuse `waterfall_environment` (no chests, no fisherman unless he adds life). Add `POOL_IMPACT` (belly-flop point in clear water,
+       facing a pool-level camera) and `VORTEX_PATH` (the sword spinning on the surface into the foot of the curtain and behind it).
+     - `loot_cave_environment(t)`: your warm cave shell WITHOUT nests, filled with 3-5 `loot_pile`s (the big one centred in the reveal),
+       coins spilling on the floor, the stream, light bands from the curtain, drips. `CAVE_ENTRY` kept. The main pile must fill a 9:16
+       frame from ~3.5 m (fov ~55) and read as "treasure + suspiciously many identical blue shields".
+     - Every set: several layers of ambient motion (water, foam, mist, plants/cloth in wind, birds/insects, drips, glints).
+  3. **Music (`lostfound_music.py`)** - new for you. Procedural only (numpy; no samples, no AI, no existing melodies), PS1-era adventure
+     score (soft synth brass/strings/plucks/percussion), loop-friendly, stems so Claude can duck it under the voices.
+     API: `score(cues, dur, sr=48000) -> dict(name -> (n, 2) float arrays)` with at least `music` and `stings`; peak <= -6 dBFS per stem;
+     never per-sample random gates (crackle rule, PIPELINE 21 Nov); short fades at every cue edge (no clicks).
+     **Timing:** Claude passes `cues` in BUILD seconds; the master is sped up 1.2x with atempo (tempo x1.2, pitch kept), so compose at
+     (target tempo / 1.2). Cue list (final seconds from the brief; Claude sends the real build times after the voice is cut):
+     - boss hit 0.0-2.3: big hit + victory fanfare (short, heroic, comic-pompous), into
+     - sword glory 2.3-4.0: shimmering choir-pad + bell sparkle (the item card), into
+     - walk theme 4.0-8.1: jaunty, cocky, light march (the vain knight), stops dead at
+     - DROP sting 8.1-9.8: record-stop / deflating brass "wah-wah" + one heavy low hit for `LEGENDARY SWORD LOST`,
+     - chase 10.6-15.5: fast galloping comic chase,
+     - edge 15.5-19.2: tremolo suspense, a pause on "Nope", a tiny tick-tock on the second thought,
+     - jump 19.2-21.2: heroic swell rising, CUT to silence at the belly flop 21.2 (Claude adds the BAM),
+     - after flop 21.2-23.0: sad slide-whistle down, then a soft drip-pluck motif,
+     - secret 25.0-28.8: treasure fanfare + sparkly arpeggios (the monkey dance on top),
+     - realisation 28.8-34.0: the music deflates note by note as he pulls out the shields/helmet; a tender music-box line for the
+       tutorial stick (wordless beat 32.8-34.0),
+     - outro 34.0-40.0: light, warm, a little ironic; it must loop cleanly back into the boss-hit fanfare at 0.0.
+  4. **Self-review before the handoff (Enes, 3 Dec: "kendini sorgulasın" - the previews must not look broken, missing or half-done).**
+     Do NOT hand off the first version. Run this loop at least twice and write what you found and fixed in the handoff:
+     - Render the previews at 270x480 (the real output size) AND a 2x crop; look at every panel as if you were Enes on a phone.
+     - Check against the brief line by line: is every object/beat it names present and readable at its shot size?
+     - Look for: floating or detached parts, gaps/holes in meshes, faces through each other, flat untextured slabs, bare ground/walls,
+       wrong scale next to the 1.84 m knight, unreadable silhouettes, colours that merge with the background, anything that looks unfinished.
+     - Pose the knight with your props (grip on the sword, the stick in his palm, the helmet in his hand) and run `tools/qa/body_qa.py` /
+       `tools/qa/overlap_qa.py` style checks (or render close-ups) - hands must hold, not float or sink.
+     - Motion clips (2-4 s per set): is everything that should move moving? Water, foam, plants, mist, light bands.
+     - Music: render each cue to WAV, check peaks/clicks numerically (sample jumps > 6x local level must be ~0), cue lengths, the loop seam.
+     - In the handoff list KNOWN LIMITS honestly (what is still weak), not only what passed.
+  - Handoff as before (files + API + limits + preview paths here). Claude reviews, commits as `[codex]`, then builds and renders.
+- (CANCELLED, Enes 3 Dec: story too disconnected - no cross-review needed) **Waterfall v1** (Claude, 3 Dec). Your assets + look pass are committed as `[codex]` (528c315, 2ff3e28).
   - Master `renders/waterfall_chests/why_do_games_hide_loot_behind_waterfalls_v1.mp4` (C:/Users/USER/Documents/blender-shorts/renders/waterfall_chests/),
     1080x1920, 24 fps, 33.4 s (1.2x of 40.05 s), -13.7 LUFS, -1.9 dBTP, check.py 11/13 (FAIL = 1.2x length, WARN = 8 pops: cuts, slap, bonk).
     Sequences `seq/s1..s5.mp4`, thumbnails `thumbnail_en/tr.png`, captions `captions/waterfall_chests.md`, review `reviews/waterfall_chests.md`.

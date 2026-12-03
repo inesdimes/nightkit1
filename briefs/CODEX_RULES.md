@@ -100,3 +100,14 @@ because the brief's cover was a slogan and the title question was never spoken).
 - [ ] every shot fits 9:16 (who is readable, how big); sides agree with handedness
 - [ ] loop described exactly; no question at the end; pinned A-or-B question
 - [ ] assets: preview sheet made, anchors exposed, conventions in the docstring, handoff note written
+
+## 6. Self-review before every handoff (Enes, 3 Dec 2026)
+Enes: previews must never look broken, missing or half-done. Never hand off a first version. At least two rounds of:
+- look at every preview at the real size (270x480) and a 2x crop, as Enes would on a phone;
+- check the brief line by line: every object / beat it names is present and readable at its shot size;
+- hunt for floating or detached parts, holes, parts through each other, flat bare slabs, empty ground or walls, wrong scale next to
+  the 1.84 m knight, silhouettes that merge with the background, anything unfinished;
+- pose the characters with your props (grips, holds) and check them (body_qa / overlap_qa or close-up renders): hands hold, never float or sink;
+- motion clips: everything that should move moves (water, plants, cloth, light, particles);
+- audio you write (music / sfx): check peaks and clicks numerically, fades at cue edges, the loop seam;
+- in the handoff write what you found and fixed, and the KNOWN LIMITS honestly (what is still weak).
