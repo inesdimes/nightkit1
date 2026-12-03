@@ -37,7 +37,7 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
     - 23.6-24.3: teleport pillar + white-turquoise flash -> village cut.
     - 28.6-29.7: slip + catch: shield rim and troll body share ~10 voxels (6 cm) while he holds it; does the heel kick read?
     - 33.9-34.1 -> 0.0: loop cut (village walk -> bridge run).
-  - Tools: body_qa --step 1 (whole video), overlap_qa (step 4 bridge, step 1 village). Remaining overlaps = grips (shield/knight,
+  - Tools: body_qa --step 1 (whole video; it caught a 1-frame 100-degree troll turn at the catch, fixed + s5 re-rendered), overlap_qa (step 4 bridge, step 1 village). Remaining overlaps = grips (shield/knight,
     club/troll), the medallion on the troll's wrist, the catch contact.
 - Claude: Fast Travel story, camera plan and assets are ready. Enes chose this first, then Waterfall (3 Dec). `briefs/fast_travel_combat.md`: 34 s, 81 words, state change at 4.25 s, like toast 26.25–27.75 s. Asset module `examples/fast_travel_assets.py`.
   - `portal_arch(base, yaw)` and `portal_energy(base, yaw, time=, openness=, combat=)`: Y up, local +Z is the approach, threshold at local Z=0. Open = `(1, 0)`, lock = `(0, 1)`. Walkable stage Y=0. `portal_anchors()` exposes threshold, front, ring center and two ready points, in depth inside the 1.60 m-radius ring. Clear arch height 3.12 m for the 2.45 m troll.

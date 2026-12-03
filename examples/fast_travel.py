@@ -320,9 +320,10 @@ def troll_track(t):
     b1 = TV0 + V((0.12, 0, 0.32))
     if t < T_CATCH:
         u = seg01(t, T_WALK[0] + 0.3, T_CATCH - 0.15); b = lerp3(b1, TV_CATCH, sm(u))
-        return b, ang_to(b1, TV_CATCH), np.linalg.norm((b - b1)[[0, 2]]), 'walk'
+        yaw = alerp(ang_to(b1, TV_CATCH), ang_to(TV_CATCH, K_SLIPAT), ss(t, T_CATCH - 0.65, T_CATCH))   # turns to him as he arrives
+        return b, yaw, np.linalg.norm((b - b1)[[0, 2]]), 'walk'
     if t < T_HOME[0] + 0.5:
-        return TV_CATCH.copy(), alerp(ang_to(b1, TV_CATCH), ang_to(TV_CATCH, K_SLIPAT), ss(t, T_CATCH - 0.4, T_CATCH)), None, 'stand'
+        return TV_CATCH.copy(), alerp(ang_to(b1, TV_CATCH), ang_to(TV_CATCH, K_SLIPAT), ss(t, T_CATCH - 0.65, T_CATCH)), None, 'stand'
     u = seg01(t, T_HOME[0] + 0.5, DUR + 0.9); b = lerp3(TV_CATCH, TV_END, u * (0.85 + 0.15 * u))
     yaw = alerp(ang_to(TV_CATCH, K_SLIPAT), ang_to(TV_CATCH, TV_END), ss(t, T_HOME[0] + 0.5, T_HOME[0] + 1.2))
     return b, yaw, np.linalg.norm((b - TV_CATCH)[[0, 2]]), 'walk'
