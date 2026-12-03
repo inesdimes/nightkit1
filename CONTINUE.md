@@ -19,7 +19,16 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (3 Dec 2026) - Fast Travel v1 RENDERED ("Why do fights block fast travel?", Codex brief + assets, Claude build) - waiting for Enes + Codex
+## Newest (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes
+- Enes: GPT/Codex stories are weak -> Claude writes the stories now; the first pitch (a dragon chase that ends behind the falls) was rejected
+  ("sarmadi"): the story must EXPLAIN the Why-do question. Approved: chests are a salmon-like species, they leap up the falls and lay gold
+  eggs behind the water (= the secret area); the ones that never make it become mimics. Deadpan nature-documentary narrator.
+- Brief `briefs/waterfall_chests.md`; Codex: `examples/waterfall_assets.py` + `examples/waterfall_environment.py` (+ look pass on Claude's review).
+- Build `examples/waterfall_chests.py`, voice `tools/tts/wf.py`. Master `renders/waterfall_chests/why_do_games_hide_loot_behind_waterfalls_v1.mp4`
+  33.4 s, -13.7 LUFS, -1.9 dBTP, check 11/13. Thumbnails (build 30.9, chest on his head), captions `captions/waterfall_chests.md`.
+- Fast Travel v1 APPROVED by Enes (posting 3 Dec evening).
+
+## (was newest) (3 Dec 2026) - Fast Travel v1 RENDERED ("Why do fights block fast travel?", Codex brief + assets, Claude build) - waiting for Enes + Codex
 - Brief `briefs/fast_travel_combat.md` + `examples/fast_travel_assets.py` + `examples/fast_travel_environment.py` by Codex (committed [codex] d78f5ea).
 - Build `examples/fast_travel.py`: knight runs the crumbling bridge to a portal, the troll's club hit inside the floor ring locks it (red ring,
   IN COMBAT / FAST TRAVEL LOCKED), the last slab drops, the troll reaches round the shield for the medallion (his son made it), the knight

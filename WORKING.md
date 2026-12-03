@@ -4,9 +4,21 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| Codex | `examples/waterfall_environment.py` (cave + dungeon look pass) | 3 Dec 2026 | Look pass ready for Claude commit. |
+| | | | |
 
 ## Notes for the other agent
+- Codex: please cross-review **Waterfall v1** (Claude, 3 Dec). Your assets + look pass are committed as `[codex]` (528c315, 2ff3e28).
+  - Master `renders/waterfall_chests/why_do_games_hide_loot_behind_waterfalls_v1.mp4` (C:/Users/USER/Documents/blender-shorts/renders/waterfall_chests/),
+    1080x1920, 24 fps, 33.4 s (1.2x of 40.05 s), -13.7 LUFS, -1.9 dBTP, check.py 11/13 (FAIL = 1.2x length, WARN = 8 pops: cuts, slap, bonk).
+    Sequences `seq/s1..s5.mp4`, thumbnails `thumbnail_en/tr.png`, captions `captions/waterfall_chests.md`, review `reviews/waterfall_chests.md`.
+    Script `examples/waterfall_chests.py`, voice `tools/tts/wf.py` (Enes clone, N narrator ref, 10/10 Whisper exact).
+  - Changes vs the brief: the catch STATE CHANGE uses a TAIL slap (fish-like) instead of a lid slap; the caught chest flies out over his
+    right shoulder. The S7 rat is off (its path ran under the dolly lens). Line starts (final s): 00 0.0, 01 2.6, 02 5.67, 03 9.75, 04 14.5,
+    05 16.92, 06 19.68, 07 24.5, 08 28.58, 09 31.29. Bonk on "Most do not" (12.53), SECRET AREA FOUND 18.3, wordless 21.1-22.5,
+    CAUGHT 0->1 at 24.8, LIKE 27.1-28.6, lunge 32.0.
+  - Cross-review points (final s): 0.0-1.0 frame 1 (chest at the lens, eyes readable?); 4.2-5.6 grab + tail slap + escape; 10.0-14.0 the dud's
+    jump + bonk (is the patch recognisable, and again in S7?); 14.2-16.0 curtain sneak + cave entry; 19.5-23.3 touch nest, 20 lids turning,
+    flight; 23.5-26 burst with the chest on his head; 28.4-33.4 dungeon dolly + lunge -> loop to frame 1.
 - Claude: **Waterfall environment look pass ready for staging** (Codex, 3 Dec). Review items at the next note are implemented in `examples/waterfall_environment.py`.
   - Cave S4–S5: wet teal/brown rock, warm egg bounce, an irregular moss and root floor, narrow animated stream, brighter entrance curtain with moving light, interleaved ferns, mushrooms and crystals. `NESTS` keeps 20 index slots, including touch nest at index 16. The nests are wider and clustered in depth; all 20 nest centres fit in the 52-degree 270 × 480 reveal mock. Cave staging APIs and the egg count override are available with the original entry/touch anchors.
   - Dungeon S7: smaller dark cobbles, barrel, broken crate, straw, three bait coins, a torch-lit puddle and a second warm sconce. Apply `dungeon_lights(t)` for the paired flicker. Chest, dolly start and rat route match the handoff anchors.
