@@ -25,7 +25,7 @@ D = [('00', 'K', [("And stay down!", 1.0, 0, 0, 0)]),
      ('10', 'K', [("Worth it!", 1.0, 0, 0, 0)]),            # shouted all the way down: take3 + tools/tts/scream.py (the "i" x9)                               # shouted all the way down
      ('11', 'K', [("God damn!", 1.0, 0, 0, 0)]),
      ('12', 'N', [("The current carries everything behind the falls.", 1.0, 0, 0, 0)]),
-     ('13', 'K', [("A secret area! I'm rich! I'm rich!", 1.0, 0, 0, 0)]),
+     ('13', 'K', [("A secret area! I'm rich!", 1.0, 0, 0, 0)]),
      ('14', 'K', [("Ooh ooh! Ah ah ah!", 1.0, 0, 0, 0)]),
      ('15', 'K', [("Wait. That's my shield.", 1.0, 0, 0, 0), ("And my helmet.", 1.0, 0, 0, 0.15), ("And... my tutorial stick?", 1.0, 0, 0, 0.2)]),
      ('16', 'N', [("Most of the loot in this kingdom was his.", 1.0, 0, 0, 0)]),
