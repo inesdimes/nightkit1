@@ -15,17 +15,19 @@ import numpy as np
 from examples import dragon_taxes as landscape
 from examples import waterfall_assets as a
 from nightkit import fx, hd
-from nightkit.engine import tiled_plane
+from nightkit.engine import tiled_plane, transform
 
 I = np.eye(3)
 SKY = (170, 207, 228)
 SUN = ((-11.0, 18.0, 12.0), (255, 231, 194), 16.5)
 BASIN_LIGHTS = (SUN, ((4.3, 7.0, 3.6), (176, 221, 235), 2.1))
-CAVE_FOG = (37, 46, 66)
-CAVE_LIGHTS = (((0, 3.1, 4.7), (129, 230, 240), 5.8),
-               ((0, 2.8, -2.45), (255, 188, 104), 5.0),
-               ((1.18, .83, -3.1), (247, 168, 66), 2.0),
-               ((-2.6, 1.22, -4.8), (184, 146, 245), 2.2))
+CAVE_FOG = (30, 43, 40)
+CAVE_LIGHTS = (((0, 2.8, 4.4), (148, 221, 214), 2.65),
+               ((0, 2.82, -3.15), (255, 221, 159), 3.70),
+               ((1.57, 1.19, -2.43), (255, 193, 92), 2.83),
+               ((-1.07, .90, -1.76), (250, 181, 81), 1.45),
+               ((-.37, 2.13, -5.15), (251, 195, 113), 2.10),
+               ((2.64, 1.26, -4.24), (120, 195, 173), .85))
 DUNGEON_FOG = (32, 43, 66)
 BED_Y = 0.0
 POOL_Y = .49
@@ -44,11 +46,15 @@ CHEST_SPOT = (.76, 0, -3.30)
 DOLLY_START = (-.37, .91, 3.67)
 RAT_PATH = ((-1.74, 0, .94), (-.21, 0, .56), (1.48, 0, -.48), (1.80, 0, -2.0))
 TORCH = (-.97, 1.98, -3.96)
+CORNER_TORCH = (1.32, 1.76, -3.96)
+TORCH_PUDDLE = (.86, .007, -2.52)
 ROCK = ((94, 122, 121), (116, 139, 128), (139, 148, 128), (104, 127, 118), (150, 153, 131))
 MOSS = ((92, 132, 62), (111, 150, 71), (130, 165, 79), (76, 120, 74))
 WATER = ((62, 130, 151), (72, 147, 165), (77, 151, 164), (88, 159, 168))
 FLOWERS = ((244, 194, 82), (226, 128, 165), (177, 137, 221), (244, 222, 150))
-SHELF_ROCK = ((83, 84, 112), (107, 97, 123), (107, 117, 139), (79, 98, 119))
+SHELF_ROCK = ((47, 75, 69), (57, 83, 73), (76, 82, 63), (61, 68, 59))
+CAVE_GROUND = ((52, 66, 54), (56, 72, 58), (48, 64, 56), (63, 73, 59), (56, 67, 55))
+CAVE_MOSS = ((69, 99, 53), (82, 113, 58), (98, 119, 58), (64, 93, 53))
 DUNGEON_STONE = ((75, 89, 112), (94, 106, 127), (105, 115, 133), (67, 81, 105))
 
 
@@ -229,6 +235,19 @@ def _basin_static():
         banks += hd.bx((-4.18, .857, z), I, (.055, .085, .042), (104, 72, 48))
     banks += hd.lathe((-4.78, .799, 1.49), I, ((.11, 0), (.16, .21), (.135, .22), (.122, .06)),
                       8, (139, 95, 49), cap1=False)
+    # Dress both dry foreground banks while keeping the channel and dock free.
+    rng = np.random.default_rng(712)
+    for side in (-1, 1):
+        for group in range(8):
+            z0 = 3.7 + group * 1.24
+            x0 = side * (4.45 - .105 * z0 + .43 * (group % 3))
+            for k in range(5):
+                x = x0 + float(rng.uniform(-.27, .38))
+                z = z0 + float(rng.uniform(-.39, .36))
+                y = .59 + .18 * (k % 3) + .065 * math.sin(z)
+                banks += _plant((x, y, z), .19 + float(rng.uniform(.04, .21)), group + k,
+                                0, flower=FLOWERS[(group + k) % 4] if k in (0, 3) else None)
+            banks += _fern((x0 + side * .34, .79, z0 + .13), .29 + .042 * (group % 4), group)
     return (_filtered(ground), _filtered(water), _filtered(cliff), _filtered(banks))
 
 
@@ -386,16 +405,23 @@ def waterfall_environment(t=0.0, *, fisherman=True):
 def _nest_layout():
     spots = []
     for side in (-1, 1):
-        for row, (x, y, zs) in enumerate(((2.02, .44, (1.50, -.05, -1.58, -3.12)),
-                                           (3.03, .93, (.77, -1.16, -2.42)),
-                                           (4.05, 1.63, (.00, -2.00, -4.15)))):
-            for i, z in enumerate(zs):
+        # An open aisle through the middle, with the upper tier taking the back
+        # wall. The narrow reveal can read more chests by stacking in depth.
+        middle = ((2.02, .97, -2.63), (2.16, .98, -3.63), (2.05, 1.01, -4.70))
+        if side > 0:
+            middle = ((2.21, .97, -3.25), (2.25, .98, -4.32), (2.05, 1.01, -4.70))
+        tiers = (
+            ((1.27, .39, -1.00), (1.26, .39, -1.89), (1.26, .40, -3.42), (1.32, .41, -4.50)),
+            middle,
+            ((2.58, 1.55, -5.48), (1.56, 1.60, -6.08), (.51, 1.65, -6.55)),
+        )
+        for row, tier in enumerate(tiers):
+            for i, (x, y, z) in enumerate(tier):
                 base = TOUCH_NEST if (side, row, i) == (1, 1, 2) else (side * x, y, z)
                 bx, _, bz = base
-                aim = math.atan2(-bx, -1.4 - bz)
+                aim = math.atan2(-bx, -1.35 - bz)
                 spots.append((base, aim))
     return tuple(spots)
-
 
 NESTS = _nest_layout()
 
@@ -415,13 +441,119 @@ def _default_egg_count(index):
 
 @lru_cache(maxsize=120)
 def _cave_nest(index, count):
-    return a.nest(NESTS[index][0], count)
+    center = _v(NESTS[index][0])
+    # Widen the woven rim while keeping the egg prop at its normal size.
+    moss = a.nest(tuple(center), 0)
+    q = transform(moss, lambda p: tuple(center + (_v(p) - center) * (1.18, 1.04, 1.18)))
+    for spot in a.NEST_EGG_SPOTS[:count]:
+        q += a.gold_egg(center + _v(spot) * (1.08, 1, 1.08))
+    return q
+
+
+def _cave_floor():
+    rng = np.random.default_rng(441)
+    xs = np.linspace(-6.3, 6.3, 18)
+    zs = np.linspace(-9.1, 5.45, 24)
+    grid = [[(x + float(rng.uniform(-.19, .18)), -.023 + float(rng.uniform(-.019, .010)),
+              z + float(rng.uniform(-.23, .21))) for z in zs] for x in xs]
+    q = []
+    for i, (left, right) in enumerate(zip(grid, grid[1:])):
+        for j, (a, b) in enumerate(zip(left, left[1:])):
+            c, d = right[j], right[j + 1]
+            q.append(_face((a, b, c), CAVE_GROUND[(3 * i + j) % len(CAVE_GROUND)]))
+            q.append(_face((b, d, c), CAVE_GROUND[(3 * i + j + 2) % len(CAVE_GROUND)]))
+    return _filtered(q)
+
+
+def _moss_and_roots():
+    rng = np.random.default_rng(527)
+    faces = []
+    for i in range(48):
+        x = (-1 if i % 2 else 1) * float(rng.uniform(.94, 4.82))
+        z = float(rng.uniform(-6.73, 3.62))
+        rx, rz = float(rng.uniform(.27, .77)), float(rng.uniform(.30, 1.03))
+        center = (x, -.009 + .0002 * i, z)
+        edge = [(x + rx * math.cos(k * math.tau / 7) * float(rng.uniform(.77, 1.14)),
+                 center[1], z + rz * math.sin(k * math.tau / 7) * float(rng.uniform(.77, 1.14)))
+                for k in range(7)]
+        for j, (a, b) in enumerate(zip(edge, [*edge[1:], edge[0]])):
+            faces.append(_face((center, a, b), CAVE_MOSS[(i + j // 2) % 4]))
+        if i % 4 == 0:
+            faces += _fern((x, .008, z), .25 + .023 * (i % 7), i)
+    for side in (-1, 1):
+        for i in range(15):
+            x = side * float(rng.uniform(.71, 1.19))
+            z = 2.05 - .57 * i + float(rng.uniform(-.26, .30))
+            rx, rz = float(rng.uniform(.22, .45)), float(rng.uniform(.28, .53))
+            center = (x, .004 + i * .00007, z)
+            turn = float(rng.uniform(0, math.tau))
+            edge = [(x + rx * math.cos(turn + j * math.tau / 7) * float(rng.uniform(.64, 1.18)),
+                     center[1], z + rz * math.sin(turn + j * math.tau / 7) * float(rng.uniform(.64, 1.18)))
+                    for j in range(7)]
+            for j in range(7):
+                m = CAVE_MOSS[(i + j // 2) % 4]
+                shade = hd.mix(CAVE_GROUND[i % len(CAVE_GROUND)], m, .58 + .14 * ((i + j) % 2))
+                faces.append(_face((center, edge[j], edge[(j + 1) % 7]), shade))
+    for side in (-1, 1):
+        for j in range(7):
+            x = side * (2.84 + .27 * (j % 4))
+            z = 2.96 - 1.39 * j
+            seed = _v((x + side * .73, 1.05 + .13 * (j % 3), z))
+            path = (seed, seed + (-side * .23, -.36, .04),
+                    (x - side * .13, .173, z + .28), (x - side * .48, .057, z + .61),
+                    (x - side * .73, .011, z + 1.06))
+            for k, (p, r) in enumerate(zip(path, path[1:])):
+                faces += hd.limb(p, r, .049 - k * .009, .041 - k * .008,
+                                 (96, 76, 50) if k % 2 else (113, 88, 56), n=5, m=1)
+    return _filtered(faces)
+
+
+def _canopy_roots():
+    q = []
+    for side in (-1, 1):
+        for i in range(12):
+            x = side * (1.57 + .14 * (i % 4) + .31 * math.sin(i * 1.4))
+            z = 2.61 - .72 * i
+            top = _v((x, 3.93 + .19 * math.sin(i), z))
+            segments = (top, top + (.093, -.31, .07), top + (-.075, -.60, .14),
+                        top + (.026, -.78 - .10 * (i % 4), .18))
+            for j, (start, end) in enumerate(zip(segments, segments[1:])):
+                q += hd.limb(start, end, .025 - .005 * j, .019 - .005 * j,
+                             (100, 82, 54), n=5, m=1)
+                direction = -1 if j % 2 else 1
+                q.append(_face((end, end + (.055 * direction, .032, -.034),
+                                end + (.148 * direction, -.049, .015),
+                                end + (.040 * direction, -.049, .040)),
+                               CAVE_MOSS[(i + j) % 4]))
+    return _filtered(q)
+
+
+def _stream_z(x):
+    return -1.62 + .21 * math.sin(1.1 * x) + .12 * math.sin(2.12 * x + .37)
+
+
+def _cave_stream(t):
+    faces = []
+    for i in range(21):
+        x0, x1 = -4.42 + .42 * i, -4.0 + .42 * i
+        for width, y, color in ((.247, .011, (47, 78, 71)),
+                                (.167 + .035 * math.sin(i * .9), .014, (67, 110, 105))):
+            z0, z1 = _stream_z(x0), _stream_z(x1)
+            faces.append(_face(((x0, y, z0 - width), (x1, y, z1 - width),
+                                (x1, y, z1 + width), (x0, y, z0 + width)), color))
+    for i in range(19):
+        x = -4.34 + (i * .47 + t * 1.45) % 8.68
+        z = _stream_z(x) + .091 * math.sin(i * 2.37)
+        y = .019
+        faces.append(_face(((x - .12, y, z), (x + .14, y, z + .022),
+                            (x + .101, y, z + .035), (x - .09, y, z + .008)),
+                           (128, 177, 159) if i % 3 == 0 else (100, 148, 131), emit=True))
+    return _filtered(faces)
 
 
 @lru_cache(maxsize=1)
 def _cave_static():
-    floor = tiled_plane(-6.3, 6.3, -9.1, 5.45, -.016, 1.27,
-                        lambda i, j: SHELF_ROCK[(i * 3 + j * 2 + j // 2) % 4])
+    floor = _cave_floor() + _moss_and_roots()
     stones = []
     for i in range(7):
         for s in (-1, 1):
@@ -434,20 +566,36 @@ def _cave_static():
         z = 2.14 - 1.73 * i
         stones += _rock((.24 * math.cos(i), 4.65 + .24 * math.sin(i), z),
                         (3.05, .92, 1.64), i + 40, cave=True)
+    stones += _canopy_roots()
     for i in range(5):
         stones += _rock((-4.5 + i * 2.3, 1.81, -7.60), (1.51, 2.52, 1.31), i + 16, cave=True)
     shelves, nests = [], []
     for i, (pos, _yaw) in enumerate(NESTS):
-        shelves += _shelf(pos, rx=.56, rz=.50, cave=True, seed=i)
+        shelves += _shelf(pos, rx=.55, rz=.48, cave=True, seed=i)
         x, y, z = pos
+        sign = -1 if x < 0 else 1
         if pos != TOUCH_NEST:
-            shelves += _rock((x + math.copysign(.53, x), y - .28, z),
-                             (.63, .23, .52), i + 12, cave=True)
+            shelves += _rock((x + sign * .56, y - .23, z - .07),
+                             (.62, .24, .44), i + 12, cave=True)
+        else:
+            shelves += _rock((x + .16, y - .56, z), (.34, .41, .33), i + 2, cave=True)
+        shelves += _fern((x + sign * .36, y + .019, z - .28), .20, i * 1.7)
+        if i % 4 == 0:
+            for k in range(3):
+                q = (x + sign * (.28 + .067 * k), y + .01, z + .27 + .07 * k)
+                shelves += hd.limb(q, (q[0], q[1] + .104 + k * .012, q[2]), .014, .010,
+                                   (171, 147, 101), n=4, m=1)
+                caps = hd.ellip((q[0], q[1] + .111 + k * .012, q[2]), I,
+                                (.062, .036, .058), 7, 3,
+                                (227, 156, 92) if i % 8 else (134, 215, 161), v1=math.pi / 2)
+                for face in caps:
+                    face["emit"] = True
+                shelves += caps
         nests += _cave_nest(i, _default_egg_count(i))
     for i in range(15):
         x = (3.93 + .91 * (i % 3)) * (-1 if i % 2 else 1)
         z = 2.63 - (i * 1.38) % 8.0
-        palette = ((111, 196, 207), (165, 126, 215), (127, 167, 238))
+        palette = ((77, 163, 150), (149, 102, 154), (142, 141, 186))
         for j in range(2):
             shelves += _crystal((x + j * .25, .02, z - .11 * j), .69 + .18 * (i % 4) - .14 * j,
                                 palette[(i + j) % len(palette)], i * .97)
@@ -490,7 +638,15 @@ def _cave_life(t):
             phase = (t * .76 + i * .117) % 1.0
             x, y, z = s * (4.87 + .08 * math.sin(i)), .30 + 1.95 * (1 - phase), -3.75 + .035 * (i % 4)
             q += hd.bx((x, y, z), I, (.027, .12, .033), (94, 170, 183), emit=True)
-    q += fx.fireflies(t, (0, .34, -1.85), box=(7.40, 2.53, 8.7), n=26, seed=274)
+    # Soft reflections from the lit entrance cross the damp foreground.
+    for i in range(12):
+        x = -.62 + i * .112 + .064 * math.sin(t * 4.70 + i)
+        z = .63 + (i % 4) * .79 + .19 * math.sin(t * 2.1 - i)
+        q.append(_face(((x, .030, z), (x + .065, .030, z + .049),
+                        (x + .21, .030, z + 1.19), (x + .12, .030, z + 1.22)),
+                       (92, 131, 122) if i % 3 else (117, 156, 141), emit=True))
+    q += fx.fireflies(t, (0, .35, -2.08), box=(6.82, 2.51, 8.3), n=28,
+                      col=(244, 188, 91), seed=274)
     return _filtered(q)
 
 
@@ -501,13 +657,64 @@ def cave_environment(t=0.0, *, egg_counts=None):
         nests = [face for i in range(len(NESTS))
                  for face in _cave_nest(i, int(min(5, max(0, egg_counts.get(i, _default_egg_count(i))))))]
         static_layers = (*static_layers[:3], nests)
-    return (*static_layers, _waterfall_sheet(t, cave=True), _cave_life(t))
+    return (*static_layers, _waterfall_sheet(t, cave=True), _cave_stream(t), _cave_life(t))
+
+
+@lru_cache(maxsize=1)
+def _dungeon_dressing():
+    q = []
+    rng = np.random.default_rng(396)
+    barrel = (1.55, .005, -2.58)
+    q += hd.lathe(barrel, I, ((.199, 0), (.238, .09), (.264, .30), (.244, .52), (.218, .63)),
+                  11, (112, 85, 61),
+                  colfn=lambda i, j: ((113, 86, 61), (128, 93, 62), (105, 78, 60))[(i + j) % 3])
+    for y, radius in ((.103, .245), (.503, .253)):
+        q += hd.limb(_v(barrel) + (0, y, 0), _v(barrel) + (0, y + .047, 0),
+                     radius, radius, (81, 89, 95), n=11, m=1)
+    broken = _v((-1.27, .05, -2.79))
+    for i in range(6):
+        y = .055 + i * .009
+        r = hd.Ry(.25 + i * .93) @ hd.Rz(.030 * (-1) ** i)
+        q += hd.bx(broken + (.13 * math.cos(i), y, .20 * math.sin(i)), r, (.24, .026, .062),
+                   (116, 86, 63) if i % 2 else (134, 102, 71))
+    for x, z in ((-1.26, -1.57), (1.15, -1.58), (-.92, -2.57), (1.48, .21)):
+        for j in range(9):
+            start = _v((x + rng.uniform(-.25, .25), .025 + .003 * (j % 2),
+                        z + rng.uniform(-.22, .23)))
+            angle = float(rng.uniform(0, math.tau))
+            tip = start + (.16 * math.cos(angle), .022, .17 * math.sin(angle))
+            q += hd.limb(start, tip, .009, .005, (154, 133, 83) if j % 2 else (176, 146, 87),
+                         n=4, m=1)
+    for x, z, angle in ((.48, -2.91, .60), (.86, -2.82, -.64), (.96, -3.01, .26)):
+        q += landscape.coin((x, .043, z), hd.Rx(.10) @ hd.Ry(angle), s=.73, col=(234, 175, 75))
+    px, py, pz = TORCH_PUDDLE
+    for i in range(10):
+        start, end = i * math.tau / 10, (i + 1) * math.tau / 10
+        edge = [(px + .44 * math.cos(a), py, pz + .35 * math.sin(a)) for a in (start, end)]
+        q.append(_face((TORCH_PUDDLE, *edge), (63, 72, 80) if i % 2 else (75, 81, 86)))
+    return _filtered(q)
+
+
+def _torch_reflection(t):
+    x, y, z = TORCH_PUDDLE
+    faces = []
+    for i in range(8):
+        u = (t * .76 + .139 * i) % 1.0
+        xx = x + .04 * math.sin(7.7 * t + i * 1.54)
+        zz = z - .23 + .46 * u
+        half = (.023 + .123 * math.sin(math.pi * u)) * (.76 + .18 * math.cos(t * 11.5 + i))
+        faces.append(_face(((xx - half, y + .005, zz), (xx + half, y + .005, zz + .015),
+                            (xx + half * .66, y + .005, zz + .027), (xx - half * .85, y + .005, zz + .010)),
+                           hd.mix((118, 103, 83), (190, 135, 87), .45 + .30 * math.sin(t * 9 + i)),
+                           emit=True))
+    return _filtered(faces)
 
 
 @lru_cache(maxsize=1)
 def _dungeon_static():
-    floor = tiled_plane(-2.75, 2.75, -4.58, 6.80, -.015, .57,
-                        lambda i, j: DUNGEON_STONE[(i * 3 + j + j // 3) % 4])
+    floor_tones = ((64, 72, 84), (70, 77, 88), (67, 76, 85), (75, 79, 89))
+    floor = tiled_plane(-2.75, 2.75, -4.58, 6.80, -.015, .39,
+                        lambda i, j: floor_tones[(i * 3 + j + j // 3) % 4])
     walls = []
     for row in range(8):
         y = .21 + row * .42
@@ -537,8 +744,11 @@ def _dungeon_static():
             c = (2.24 * math.cos(angle), 2.73 + .82 * math.sin(angle), z)
             props += hd.bx(c, hd.Rz(angle - math.pi / 2), (.28, .16, .205),
                            DUNGEON_STONE[i % 4])
-    props += hd.limb((TORCH[0], 1.41, -4.28), TORCH, .045, .026, (118, 79, 59), n=6, m=1)
-    props += hd.bx((TORCH[0], 1.68, -4.25), I, (.085, .055, .04), (135, 116, 90))
+    for tx, ty, tz in (TORCH, CORNER_TORCH):
+        props += hd.limb((tx, ty - .51, -4.28), (tx, ty, tz), .045, .026,
+                         (118, 79, 59), n=6, m=1)
+        props += hd.bx((tx, ty - .29, -4.25), I, (.085, .055, .04), (135, 116, 90))
+    props += _dungeon_dressing()
     for i in range(9):
         c = _v((1.72 + .07 * math.sin(i * .38), 2.69 - .12 * i, -4.27 + .05 * math.sin(i * .77)))
         axis = hd.Ry(i * math.pi / 2)
@@ -587,14 +797,19 @@ def _scurrying_rat(t):
 
 def dungeon_lights(t=0.0):
     flicker = .88 + .13 * math.sin(7.9 * t) + .08 * math.sin(13.6 * t + .41)
-    return ((TORCH, (255, 161, 86), 5.55 * flicker), ((1.32, 2.28, 1.10), (132, 174, 238), 2.77))
+    corner = .89 + .10 * math.sin(9.4 * t + 1.32)
+    return ((TORCH, (255, 168, 100), 5.30 * flicker),
+            (CORNER_TORCH, (255, 187, 112), 4.58 * corner),
+            ((1.04, .53, -3.05), (251, 186, 113), .56 * corner),
+            ((1.32, 2.28, 1.10), (132, 156, 191), 1.32))
 
 
 def dungeon_corner(t=0.0, *, rat=True):
     """Warm torch in a cool stone corner. Add the story mimic at CHEST_SPOT."""
     layers = (*_dungeon_static(), fx.flames(t, TORCH, w=.12, h=.40, seed=13),
+              fx.flames(t, CORNER_TORCH, w=.11, h=.34, seed=23),
               fx.embers(t, TORCH, box=(.62, .93, .43), n=10, seed=18),
-              _drip(t, (-1.55, 0.010, -2.68), 2.38, seed=3),
+              _torch_reflection(t), _drip(t, (-1.55, .010, -2.68), 2.38, seed=3),
               fx.fireflies(t, (.26, .32, -2.19), box=(3.95, 2.54, 5.15), n=9,
                            col=(163, 155, 139), seed=142))
     return (*layers, _scurrying_rat(t)) if rat else layers
@@ -645,8 +860,8 @@ def _showcase_cast(t, stage):
 def _viewport(stage, t, *, alternate=False):
     look = {
         "basin": (waterfall_environment, BASIN_LIGHTS, SKY, .67, 9, 44),
-        "cave": (cave_environment, CAVE_LIGHTS, CAVE_FOG, .34, 8, 21),
-        "dungeon": (dungeon_corner, dungeon_lights(t), DUNGEON_FOG, .24, 5, 13),
+        "cave": (cave_environment, CAVE_LIGHTS, CAVE_FOG, .38, 8, 22),
+        "dungeon": (dungeon_corner, dungeon_lights(t), DUNGEON_FOG, .22, 5, 13),
     }
     environment, lights, fog, ambient, fs, fe = look[stage]
     if stage == "basin":
@@ -655,11 +870,11 @@ def _viewport(stage, t, *, alternate=False):
         if alternate:
             pos, target, fov = (5.95, 5.28, 8.90), (0, 2.16, -.58), 56
     elif stage == "cave":
-        pos, target, fov = (-.48 - .23 * t, 2.08 + .11 * t, 4.33 - .24 * t), (.12, 1.18, -2.64), 66
+        pos, target, fov = (-.05 - .08 * t, 1.44 + .29 * t, 1.70 + .24 * t), (-.01, 1.01, -3.96), 52
         if alternate:
-            pos, target, fov = (.28, 1.32, -.95), (1.72, 1.07, -2.31), 46
+            pos, target, fov = (.54, 1.40, -.82), (1.62, 1.10, -2.42), 48
     else:
-        pos, target, fov = (-.24 + .42 * t, 1.02 - .23 * t, 1.44 - 1.88 * t), (.31 + .14 * t, .59 - .094 * t, -3.24), 54 - 2.6 * t
+        pos, target, fov = (-.24 + .42 * t, 1.02 - .23 * t, 1.44 - 1.88 * t), (.31 + .14 * t, .59 - .094 * t, -3.24), 59 - 5.1 * t
         if alternate:
             pos, target, fov = (.43, .61, -2.03), (.75, .41, -3.28), 47
     return environment(t) + _showcase_cast(t, stage), pos, target, fov, lights, fog, ambient, fs, fe
@@ -744,6 +959,10 @@ def _write_previews(out, *, clips=False, sheets=True):
         sheet("waterfall_three_sets.png",
               [(label, _viewport(stage, .75, alternate=i >= 3)) for i, (label, stage) in
                enumerate(zip(labels, stages))], 3)
+        backlit = (cave_environment(.88), (1.13, 1.22, 1.31), (.27, 1.03, 4.95),
+                   55, CAVE_LIGHTS, CAVE_FOG, .37, 7, 21)
+        sheet("waterfall_cave_details.png", [("Entrance and moving light", backlit),
+              ("Touch nest", _viewport("cave", .75, alternate=True))], 2)
     if clips:
         for stage in ("basin", "cave", "dungeon"):
             _write_clip(out / ("waterfall_" + stage + "_motion.mp4"), stage, frame)

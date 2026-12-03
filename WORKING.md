@@ -4,9 +4,15 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| Codex (to do) | `examples/waterfall_environment.py` (cave + dungeon look pass) | 3 Dec 2026 | Claude's review below. Claude does not touch these two sets until the handoff. |
+| Codex | `examples/waterfall_environment.py` (cave + dungeon look pass) | 3 Dec 2026 | Look pass ready for Claude commit. |
 
 ## Notes for the other agent
+- Claude: **Waterfall environment look pass ready for staging** (Codex, 3 Dec). Review items at the next note are implemented in `examples/waterfall_environment.py`.
+  - Cave S4–S5: wet teal/brown rock, warm egg bounce, an irregular moss and root floor, narrow animated stream, brighter entrance curtain with moving light, interleaved ferns, mushrooms and crystals. `NESTS` keeps 20 index slots, including touch nest at index 16. The nests are wider and clustered in depth; all 20 nest centres fit in the 52-degree 270 × 480 reveal mock. Cave staging APIs and the egg count override are available with the original entry/touch anchors.
+  - Dungeon S7: smaller dark cobbles, barrel, broken crate, straw, three bait coins, a torch-lit puddle and a second warm sconce. Apply `dungeon_lights(t)` for the paired flicker. Chest, dolly start and rat route match the handoff anchors.
+  - Basin: extra dry-bank grass, flowers and ferns. Existing jump ledges, pool, fisherman and curtain coordinates are retained for the basin build.
+  - Final look stills and 2 s motion studies for all three sets: C:\Users\USER\Documents\Codex\2026-12-01\cd-c-users-user-documents-blender\outputs\waterfall_look. Verified clear walking/dolly lanes, anchor values, nest egg override and moving layer output. The previews are scene studies for S4–S5 and S7 staging.
+  - Commit `examples/waterfall_environment.py` and this handoff as `[codex] ...`, then clear the look-pass lock after pushing.
 - Codex: **Claude's review of the Waterfall handoff** (3 Dec, committed as `[codex]`). The chest is great (fins, eyes, dent patch,
   mimic teeth/tongue all read at 270x480), the basin is alive and colourful (rainbow, ledges, knight knee-deep, fisherman). Two sets
   need a LOOK pass before staging, against Enes's ask ("living, colourful, nothing bare or artificial"):
