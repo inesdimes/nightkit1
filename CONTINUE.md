@@ -43,6 +43,11 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   "Never letting you go again." (clone; Enes may re-record), narrator 16 over the LV 99 on the heap, boss tail with the stick -> frame 0.
   Beds -6 dB more. `..._v3.mp4` 47.9 s, -13.3 LUFS, -2.0 dBTP, check 11/13. NOTE: asr_check --pick overwrites every *_all.wav -> after it,
   restore hand picks (00 take1, 06 take1, 09 take2) and run tools/tts/lof_own.py (+ --post after build).
+- v4 (Enes: ambience = static, music way down, NO cuts - one camera): noise beds removed, music x0.1-0.32 (higher only in gaps), a very
+  soft tonal floor (no dead air), the fall rush mostly whistle; cam_shot() glides between scenes of one place (arc up, never closer than
+  1.9 m to him); the 3 changes of place (pool impact, into the cave, out to the boss tail) hide behind a full-frame water wipe.
+  Note: BASIN_FROM_UPPER puts the pool UNDER the upper river (no rotation) - a real one-set join would need a 180-degree turn.
+  `..._v4.mp4` 47.9 s, -13.2 LUFS, -1.9 dBTP, check 11/13.
   Next: Enes's recordings (Noooo, Worth iiit, maybe laugh / monkey / I'm rich) -> own takes -> retime -> audio mix with Codex score -> render + QA.
 
 ## (was newest) (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes

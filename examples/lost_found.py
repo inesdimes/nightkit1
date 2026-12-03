@@ -101,7 +101,7 @@ T_RAISE2 = (1e9, 1e9); T_SPIN2 = (1e9, 1e9)
 DUR = round(T_TAIL + TAIL, 3); N = int(round(DUR * FPS))
 T_LIKE = T_TAKE[1] - 0.2
 CUTS = [('boss', 0.0), ('glory', 2.85), ('log', 5.75), ('drift', T_LOST[1] + 0.05), ('chase', T0['06'] - 0.1), ('edge', T_LIP_ARRIVE - 0.45),
-        ('flop', T_FLOP - 0.3), ('vortex', T0['12'] - 0.2), ('cave', T_CAVE), ('pile', T0['15'] - 0.15),
+        ('flop', T_FLOP), ('vortex', T0['12'] - 0.2), ('cave', T_CAVE), ('pile', T0['15'] - 0.15),
         ('tail', T_TAIL)]
 _CT = dict(CUTS)
 def fr(x): return int(round(x * FPS))
@@ -492,8 +492,25 @@ def knight_layers(t):
 # =====================================================================================================================
 #                                                      CAMERA
 # =====================================================================================================================
+GLIDE = {'glory': (0.35, 0.9), 'log': (0.4, 1.0), 'drift': (0.3, 1.0), 'chase': (0.3, 1.0), 'edge': (0.3, 1.0), 'vortex': (0.3, 1.0), 'pile': (0.4, 1.2)}
 def cam_shot(t):
-    sc = scene(t); a, b_ = _CT[sc], cut_end(sc); u = ss(t, a, b_)
+    """Enes 3 Dec: no cuts - one continuous camera. Inside a place every scene change is a camera glide; the three changes of place
+    (pool impact, through the curtain into the cave, out of it to the boss) hide behind a full-frame splash / water wipe."""
+    if t >= 0:
+        sc = scene(t); i = _CN.index(sc); tc = _CT[sc]
+        if sc in GLIDE and i > 0:
+            pre, post_ = GLIDE[sc]
+            if t < tc + post_:
+                prev = _CN[i - 1]
+                pa, ga, fa = cam_raw(min(t, cut_end(prev) - 1e-3) if False else t, prev); pb, gb, fb = cam_raw(t, sc)
+                w = ss(t, tc - 0.0, tc + post_)
+                pos = lerp3(pa, pb, w) + V((0, 0.7 * math.sin(PI * w), 0))           # glides arc up a little ...
+                kc = V(k_track(t)[1]) + V((0, 1.1, 0)); d = pos - kc
+                if np.linalg.norm(d) < 1.9: pos = kc + nz(d if np.linalg.norm(d) > 1e-6 else V((0, 1.0, 0))) * 1.9   # ... and never pass through him
+                return pos, lerp3(ga, gb, w), lerp(fa, fb, w)
+    return cam_raw(t, scene(t) if t >= 0 else 'boss')
+def cam_raw(t, sc):
+    a, b_ = _CT[sc], cut_end(sc); u = ss(t, a, b_)
     kb = V(knight_pose_cache(t)['base'])
     if t < 0:
         u_ = ss(t, -TAIL, 0.0); p0, g0, f0 = cam_shot(0.0); kb_ = V(k_track(t)[1])
@@ -513,12 +530,14 @@ def cam_shot(t):
     if sc == 'chase':                                                              # alongside him from the river
         return kb + V((-1.9, 1.0, -1.7)), kb + V((-0.1, 0.85, 0.2)), 58
     if sc == 'edge':
-        if t < T_LIP_ARRIVE + 0.3: return V((2.79, 2.62, 1.91)), lerp3((0.53, -3.31, -4.64), (1.2, -1.2, -1.5), ss(t, a, T_LIP_ARRIVE + 0.3)), 66   # look down: the sword goes over
+        pA, gA, fA = V((2.79, 2.62, 1.91)), lerp3((0.53, -3.31, -4.64), (1.2, -1.2, -1.5), ss(t, a, T_LIP_ARRIVE + 0.3)), 66   # look down: the sword goes over
+        wB = ss(t, T_LIP_ARRIVE + 0.1, T_LIP_ARRIVE + 1.0)
+        if wB <= 0: return pA, gA, fA
         p = LIP + V((-0.35, 1.35, -1.9)); g = LIP + V((0.1, 1.3, 0.2))           # floating over the drop, facing him
         if t >= T_BACK[1]:                                                         # he runs at us, jumps: the lens follows him all the way down (no cut)
             P_ = V(knight_pose_cache(t)['base']); w = ss(t, T_BACK[1], T_JUMP + 0.45)
             p = lerp3(p, P_ + V((-1.1, 1.5, -2.6)), w); g = lerp3(g, P_ + V((0.0, 0.6, 0.0)), w)
-        return p, g, 58
+        return lerp3(pA, p, wB), lerp3(gA, g, wB), lerp(fA, 58, wB)
     if sc == 'flop': return lerp3((1.9, 1.15, 6.1), (1.75, 1.05, 5.8), u), IMPACT + V((0.0, 0.35, -0.2)), 56
     if sc == 'vortex':                                                              # side-on: the crawl, the sword spinning ahead of him
         c_ = kb + V((1.45, 0.85, 0.55)); c_[2] = max(c_[2], 1.25); return c_, kb + V((-0.3, 0.3, -0.75)), 58     # never inside the spray rocks
@@ -650,6 +669,12 @@ SUBS = look.WordPop(SCR, [x for x in LINES if x[0] != '02'], W, H, S, {'K': (244
                          'RICH', 'SHIELD', 'HELMET', 'STICK', 'HIS', 'LOST', 'FOUND'}) if 'words' in SCR else None
 CTA = cta.Achievement(t0=T_LIKE, lang='en', dur=F(1.5), y=330)
 CTA.x = 1080 - CTA.card[0].size[0] - 36
+def water_wipe(arr, t, t0, d):
+    k = 1 - abs(t - t0) / d; k = k * k * (3 - 2 * k)
+    Hh, Ww = arr.shape[:2]; x = np.arange(Ww)[None, :, None]; y = np.arange(Hh)[:, None, None]
+    streak = 0.5 + 0.5 * np.sin(x * 0.045 + 3 * np.sin(y * 0.004 + t * 9))                 # falling-water bands
+    col = V((150, 215, 225), np.float32) * (0.85 + 0.25 * streak)
+    return arr * (1 - 0.94 * k) + col * 0.94 * k
 def frame_final(t):
     if t >= DUR: t = t - DUR
     if t >= T_TAIL: t = t - DUR                                                     # the tail IS the moment before frame 0
@@ -658,7 +683,9 @@ def frame_final(t):
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); overlays(d, t); arr = np.asarray(im).astype(np.float32)
     if T_HIT <= t < T_HIT + 0.35: arr = fx.shake(arr, t, T_HIT, 0.3, 16); arr = fx.flash(arr, t, T_HIT, 0.06, (255, 245, 220), 0.45)
     if T_RAISE[1] - 0.1 <= t < T_RAISE[1] + 0.3: arr = fx.flash(arr, t, T_RAISE[1] - 0.1, 0.2, (230, 200, 255), 0.35)
-    if T_FLOP <= t < T_FLOP + 0.4: arr = fx.shake(arr, t, T_FLOP, 0.35, 24); arr = fx.flash(arr, t, T_FLOP, 0.05, (255, 255, 255), 0.4)
+    if T_FLOP <= t < T_FLOP + 0.4: arr = fx.shake(arr, t, T_FLOP, 0.35, 24)
+    for t0_, d_ in ((T_FLOP, 0.16), (T_CAVE, 0.22), (T_TAIL, 0.22)):                  # one-take illusion: the frame fills with water at each change of place
+        if abs(t - t0_) < d_: arr = water_wipe(arr, t, t0_, d_)
     if sc == 'flop': arr = fx.zoom_punch(arr, t, T_FLOP, 0.35, 0.1, 0.5, 0.5)
     if T_SLIP <= t < T_SLIP + 0.3: arr = fx.zoom_punch(arr, t, T_SLIP, 0.3, 0.06, 0.5, 0.45)
     if SUBS: arr = SUBS.apply(arr, t)
@@ -724,9 +751,7 @@ def build_audio(path):
     cave = np.maximum(cue_mask(_CT['cave'], cut_end('cave')), cue_mask(_CT['pile'], cut_end('pile')))
     near_falls = cue_mask(_CT['edge'], cut_end('edge'))
     # beds: river + wind + birds above, the falls roar at the edge and in the pool, muffled roar + drips in the cave
-    BED += s.filt(s.rng.normal(0, 1, n), lo=150, hi=3000) * 0.065 * up
-    BED += s.filt(s.rng.normal(0, 1, n), lo=80, hi=2500) * 0.08 * (near_falls + pool)
-    BED += s.filt(s.rng.normal(0, 1, n), lo=60, hi=400) * 0.13 * cave + s.filt(s.rng.normal(0, 1, n), lo=400, hi=2200) * 0.025 * cave   # muffled falls + room
+    BED *= 0.0  # (Enes 3 Dec: the ambience beds read as static -> removed)
     for k_ in range(14):
         tb_ = 0.6 + k_ * 2.7
         if up[min(n - 1, int(tb_ * sr))] > 0.5:
@@ -751,24 +776,30 @@ def build_audio(path):
     tt = s.T(T_FLOP - T_JUMP); dd = T_FLOP - T_JUMP                                # the fall: wind whistle + rush
     whistle = np.sin(2 * np.pi * np.cumsum(1400 - 600 * tt / dd) / sr) * (0.4 + 0.6 * tt / dd)
     rush = s.filt(np.random.default_rng(80).normal(0, 1, len(tt)), lo=300, hi=3000) * (0.3 + 0.7 * tt / dd)
-    put(FX, (0.35 * whistle + rush) * np.minimum(1, tt / 0.1), T_JUMP, 0.035)        # under his 'Worth it!'
+    put(FX, (0.6 * whistle + 0.25 * rush) * np.minimum(1, tt / 0.1), T_JUMP, 0.02)    # mostly the whistle (no hiss)
     put(FX, sfx.impact(1.2, 80, 30, 21, 1.2), T_FLOP, 0.55); splash(T_FLOP, 0.3, 22, 1.4); thud(T_FLOP, 40, 0.3, 0.6)   # BAM
     tone(T_FLOP + 0.08, 52, 0.25, 0.05, dec=8, harm=(1.0, 0.5, 0.3)); tone(T_FLOP + 0.2, 45, 0.4, 0.05, dec=6, harm=(1.0, 0.5, 0.3))   # -999 damage blips
     x = T_SWIM[0]; k_ = 0
     while x < T_SWIM[1]: splash(x, 0.03, 90 + k_, 0.25); x += 0.45; k_ += 1               # crawl strokes
-    tt = s.T(T_CURTAIN - T_FLOP); put(FX, s.filt(np.random.default_rng(91).normal(0, 1, len(tt)), lo=200, hi=900) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.8 * tt)), T_FLOP + 0.3, 0.02)   # the swirl
     splash(T_CURTAIN, 0.12, 92, 0.8)
     for k_, m in enumerate((72, 76, 79, 84, 88)): tone(T_SECRET + k_ * 0.08, m, 0.5, 0.04, dec=5, harm=(1.0, 0.4, 0.2))   # secret-area jingle
     steps(T_CAVE, T_SECRET + 0.9, 0.4, 0.04, seed=100)
     clink(T_TAKE[1] - 0.1, 0.05, 110, 3000); put(FX, sfx.sparkle(0.6, 8, 7), T_TAKE[1], 0.05)
+    for k_ in range(10): clink(tend('13') + 0.05 + 0.11 * k_, 0.02, 140 + k_, 3200 + 300 * (k_ % 3))   # coins tinkle as he climbs the heap
     clink(T_PICK['shield'], 0.06, 120, 1700); knock(T_PICK['shield'] + 0.05, 300, 0.05, 121)
     clink(T_PICK['helmet'], 0.07, 122, 2400); clink(T_PICK['helmet'] + 0.06, 0.04, 123, 3200)
     knock(T_PICK['stick'], 700, 0.06, 124)                                          # wood
+    for k_ in range(5): clink(T_SPIN[0] + 0.2 + 0.17 * k_, 0.025, 150 + k_, 2200 + 250 * k_)      # armour jingles through the spin
+    put(FX, sfx.sparkle(1.2, 10, 15), T_WORDLESS[0] + 0.5, 0.035)                    # the LV 99 blade glints while he looks at it
+    for k_ in range(3): clink(T_WORDLESS[0] + 0.1 + 0.4 * k_, 0.015, 160 + k_, 1800)
     clink(T_PUTBACK[1] - 0.1, 0.05, 125, 2800); put(FX, sfx.sparkle(0.8, 8, 13), T_PUTBACK[1], 0.04)   # the LV 99 sword laid back on the heap
     steps(T_LEAVE + 0.4, T_TAIL, 0.45, 0.035, seed=126)
     steps(T_TAIL, DUR - 0.62, 0.24, 0.05, seed=130)                                 # the tail: charge ...
     tt = s.T(1.2); put(FX, sfx.bandpass(np.random.default_rng(131).normal(0, 1, len(tt)), 60, 400) * np.minimum(1, tt / 0.2) * np.exp(-tt * 1.8), DUR - 1.6, 0.14)   # the boss roars
     put(FX, sfx.whoosh(0.5, 300, 2000, 132), DUR - 0.62, 0.08)                       # ... leap (frame 0's blow follows)
+    # a very soft tonal floor (no noise: Enes heard the noise beds as static), so no half-second goes dead
+    floor_ = sum(np.sin(2 * np.pi * 440 * 2 ** ((m_ - 69) / 12) * t + m_) for m_ in (50, 57, 62, 66)) / 4 * (0.7 + 0.3 * np.sin(2 * np.pi * 0.11 * t))
+    FX += floor_ * 0.035 * (1 - np.clip((t - (T_TAIL - 0.3)) / 0.3, 0, 1) * 0.0)
     put(FX, cta.chime(sr), CTA.t0, 1.0)
     # music (Codex score, build seconds)
     sc_ = LM.score(cues(), DUR, sr); mus = (sc_['music'] + sc_['stings']).astype(float)
@@ -793,7 +824,8 @@ def build_audio(path):
         a_, b_ = T0[k_] - 0.05, tend(k_) + 0.1; xd = np.minimum(xd, 1 - 0.75 * np.clip((t - a_) / 0.06, 0, 1) * np.clip((b_ - t) / 0.12, 0, 1))
     pk0 = max(np.abs(BED * (0.35 + 0.65 * gd) + fxx + mus[:, 0] * (0.3 + 0.7 * gd) * 0.5).max(), 1e-6)       # voice level is set before the extra ducking below
     fxx = fxx * (0.4 + 0.6 * xd); bed = bed * (0.4 + 0.6 * xd)
-    mL = mus[:, 0] * (0.4 + 0.6 * gd) * 0.42 * xd; mR = mus[:, 1] * (0.4 + 0.6 * gd) * 0.42 * xd      # Enes 3 Dec: the voices must sit clearly on top
+    mg = 0.1 + 0.22 * np.clip((gd - 0.25) / 0.75, 0, 1) ** 2                       # Enes 3 Dec: music WAY down under the voices; a little up in the gaps (no dead air)
+    mL = mus[:, 0] * mg * xd; mR = mus[:, 1] * mg * xd      # Enes 3 Dec: the voices must sit clearly on top
     L = bed + fxx + mL; R_ = np.roll(bed, 700) + np.roll(fxx, 200) + mR
     gv = (pk0 * 2.4 / np.abs(NB).max()) if np.abs(NB).max() > 0 else 0.0
     if os.environ.get('MIXREPORT'):                                                # voice vs everything else, per line
