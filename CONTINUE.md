@@ -48,6 +48,10 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   1.9 m to him); the 3 changes of place (pool impact, into the cave, out to the boss tail) hide behind a full-frame water wipe.
   Note: BASIN_FROM_UPPER puts the pool UNDER the upper river (no rotation) - a real one-set join would need a 180-degree turn.
   `..._v4.mp4` 47.9 s, -13.2 LUFS, -1.9 dBTP, check 11/13.
+- v5/v6 (Enes: 'extra pops in my takes'; then 're-clone my takes'): the pops were the phone's record/stop button clicks left in the clips
+  + a 10 ms-stepped compressor -> load() cuts head/tail clicks (burst detector), per-sample smooth 2:1 compressor, highs +3 dB max.
+  ChatterboxVC (`tools/tts/lof_vc.py`, ref tts/lof_refs/K_en.wav) re-voices his takes in the knight clone's timbre: kept for 'Noooo' and the
+  laugh; 'Worth it' / 'A secret area' came out garbled in 16 tries -> his own (EQ-matched). `..._v6.mp4` 47.9 s, -13.1 LUFS, -2.0 dBTP.
   Next: Enes's recordings (Noooo, Worth iiit, maybe laugh / monkey / I'm rich) -> own takes -> retime -> audio mix with Codex score -> render + QA.
 
 ## (was newest) (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes

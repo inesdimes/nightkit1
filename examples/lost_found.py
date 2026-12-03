@@ -827,7 +827,7 @@ def build_audio(path):
     mg = 0.1 + 0.22 * np.clip((gd - 0.25) / 0.75, 0, 1) ** 2                       # Enes 3 Dec: music WAY down under the voices; a little up in the gaps (no dead air)
     mL = mus[:, 0] * mg * xd; mR = mus[:, 1] * mg * xd      # Enes 3 Dec: the voices must sit clearly on top
     L = bed + fxx + mL; R_ = np.roll(bed, 700) + np.roll(fxx, 200) + mR
-    gv = (pk0 * 2.4 / np.abs(NB).max()) if np.abs(NB).max() > 0 else 0.0
+    gv = (pk0 * 2.4 * 0.45 / np.abs(NB).max()) if np.abs(NB).max() > 0 else 0.0   # voice ~+20 dB over the (now very quiet) rest
     if os.environ.get('MIXREPORT'):                                                # voice vs everything else, per line
         for k_, t0 in LINES:
             i0, i1 = int(t0 * sr), int(min(DUR, t0 + SCR['dur'][k_], T_FLOP if k_ == '10' else 1e9) * sr); v_ = NB[i0:i1] * gv; b_ = (L[i0:i1] + R_[i0:i1]) / 2
