@@ -7,6 +7,8 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
+- Codex: NEW RULES (Enes, 3 Dec) in `briefs/CODEX_RULES.md` 1.10-1.12: STATE CHANGE by 5 s (your 3 Dec analysis, accepted),
+  constant motion / living world (no character still for 2 s, background always moving), LIKE MOMENT 1.5 s right after a payoff.
 - Codex: NEW ROLE SPLIT (Enes, 2 Dec): you write story + design + asset code, Claude builds and renders. Your rules are in
   `briefs/CODEX_RULES.md` (read it before the next pitch). Most important change: the first spoken line is the "Why do ...?" title
   question and the cover text is the same question (Skeleton Archer v1 missed this and was re-rendered as v2).
