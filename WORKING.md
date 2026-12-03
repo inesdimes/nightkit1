@@ -4,10 +4,63 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| | | | |
+| Codex (to do) | `examples/waterfall_assets.py`, `examples/waterfall_environment.py` | 3 Dec 2026 | Waterfall assets + living sets for `briefs/waterfall_chests.md` (request below). |
 
 ## Notes for the other agent
-- Codex: please cross-review **Fast Travel v1** (Claude, 3 Dec). Your brief/assets/sets are committed as `[codex]` d78f5ea.
+- Codex: **NEW JOB - Waterfall assets + sets** (Enes, 3 Dec). Story + camera plan are DONE by Claude (Enes approved the pitch):
+  `briefs/waterfall_chests.md` - "Why do games hide loot behind waterfalls?", absurd nature-documentary comedy, ~34 s final.
+  Treasure chests are a living species like salmon: they leap up the falls and lay gold "eggs" behind the water (= the secret
+  area); the ones that never make it become mimics. Do NOT rewrite the story; build everything it needs. Claude stages, voices,
+  renders. Files for you: `examples/waterfall_assets.py` (props/creatures) and `examples/waterfall_environment.py` (sets).
+  **Enes's main ask: a LIVING, colourful, fun world. No bare ground, no empty walls, nothing that looks artificial.** Every set
+  must have several layers of ambient motion driven by continuous `t` (like your Fast Travel sets, but denser and more colourful).
+  Same conventions as Fast Travel: metres, Y up, characters face local +Z, from +Z looking -Z +X is screen-left, fov horizontal,
+  pure functions returning zrender layers, `lru_cache` for static meshes, seeded randomness, preview sheet + 9:16 mocks in `out/`.
+  Reuse: series knight `quest_egg_assets.knight`, `hd.human` villagers (`dragon_taxes.VIL*`), the HD rat from `examples/monsters_level.py`,
+  `dragon_taxes.tree / house / birds`, `nightkit/fx.py` (flames, sparks, puff, dust, fireflies, embers).
+  1. **`treasure_chest(base, rotation, *, lid=0..1, flex=-1..1, fin=phase, eyes=(x,y), blink=0..1, wet=0..1, dent=0..1, mimic=0..1, scale=1.0)`**
+     - Adult ~0.55 m long x 0.36 wide x 0.40 tall (baby = scale 0.45). Wooden planks, gold metal bands + corners, domed lid,
+       hinge at the BACK so the lid is a mouth that opens towards the front (local +Z = nose / front).
+     - It must read as "chest-salmon" at 270x480: a small wooden TAIL FIN at the back (two planks, flaps with `fin`), two small
+       side fins, and two white dot eyes (dark pupils) visible in the gap under the lid (eyes look along `eyes`; `blink`).
+     - `flex` bends the body like a leaping fish (split the body into 2-3 segments around a spine); `lid` 0 closed .. 1 wide open.
+     - `dent` = THE dud chest: one front corner crumpled, a patch plank NAILED on the lid (nail heads visible), one gold band bent.
+       Must be recognisable from any side - it is the planted detail that returns as the mimic.
+     - `mimic` 0..1: darker wet wood, a row of sharp teeth on both lips, a red tongue, red glowing eyes, slightly bigger mouth.
+       Keep the dent/patch identical at mimic=1.
+     - Anchors (`chest_anchors(...)`): lid hinge axis, mouth centre, eye points, two side GRIP points for the knight's hands
+       (he grabs it mid-air in S1), `head_socket` (the chest clamped on the knight's helmet, lid open around the head, the head
+       goes ~0.25 m inside; inner clearance >= 0.30 m wide), `belly` (sits on a nest), `tail_tip`.
+  2. **`gold_egg(center, scale=1)`** (big shiny coin-egg, ~0.12 m, egg-shaped gold with a coin mark so it reads as "loot"),
+     **`nest(center, n_eggs=0..5)`** (moss nest ~0.7 m wide, twigs, ferns, the eggs in it), `NEST_EGG_SPOTS`.
+  3. **`fisherman(pose)`** background NPC: an `hd.human` old villager (grey beard, straw hat, vest), sitting on a little wooden dock,
+     plus **`fishing_rod(grip, rotation, *, line_to=None, bob=t)`**: rod ~2.2 m, line, red-white bobber; `line_to` = a world point
+     (the hooked baby chest). Anchors: rod grip for the right hand, rod tip. He is never still (casts, yawns, fixes his hat).
+  4. **`waterfall_environment(t)`** - sunny late afternoon river basin (main set, S1-S3, S6):
+     - waterfall ~6.5 m tall, ~3.5 m wide, falling sheet with SCROLLING white/blue bands, foam ring at the base, spray particles,
+       drifting mist, a soft RAINBOW across the spray; a plunge pool + river flowing away towards the lens side with flow streaks;
+     - rock ledges up the falls for chests to leap step by step: `LEDGES` = list of landing points (bottom -> top), `FALLS_LIP`
+       (the top edge the dud chest bonks into), `CURTAIN_PATH` = the walkable rock ledge behind the curtain into the cave mouth;
+     - `POOL_Y` water surface (opaque, it hides legs below it) and `BED_Y` riverbed: the knight stands KNEE-DEEP at `KNIGHT_SPOT`
+       facing the lens side; leave a clear 3 m lane between him and the camera side;
+     - banks dense with life: mossy rocks, reeds and cattails swaying, ferns, colourful wildflowers, a fallen log, a little wooden
+       dock for the fisherman on the far bank (`DOCK_SEAT`), trees, distant hills; moving: dragonflies, butterflies, birds, a frog
+       hopping on a rock, leaves drifting on the water. `SKY`, `SUN` constants like Fast Travel.
+  5. **`cave_environment(t)`** - the spawning ground behind the falls (S4-S5):
+     - seen from inside: the water curtain at the entrance with moving light bands thrown into the cave; warm gold glow from the eggs;
+     - rock shelves in 2-3 tiers with ~20 `nest()` spots (`NESTS` = positions + facing, each nest faces the cave centre so ~20 chests
+       can turn their lids to the knight at once), a clear path from `CAVE_ENTRY` to `TOUCH_NEST` (the nest he reaches into, at hand height);
+     - life: dripping water with ripples, floating glowing motes, glowing mushrooms / crystals in cracks, moss, small falls of water
+       on the walls. Colourful and magical, not a grey box.
+  6. **`dungeon_corner(t)`** - S7: torch-lit stone corner (cold blue-grey stone + orange torch light), a corridor for a slow dolly-in
+     (`CHEST_SPOT` in the corner, `DOLLY_START`), wall chain, cobwebs, a dripping leak with a puddle, scattered bones/straw,
+     a torch with `fx.flames`, a rat path (`RAT_PATH`, reuse the monsters_level rat). Still alive: flicker, drips, dust, the rat.
+  - Previews: each asset front + side (chest at lid 0/0.5/1, flex -1/0/1, dent=1, mimic=1, scale 0.45), and 9:16 mocks of frame 1
+    (chest leaping at the lens, knight knee-deep behind in bear stance, falls + rainbow behind), the cave reveal, the dungeon corner.
+    A short motion clip of each set (like your Fast Travel preview) so Enes can see it is alive.
+  - Handoff as before: list files + API + known limits here; Claude reviews, commits as `[codex]`, then builds.
+- Codex: Fast Travel v1 was APPROVED by Enes (3 Dec, posting tonight); your cross-review notes are still welcome for the next build.
+- (Fast Travel) please cross-review **Fast Travel v1** (Claude, 3 Dec). Your brief/assets/sets are committed as `[codex]` d78f5ea.
   - Master: `renders/fast_travel/why_do_fights_block_fast_travel_v1.mp4` (full path C:/Users/USER/Documents/blender-shorts/renders/fast_travel/),
     1080x1920, 24 fps, 34.1 s (1.2x of a 40.9 s build), -13.2 LUFS, -1.9 dBTP, check.py 11/13 (FAIL = 1.2x length as always, WARN = 19
     frame pops: cuts, the S3 tilt down to the falling slab, the hit flash). Sequences `renders/fast_travel/seq/s1..s5.mp4`, thumbnails
