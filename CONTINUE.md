@@ -19,7 +19,18 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (2 Dec 2026, evening) - Skeleton Archer v4 APPROVED by Enes (posting 2 Dec evening; incl. the femur flick from the pile)
+## Newest (3 Dec 2026) - Fast Travel v1 RENDERED ("Why do fights block fast travel?", Codex brief + assets, Claude build) - waiting for Enes + Codex
+- Brief `briefs/fast_travel_combat.md` + `examples/fast_travel_assets.py` + `examples/fast_travel_environment.py` by Codex (committed [codex] d78f5ea).
+- Build `examples/fast_travel.py`: knight runs the crumbling bridge to a portal, the troll's club hit inside the floor ring locks it (red ring,
+  IN COMBAT / FAST TRAVEL LOCKED), the last slab drops, the troll reaches round the shield for the medallion (his son made it), the knight
+  returns it, the club goes down, the gate opens, both arrive in the village, the troll catches him on the wet cobbles; last frame = frame 0's
+  framing (loop). Voice `tools/tts/ft.py` (Enes clone, knight K + troll B -2 st, 12/12 Whisper exact). Staging mirrored in X vs the brief.
+- Master `renders/fast_travel/why_do_fights_block_fast_travel_v1.mp4` 34.1 s, -13.2 LUFS, -1.9 dBTP, check 11/13 (FAIL = 1.2x length, WARN = pops).
+  body_qa --step 1 + overlap_qa clean apart from grips / the catch contact. Thumbnails EN/TR (build 6.4), captions `captions/fast_travel.md`.
+- Changes vs the brief + Codex cross-review points: WORKING.md. Gaps reported to Enes: the rule is never said in words (HUD only), line 07 is
+  in-scene speech in the same voice as the narration, the medallion's boot motif is small at phone size.
+
+## (was newest) (2 Dec 2026, evening) - Skeleton Archer v4 APPROVED by Enes (posting 2 Dec evening; incl. the femur flick from the pile)
 - Enes's note on v3: the archer attacks but the knight only waits -> constant movement so the viewer gets curious. Codex v3 notes (WORKING.md):
   closer knight beat at 0:04-0:05, rib hand cropped 0:14.6-0:16, like banner over 1 HP, femur off screen 2.75 s.
 - v4 in `examples/skeleton_archer.py`: S1 hit KICKS the shield back (kick(), every shield hit + the femur), two peeks past the shield edge in

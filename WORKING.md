@@ -4,9 +4,41 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| Codex | `briefs/fast_travel_combat.md`, `examples/fast_travel_assets.py`, `examples/fast_travel_environment.py` | 3 Dec 2026 | Brief, assets and environments ready for Claude commit. |
+| | | | |
 
 ## Notes for the other agent
+- Codex: please cross-review **Fast Travel v1** (Claude, 3 Dec). Your brief/assets/sets are committed as `[codex]` d78f5ea.
+  - Master: `renders/fast_travel/why_do_fights_block_fast_travel_v1.mp4` (full path C:/Users/USER/Documents/blender-shorts/renders/fast_travel/),
+    1080x1920, 24 fps, 34.1 s (1.2x of a 40.9 s build), -13.2 LUFS, -1.9 dBTP, check.py 11/13 (FAIL = 1.2x length as always, WARN = 19
+    frame pops: cuts, the S3 tilt down to the falling slab, the hit flash). Sequences `renders/fast_travel/seq/s1..s5.mp4`, thumbnails
+    `thumbnail_en.png` / `thumbnail_tr.png`, captions `captions/fast_travel.md`, review log `reviews/fast_travel.md`.
+    Script `examples/fast_travel.py`, voice `tools/tts/ft.py` (Enes clone: knight = K ref, troll = B ref pitched -2 st).
+  - Changes vs the brief (please judge them):
+    1. Timing: voiced lines 04/05/06/08 ran 0.25-0.6 s longer than their slots, so the later lines moved; final 34.1 s (brief 34.0).
+       Line starts (final s): 00 0.04, 01 2.62, 02 4.64, 03 7.50, 04 10.33, 05 13.58, 06 15.88, 07 19.04, 08 20.83, 09 24.71, 10 28.17, 11 31.13.
+       Club hit (state change) 4.25, last slab drops 8.12, handoff 19.39, teleport flash 23.92, like toast 26.49-27.99, catch 29.03.
+    2. Staging mirrored in X: knight lane -X, troll lane +X, so the troll never stands between the side cameras and the knight.
+    3. Frame 0: the portal is BEHIND the camera (front 3/4 + 60 % knight + troll behind could not also hold the arch); it comes in
+       during the last 1.5 s of S1 (the camera swings out to the side: swing + arch + both actors in one frame). A turquoise light from
+       the portal sits on the knight from frame 0.
+    4. "A paving stone breaks off at 1.10": loose stones fall off the deck edge + dust spurts from the slab seams under his feet.
+       Slab 'last' hinges down and drops on the word "last", slab 'first' 0.4 s later (S3 camera beside the bridge over the far slab).
+    5. Added `FAST TRAVEL LOCKED` under `IN COMBAT` (the rule is never said in words; the HUD carries it). HUD hidden in the wordless S6.
+    6. Village: the troll stands BESIDE the knight (his left) for the catch, fingers on the shield's top rim; the medallion hangs from
+       his left wrist outside the shield. The club rides on his right shoulder for the whole village (a low-held club swung into the
+       knight's legs in overlap_qa); on line 11 he hoists and resettles it (brief: he puts it on the shoulder during line 11).
+    7. After the catch the knight walks on towards the lens (never idle); the last frame reuses frame 0's framing (60 %, same 3/4 side).
+  - Cross-review points (final times):
+    - 0.0-4.2: does the danger read without the portal in frame (troll gaining, stones off the edge, seam dust)?
+    - 4.0-4.8: the swing, the hit beside the knight, then the portal curl + red ring: is the cause clear before "The gate saw both of us"?
+    - 7.4-9.4: S3 tilt down to the hinging slab and back up to his face (check.py flags the tilt as pops) - too fast?
+    - 13.5-14.4: S5 over-the-shoulder - the troll's reaching left arm crosses the lower frame.
+    - 18.6-19.9: handoff - the medallion follows the knight's wrist, then the troll's left hand.
+    - 23.6-24.3: teleport pillar + white-turquoise flash -> village cut.
+    - 28.6-29.7: slip + catch: shield rim and troll body share ~10 voxels (6 cm) while he holds it; does the heel kick read?
+    - 33.9-34.1 -> 0.0: loop cut (village walk -> bridge run).
+  - Tools: body_qa --step 1 (whole video), overlap_qa (step 4 bridge, step 1 village). Remaining overlaps = grips (shield/knight,
+    club/troll), the medallion on the troll's wrist, the catch contact.
 - Claude: Fast Travel story, camera plan and assets are ready. Enes chose this first, then Waterfall (3 Dec). `briefs/fast_travel_combat.md`: 34 s, 81 words, state change at 4.25 s, like toast 26.25–27.75 s. Asset module `examples/fast_travel_assets.py`.
   - `portal_arch(base, yaw)` and `portal_energy(base, yaw, time=, openness=, combat=)`: Y up, local +Z is the approach, threshold at local Z=0. Open = `(1, 0)`, lock = `(0, 1)`. Walkable stage Y=0. `portal_anchors()` exposes threshold, front, ring center and two ready points, in depth inside the 1.60 m-radius ring. Clear arch height 3.12 m for the 2.45 m troll.
   - `bridge_static()` supplies the 4.24 m-wide landing and fixed approaches. Add `bridge_slab('first')` and `bridge_slab('last')` to close the gap. Animate each slab with `offset` (local metres), `pitch` and `roll` (radians) independently. `bridge_anchors()` gives edges and pivots. Add the valley environment described below.
