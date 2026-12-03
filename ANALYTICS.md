@@ -468,3 +468,39 @@ Posted 30 Nov night (Enes): Wrong Item 30 Nov 22:00, NPC Line 1 Dec 01:00 (EN). 
 Posted 2 Dec ~12:00 TR (Enes): Quest Egg / "Why Can't You Drop Quest Items?" - the first LONG-FORM (16:9, 3:08) on the EN YouTube channel,
 also on TikTok. Not a Short (horizontal). Read at 48 h (4 Dec) and ~7 days: views, avg view duration / % viewed, CTR, traffic sources.
 Enes's expectation is low; it decides whether long-form continues. Decision 2 Dec: no more horizontal videos.
+
+## Update 3 Dec 2026 - Loading Tips, Red Glow (2 Dec 15:30 snapshot), Wrong Item, NPC Line (3 Dec 07:35 snapshot), ~48-72 h
+Folders `analysis 48 hours/loading tips|red glow|wrong item|npc line/` (files `2ara_*` / `3ara_*`). IG now shows the skip rate
+("Geçme oranı") in the app insights.
+
+| Video | Len | YT views | YT stayed | YT avg | Subs | Top region | IG views / avg / skip / like rate |
+|---|---|---|---|---|---|---|---|
+| Loading Tips ("Why do loading screens show tips?") | 34 s | **2,777** (band 350-940, still rising day 3) | **67.2 %** | 23 s | - | 13-17 y 37 %, 25-34 y 38 % | 2,112 / 19 s / **17.7 % (lower)** / **2.1 % (higher)**, 31 likes, 1 save |
+| Wrong Item ("Why do heroes equip the wrong item?") | 19 s | 1.2 K (+423 vs band) | 60.2 % | 19 s (loops) | +1 | US 47.5 % | 2,214 / 12 s / 26.1 % (higher) / 1.1 % |
+| NPC Line ("Why can't NPCs say anything new?") | 65 s | 878 (inside band) | 52.9 % | 35 s | +1 | US 54.3 % | 1,706 / 22 s / **30.1 % (higher)** / 0.8 % |
+| Red Glow ("Why do bosses glow red before they attack?") | 31 s | 1.1 K (+319 vs band) | 49.8 % | 16 s | +1 | US 29.5 % | **1,115** / 12 s / 24.1 % (lower) / 0.7 % |
+
+Retention read off the YT curves (approx., the curves start above 100 % because of replays, so compare the ratio 12 s / 3 s):
+
+| Video | 3 s | 12 s | 12 s / 3 s | Where it falls |
+|---|---|---|---|---|
+| Loading Tips | ~111 % | ~79 % | **0.71** | smooth slope, no cliff |
+| Wrong Item | ~121 % | ~86 % | **0.71** | 0-5 s, flat after the bread beat |
+| NPC Line | ~100 % | ~65 % | 0.65 | 0:02-0:08 (baker / guard examples), slow bleed to 0:30 (45 %) |
+| Red Glow | ~108 % | ~46 % | **0.43** | 0:03-0:12 = tiny master in the crystal + exposition lines |
+
+Reading (observations, not rules):
+- Median YT stayed: last 4 = 57 % vs the 6 before (Save Point .. Tutorial Jump) = 46 %. The opening fixes (spoken Why-do question,
+  cover = question, trope in frame 1) are working.
+- Loading Tips is the best video since Final Boss A: best stayed %, lowest IG skip, highest IG like rate, second wave on YT
+  (views and daily stayed % kept rising for 3 days). Same pattern as Night Freeze (1 Dec): engagement -> second push.
+- Red Glow: frame 1 = the white-sun shield wiping across the lens (the title promises a red glow, the frame shows a shield),
+  then the biggest 3-12 s fall of the four. Weakest on IG too (1.1 K, the first "middle" IG result, 0.7 % likes).
+- NPC Line: three villagers show the same rule (S2 baker 3.5-9, S3 guard 9-13, S4 mom 13-17.5) -> early bleed; 65 s is far above
+  the 30-40 s story rule, and its IG skip rate is the highest of the four.
+- Wrong Item + Loading Tips change the state by ~4 s (boss lowers the hammer at "Is that... bread?"; the bar jumps 12 -> 47 % and
+  the hero appears at the door). Both also are comedy and short, so tone / length / early state change are confounded (n = 4).
+- Codex analysis (3 Dec) checked against the briefs: all its scene claims are correct. Proposed test: the next new shorts show the
+  first concrete consequence of the rule by 5 s, no second example of the same rule, exposition only after a visual payoff;
+  judge YT stayed % + the 12 s / 3 s ratio (baseline 0.71 / 0.71 / 0.65 / 0.43) at 48 h.
+- Already posted, built before this test (baseline, read at 48 h): Village Respawn, Boss Waits, Skeleton Archer (2 Dec).
