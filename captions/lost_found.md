@@ -1,6 +1,6 @@
 # Why do games hide loot behind waterfalls? ("Lost and Found") — captions (3 Dec 2026)
 
-Video: `renders/lost_found/why_do_games_hide_loot_behind_waterfalls_v1.mp4` (1.2x master, ~45 s) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
+Video: `renders/lost_found/why_do_games_hide_loot_behind_waterfalls_v6.mp4` (1.2x master, 47.9 s; posting 3-4 Dec 01:00 as the second video) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/lost_found.py` · brief `briefs/waterfall_lost_found.md` (story: Claude + Enes) · assets, sets, score: Codex
 (`examples/lostfound_assets.py`, `lostfound_environment.py`, `lostfound_music.py`) · voice: narrator Betül (clone), knight Enes (clone + his own takes).
 

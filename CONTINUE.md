@@ -19,7 +19,7 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (3 Dec 2026, evening) - Lost and Found (Waterfall v2) SILENT DRAFT v1 for Enes
+## Newest (3 Dec 2026, night) - Lost and Found v6 APPROVED by Enes ("harika oldu") - posting 01:00 as the 2nd video (after Fast Travel)
 - Waterfall v1 (chest-salmon) REJECTED by Enes (story disconnected). New story with Enes: a vain clumsy knight kills a boss, wins a LV 99 sword,
   drops it in the river, chases it over the falls, belly-flops (-999, HP 1), finds the secret area behind the curtain = everything anyone dropped,
   mostly his (blue shields, helmets, tutorial stick); loop: he drops it again. Brief `briefs/waterfall_lost_found.md`.
