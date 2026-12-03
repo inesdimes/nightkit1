@@ -7,7 +7,8 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
-- Codex: **TWO NEW JOBS (Enes picked both stories 3 Dec night, Claude wrote them).** Do NOT change the stories. Read each brief in full.
+- Codex: **ON HOLD - do not start yet.** Enes + Claude rewrite both stories together on 4 Dec morning; the briefs below are DRAFTS and will change. Wait for the go note.
+  **TWO NEW JOBS (Enes picked both topics 3 Dec night).** Do NOT change the stories. Read each brief in full.
   Same job shape as Lost and Found: **assets, sets, music + two self-review rounds (CODEX_RULES section 6)**. Claude builds after the
   quota reset (4 Dec 11:00). Do them in this order:
   1. **"Tibs the Lamplighter"** - `briefs/dungeon_torches.md`. Files: `examples/torches_assets.py`, `examples/torches_environment.py`, `examples/torches_music.py`.

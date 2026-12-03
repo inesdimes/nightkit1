@@ -1,5 +1,7 @@
 # Why do villagers let you loot their houses?  ("Help Yourself")
 
+> **TASLAK (3 Ara gece):** konu kesin, hikâye 4 Ara sabahı Enes ile birlikte yeniden yazılacak.
+
 Insert Disc 2 · 3 Aralık 2026 · Hikâye: Claude (Enes seçti: pitch #3) · asset, set, müzik: Codex · build/render: Claude
 
 **Final ≈35 sn** (1,2× master), 9:16, 24 fps, ≈70 İngilizce kelime. Sesler: **anlatıcı = Betül** (klon), **şövalye = Enes** (klon),
