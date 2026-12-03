@@ -706,7 +706,7 @@ def build_audio(path):
     near_falls = cue_mask(_CT['edge'], cut_end('edge'))
     # beds: river + wind + birds above, the falls roar at the edge and in the pool, muffled roar + drips in the cave
     BED += s.filt(s.rng.normal(0, 1, n), lo=150, hi=3000) * 0.065 * up
-    BED += s.filt(s.rng.normal(0, 1, n), lo=80, hi=2500) * 0.11 * (near_falls + pool)
+    BED += s.filt(s.rng.normal(0, 1, n), lo=80, hi=2500) * 0.08 * (near_falls + pool)
     BED += s.filt(s.rng.normal(0, 1, n), lo=60, hi=400) * 0.13 * cave + s.filt(s.rng.normal(0, 1, n), lo=400, hi=2200) * 0.025 * cave   # muffled falls + room
     for k_ in range(14):
         tb_ = 0.6 + k_ * 2.7
@@ -716,14 +716,14 @@ def build_audio(path):
         td = _CT['cave'] + 0.3 + k_ * (cut_end('pile') - _CT['cave']) / 10
         tone(td, 88 + (k_ * 5) % 9, 0.12, 0.018, dec=25)
     # FX
-    put(FX, sfx.whoosh(0.4, 300, 2000, 1), -0.25, 0.1); put(FX, sfx.impact(0.9, 95, 38, 2, 1.0), T_HIT, 0.5); knock(T_HIT, 900, 0.25, 3)   # the final blow
+    put(FX, sfx.whoosh(0.4, 300, 2000, 1), -0.25, 0.06); put(FX, sfx.impact(0.9, 95, 38, 2, 1.0), T_HIT, 0.3); knock(T_HIT, 900, 0.15, 3)   # the final blow
     put(FX, sfx.dissolve(1.1, 11), T_SHATTER, 0.12); put(FX, sfx.magic(2.0, 10), T_BEAM[0], 0.08); put(FX, sfx.sparkle(1.4, 12, 5), T_BEAM[0] + 0.3, 0.06)
     steps(T_HIT + 0.9, T_GRAB - 0.15, 0.36, 0.05, seed=10)
     put(FX, sfx.whoosh(0.5, 400, 1600, 4), T_TOSS, 0.08); splash(T_TOSS + 0.75, 0.06, 5)
     put(FX, sfx.level_up(1.6, 9), T_RAISE[1] - 0.1, 0.09); put(FX, sfx.sparkle(1.2, 14, 6), T_RAISE[1], 0.07)     # LV 99 shine + item card
     steps(T_LOG[0], T_LOG[1], 0.42, 0.045, seed=20)
-    put(FX, sfx.whoosh(0.6, 300, 2200, 7), T_SPIN[0], 0.08); put(FX, sfx.whoosh(0.4, 500, 2500, 8), T_SLIP, 0.1); splash(T_SPLASH, 0.12, 9)
-    thud(T_LOST[0], 45, 0.25, 0.8)                                                  # the LOST card's dead drop
+    put(FX, sfx.whoosh(0.6, 300, 2200, 7), T_SPIN[0], 0.08); put(FX, sfx.whoosh(0.4, 500, 2500, 8), T_SLIP, 0.1); splash(T_SPLASH, 0.07, 9)
+    thud(T_LOST[0], 45, 0.15, 0.8)                                                  # the LOST card's dead drop
     thud(T_LEAP_OFF + 0.6, 60, 0.1); steps(T_LEAP_OFF + 0.7, T_DIVE, 0.26, 0.05, seed=30)
     put(FX, sfx.whoosh(0.4, 300, 1500, 12), T_DIVE, 0.09); splash(T_DIVE + 0.42, 0.16, 13, 0.9); splash(T_UP, 0.05, 14, 0.4)
     steps(T_UP + 0.7, T_LIP_ARRIVE, 0.26, 0.05, seed=40)
@@ -732,7 +732,7 @@ def build_audio(path):
     tt = s.T(T_FLOP - T_JUMP); dd = T_FLOP - T_JUMP                                # the fall: wind whistle + rush
     whistle = np.sin(2 * np.pi * np.cumsum(1400 - 600 * tt / dd) / sr) * (0.4 + 0.6 * tt / dd)
     rush = s.filt(np.random.default_rng(80).normal(0, 1, len(tt)), lo=300, hi=3000) * (0.3 + 0.7 * tt / dd)
-    put(FX, (0.35 * whistle + rush) * np.minimum(1, tt / 0.1), T_JUMP, 0.09)
+    put(FX, (0.35 * whistle + rush) * np.minimum(1, tt / 0.1), T_JUMP, 0.035)        # under his 'Worth it!'
     put(FX, sfx.impact(1.2, 80, 30, 21, 1.2), T_FLOP, 0.55); splash(T_FLOP, 0.3, 22, 1.4); thud(T_FLOP, 40, 0.3, 0.6)   # BAM
     tone(T_FLOP + 0.08, 52, 0.25, 0.05, dec=8, harm=(1.0, 0.5, 0.3)); tone(T_FLOP + 0.2, 45, 0.4, 0.05, dec=6, harm=(1.0, 0.5, 0.3))   # -999 damage blips
     x = T_SWIM[0]; k_ = 0
@@ -761,12 +761,24 @@ def build_audio(path):
         a_ = np.interp(np.arange(int(len(a_) * sr / ar)) / sr, np.arange(len(a_)) / ar, a_); act = np.abs(a_) > 0.02 * np.abs(a_).max()
         g_ = 0.12 / np.sqrt((a_[act] ** 2).mean())
         if k_ in ('04', '10'): g_ *= 0.8                                              # the screams are loud by nature
+        if k_ == '10':                                                                # the belly flop cuts his scream off (BAM)
+            cut = int((T_FLOP + 0.04 - t0) * sr)
+            if 0 < cut < len(a_): a_ = a_[:cut].copy(); a_[-int(0.03 * sr):] *= np.linspace(1, 0, int(0.03 * sr))
         put(NB, a_ * g_, t0); wins.append((t0, t0 + len(a_) / sr))
-    gd = duck_envelope(n, sr, wins, -9.0, 0.05, 0.25) if wins else np.ones(n)
-    fxx = FX * (0.7 + 0.3 * gd); bed = BED * (0.45 + 0.55 * gd)                      # the river never drops out under the voice
-    mL = mus[:, 0] * (0.5 + 0.5 * gd) * 0.6; mR = mus[:, 1] * (0.5 + 0.5 * gd) * 0.6
+    gd = duck_envelope(n, sr, wins, -12.0, 0.04, 0.3) if wins else np.ones(n)
+    fxx = FX * (0.45 + 0.55 * gd); bed = BED * (0.35 + 0.65 * gd)                     # the river never drops out under the voice (but sits under it)
+    xd = np.ones(n)                                                                 # the shouted lines sit on the loudest cues (boss fanfare, jump swell)
+    for k_ in ('00', '04', '10', '11'):
+        a_, b_ = T0[k_] - 0.05, tend(k_) + 0.1; xd = np.minimum(xd, 1 - 0.75 * np.clip((t - a_) / 0.06, 0, 1) * np.clip((b_ - t) / 0.12, 0, 1))
+    pk0 = max(np.abs(bed + fxx + mus[:, 0] * (0.3 + 0.7 * gd) * 0.5).max(), 1e-6)       # voice level is set before the extra ducking below
+    fxx = fxx * (0.4 + 0.6 * xd); bed = bed * (0.4 + 0.6 * xd)
+    mL = mus[:, 0] * (0.3 + 0.7 * gd) * 0.5 * xd; mR = mus[:, 1] * (0.3 + 0.7 * gd) * 0.5 * xd      # Enes 3 Dec: the voices must sit clearly on top
     L = bed + fxx + mL; R_ = np.roll(bed, 700) + np.roll(fxx, 200) + mR
-    pk = max(np.abs(L).max(), np.abs(R_).max()); gv = (pk * 1.5 / np.abs(NB).max()) if np.abs(NB).max() > 0 else 0.0
+    gv = (pk0 * 2.4 / np.abs(NB).max()) if np.abs(NB).max() > 0 else 0.0
+    if os.environ.get('MIXREPORT'):                                                # voice vs everything else, per line
+        for k_, t0 in LINES:
+            i0, i1 = int(t0 * sr), int(min(DUR, t0 + SCR['dur'][k_], T_FLOP if k_ == '10' else 1e9) * sr); v_ = NB[i0:i1] * gv; b_ = (L[i0:i1] + R_[i0:i1]) / 2
+            print('mix', k_, SCR['spk'][k_], 'voice/back %+.1f dB' % (20 * np.log10(np.sqrt((v_ ** 2).mean()) / (np.sqrt((b_ ** 2).mean()) + 1e-9))))
     s.L = L + NB * gv; s.R = R_ + NB * gv; s.reverb(0.1, length=1.0, decay=3.0)
     fi = np.clip(t / 0.008, 0, 1); s.L = s.L * fi; s.R = s.R * fi
     return s.save(path, peak=0.9)

@@ -35,6 +35,9 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   Mix: VO + Codex score (`lostfound_music.score(cues)`) + SFX (wind whistle on the fall, BAM, crawl strokes, secret jingle...).
   `renders/lost_found/why_do_games_hide_loot_behind_waterfalls_v1.mp4` 45.3 s, -13.7 LUFS, -1.5 dBTP, check 11/13. Thumbnails (cave, arms up),
   captions `captions/lost_found.md`.
+- v2 (Enes: his takes sounded different + the ambience buried the voices): his takes EQ-matched to the clone's tone + 2.5:1 compressor
+  (`tools/tts/lof_own.py` match()); mix: duck -12 dB, beds/music lower, extra duck under the shouted lines, 'Worth it' cut off by the BAM;
+  `MIXREPORT=1 PART=audio` prints voice/background per line (now +12..+22 dB). `..._v2.mp4` 45.3 s, -13.4 LUFS, -1.9 dBTP.
   Next: Enes's recordings (Noooo, Worth iiit, maybe laugh / monkey / I'm rich) -> own takes -> retime -> audio mix with Codex score -> render + QA.
 
 ## (was newest) (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes
