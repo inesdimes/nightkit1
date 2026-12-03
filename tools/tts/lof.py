@@ -26,7 +26,6 @@ D = [('00', 'K', [("And stay down!", 1.0, 0, 0, 0)]),
      ('11', 'K', [("God damn!", 1.0, 0, 0, 0)]),
      ('12', 'N', [("The current carries everything behind the falls.", 1.0, 0, 0, 0)]),
      ('13', 'K', [("A secret area! I'm rich!", 1.0, 0, 0, 0)]),
-     ('14', 'K', [("Ooh ooh! Ah ah ah!", 1.0, 0, 0, 0)]),
      ('15', 'K', [("Wait. That's my shield.", 1.0, 0, 0, 0), ("And my helmet.", 1.0, 0, 0, 0.15), ("And... my tutorial stick?", 1.0, 0, 0, 0.2)]),
      ('16', 'N', [("Most of the loot in this kingdom was his.", 1.0, 0, 0, 0)]),
      ('17', 'N', [("Games call it a secret area.", 1.0, 0, 0, 0), ("He calls it lost and found.", 1.0, 0, 0, 0.25)])]

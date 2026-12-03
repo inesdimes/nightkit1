@@ -53,11 +53,12 @@ SCR = json.load(open(os.path.join(TTS_DIR, 'lof', 'script.json'), encoding='utf-
 # =====================================================================================================================
 def _lines():
     order = [('00', 0.12), ('01', 2.95), ('02', 5.75), ('03', 8.7), ('04', 12.15), ('05', 14.7), ('06', 18.25), ('07', 21.55),
-             ('08', 25.45), ('09', 28.05), ('10', 30.55), ('11', 33.65), ('12', 35.0), ('13', 38.15), ('14', 40.95), ('15', 44.85),
-             ('16', 50.7), ('17', 53.75)]
+             ('08', 25.45), ('09', 28.05), ('10', 30.55), ('11', 33.65), ('12', 35.0), ('13', 38.15), ('15', None),
+             ('16', None), ('17', None)]
+    GAP = {'15': 1.25, '16': 1.5, '17': 1.4}                                       # take the sword / wordless beat / back to the log
     out = {}; prev_end = -1
     for k, t0 in order:
-        t0 = max(t0, prev_end + 0.12); out[k] = round(t0, 3); prev_end = t0 + SCR['dur'][k]
+        t0 = prev_end + GAP[k] if t0 is None else max(t0, prev_end + 0.12); out[k] = round(t0, 3); prev_end = t0 + SCR['dur'][k]
     return out
 T0 = _lines(); KEYS = sorted(T0); LINES = [(k, T0[k]) for k in KEYS]
 def tend(k): return T0[k] + SCR['dur'][k]
@@ -86,8 +87,8 @@ T_SWIM = (tend('11') + 0.1, T0['12'] + 2.6)
 T_CURTAIN = T0['12'] + 2.75
 T_CAVE = T_CURTAIN + 0.2
 T_SECRET = T_CAVE + 0.2
-T_DANCE = (tend('13') + 0.05, tend('14') + 0.05)
-T_TAKE = (tend('14') + 0.1, tend('14') + 0.85)
+T_DANCE = (tend('13') + 0.05, tend('13') + 0.05)                               # (monkey dance removed, Enes 3 Dec)
+T_TAKE = (tend('13') + 0.15, tend('13') + 0.9)
 T_PICK = {'shield': wt('15', 'shield') - 0.35, 'helmet': wt('15', 'helmet') - 0.3, 'stick': wt('15', 'stick') - 0.45}
 T_WORDLESS = (tend('15') + 0.05, T0['16'] - 0.05)
 T_LOOPSHOT = tend('16') + 0.25
@@ -96,11 +97,11 @@ T_SPIN2 = (tend('17') - 0.3, tend('17') + 0.5)
 DUR = round(tend('17') + 0.75, 3); N = int(round(DUR * FPS))
 T_LIKE = T_TAKE[1] - 0.2
 CUTS = [('boss', 0.0), ('glory', 2.85), ('log', 5.75), ('drift', T_LOST[1] + 0.05), ('chase', T0['06'] - 0.1), ('edge', T_LIP_ARRIVE - 0.45),
-        ('fall', T_JUMP + 0.05), ('flop', T_FLOP - 0.3), ('vortex', T0['12'] - 0.2), ('cave', T_CAVE), ('pile', T0['15'] - 0.15),
+        ('flop', T_FLOP - 0.3), ('vortex', T0['12'] - 0.2), ('cave', T_CAVE), ('pile', T0['15'] - 0.15),
         ('loop', T_LOOPSHOT)]
 _CT = dict(CUTS)
 def fr(x): return int(round(x * FPS))
-SEQS = [('s1', 0, fr(_CT['drift'])), ('s2', fr(_CT['drift']), fr(_CT['fall'])), ('s3', fr(_CT['fall']), fr(_CT['cave'])),
+SEQS = [('s1', 0, fr(_CT['drift'])), ('s2', fr(_CT['drift']), fr(_CT['flop'])), ('s3', fr(_CT['flop']), fr(_CT['cave'])),
         ('s4', fr(_CT['cave']), fr(_CT['loop'])), ('s5', fr(_CT['loop']), N)]
 _CN = [n for n, _ in CUTS]
 def scene(t):
@@ -146,6 +147,8 @@ S_LIP = lip_s()
 POOL_Y = LE.POOL_Y; IMPACT = V(LE.POOL_IMPACT); VORTEX = [V(p) for p in LE.VORTEX_PATH]
 CAVE_ENTRY = V(LE.CAVE_ENTRY); PILE_TOP = V(LE.PILE_TOP); PICKS = {k: V(v) for k, v in LE.PILE_PICKS.items()}
 K_PILE = V((0.05, 0.0, -1.05))                 # where he stands at the pile
+DIVE_TO = V(LE.DIVE_SPOT) + V((-0.55, -0.38, -0.35))          # belly in the shallows, arms at the passing sword
+DIVE_FROM = DIVE_TO + V((1.45, 0.38, 1.05))                      # the bank rock he launches from
 
 # =====================================================================================================================
 #                                                      THE SWORDS
@@ -237,14 +240,18 @@ def k_track(t):
         if t < T_LEAP_OFF + 0.6:
             u = seg01(t, T_LEAP_OFF, T_LEAP_OFF + 0.6); b = arc(LOG_MID, p_land, 0.6, u)
             return 'upper', b, ang_to(LOG_MID, p_land), 'jump', 0.0
-        pts = [(T_LEAP_OFF + 0.6, p_land)] + [(lerp(T_LEAP_OFF + 0.6, T_DIVE - 0.35, i / 4), BANK[1 + i]) for i in range(1, 5)] + [(T_DIVE - 0.2, DIVE + V((0.8, 0.0, 0.5)))]
+        pts = [(T_LEAP_OFF + 0.6, p_land)] + [(lerp(T_LEAP_OFF + 0.6, T_DIVE - 0.3, i / 4), BANK[1 + i]) for i in range(1, 4)] + [(T_DIVE, DIVE_FROM)]
         b = poly(pts, t) if False else _lin_path(pts, t)
         return 'upper', b, ang_to(b, b + V((0, 0, -1))) + 0.15, 'run', t * 10
     if sc == 'chase':
-        if t < T_UP: u = seg01(t, T_DIVE, T_DIVE + 0.35); b = arc(DIVE + V((0.8, 0, 0.5)), DIVE + V((0, -0.35, 0)), 0.3, u); return 'upper', b, PI + 0.6, 'dive', 0.0
-        if t < T_UP + 0.6: return 'upper', DIVE + V((0, -0.35 + 0.35 * ss(t, T_UP, T_UP + 0.6), 0)), PI + 0.6, 'stand', 0.0
-        pts = [(T_UP + 0.6, DIVE), (lerp(T_UP + 0.6, T_LIP_ARRIVE, 0.4), BANK[-2] if len(BANK) > 2 else DIVE), (T_LIP_ARRIVE, LIP)]
+        dyaw = ang_to(DIVE_FROM, DIVE_TO)
+        if t < T_DIVE + 0.45: u = seg01(t, T_DIVE, T_DIVE + 0.45); return 'upper', arc(DIVE_FROM, DIVE_TO, 0.45, u), dyaw, 'dive', u
+        if t < T_UP + 0.7: return 'upper', DIVE_TO + V((0, 0.35 * ss(t, T_UP, T_UP + 0.7), 0)), dyaw, 'stand', 0.0
+        pts = [(T_UP + 0.7, DIVE_TO + V((0, 0.35, 0))), (lerp(T_UP + 0.7, T_LIP_ARRIVE, 0.45), BANK[-2] if len(BANK) > 2 else DIVE), (T_LIP_ARRIVE, LIP)]
         return 'upper', _lin_path(pts, t), PI + 0.1, 'run', t * 10
+    if sc == 'edge' and t >= T_JUMP:
+        u = seg01(t, T_JUMP, T_FLOP); p1 = V((0.9, -6.5, -2.2))
+        return 'upper', arc(JUMPF, p1, 0.9, u), PI, 'fall', u
     if sc == 'edge':
         if t < T_LIP_ARRIVE: return 'upper', _lin_path([(T_LIP_ARRIVE - 0.6, LIP + V((0.1, 0, 1.6))), (T_LIP_ARRIVE, LIP)], t), PI, 'run', t * 10
         if t < T_AWAY[0]: return 'upper', LIP, PI, 'stand', 0.0
@@ -258,7 +265,7 @@ def k_track(t):
         return 'basin', IMPACT + V((0, -0.02 + 0.03 * math.sin(t * 2), 0)), 0.3, 'float', 0.0
     if sc == 'vortex':
         u = seg01(t, *T_SWIM); k = u * (len(VORTEX) - 1); i = min(len(VORTEX) - 2, int(k)); p = lerp3(VORTEX[i], VORTEX[i + 1], k - i) + V((0.15, -0.02, 0.6))
-        b = lerp3(IMPACT, p, ss(t, T_SWIM[0], T_SWIM[0] + 0.6)); return 'basin', b, ang_to(VORTEX[i], VORTEX[i + 1]), 'swim', t * 6
+        b = lerp3(IMPACT, p, ss(t, T_SWIM[0], T_SWIM[0] + 0.6)) + V((0, -0.07, 0)); return 'basin', b, ang_to(VORTEX[i], VORTEX[i + 1]), 'swim', t * 6
     if sc == 'cave':
         u = seg01(t, T_CAVE, T_SECRET + 0.9); b = lerp3(CAVE_ENTRY + V((0, 0, -0.9)), K_PILE + V((0, 0, 1.6)), sm(u))
         if t > T_DANCE[0]: b = K_PILE + V((0, 0, 1.6)) + V((0.25 * math.sin((t - T_DANCE[0]) * 4.0), 0.0, 0.0))
@@ -278,12 +285,26 @@ def _lin_path(pts, t):
         if t < b: return lerp3(pa, pb, (t - a) / (b - a))
     return V(pts[-1][1], float)
 
+_GP = {}
+def gait_phase(t, stride):
+    """walk phase from the ground distance covered since this walk/run began (feet do not slide: 2*stride per half cycle)"""
+    key = (round(t, 4), stride)
+    if key in _GP: return _GP[key]
+    m = k_track(t)[3]; d = 0.0; tt = t; prev = V(k_track(t)[1])
+    for _ in range(240):
+        t2 = tt - 1 / 48
+        if t2 < 0: break
+        tr = k_track(t2)
+        if tr[3] != m or tr[0] != k_track(t)[0]: break
+        b2 = V(tr[1]); d += float(np.linalg.norm((prev - b2)[[0, 2]])); prev = b2; tt = t2
+    if len(_GP) > 4000: _GP.clear()
+    _GP[key] = PI * d / (2 * stride); return _GP[key]
 def knight_pose(t):
     sp, b, yaw, mode, ph = k_track(t); sc = scene(t); Wk = hd.Ry(yaw); fw = yfwd(yaw)
     P = dict(base=tuple(b), yaw=yaw, eyes='open', mouth='smile', brow=-0.2, lean=0.04 + 0.012 * math.sin(t * 2.7), cape_t=t,
              cape_sway=0.25 * math.sin(t * 2.0), rpalm_local=False, lpalm_local=False, rgrip=0.85, lgrip=0.4)
-    if mode == 'walk': P.update(walk=ph, stride=0.3, lift=0.11)
-    if mode == 'run': P.update(walk=ph, stride=0.45, lift=0.17, lean=0.2, mouth='grit', eyes='wide', brow=0.6)
+    if mode == 'walk': P.update(walk=gait_phase(t, 0.3), stride=0.3, lift=0.11)
+    if mode == 'run': P.update(walk=gait_phase(t, 0.45), stride=0.45, lift=0.17, lean=0.2, mouth='grit', eyes='wide', brow=0.6)
     hold = None                                                                    # (hand target, blade dir) for whatever is in his right hand
     rest_r = b + Wk @ V((0.28, 0.9, 0.12)); rest_l = b + Wk @ V((-0.28, 0.9, 0.12))
     P['lh_w'] = tuple(rest_l + V((0, 0.02 * math.sin(t * 2.3), 0))); P['lpalm'] = tuple(Wk @ V((1.0, 0, 0.2)))
@@ -318,10 +339,12 @@ def knight_pose(t):
             P['head'] = (0.0, -0.45, 0.0); P['lean'] = 0.25
         P['lf'] = (-0.13, 0.08, 0.05); P['rf'] = (0.13, 0.08, -0.05)
     if mode == 'jump': P.update(lean=0.3, crouch=0.1, eyes='wide', mouth='grit')
-    if sc == 'chase' and T_DIVE <= t < T_UP + 0.6:                                   # belly dive, reaching ... misses
-        P.update(pitch=1.25 * win(t, T_DIVE, T_UP + 0.4, 0.15), eyes='wide', mouth='o')
-        P['rh_w'] = tuple(b + Wk @ V((0.15, 1.35, 0.85))); P['lh_w'] = tuple(b + Wk @ V((-0.15, 1.35, 0.8)))
-    if sc in ('chase', 'edge', 'fall') and t > T_UP: P['_weed'] = True
+    if sc == 'chase' and T_DIVE <= t < T_UP + 0.7:                                   # forward belly dive, arms out at the sword ... misses
+        pt = 1.45 * ss(t, T_DIVE, T_DIVE + 0.25) * (1 - ss(t, T_UP, T_UP + 0.7))
+        P.update(pitch=pt, eyes='wide', mouth='o', brow=0.7); P.pop('walk', None)
+        P['rh'] = (0.22, 2.05, 0.15); P['lh'] = (-0.22, 2.05, 0.15)                   # arms stretched past the head (body-local)
+        P['rf'] = (0.12, 0.2, -0.15); P['lf'] = (-0.12, 0.25, -0.1)
+    if sc in ('chase', 'edge') and t > T_UP: P['_weed'] = True
     if sc == 'edge':
         if T_LIP_ARRIVE <= t < T_LIP_ARRIVE + 1.0:                                  # windmills on the edge
             w = win(t, T_LIP_ARRIVE, T_LIP_ARRIVE + 1.0, 0.15); a = (t - T_LIP_ARRIVE) * 16
@@ -331,7 +354,7 @@ def knight_pose(t):
             P.update(head=(0.0, -0.5, 0.0), mouth='frown', brow=0.6)
         elif t < T_BACK[0]: P.update(mouth='neutral', brow=0.3, head=(0.25 * math.sin(t * 2), 0.0, 0.0))
         else: P.update(mouth='grit', brow=0.8, eyes='wide')
-    if sc == 'fall':
+    if sc == 'edge' and t >= T_JUMP:
         u = seg01(t, T_JUMP, T_FLOP)
         P.update(pitch=lerp(0.2, 1.45, ss(u, 0.0, 0.6)), eyes='wide', mouth='open', brow=0.7, crouch=0.0)
         P['rh_w'] = tuple(b + Wk @ V((0.7, 1.45, 0.1))); P['lh_w'] = tuple(b + Wk @ V((-0.7, 1.45, 0.1)))        # arms spread
@@ -340,9 +363,14 @@ def knight_pose(t):
         P['rh_w'] = tuple(b + Wk @ V((0.65, 1.3, 0.05))); P['lh_w'] = tuple(b + Wk @ V((-0.65, 1.3, 0.05)))
         if t > T_HEAD_UP: P['head'] = (0.0, 0.7 * ss(t, T_HEAD_UP, T_HEAD_UP + 0.3), 0.0)
         P['_weed'] = True
-    if sc == 'vortex':
-        a = t * 6; P.update(pitch=1.35, eyes='open', mouth='grit', head=(0.0, 0.7, 0.0))
-        P['rh_w'] = tuple(b + Wk @ V((0.3, 1.45 + 0.25 * math.sin(a), 0.4 + 0.3 * math.cos(a)))); P['lh_w'] = tuple(b + Wk @ V((-0.3, 1.45 + 0.25 * math.sin(a + PI), 0.4 + 0.3 * math.cos(a + PI))))
+    if sc == 'vortex':                                                              # front crawl: arms windmill over the head, flutter kick
+        a = (t - T_SWIM[0]) * 7.0; P.pop('walk', None)
+        P.update(pitch=PI / 2 - 0.08, eyes='open', mouth='grit', brow=0.6, head=(0.35 * math.sin(a * 0.5), 0.75, 0.0), twist=0.18 * math.sin(a))
+        for sd, key, ph in ((1, 'r', 0.0), (-1, 'l', PI)):
+            c_ = a + ph
+            P[key + 'h'] = (sd * 0.24, 1.45 + 0.62 * math.cos(c_), 0.42 * math.sin(c_))          # body-local: +Y = ahead, +Z = down into the water
+            P[key + 'f'] = (sd * 0.12, 0.1, 0.12 * math.sin(a * 2.2 + ph))
+        P.pop('rh_w', None); P.pop('lh_w', None)
         P['_weed'] = True
     if sc == 'cave':
         P['_weed'] = True; P.update(mouth='open', eyes='wide', brow=-0.6)
@@ -421,7 +449,7 @@ def knight_layers(t):
             if cur == 'stick': q.append(LA.tutorial_stick(tuple(lw + V((0, 0.03, 0))), Wk @ hd.Rz(PI / 2 - 0.2) @ hd.Rx(0.3)))
             elif cur == 'helmet': q.append(LA.loose_helmet(tuple(lw + V((0, 0.08, 0)) + Wk @ V((0, 0, 0.06))), Wk @ hd.Ry(PI)))
             else: q.append(LA.pile_shield(tuple(lw + Wk @ V((0.0, 0.05, 0.12))), Wk @ hd.Ry(PI) @ hd.Rx(-0.2)))
-    q.append(QE.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.26, y=(V(P['base'])[1] if space(t) != 'basin' else POOL_Y) + 0.005))
+    if space(t) != 'basin' and scene(t) != 'chase' or (scene(t) == 'chase' and t < T_DIVE): q.append(QE.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.26, y=V(P['base'])[1] + 0.005))
     return q
 
 # =====================================================================================================================
@@ -445,11 +473,14 @@ def cam_shot(t):
         return kb + V((-1.9, 1.0, -1.7)), kb + V((-0.1, 0.85, 0.2)), 58
     if sc == 'edge':
         if t < T_LIP_ARRIVE + 0.3: return V((2.79, 2.62, 1.91)), lerp3((0.53, -3.31, -4.64), (1.2, -1.2, -1.5), ss(t, a, T_LIP_ARRIVE + 0.3)), 66   # look down: the sword goes over
-        f = V((0.0, 0.0, -1.0)); p = LIP + V((-0.35, 1.35, -1.9)); g = LIP + V((0.1, 1.3, 0.2))
-        return p, g, 58                                                            # floating over the drop, facing him
-    if sc == 'fall': return V((-3.86, 0.99, -4.58)), lerp3((0.4, -1.2, -1.2), (0.6, -5.0, -2.0), u), 66
+        p = LIP + V((-0.35, 1.35, -1.9)); g = LIP + V((0.1, 1.3, 0.2))           # floating over the drop, facing him
+        if t >= T_BACK[1]:                                                         # he runs at us, jumps: the lens follows him all the way down (no cut)
+            P_ = V(knight_pose_cache(t)['base']); w = ss(t, T_BACK[1], T_JUMP + 0.45)
+            p = lerp3(p, P_ + V((-1.1, 1.5, -2.6)), w); g = lerp3(g, P_ + V((0.0, 0.6, 0.0)), w)
+        return p, g, 58
     if sc == 'flop': return lerp3((1.9, 1.15, 6.1), (1.75, 1.05, 5.8), u), IMPACT + V((0.0, 0.35, -0.2)), 56
-    if sc == 'vortex': return lerp3((2.9, 1.5, 3.7), (2.4, 1.4, 2.6), u), lerp3((0.7, 0.55, 0.6), (0.6, 0.6, -0.9), u), 58
+    if sc == 'vortex':                                                              # side-on: the crawl, the sword spinning ahead of him
+        c_ = kb + V((1.45, 0.85, 0.55)); c_[2] = max(c_[2], 1.25); return c_, kb + V((-0.3, 0.3, -0.75)), 58     # never inside the spray rocks
     if sc == 'cave':
         w_ = ss(t, T_SECRET + 0.2, T_SECRET + 1.0)
         return lerp3(lerp3((1.85, 1.6, 3.4), (1.55, 1.55, 2.6), u), V((2.35, 1.45, 0.65)), w_), lerp3(lerp3((-0.1, 1.05, -0.9), (-0.05, 1.1, -1.0), u), V((-0.3, 1.2, -0.3)), w_), lerp(lerp(62, 58, u), 56, w_)   # he walks in; then side-on for 'I'm rich!' + the dance
@@ -460,13 +491,24 @@ def cam_shot(t):
 # =====================================================================================================================
 #                                                      RENDER
 # =====================================================================================================================
+def loot_beam(t):
+    """thin golden light lines + rising motes around the floating sword (fx.pillar's bars read as fat planks this close)"""
+    a, b = T_BEAM[0], T_GRAB + 0.4; u = seg01(t, a, b); fade = ss(t, a, a + 0.2) * (1 - ss(t, b - 0.3, b)); q = []
+    for i in range(10):
+        ang = i * 2 * PI / 10 + t * 1.5; r = 0.28 + 0.05 * math.sin(i * 1.7)
+        p0 = BS + V((r * math.sin(ang), 0.05, r * math.cos(ang))); top = p0 + V((0, 3.2 * fade, 0))
+        q += fx.rod(tuple(p0), tuple(top), 0.006 + 0.004 * (i % 2), hd.mix((255, 245, 210), (255, 214, 120), (i % 3) / 2))
+    for i in range(14):
+        ph = (t * 0.8 + i * 0.13) % 1.0; ang = i * 2.4
+        q += fx.cube(tuple(BS + V((0.25 * math.sin(ang), 0.1 + 2.6 * ph, 0.25 * math.cos(ang)))), 0.02 * fade, (255, 236, 170))
+    return q
 def world_layers(t):
     sp = space(t); sc = scene(t); L = []; X = []
     if sp == 'upper':
-        L += list(LE.upper_river_environment(t, valley=sc in ('edge', 'fall')))
+        L += list(LE.upper_river_environment(t, valley=sc == 'edge'))
         if sc == 'boss':
             L.append(boss_layer(t))
-            if T_BEAM[0] <= t < T_GRAB + 0.4: X.append(fx.pillar(t, T_BEAM[0], tuple(BS), life=T_GRAB + 0.4 - T_BEAM[0], r=0.32, h=4.0, col=(255, 226, 150), n=6, seed=3))
+            if T_BEAM[0] <= t < T_GRAB + 0.4: X.append(loot_beam(t))
             if T_HIT <= t < T_HIT + 0.4: X.append(fx.sparks(t, T_HIT, tuple(BS + V((0, 1.4, 0))), life=0.35, n=18, r=0.8, seed=4))
         os_ = old_sword_state(t)
         if os_ is not None: L.append(LA.old_sword(tuple(os_[0]), os_[1]))

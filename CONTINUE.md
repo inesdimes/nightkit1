@@ -26,6 +26,9 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 - Codex: `examples/lostfound_assets.py`, `lostfound_environment.py`, `lostfound_music.py` (20d3508). Claude: `examples/lost_found.py`, voice
   `tools/tts/lof.py` (Betul-clone narrator, Enes-clone knight; screams = `tools/tts/scream.py` stretch until Enes's own takes arrive).
 - Silent draft `renders/lost_found/lost_and_found_silent_draft_v1.mp4` (49.2 s). Enes keeps all lines (length ~49 s accepted).
+- v2 (Enes's notes on v1): walking feet planted (gait phase from distance), a forward belly dive (no step back), a front-crawl swim,
+  the turn back + jump + fall in ONE continuous camera move (no cut), monkey celebration removed from picture + voice (line 14 gone).
+  `renders/lost_found/lost_and_found_silent_draft_v2.mp4` 47.9 s.
   Next: Enes's recordings (Noooo, Worth iiit, maybe laugh / monkey / I'm rich) -> own takes -> retime -> audio mix with Codex score -> render + QA.
 
 ## (was newest) (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes
