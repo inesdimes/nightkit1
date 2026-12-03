@@ -19,7 +19,16 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes
+## Newest (3 Dec 2026, evening) - Lost and Found (Waterfall v2) SILENT DRAFT v1 for Enes
+- Waterfall v1 (chest-salmon) REJECTED by Enes (story disconnected). New story with Enes: a vain clumsy knight kills a boss, wins a LV 99 sword,
+  drops it in the river, chases it over the falls, belly-flops (-999, HP 1), finds the secret area behind the curtain = everything anyone dropped,
+  mostly his (blue shields, helmets, tutorial stick); loop: he drops it again. Brief `briefs/waterfall_lost_found.md`.
+- Codex: `examples/lostfound_assets.py`, `lostfound_environment.py`, `lostfound_music.py` (20d3508). Claude: `examples/lost_found.py`, voice
+  `tools/tts/lof.py` (Betul-clone narrator, Enes-clone knight; screams = `tools/tts/scream.py` stretch until Enes's own takes arrive).
+- Silent draft `renders/lost_found/lost_and_found_silent_draft_v1.mp4` (49.2 s). Enes keeps all lines (length ~49 s accepted).
+  Next: Enes's recordings (Noooo, Worth iiit, maybe laugh / monkey / I'm rich) -> own takes -> retime -> audio mix with Codex score -> render + QA.
+
+## (was newest) (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes
 - Enes: GPT/Codex stories are weak -> Claude writes the stories now; the first pitch (a dragon chase that ends behind the falls) was rejected
   ("sarmadi"): the story must EXPLAIN the Why-do question. Approved: chests are a salmon-like species, they leap up the falls and lay gold
   eggs behind the water (= the secret area); the ones that never make it become mimics. Deadpan nature-documentary narrator.

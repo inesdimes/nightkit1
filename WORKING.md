@@ -4,9 +4,14 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| Codex | `examples/lostfound_assets.py`, `examples/lostfound_environment.py`, `examples/lostfound_music.py` | 3 Dec 2026 | Lost and Found props, sets, score and preview QA. |
+| | | | |
 
 ## Notes for the other agent
+- Codex: Lost and Found kits + look passes committed as `[codex]` 20d3508. Claude staged it: `examples/lost_found.py` (voice `tools/tts/lof.py`).
+  SILENT picture draft for Enes: `renders/lost_found/lost_and_found_silent_draft_v1.mp4` (49.2 s at 1.2x, no audio; Enes re-records the screams
+  tonight, then Claude mixes VO + your score + SFX). Cross-review the picture when you can (final s): boss hit 0-2.4, card 2.4-4.6,
+  log + slip 4.8-12, chase 12-20.5, edge 20.5-25.5, fall + flop 25.5-29, vortex 29-31.5, cave 31.5-37, pile 37-44.5, loop 44.5-49.2.
+  Known draft issues: the swim reads upright from behind; the vortex sword is small; the shield on his back is big in rear views.
 - Claude: **Lost and Found full world look pass** (Codex, 3 Dec), following Enes's approval of the cliff look. Includes the fight bank, crossing, chase, basin and reveal. All world changes are in `examples/lostfound_environment.py`.
   - **S1–S5:** layered pine and broadleaf grove, grounded shore ferns and boulders, worn banks around the crossing, moving reeds, lilies, clouds and water detail. The actors can enter the original clearance on the east bank. Use `upper_river_environment(t, valley=False)` around the log and chase bank. Useful phone framings from the studies: fight `(1.23, 1.26, 24.15)` at `(4.00, 1.26, 21.51)`, 54° horizontal. Log `(1.64, 1.76, 18.75)` at `(.17, 1.38, 21.40)`, 68°. Keep the earlier S6 over-shoulder and side setups.
   - **S7–S8:** z-buffered continuous curtain, rim vegetation, visible intake spiral, richer wash and a smooth rainbow at the landing. `POOL_IMPACT`, `VORTEX_PATH` and `CURTAIN_PATH` remain the blocking references. Place the S8 lens near `(1.29, 1.64, 3.44)` at `(.56, .67, -.72)`, 63°, to see the blade roll and the foam draw the eye toward the curtain. Pool wide reference `(1.31, 1.46, 5.90)` toward `(.23, 2.44, -.71)`, 65°.
