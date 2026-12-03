@@ -87,3 +87,11 @@ kendi eşyası → kılıcıyla köprüye döner, yine düşürür → başa.
 - [x] Tek neden-sonuç zinciri; açıklanmamış detay yok; kuralın cevabı 23–25'te hem görünüyor hem söyleniyor.
 - [x] Ters köşe (kenarda vazgeçer gibi yapıp atlıyor), planted detail (mavi kalkan, eski kılıç), sözsüz an, like anı, döngü.
 - [x] ≈40 sn, ≈115 kelime (üst sınır). Uzun gelirse ilk kısaltılacaklar: "Come back! I just got you!", "A level ninety-nine sword. Gone in four seconds."
+
+## Final değişikliği (Enes, 3 Aralık akşam): "A - tahta kılıç"
+
+- **Açılış:** Şövalye boss'a son darbeyi **tahta alıştırma kılıcıyla** vuruyor (eski çelik kılıç yerine). LV 99'u alınca tahta kılıcı omzunun üstünden nehre fırlatıyor.
+- **Mağara sonu:** "…my tutorial stick?" → sözsüz an (önce tahta kılıca, sonra LV 99'a bakar) → LV 99'u yığının tepesine geri koyar → tahta kılıcı göğsüne bastırır:
+  ŞÖVALYE: **"Never letting you go again."** → ANLATICI: "Most of the loot in this kingdom was his." (kamera yığının tepesinde parlayan LV 99'a yükselir: sıradaki oyuncunun ganimeti)
+- **Döngü:** kapanış köprü sahnesi ve son anlatıcı cümlesi ("Games call it a secret area...") çıkarıldı. Boss açıklığına kesme: tahta kılıçla boss'a koşar, sıçrar → aynı kamera ile 0.0'daki son darbe (kesintisiz döngü).
+- Maymun sevinci çıkarıldı. Enes'in kendi kayıtları: "Noooo!", "Worth it!", "Ha ha ha", "A secret area! I'm rich!".

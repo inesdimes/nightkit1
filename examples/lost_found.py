@@ -54,8 +54,8 @@ SCR = json.load(open(os.path.join(TTS_DIR, 'lof', 'script.json'), encoding='utf-
 def _lines():
     order = [('00', 0.12), ('01', 2.95), ('02', 5.75), ('03', 8.7), ('04', 12.15), ('05', 14.7), ('06', 18.25), ('07', 21.55),
              ('08', 25.45), ('09', 28.05), ('10', 30.55), ('11', 33.65), ('12', 35.0), ('13', 38.15), ('15', None),
-             ('16', None)]
-    GAP = {'15': 1.25, '16': 1.5}                                       # take the sword / wordless beat / back to the log
+             ('18', None), ('16', None)]
+    GAP = {'15': 1.25, '18': 2.55, '16': 0.3}                                     # ending A (Enes 3 Dec): the choice, then he keeps the stick                                       # take the sword / wordless beat / back to the log
     out = {}; prev_end = -1
     for k, t0 in order:
         t0 = prev_end + GAP[k] if t0 is None else max(t0, prev_end + 0.12); out[k] = round(t0, 3); prev_end = t0 + SCR['dur'][k]
@@ -90,7 +90,10 @@ T_SECRET = T_CAVE + 0.2
 T_DANCE = (tend('13') + 0.05, tend('13') + 0.05)                               # (monkey dance removed, Enes 3 Dec)
 T_TAKE = (tend('13') + 0.15, tend('13') + 0.9)
 T_PICK = {'shield': wt('15', 'shield') - 0.35, 'helmet': wt('15', 'helmet') - 0.3, 'stick': wt('15', 'stick') - 0.45}
-T_WORDLESS = (tend('15') + 0.05, T0['16'] - 0.05)
+T_WORDLESS = (tend('15') + 0.05, tend('15') + 1.45)            # looks at the LV 99 sword ... at the stick ...
+T_PUTBACK = (T_WORDLESS[1], T_WORDLESS[1] + 0.8)               # ... lays the LV 99 back on top of the heap
+T_HUG = (T_PUTBACK[1] - 0.1, T_PUTBACK[1] + 0.4)               # hugs the stick: "Never letting you go again."
+T_LEAVE = tend('18') + 0.15                                    # turns and walks off with the stick on his shoulder
 T_TAIL = tend('16') + 0.2                       # cut to the boss clearing: he charges the boss and leaps ... = frame 0 (seamless loop)
 TAIL = 2.4                                      # tail length; it is rendered as t - DUR (negative time before frame 0)
 T_LOOPSHOT = T_TAIL
@@ -178,7 +181,7 @@ def legend_state(t):
         p = lerp3(VORTEX[i], VORTEX[i + 1], k - i) + V((0, 0.03, 0))
         return ('basin', p, hd.Ry(t * 4.0) @ hd.Rx(PI / 2) @ hd.Rz(0.1), 0.4)       # flat, spinning on the water
     if space(t) == 'cave':
-        if t < T_TAKE[0] + 0.35: return ('cave', PILE_TOP + V((0, 0.05, 0)), hd.Rz(1.25) @ hd.Ry(0.3), 0.6)
+        if t < T_TAKE[0] + 0.35 or t >= T_PUTBACK[1] - 0.05: return ('cave', PILE_TOP + V((0, 0.05, 0)), hd.Rz(1.25) @ hd.Ry(0.3), 0.6)
         return ('cave', None, None, 0.5)
     return ('upper', None, None, 1.0)
 # river distance of the floating sword (it lingers in eddies so the chase can catch up: dive at DIVE, over the lip at T_OVER)
@@ -284,7 +287,9 @@ def k_track(t):
         yaw = alerp(yaw, PI / 2 + 0.35, ss(t, T_SECRET + 0.4, T_SECRET + 0.9) * (1 - ss(t, T_DANCE[1] - 0.2, T_TAKE[0] + 0.2)))   # turns to us: 'I'm rich!'
         return 'cave', b, yaw, 'walk' if u < 1 else 'stand', t * 6
     if sc == 'pile':
-        return 'cave', K_PILE + V((0, 0, -0.05)), PI + 0.05, 'stand', 0.0
+        if t < T_LEAVE: return 'cave', K_PILE + V((0, 0, -0.05)), PI + 0.05, 'stand', 0.0
+        u = seg01(t, T_LEAVE + 0.4, T_TAIL + 0.6); b = lerp3(K_PILE + V((0, 0, -0.05)), K_PILE + V((0.35, 0, 1.6)), u)    # walks off with the stick
+        return 'cave', b, alerp(PI + 0.05, 0.25, ss(t, T_LEAVE, T_LEAVE + 0.4)), 'walk' if u > 0 else 'stand', 0.0
     # loop: back on the log
     b = LOG_MID.copy(); yaw = ang_to(LOG_MID, LOG_MID + V((-0.3, 0, -1.0)))
     if t > T_SPIN2[0]: yaw = yaw - 2 * PI * ss(t, *T_SPIN2)
@@ -420,7 +425,17 @@ def knight_pose(t):
         elif cur is not None:
             P['lh_w'] = tuple(b + Wk @ V((-0.2, 1.35, 0.45))); P['lpalm'] = tuple(Wk @ V((0.3, 0.8, -0.5)) if cur == 'stick' else Wk @ V((1, 0, 0)))
             P['head'] = (-0.25, -0.15, 0.0)
-        if T_WORDLESS[0] <= t < T_WORDLESS[1] + 2.0: P.update(mouth='soft', eyes='half', head=(-0.25, -0.3, 0.0))
+        if T_WORDLESS[0] <= t < T_PUTBACK[0]:                                       # looks at the stick (left), then at the LV 99 sword (right)
+            lk = ss(t, T_WORDLESS[0] + 0.55, T_WORDLESS[0] + 0.9); P.update(mouth='soft', eyes='half', head=(lerp(-0.3, 0.35, lk), -0.3, 0.0))
+            hold = (b + Wk @ V((0.3, 1.25, 0.4)), nz(Wk @ V((0.1, 0.9, 0.4))))          # the sword lifted a little to look at it
+        if T_PUTBACK[0] <= t < T_PUTBACK[1]:                                         # lays it back on top of the heap
+            u_ = ss(t, *T_PUTBACK); hold = (lerp3(b + Wk @ V((0.3, 1.25, 0.4)), PILE_TOP + V((0, 0.12, 0.1)), u_), nz(Wk @ V((0.2, 0.3, 1.0))))
+            P.update(lean=0.2 * u_, mouth='soft')
+        if t >= T_PUTBACK[1] - 0.05:
+            hold = None; hg = ss(t, *T_HUG)
+            P['lh_w'] = tuple(lerp3(b + Wk @ V((-0.2, 1.35, 0.45)), b + Wk @ V((-0.08, 1.38, 0.28)), hg)); P['lpalm'] = tuple(Wk @ V((0.6, 0.0, -0.8)))
+            P['rh_w'] = tuple(lerp3(b + Wk @ V((0.3, 0.95, 0.2)), b + Wk @ V((0.06, 1.3, 0.3)), hg)); P['rpalm'] = tuple(Wk @ V((-0.6, 0.0, -0.8)))
+            P.update(mouth='smile', eyes='closed' if T_HUG[0] + 0.3 < t < tend('18') - 0.2 else 'open', brow=-0.4, head=(0.0, -0.15, 0.2), lean=0.05)
     if sc == 'loop':
         r = ss(t, *T_RAISE2)
         hold = (lerp3(b + Wk @ V((0.15, 1.2, 0.3)), b + Wk @ V((0.15, 2.05, 0.2)), r), nz(lerp3(Wk @ V((-0.4, 0.85, 0.2)), V((0.05, 1.0, 0.05)), r)))
@@ -458,7 +473,7 @@ def knight_layers(t):
     if P.get('_weed'): q.append(LA.helmet_weed(P, t=t))
     if '_blade' in P:
         g = hand_grip(P); R = frame_y(P['_blade'], hint=yfwd(P['yaw']))
-        if (scene(t) == 'boss' or t < 0) and t < T_TOSS: q.append(LA.old_sword(tuple(g), R))
+        if (scene(t) == 'boss' or t < 0) and t < T_TOSS: q.append(LA.tutorial_stick(tuple(g), R))
         else:
             ls = legend_state(t); glow = ls[3] if ls else 0.5
             q.append(LA.legend_sword(tuple(g), R, glow=glow, t=t))
@@ -466,7 +481,9 @@ def knight_layers(t):
         cur = held_pick(t)
         if cur is not None:
             lw = V(P['_lwrist']) + 0.06 * V(P['_ldir']); Wk = hd.Ry(P['yaw'])
-            if cur == 'stick': q.append(LA.tutorial_stick(tuple(lw + V((0, 0.03, 0))), Wk @ hd.Rz(PI / 2 - 0.2) @ hd.Rx(0.3)))
+            if cur == 'stick':
+                if t >= T_HUG[0]: q.append(LA.tutorial_stick(tuple(lw), frame_y(V((0, 1.0, 0)) * 0.7 + Wk @ V((0.25, 0, -0.35)), hint=Wk @ V((0, 0, 1.0)))))   # hugged upright to his chest
+                else: q.append(LA.tutorial_stick(tuple(lw + V((0, 0.03, 0))), Wk @ hd.Rz(PI / 2 - 0.2) @ hd.Rx(0.3)))
             elif cur == 'helmet': q.append(LA.loose_helmet(tuple(lw + V((0, 0.08, 0)) + Wk @ V((0, 0, 0.06))), Wk @ hd.Ry(PI)))
             else: q.append(LA.pile_shield(tuple(lw + Wk @ V((0.0, 0.05, 0.12))), Wk @ hd.Ry(PI) @ hd.Rx(-0.2)))
     if space(t) != 'basin' and scene(t) != 'chase' or (scene(t) == 'chase' and t < T_DIVE): q.append(QE.contact_shadow(P['base'][0], P['base'][2], 0.34, 0.26, y=V(P['base'])[1] + 0.005))
@@ -509,7 +526,9 @@ def cam_shot(t):
         w_ = ss(t, T_SECRET + 0.2, T_SECRET + 1.0)
         return lerp3(lerp3((1.85, 1.6, 3.4), (1.55, 1.55, 2.6), u), V((2.35, 1.45, 0.65)), w_), lerp3(lerp3((-0.1, 1.05, -0.9), (-0.05, 1.1, -1.0), u), V((-0.3, 1.2, -0.3)), w_), lerp(lerp(62, 58, u), 56, w_)   # he walks in; then side-on for 'I'm rich!' + the dance
     if sc == 'pile':
-        return lerp3((1.4, 1.5, -2.0), (1.25, 1.48, -1.85), u), lerp3((0.0, 1.25, -1.0), (-0.05, 1.22, -1.05), u), lerp(52, 46, u)   # from the heap's side: his face + the picks
+        p_ = lerp3((1.4, 1.5, -2.0), (1.25, 1.48, -1.85), ss(t, a, T_LEAVE)); g_ = lerp3((0.0, 1.25, -1.0), (-0.05, 1.22, -1.05), ss(t, a, T_LEAVE))
+        w_ = ss(t, T_LEAVE, T_LEAVE + 1.4)                                         # he walks off; the lens rises to the LV 99 sword left on top of the heap
+        return lerp3(p_, V((1.2, 1.9, -0.6)), w_), lerp3(g_, PILE_TOP + V((0, 0.05, 0)), w_), lerp(lerp(52, 46, ss(t, a, T_LEAVE)), 44, w_)
     p = lerp3((-0.6, 1.5, 19.2), (-0.45, 1.5, 19.5), u); return p, V((0.7, 1.4, 21.25)), 56
 
 # =====================================================================================================================
@@ -535,7 +554,7 @@ def world_layers(t):
             if T_BEAM[0] <= t < T_GRAB + 0.4: X.append(loot_beam(t))
             if T_HIT <= t < T_HIT + 0.4: X.append(fx.sparks(t, T_HIT, tuple(BS + V((0, 1.4, 0))), life=0.35, n=18, r=0.8, seed=4))
         os_ = old_sword_state(t)
-        if os_ is not None: L.append(LA.old_sword(tuple(os_[0]), os_[1]))
+        if os_ is not None: L.append(LA.tutorial_stick(tuple(os_[0]), os_[1]))
         if T_TOSS + 0.75 <= t < T_TOSS + 1.3: X.append(fx.puff(t, T_TOSS + 0.75, (1.4, 0.1, 20.0), life=0.5, n=8, r=0.35, col=(225, 242, 245), seed=5))
     elif sp == 'basin':
         L += list(LE.basin_environment(t))
@@ -716,7 +735,7 @@ def build_audio(path):
         td = _CT['cave'] + 0.3 + k_ * (cut_end('pile') - _CT['cave']) / 10
         tone(td, 88 + (k_ * 5) % 9, 0.12, 0.018, dec=25)
     # FX
-    put(FX, sfx.whoosh(0.4, 300, 2000, 1), -0.25, 0.06); put(FX, sfx.impact(0.9, 95, 38, 2, 1.0), T_HIT, 0.3); knock(T_HIT, 900, 0.15, 3)   # the final blow
+    put(FX, sfx.whoosh(0.4, 300, 2000, 1), -0.25, 0.06); put(FX, sfx.impact(0.9, 95, 38, 2, 1.0), T_HIT, 0.3); knock(T_HIT, 520, 0.22, 3)   # a WOODEN thwack (the tutorial stick)   # the final blow
     put(FX, sfx.dissolve(1.1, 11), T_SHATTER, 0.12); put(FX, sfx.magic(2.0, 10), T_BEAM[0], 0.08); put(FX, sfx.sparkle(1.4, 12, 5), T_BEAM[0] + 0.3, 0.06)
     steps(T_HIT + 0.9, T_GRAB - 0.15, 0.36, 0.05, seed=10)
     put(FX, sfx.whoosh(0.5, 400, 1600, 4), T_TOSS, 0.08); splash(T_TOSS + 0.75, 0.06, 5)
@@ -745,6 +764,8 @@ def build_audio(path):
     clink(T_PICK['shield'], 0.06, 120, 1700); knock(T_PICK['shield'] + 0.05, 300, 0.05, 121)
     clink(T_PICK['helmet'], 0.07, 122, 2400); clink(T_PICK['helmet'] + 0.06, 0.04, 123, 3200)
     knock(T_PICK['stick'], 700, 0.06, 124)                                          # wood
+    clink(T_PUTBACK[1] - 0.1, 0.05, 125, 2800); put(FX, sfx.sparkle(0.8, 8, 13), T_PUTBACK[1], 0.04)   # the LV 99 sword laid back on the heap
+    steps(T_LEAVE + 0.4, T_TAIL, 0.45, 0.035, seed=126)
     steps(T_TAIL, DUR - 0.62, 0.24, 0.05, seed=130)                                 # the tail: charge ...
     tt = s.T(1.2); put(FX, sfx.bandpass(np.random.default_rng(131).normal(0, 1, len(tt)), 60, 400) * np.minimum(1, tt / 0.2) * np.exp(-tt * 1.8), DUR - 1.6, 0.14)   # the boss roars
     put(FX, sfx.whoosh(0.5, 300, 2000, 132), DUR - 0.62, 0.08)                       # ... leap (frame 0's blow follows)
@@ -766,13 +787,13 @@ def build_audio(path):
             if 0 < cut < len(a_): a_ = a_[:cut].copy(); a_[-int(0.03 * sr):] *= np.linspace(1, 0, int(0.03 * sr))
         put(NB, a_ * g_, t0); wins.append((t0, t0 + len(a_) / sr))
     gd = duck_envelope(n, sr, wins, -12.0, 0.04, 0.3) if wins else np.ones(n)
-    fxx = FX * (0.45 + 0.55 * gd); bed = BED * (0.35 + 0.65 * gd)                     # the river never drops out under the voice (but sits under it)
+    fxx = FX * (0.45 + 0.55 * gd); bed = BED * 0.5 * (0.45 + 0.55 * gd)                 # Enes 3 Dec (twice): the ambience was still too loud -> beds -6 dB
     xd = np.ones(n)                                                                 # the shouted lines sit on the loudest cues (boss fanfare, jump swell)
     for k_ in ('00', '04', '10', '11'):
         a_, b_ = T0[k_] - 0.05, tend(k_) + 0.1; xd = np.minimum(xd, 1 - 0.75 * np.clip((t - a_) / 0.06, 0, 1) * np.clip((b_ - t) / 0.12, 0, 1))
-    pk0 = max(np.abs(bed + fxx + mus[:, 0] * (0.3 + 0.7 * gd) * 0.5).max(), 1e-6)       # voice level is set before the extra ducking below
+    pk0 = max(np.abs(BED * (0.35 + 0.65 * gd) + fxx + mus[:, 0] * (0.3 + 0.7 * gd) * 0.5).max(), 1e-6)       # voice level is set before the extra ducking below
     fxx = fxx * (0.4 + 0.6 * xd); bed = bed * (0.4 + 0.6 * xd)
-    mL = mus[:, 0] * (0.3 + 0.7 * gd) * 0.5 * xd; mR = mus[:, 1] * (0.3 + 0.7 * gd) * 0.5 * xd      # Enes 3 Dec: the voices must sit clearly on top
+    mL = mus[:, 0] * (0.4 + 0.6 * gd) * 0.42 * xd; mR = mus[:, 1] * (0.4 + 0.6 * gd) * 0.42 * xd      # Enes 3 Dec: the voices must sit clearly on top
     L = bed + fxx + mL; R_ = np.roll(bed, 700) + np.roll(fxx, 200) + mR
     gv = (pk0 * 2.4 / np.abs(NB).max()) if np.abs(NB).max() > 0 else 0.0
     if os.environ.get('MIXREPORT'):                                                # voice vs everything else, per line
