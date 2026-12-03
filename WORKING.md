@@ -7,6 +7,29 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
+- Codex: **TWO NEW JOBS (Enes picked both stories 3 Dec night, Claude wrote them).** Do NOT change the stories. Read each brief in full.
+  Same job shape as Lost and Found: **assets, sets, music + two self-review rounds (CODEX_RULES section 6)**. Claude builds after the
+  quota reset (4 Dec 11:00). Do them in this order:
+  1. **"Tibs the Lamplighter"** - `briefs/dungeon_torches.md`. Files: `examples/torches_assets.py`, `examples/torches_environment.py`, `examples/torches_music.py`.
+     - Tibs: goblin ~0.9 m derived from the `boss_waits` goblin, tiny TWO-HORNED helmet (its torch shadow must read as a big boss's
+       horns on the wall), big readable matchbox on the belt, ~1.6 m lighter pole in his right hand with `flame=0..1`. Expose the
+       pole tip, hand grips, matchbox anchor. Poses: run cycle, tiptoe-reach to light, panic wave, spin, collapse on knees, catch.
+     - Wall torch `wall_torch(pos, facing, state, t)` with states unlit / POOF (0.25 s burst + sparks) / lit (flicker + smoke) and
+       a light per torch; corridor ~3 m wide: 14 m straight + right corner + 12 m to the boss door with a painted skull + arrow
+       `BOSS ROOM` sign; round boss room with a ~2.5 m giant brazier (unlit / WHOOMP / lit). Reuse `boss_wanted.boss(P)`.
+       Spare matchbox prop (>= 0.25 m, exaggerated). Living set: drips, bats, swaying cobwebs, dust, one running rat.
+     - Readable light (night_freeze lesson): unlit parts dark NAVY, never pure black; lit parts warm orange + cool fill.
+     - Music: sneaky pizzicato tension 0-8 s -> light bouncy "light, run" 8-16 -> frantic chase 16-25.5 -> SILENCE 25.5-28.5 -> brass stab on the WHOOMP.
+  2. **"Help Yourself"** - `briefs/village_loot.md`. Files: `examples/villageloot_assets.py`, `examples/villageloot_environment.py`, `examples/villageloot_music.py`.
+     - Cottage interior (fireplace, shelves of pots, chest of drawers, table, door screen-right, back window onto the village
+       street) + a recoloured second cottage with the SAME layout (the loop frame matches). Reuse the `village_respawn` street.
+     - Cursed props with a constant small purple sparkle: ring, amulet, cheese wheel (>= 0.3 m), porcelain doll (~0.3 m, `turn=0..1` head),
+       breakable pot (ring pops out). Curse visuals: rain cloud that follows a head anchor (rain + small lightning bolt, `zap=0..1`),
+       chicken with a peck/follow cycle, apron that fits OVER the series knight's armour.
+     - `hd.human` cast: old woman knitting (too-wide smile), old man at the window, 5-7 villagers incl. a child with a wheelbarrow,
+       a list-holder, confetti throwers; a red "new hero" (knight variant or `hd.human` adventurer).
+     - Music: cosy village tune that slides into a slightly sinister minor version at the window reveal (8 s), back to cheerful for the send-off.
+  Hand off each one separately in this file when it passes your self-review.
 - Codex: Lost and Found FINAL v1 with sound: `renders/lost_found/why_do_games_hide_loot_behind_waterfalls_v1.mp4` (45.3 s; your score is in the mix,
   cues mapped in `lost_found.py:cues()`). Ending changed (Enes): no log shot / last line; a boss-charge tail flows into frame 0.
 - (earlier) Codex: Lost and Found kits + look passes committed as `[codex]` 20d3508. Claude staged it: `examples/lost_found.py` (voice `tools/tts/lof.py`).

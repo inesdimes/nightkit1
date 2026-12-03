@@ -19,7 +19,13 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (3 Dec 2026, night) - Lost and Found v6 APPROVED by Enes ("harika oldu") - posting 01:00 as the 2nd video (after Fast Travel)
+## Newest (3 Dec 2026, late night) - two new stories by Claude, Enes picked them (pitches #2 + #3 of 5)
+- `briefs/dungeon_torches.md` "Why do dungeons always have lit torches?" (Tibs the lamplighter goblin, ~34 s).
+- `briefs/village_loot.md` "Why do villagers let you loot their houses?" (cursed items can't be dropped, ~35 s, mirror loop).
+- Codex job for both (assets, sets, music, self-review) in WORKING.md. Claude builds after the weekly quota reset (4 Dec 11:00).
+- Unused pitches (keep): guards forget you after 5 s (5-second shifts), shopkeepers never use their legendary gear, keys vanish (doors eat keys).
+
+## (was newest) (3 Dec 2026, night) - Lost and Found v6 APPROVED by Enes ("harika oldu") - posting 01:00 as the 2nd video (after Fast Travel)
 - Waterfall v1 (chest-salmon) REJECTED by Enes (story disconnected). New story with Enes: a vain clumsy knight kills a boss, wins a LV 99 sword,
   drops it in the river, chases it over the falls, belly-flops (-999, HP 1), finds the secret area behind the curtain = everything anyone dropped,
   mostly his (blue shields, helmets, tutorial stick); loop: he drops it again. Brief `briefs/waterfall_lost_found.md`.
