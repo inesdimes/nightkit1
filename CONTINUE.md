@@ -38,6 +38,11 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 - v2 (Enes: his takes sounded different + the ambience buried the voices): his takes EQ-matched to the clone's tone + 2.5:1 compressor
   (`tools/tts/lof_own.py` match()); mix: duck -12 dB, beds/music lower, extra duck under the shouted lines, 'Worth it' cut off by the BAM;
   `MIXREPORT=1 PART=audio` prints voice/background per line (now +12..+22 dB). `..._v2.mp4` 45.3 s, -13.4 LUFS, -1.9 dBTP.
+- v3 (Enes: the ending disappoints + ambience still loud) -> ending A: he beats the boss with the TUTORIAL STICK, tosses it in the river for the
+  LV 99; in the cave he finds the stick, lays the LV 99 back on top of the heap (the next player's loot), hugs the stick: new line 18
+  "Never letting you go again." (clone; Enes may re-record), narrator 16 over the LV 99 on the heap, boss tail with the stick -> frame 0.
+  Beds -6 dB more. `..._v3.mp4` 47.9 s, -13.3 LUFS, -2.0 dBTP, check 11/13. NOTE: asr_check --pick overwrites every *_all.wav -> after it,
+  restore hand picks (00 take1, 06 take1, 09 take2) and run tools/tts/lof_own.py (+ --post after build).
   Next: Enes's recordings (Noooo, Worth iiit, maybe laugh / monkey / I'm rich) -> own takes -> retime -> audio mix with Codex score -> render + QA.
 
 ## (was newest) (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes
