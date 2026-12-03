@@ -29,6 +29,12 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 - v2 (Enes's notes on v1): walking feet planted (gait phase from distance), a forward belly dive (no step back), a front-crawl swim,
   the turn back + jump + fall in ONE continuous camera move (no cut), monkey celebration removed from picture + voice (line 14 gone).
   `renders/lost_found/lost_and_found_silent_draft_v2.mp4` 47.9 s.
+- FINAL v1 with sound (Enes approved everything, 3 Dec evening): Enes's own takes for 'Noooo', 'Worth it', 'Ha ha ha', 'A secret area! I'm rich!'
+  (`tools/tts/lof_own.py`, then `--post` after `lof.py build own` so bh.tighten does not cut his screams); last narrator line + the closing log
+  shot cut (Enes: viewers leave after ~42 s) -> a boss-charge TAIL rendered as negative time that flows into frame 0 (seamless loop).
+  Mix: VO + Codex score (`lostfound_music.score(cues)`) + SFX (wind whistle on the fall, BAM, crawl strokes, secret jingle...).
+  `renders/lost_found/why_do_games_hide_loot_behind_waterfalls_v1.mp4` 45.3 s, -13.7 LUFS, -1.5 dBTP, check 11/13. Thumbnails (cave, arms up),
+  captions `captions/lost_found.md`.
   Next: Enes's recordings (Noooo, Worth iiit, maybe laugh / monkey / I'm rich) -> own takes -> retime -> audio mix with Codex score -> render + QA.
 
 ## (was newest) (3 Dec 2026, afternoon) - Waterfall v1 RENDERED ("Why do games hide loot behind waterfalls?", story by Claude, assets by Codex) - waiting for Enes

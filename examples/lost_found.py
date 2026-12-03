@@ -54,8 +54,8 @@ SCR = json.load(open(os.path.join(TTS_DIR, 'lof', 'script.json'), encoding='utf-
 def _lines():
     order = [('00', 0.12), ('01', 2.95), ('02', 5.75), ('03', 8.7), ('04', 12.15), ('05', 14.7), ('06', 18.25), ('07', 21.55),
              ('08', 25.45), ('09', 28.05), ('10', 30.55), ('11', 33.65), ('12', 35.0), ('13', 38.15), ('15', None),
-             ('16', None), ('17', None)]
-    GAP = {'15': 1.25, '16': 1.5, '17': 1.4}                                       # take the sword / wordless beat / back to the log
+             ('16', None)]
+    GAP = {'15': 1.25, '16': 1.5}                                       # take the sword / wordless beat / back to the log
     out = {}; prev_end = -1
     for k, t0 in order:
         t0 = prev_end + GAP[k] if t0 is None else max(t0, prev_end + 0.12); out[k] = round(t0, 3); prev_end = t0 + SCR['dur'][k]
@@ -91,20 +91,22 @@ T_DANCE = (tend('13') + 0.05, tend('13') + 0.05)                               #
 T_TAKE = (tend('13') + 0.15, tend('13') + 0.9)
 T_PICK = {'shield': wt('15', 'shield') - 0.35, 'helmet': wt('15', 'helmet') - 0.3, 'stick': wt('15', 'stick') - 0.45}
 T_WORDLESS = (tend('15') + 0.05, T0['16'] - 0.05)
-T_LOOPSHOT = tend('16') + 0.25
-T_RAISE2 = (T_LOOPSHOT + 0.15, T_LOOPSHOT + 0.6)
-T_SPIN2 = (tend('17') - 0.3, tend('17') + 0.5)
-DUR = round(tend('17') + 0.75, 3); N = int(round(DUR * FPS))
+T_TAIL = tend('16') + 0.2                       # cut to the boss clearing: he charges the boss and leaps ... = frame 0 (seamless loop)
+TAIL = 2.4                                      # tail length; it is rendered as t - DUR (negative time before frame 0)
+T_LOOPSHOT = T_TAIL
+T_RAISE2 = (1e9, 1e9); T_SPIN2 = (1e9, 1e9)
+DUR = round(T_TAIL + TAIL, 3); N = int(round(DUR * FPS))
 T_LIKE = T_TAKE[1] - 0.2
 CUTS = [('boss', 0.0), ('glory', 2.85), ('log', 5.75), ('drift', T_LOST[1] + 0.05), ('chase', T0['06'] - 0.1), ('edge', T_LIP_ARRIVE - 0.45),
         ('flop', T_FLOP - 0.3), ('vortex', T0['12'] - 0.2), ('cave', T_CAVE), ('pile', T0['15'] - 0.15),
-        ('loop', T_LOOPSHOT)]
+        ('tail', T_TAIL)]
 _CT = dict(CUTS)
 def fr(x): return int(round(x * FPS))
 SEQS = [('s1', 0, fr(_CT['drift'])), ('s2', fr(_CT['drift']), fr(_CT['flop'])), ('s3', fr(_CT['flop']), fr(_CT['cave'])),
-        ('s4', fr(_CT['cave']), fr(_CT['loop'])), ('s5', fr(_CT['loop']), N)]
+        ('s4', fr(_CT['cave']), fr(_CT['pile'])), ('s5', fr(_CT['pile']), N)]
 _CN = [n for n, _ in CUTS]
 def scene(t):
+    if t < 0: return 'boss'
     nm = CUTS[0][0]
     for n_, a in CUTS:
         if t >= a: nm = n_
@@ -208,9 +210,10 @@ BYAW = ang_to(BS, KF)
 def boss_layer(t):
     if t >= T_SHATTER + 0.7: return []
     st = win(t, -1, T_HIT + 0.5, 0.2)
-    P = dict(base=tuple(BS), yaw=BYAW, eyes='wide' if t > T_HIT else 'half', mouth='o' if t > T_HIT else 'grit', brow=-0.6,
+    rr = ss(t, -TAIL, -0.8) if t < 0.3 else 1.0
+    P = dict(base=tuple(BS), yaw=BYAW, eyes='wide' if t > T_HIT else 'half', mouth='o' if (t > T_HIT or -1.4 < t < -0.6) else 'grit', brow=-0.6,
              lean=-0.25 * ss(t, T_HIT, T_HIT + 0.1), cape_sway=0.12 * math.sin(t * 1.1), head=(0.0, 0.25 * ss(t, T_HIT, T_HIT + 0.1), 0.0),
-             rh=(0.35, 1.5, 0.5), lh=(-0.4, 1.45, 0.4), rgrip=0.9, lgrip=0.9)
+             rh=tuple(lerp3((0.35, 1.0, 0.3), (0.35, 1.5, 0.5), rr)), lh=tuple(lerp3((-0.4, 1.0, 0.3), (-0.4, 1.45, 0.4), rr)), rgrip=0.9, lgrip=0.9)
     q = BW.boss(P)
     return LA.boss_shatter(q, t, T_SHATTER, tuple(BS + V((0, 1.3, 0))))
 
@@ -220,6 +223,13 @@ def boss_layer(t):
 def k_track(t):
     """(space, base, yaw, mode, phase)"""
     sc = scene(t)
+    if t < 0:                                                                       # the tail: charge across the clearing, leap (frame 0 continues it)
+        d = nz(KF - BS); start = KF + d * 3.2; launch = KF + d * 0.9
+        if t < -0.62:
+            u = seg01(t, -TAIL, -0.62); return 'upper', lerp3(start, launch, u), ang_to(KF, BS), 'run', 0.0
+        u = seg01(t, -0.62, 0.0); y0 = 0.6 * (1 - ss(0.0, -0.2, T_HIT))
+        b = lerp3(launch, KF, u) + V((0, 0.95 * math.sin(PI * min(1.0, u * 0.78)) * (1 - u) + y0 * u, 0))
+        return 'upper', b, ang_to(KF, BS), 'jump', 0.0
     if sc in ('boss', 'glory'):
         y = 0.6 * (1 - ss(t, -0.2, T_HIT)) if t < T_HIT else 0.0                    # coming down from the jump
         b = lerp3(KF, BS + nz(KF - BS) * 1.05, ss(t, T_HIT + 0.9, T_GRAB - 0.15)) + V((0, y, 0))
@@ -308,6 +318,16 @@ def knight_pose(t):
     hold = None                                                                    # (hand target, blade dir) for whatever is in his right hand
     rest_r = b + Wk @ V((0.28, 0.9, 0.12)); rest_l = b + Wk @ V((-0.28, 0.9, 0.12))
     P['lh_w'] = tuple(rest_l + V((0, 0.02 * math.sin(t * 2.3), 0))); P['lpalm'] = tuple(Wk @ V((1.0, 0, 0.2)))
+    if t < 0:
+        over = ss(t, -0.62, -0.25)
+        hand = lerp3(b + Wk @ V((0.3, 1.25, 0.45)), b + Wk @ V((0.1, 2.05, 0.15)), over)
+        hold = (hand, nz(lerp3(Wk @ V((0.15, 0.6, 0.8)), Wk @ V((0.0, 0.3, -1.0)), over)))
+        P['lh_w'] = tuple(lerp3(rest_l, hand + Wk @ V((-0.08, -0.05, 0)), over)); P['lpalm'] = tuple(Wk @ V((1, 0, 0)))
+        P.update(mouth='grit', eyes='wide', brow=0.9, lean=0.22 if t < -0.62 else 0.25)
+        if hold is not None:
+            P['rh_w'] = tuple(hold[0]); P['rpalm'] = tuple(nz(np.cross(hold[1], fw))); P['_blade'] = hold[1]
+        P['rpole_c'] = (1.0, -0.4, -0.3); P['lpole_c'] = (-1.0, -0.4, -0.3)
+        return P
     if sc == 'boss':                                                               # overhead strike coming down from the jump
         u = ss(t, -0.2, T_HIT)
         hand = lerp3(b + Wk @ V((0.1, 2.05, 0.15)), b + Wk @ V((0.15, 1.15, 0.65)), u)
@@ -438,7 +458,7 @@ def knight_layers(t):
     if P.get('_weed'): q.append(LA.helmet_weed(P, t=t))
     if '_blade' in P:
         g = hand_grip(P); R = frame_y(P['_blade'], hint=yfwd(P['yaw']))
-        if scene(t) == 'boss' and t < T_TOSS: q.append(LA.old_sword(tuple(g), R))
+        if (scene(t) == 'boss' or t < 0) and t < T_TOSS: q.append(LA.old_sword(tuple(g), R))
         else:
             ls = legend_state(t); glow = ls[3] if ls else 0.5
             q.append(LA.legend_sword(tuple(g), R, glow=glow, t=t))
@@ -458,6 +478,10 @@ def knight_layers(t):
 def cam_shot(t):
     sc = scene(t); a, b_ = _CT[sc], cut_end(sc); u = ss(t, a, b_)
     kb = V(knight_pose_cache(t)['base'])
+    if t < 0:
+        u_ = ss(t, -TAIL, 0.0); p0, g0, f0 = cam_shot(0.0); kb_ = V(k_track(t)[1])
+        g = lerp3(lerp3(kb_ + V((0.6, 1.1, 1.0)), V((4.0, 1.3, 21.8)), ss(t, -TAIL, -1.2)), g0, ss(t, -1.0, 0.0))   # on him charging in, then the frame-0 aim
+        return lerp3((0.2, 1.3, 23.6), p0, u_), g, lerp(64, f0, u_)
     if sc == 'boss': return lerp3((2.25, 0.85, 23.35), (2.4, 0.9, 23.15), u), lerp3((4.15, 1.45, 21.65), (4.2, 1.4, 21.75), u), lerp(56, 52, u)    # low, side-on: both big
     if sc == 'glory':
         f = nz(BS - KF); r_ = V((f[2], 0, -f[0]))
@@ -505,7 +529,7 @@ def loot_beam(t):
 def world_layers(t):
     sp = space(t); sc = scene(t); L = []; X = []
     if sp == 'upper':
-        L += list(LE.upper_river_environment(t, valley=sc == 'edge'))
+        L += list(LE.upper_river_environment(max(t, 0.0) if t >= 0 else t + 100.0, valley=sc == 'edge'))
         if sc == 'boss':
             L.append(boss_layer(t))
             if T_BEAM[0] <= t < T_GRAB + 0.4: X.append(loot_beam(t))
@@ -609,6 +633,7 @@ CTA = cta.Achievement(t0=T_LIKE, lang='en', dur=F(1.5), y=330)
 CTA.x = 1080 - CTA.card[0].size[0] - 36
 def frame_final(t):
     if t >= DUR: t = t - DUR
+    if t >= T_TAIL: t = t - DUR                                                     # the tail IS the moment before frame 0
     sc = scene(t); img, cf = frame_low(t); arr = post.upscale(img, S)
     if T_LOST[0] <= t < T_LOST[1]: arr = arr * (0.35 + 0.65 * (1 - min(1.0, (t - T_LOST[0]) / 0.12))) * V((1.0, 0.75, 0.75), np.float32)   # dark, red-tinted
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im); overlays(d, t); arr = np.asarray(im).astype(np.float32)
@@ -637,6 +662,116 @@ QA = dict(fps=FPS, dur=DUR, W=W, frame=lambda t: Image.fromarray(np.clip(frame_f
           geom=lambda t, name, st, V_: [], camera=lambda t: cam_shot(t)[0], min_cam_dist=0.3, camera_ok=lambda p: True, allow_jump=[], weapon_events=[],
           scenes=[dict(id=nm, t0=a, t1=cut_end(nm), action=nm) for nm, a in CUTS],
           texts=lambda: [('hud', s, 10) for s in TX['q']])
+
+# =====================================================================================================================
+#                                                      AUDIO
+# =====================================================================================================================
+def cues():
+    return {'boss_hit': (0.0, T_RAISE[0]), 'sword_glory': (T_RAISE[0], T0['02']), 'walk': (T0['02'], T_SLIP), 'drop': (T_SLIP, T_LOST[1]),
+            'chase': (T_LOST[1], T_LIP_ARRIVE), 'edge': (T_LIP_ARRIVE, T_JUMP), 'jump': (T_JUMP, T_FLOP), 'after_flop': (T_FLOP, T_CURTAIN),
+            'secret': (T_SECRET, T_TAKE[1] + 0.4), 'realisation': (T_TAKE[1] + 0.4, tend('16')), 'outro': (tend('16'), DUR)}
+def build_audio(path):
+    import soundfile as _sf
+    from nightkit import sfx
+    from nightkit.audio import Sound, duck_envelope
+    import lostfound_music as LM
+    s = Sound(DUR, loop=False, seed=73); sr = s.sr; n = s.n; t = s.t
+    BED = np.zeros(n); FX = np.zeros(n)
+    def put(buf, x, t0, v=1.0):
+        i = int(round(t0 * sr))
+        if i >= n or i + len(x) <= 0: return
+        if i < 0: x = x[-i:]; i = 0
+        j = min(n, i + len(x)); buf[i:j] += (x * v)[:j - i]
+    def tone(t0, m, d, v, dec=3.0, harm=(1.0,)):
+        f = 440 * 2 ** ((m - 69) / 12); tt = s.T(d); x = sum(a * np.sin(2 * np.pi * f * (k + 1) * tt) for k, a in enumerate(harm))
+        put(FX, x * np.minimum(1, tt / 0.005) * np.exp(-tt * dec), t0, v)
+    def thud(t0, f=60, v=0.1, d=0.3): tt = s.T(d); put(FX, np.sin(2 * np.pi * f * tt * (1 - 0.3 * tt / d)) * np.exp(-tt * 14), t0, v)
+    def knock(t0, f=420, v=0.2, seed=0):
+        tt = s.T(0.12); r = np.random.default_rng(seed)
+        x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 55) + 0.6 * np.sin(2 * np.pi * f * 2.7 * tt) * np.exp(-tt * 80)
+        put(FX, x + sfx.bandpass(r.normal(0, 1, len(tt)) * np.exp(-tt * 160) * 0.5, 1500, 6000), t0, v)
+    def clink(t0, v=0.03, seed=0, f=2600): knock(t0, f, v, seed)
+    def splash(t0, v=0.08, seed=0, d=0.7):
+        tt = s.T(d); r = np.random.default_rng(seed); put(FX, sfx.bandpass(r.normal(0, 1, len(tt)), 300, 6000) * np.minimum(1, tt / 0.008) * np.exp(-tt * 5.5), t0, v)
+    def steps(a, b, rate, v=0.05, heavy=False, seed=0):
+        x = a; k = 0
+        while x < b:
+            thud(x, 70 if not heavy else 50, v, 0.18); clink(x + 0.01, v * 0.35, seed + k); x += rate; k += 1
+    def cue_mask(a, b, fade=0.05): return np.clip((t - a) / fade, 0, 1) * np.clip((b - t) / fade, 0, 1)
+    up = np.zeros(n)
+    for nm in ('boss', 'glory', 'log', 'drift', 'chase', 'edge'): up = np.maximum(up, cue_mask(_CT[nm], cut_end(nm)))
+    up = np.maximum(up, cue_mask(T_TAIL, DUR + 1))
+    pool = np.maximum(cue_mask(_CT['flop'], cut_end('flop')), cue_mask(_CT['vortex'], cut_end('vortex')))
+    cave = np.maximum(cue_mask(_CT['cave'], cut_end('cave')), cue_mask(_CT['pile'], cut_end('pile')))
+    near_falls = cue_mask(_CT['edge'], cut_end('edge'))
+    # beds: river + wind + birds above, the falls roar at the edge and in the pool, muffled roar + drips in the cave
+    BED += s.filt(s.rng.normal(0, 1, n), lo=150, hi=3000) * 0.065 * up
+    BED += s.filt(s.rng.normal(0, 1, n), lo=80, hi=2500) * 0.11 * (near_falls + pool)
+    BED += s.filt(s.rng.normal(0, 1, n), lo=60, hi=400) * 0.13 * cave + s.filt(s.rng.normal(0, 1, n), lo=400, hi=2200) * 0.025 * cave   # muffled falls + room
+    for k_ in range(14):
+        tb_ = 0.6 + k_ * 2.7
+        if up[min(n - 1, int(tb_ * sr))] > 0.5:
+            for j in range(3): tone(tb_ + j * 0.08, 95 + (j * 4 + k_) % 6, 0.06, 0.008, dec=30)
+    for k_ in range(10):
+        td = _CT['cave'] + 0.3 + k_ * (cut_end('pile') - _CT['cave']) / 10
+        tone(td, 88 + (k_ * 5) % 9, 0.12, 0.018, dec=25)
+    # FX
+    put(FX, sfx.whoosh(0.4, 300, 2000, 1), -0.25, 0.1); put(FX, sfx.impact(0.9, 95, 38, 2, 1.0), T_HIT, 0.5); knock(T_HIT, 900, 0.25, 3)   # the final blow
+    put(FX, sfx.dissolve(1.1, 11), T_SHATTER, 0.12); put(FX, sfx.magic(2.0, 10), T_BEAM[0], 0.08); put(FX, sfx.sparkle(1.4, 12, 5), T_BEAM[0] + 0.3, 0.06)
+    steps(T_HIT + 0.9, T_GRAB - 0.15, 0.36, 0.05, seed=10)
+    put(FX, sfx.whoosh(0.5, 400, 1600, 4), T_TOSS, 0.08); splash(T_TOSS + 0.75, 0.06, 5)
+    put(FX, sfx.level_up(1.6, 9), T_RAISE[1] - 0.1, 0.09); put(FX, sfx.sparkle(1.2, 14, 6), T_RAISE[1], 0.07)     # LV 99 shine + item card
+    steps(T_LOG[0], T_LOG[1], 0.42, 0.045, seed=20)
+    put(FX, sfx.whoosh(0.6, 300, 2200, 7), T_SPIN[0], 0.08); put(FX, sfx.whoosh(0.4, 500, 2500, 8), T_SLIP, 0.1); splash(T_SPLASH, 0.12, 9)
+    thud(T_LOST[0], 45, 0.25, 0.8)                                                  # the LOST card's dead drop
+    thud(T_LEAP_OFF + 0.6, 60, 0.1); steps(T_LEAP_OFF + 0.7, T_DIVE, 0.26, 0.05, seed=30)
+    put(FX, sfx.whoosh(0.4, 300, 1500, 12), T_DIVE, 0.09); splash(T_DIVE + 0.42, 0.16, 13, 0.9); splash(T_UP, 0.05, 14, 0.4)
+    steps(T_UP + 0.7, T_LIP_ARRIVE, 0.26, 0.05, seed=40)
+    for k_ in range(6): clink(T_LIP_ARRIVE + 0.12 * k_, 0.03, 50 + k_, 2000 + 200 * k_)  # windmilling armour
+    steps(T_AWAY[0], T_AWAY[1], 0.4, 0.04, seed=60); steps(T_BACK[1], T_JUMP, 0.24, 0.05, seed=70)
+    tt = s.T(T_FLOP - T_JUMP); dd = T_FLOP - T_JUMP                                # the fall: wind whistle + rush
+    whistle = np.sin(2 * np.pi * np.cumsum(1400 - 600 * tt / dd) / sr) * (0.4 + 0.6 * tt / dd)
+    rush = s.filt(np.random.default_rng(80).normal(0, 1, len(tt)), lo=300, hi=3000) * (0.3 + 0.7 * tt / dd)
+    put(FX, (0.35 * whistle + rush) * np.minimum(1, tt / 0.1), T_JUMP, 0.09)
+    put(FX, sfx.impact(1.2, 80, 30, 21, 1.2), T_FLOP, 0.55); splash(T_FLOP, 0.3, 22, 1.4); thud(T_FLOP, 40, 0.3, 0.6)   # BAM
+    tone(T_FLOP + 0.08, 52, 0.25, 0.05, dec=8, harm=(1.0, 0.5, 0.3)); tone(T_FLOP + 0.2, 45, 0.4, 0.05, dec=6, harm=(1.0, 0.5, 0.3))   # -999 damage blips
+    x = T_SWIM[0]; k_ = 0
+    while x < T_SWIM[1]: splash(x, 0.03, 90 + k_, 0.25); x += 0.45; k_ += 1               # crawl strokes
+    tt = s.T(T_CURTAIN - T_FLOP); put(FX, s.filt(np.random.default_rng(91).normal(0, 1, len(tt)), lo=200, hi=900) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.8 * tt)), T_FLOP + 0.3, 0.02)   # the swirl
+    splash(T_CURTAIN, 0.12, 92, 0.8)
+    for k_, m in enumerate((72, 76, 79, 84, 88)): tone(T_SECRET + k_ * 0.08, m, 0.5, 0.04, dec=5, harm=(1.0, 0.4, 0.2))   # secret-area jingle
+    steps(T_CAVE, T_SECRET + 0.9, 0.4, 0.04, seed=100)
+    clink(T_TAKE[1] - 0.1, 0.05, 110, 3000); put(FX, sfx.sparkle(0.6, 8, 7), T_TAKE[1], 0.05)
+    clink(T_PICK['shield'], 0.06, 120, 1700); knock(T_PICK['shield'] + 0.05, 300, 0.05, 121)
+    clink(T_PICK['helmet'], 0.07, 122, 2400); clink(T_PICK['helmet'] + 0.06, 0.04, 123, 3200)
+    knock(T_PICK['stick'], 700, 0.06, 124)                                          # wood
+    steps(T_TAIL, DUR - 0.62, 0.24, 0.05, seed=130)                                 # the tail: charge ...
+    tt = s.T(1.2); put(FX, sfx.bandpass(np.random.default_rng(131).normal(0, 1, len(tt)), 60, 400) * np.minimum(1, tt / 0.2) * np.exp(-tt * 1.8), DUR - 1.6, 0.14)   # the boss roars
+    put(FX, sfx.whoosh(0.5, 300, 2000, 132), DUR - 0.62, 0.08)                       # ... leap (frame 0's blow follows)
+    put(FX, cta.chime(sr), CTA.t0, 1.0)
+    # music (Codex score, build seconds)
+    sc_ = LM.score(cues(), DUR, sr); mus = (sc_['music'] + sc_['stings']).astype(float)
+    mus = mus[:n] if len(mus) >= n else np.vstack([mus, np.zeros((n - len(mus), 2))])
+    # voice
+    NB = np.zeros(n); wins = []
+    for k_, t0 in LINES:
+        f_ = os.path.join(TTS_DIR, 'lof', f'{k_}.wav')
+        if not os.path.exists(f_): continue
+        a_, ar = _sf.read(f_); a_ = a_ if a_.ndim == 1 else a_.mean(1)
+        a_ = np.interp(np.arange(int(len(a_) * sr / ar)) / sr, np.arange(len(a_)) / ar, a_); act = np.abs(a_) > 0.02 * np.abs(a_).max()
+        g_ = 0.12 / np.sqrt((a_[act] ** 2).mean())
+        if k_ in ('04', '10'): g_ *= 0.8                                              # the screams are loud by nature
+        put(NB, a_ * g_, t0); wins.append((t0, t0 + len(a_) / sr))
+    gd = duck_envelope(n, sr, wins, -9.0, 0.05, 0.25) if wins else np.ones(n)
+    fxx = FX * (0.7 + 0.3 * gd); bed = BED * (0.45 + 0.55 * gd)                      # the river never drops out under the voice
+    mL = mus[:, 0] * (0.5 + 0.5 * gd) * 0.6; mR = mus[:, 1] * (0.5 + 0.5 * gd) * 0.6
+    L = bed + fxx + mL; R_ = np.roll(bed, 700) + np.roll(fxx, 200) + mR
+    pk = max(np.abs(L).max(), np.abs(R_).max()); gv = (pk * 1.5 / np.abs(NB).max()) if np.abs(NB).max() > 0 else 0.0
+    s.L = L + NB * gv; s.R = R_ + NB * gv; s.reverb(0.1, length=1.0, decay=3.0)
+    fi = np.clip(t / 0.008, 0, 1); s.L = s.L * fi; s.R = s.R * fi
+    return s.save(path, peak=0.9)
+if __name__ == '__main__' and os.environ.get('PART') == 'audio':
+    print(build_audio(os.path.join(OUT, os.environ.get('AUDIO_NAME', 'lost_found.wav')))); sys.exit()
 
 if __name__ == '__main__' and os.environ.get('PART') and os.environ.get('PART') != 'audio':
     a, b = map(int, os.environ['PART'].split(':'))

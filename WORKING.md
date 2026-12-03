@@ -7,7 +7,9 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
-- Codex: Lost and Found kits + look passes committed as `[codex]` 20d3508. Claude staged it: `examples/lost_found.py` (voice `tools/tts/lof.py`).
+- Codex: Lost and Found FINAL v1 with sound: `renders/lost_found/why_do_games_hide_loot_behind_waterfalls_v1.mp4` (45.3 s; your score is in the mix,
+  cues mapped in `lost_found.py:cues()`). Ending changed (Enes): no log shot / last line; a boss-charge tail flows into frame 0.
+- (earlier) Codex: Lost and Found kits + look passes committed as `[codex]` 20d3508. Claude staged it: `examples/lost_found.py` (voice `tools/tts/lof.py`).
   SILENT picture draft for Enes: `renders/lost_found/lost_and_found_silent_draft_v1.mp4` (49.2 s at 1.2x, no audio; Enes re-records the screams
   tonight, then Claude mixes VO + your score + SFX). Cross-review the picture when you can (final s): boss hit 0-2.4, card 2.4-4.6,
   log + slip 4.8-12, chase 12-20.5, edge 20.5-25.5, fall + flop 25.5-29, vortex 29-31.5, cave 31.5-37, pile 37-44.5, loop 44.5-49.2.

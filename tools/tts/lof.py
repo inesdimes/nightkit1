@@ -22,7 +22,7 @@ D = [('00', 'K', [("And stay down!", 1.0, 0, 0, 0)]),
      ('07', 'N', [("Rivers only flow one way.", 1.0, 0, 0, 0), ("Toward the waterfall.", 1.0, 0, 0, 0.25)]),
      ('08', 'K', [("Nope. Not for a sword.", 1.0, 0, 0, 0)]),
      ('09', 'K', [("It's a level ninety-nine sword, though.", 1.0, 0, 0, 0)]),
-     ('10', 'K', [("Worth it!", 1.0, 0, 0, 0)]),            # shouted all the way down: take3 + tools/tts/scream.py (the "i" x9)                               # shouted all the way down
+     ('10', 'K', [("Worth it!", 1.0, 0, 0, 0)]),            # Enes's own shout (tools/tts/lof_own.py)                               # shouted all the way down
      ('11', 'K', [("God damn!", 1.0, 0, 0, 0)]),
      ('12', 'N', [("The current carries everything behind the falls.", 1.0, 0, 0, 0)]),
      ('13', 'K', [("A secret area! I'm rich!", 1.0, 0, 0, 0)]),
@@ -35,7 +35,7 @@ PLAN = {'00': [1.0], '01': [1.1, 0.6, 0.5], '02': [2.6], '03': [1.8, 0.9], '04':
         '08': [1.4], '09': [1.9], '10': [1.8], '11': [0.8], '12': [2.4], '13': [2.0], '14': [1.4], '15': [1.3, 0.8, 1.4], '16': [2.2], '17': [1.6, 1.5]}
 REF_SRC = {'N': "nötr.m4a"}
 LTEMPO = {k: (1.06 if s == 'N' else 1.1) for k, s, _ in D}           # the clone reads slowly; the brief's 40 s budget is tight
-LTEMPO.update({'04': 1.0, '10': 1.0, '11': 1.0, '14': 1.05})
+LTEMPO.update({'03': 1.0, '04': 1.0, '10': 1.0, '11': 1.0, '13': 1.0})          # 03 (laugh), 04, 10, 13 = Enes's own takes (tools/tts/lof_own.py)
 PAUSE = {'17': 0.15}
 def refs():
     src = os.path.join(REPO, 'vocal', "betül's vocals"); out = os.path.join(REPO, 'tts', 'lof_refs'); os.makedirs(out, exist_ok=True)
