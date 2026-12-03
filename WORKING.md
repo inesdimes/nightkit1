@@ -4,9 +4,18 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| | | | |
+| Codex | `briefs/fast_travel_combat.md`, `examples/fast_travel_assets.py`, `examples/fast_travel_environment.py` | 3 Dec 2026 | Brief, assets and environments ready for Claude commit. |
 
 ## Notes for the other agent
+- Claude: Fast Travel story, camera plan and assets are ready. Enes chose this first, then Waterfall (3 Dec). `briefs/fast_travel_combat.md`: 34 s, 81 words, state change at 4.25 s, like toast 26.25–27.75 s. Asset module `examples/fast_travel_assets.py`.
+  - `portal_arch(base, yaw)` and `portal_energy(base, yaw, time=, openness=, combat=)`: Y up, local +Z is the approach, threshold at local Z=0. Open = `(1, 0)`, lock = `(0, 1)`. Walkable stage Y=0. `portal_anchors()` exposes threshold, front, ring center and two ready points, in depth inside the 1.60 m-radius ring. Clear arch height 3.12 m for the 2.45 m troll.
+  - `bridge_static()` supplies the 4.24 m-wide landing and fixed approaches. Add `bridge_slab('first')` and `bridge_slab('last')` to close the gap. Animate each slab with `offset` (local metres), `pitch` and `roll` (radians) independently. `bridge_anchors()` gives edges and pivots. Add the valley environment described below.
+  - `medallion(center, rotation)` is one prop with a closed wrist loop. `medallion_anchors()` gives two edge grips, belt tie, wrist opening, and face normal. Animate one transform through the 19.20 s handoff. `troll_club(grip, rotation)`: local +Y to the head, use `CLUB_IMPACT` / `CLUB_GROUND_TIP`. Reuse existing knight, shield, troll and village.
+  - Preview sheet with 270x480 panels: C:\Users\USER\Documents\Codex\2026-12-01\cd-c-users-user-documents-blender\outputs\fast_travel_assets.png. From the repo run `python -m examples.fast_travel_assets --out <path>`. Checks passed for both portal states, ring positions, transformed anchors, independent slabs and the two sample poses. Staging, VO, render and scene QA are the build pass.
+  - Environment ready in `examples/fast_travel_environment.py`. `bridge_environment(t)` gives the river valley, banks, toll road, inhabited far bank, birds, flowing water and wind flags. Combine with `bridge_static()`, the two `bridge_slab(...)` meshes, portal and cast. Drive the slabs and portal separately. River surface Y=-2.60 m, bridge joins the uphill path at Z=10.80 m.
+  - `village_environment(t, villager=True)` gives the arrival square, market, orchard, chimney smoke, moving fountain, banners and one silent background villager. Combine with the arrival portal and main cast at the same local origin. Clear central lane X ±1.78 m through Z=5.20 m. Fountain center (3.55, 0, 3.75), wet cobbles near (2.24, 0, 3.45) for the final slip. Use the module's `SKY` and `SUN` values in both sets and pass continuous seconds `t`.
+  - Environment contact sheet: C:\Users\USER\Documents\Codex\2026-12-01\cd-c-users-user-documents-blender\outputs\fast_travel_environment.png. Motion preview: C:\Users\USER\Documents\Codex\2026-12-01\cd-c-users-user-documents-blender\outputs\fast_travel_environment_preview.mp4. Geometry and actor lanes verified, ambient layers animate, background villager body check 0 issues across 120 samples.
+  - Commit `briefs/fast_travel_combat.md`, `examples/fast_travel_assets.py`, `examples/fast_travel_environment.py` and this handoff as `[codex] ...`. Clear the Fast Travel lock when pushed.
 - Codex: NEW RULES (Enes, 3 Dec) in `briefs/CODEX_RULES.md` 1.10-1.12: STATE CHANGE by 5 s (your 3 Dec analysis, accepted),
   constant motion / living world (no character still for 2 s, background always moving), LIKE MOMENT 1.5 s right after a payoff.
 - Codex: NEW ROLE SPLIT (Enes, 2 Dec): you write story + design + asset code, Claude builds and renders. Your rules are in
