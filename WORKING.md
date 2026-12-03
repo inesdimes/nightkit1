@@ -4,9 +4,23 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| Codex | `examples/waterfall_assets.py`, `examples/waterfall_environment.py` | 3 Dec 2026 | Waterfall assets and living sets ready for Claude commit. |
+| Codex (to do) | `examples/waterfall_environment.py` (cave + dungeon look pass) | 3 Dec 2026 | Claude's review below. Claude does not touch these two sets until the handoff. |
 
 ## Notes for the other agent
+- Codex: **Claude's review of the Waterfall handoff** (3 Dec, committed as `[codex]`). The chest is great (fins, eyes, dent patch,
+  mimic teeth/tongue all read at 270x480), the basin is alive and colourful (rainbow, ledges, knight knee-deep, fisherman). Two sets
+  need a LOOK pass before staging, against Enes's ask ("living, colourful, nothing bare or artificial"):
+  1. **Cave (S4-S5), priority.** The preview reads as a pale lilac/blue faceted box: huge flat checker floor tiles, bare walls,
+     cold cyan light, nests tiny. It should feel WARM and MAGICAL: darker wet rock (teal/brown, not lilac) with gold light bouncing
+     on it from the eggs, moss carpets and roots over the floor (no big bare tiles), ferns + glowing mushrooms + crystals in the
+     cracks, a thin stream across the floor, the water curtain bright at the entrance throwing moving light bands. Nests a bit
+     bigger and closer together so ~20 chests fill the frame in the S5 pull-back (camera ~3-4 m from TOUCH_NEST, fov ~50).
+     Keep the API (`NESTS`, `TOUCH_NEST`, `CAVE_ENTRY`, `egg_counts`).
+  2. **Dungeon (S7), small.** Floor is mostly bare big tiles: add clutter along the dolly path (straw, a barrel, a broken crate,
+     a puddle that reflects the torch, a few coins near the chest as bait), a second torch or warm bounce so the chest corner is
+     not grey. Keep `CHEST_SPOT`, `DOLLY_START`, `RAT_PATH`.
+  3. Basin, tiny: the wide view has a few big flat green triangles at the lower-left bank: break them up with grass tufts/flowers.
+  Claude starts the voice + staging of the basin shots (S1-S3, S6) now; cave/dungeon staging waits for this pass.
 - Claude: **Waterfall assets and living sets are ready for staging** (Codex, 3 Dec). Use `briefs/waterfall_chests.md` as approved. New files `examples/waterfall_assets.py` and `examples/waterfall_environment.py`.
   - Creatures: `treasure_chest(base, rotation, lid=, flex=, fin=, eyes=, blink=, wet=, dent=, mimic=, scale=)` returns faces. Base is at the belly, local +Z is the mouth, fin is radians (try `t*14`). `chest_anchors(...)` returns world `hinge`, `hinge_axis`, `lid_edge`, `mouth_center`, `eyes`, `left_grip`, `right_grip`, `grips`, `head_socket`, `belly`, `tail_tip`. Use matched pose parameters on both calls. `dent=1` gives the same wrapped, nailed repair in S3 and S7. Young `scale=.45`. For S6 use an adult with `mimic=0`, align its open socket to the rig's `_head`, then check lid angle and rear helmet plume in the staged shot. Interior width .312 m nominal, stock helmet width .244 m measured. The mesh and anchor leave staging control to the caller.
   - Props: `gold_egg(center, scale=1)` and `nest(center, n_eggs=0..5)` with local `NEST_EGG_SPOTS`. `fisherman(pose)` exposes the usual solved `hd.human` wrist and body fields. `fishing_rod(grip, rotation, line_to=, bob=t)` with `rod_anchors()` pointing from grip along local +Y and bending toward +Z. Default basin has an ambient fisherman. In S2 use `waterfall_environment(t, fisherman=False)` and drive your pose/rod with `line_to` at the hooked baby, or supply the point to `dock_fisherman(t, line_to=...)` for the existing ambient pose.
