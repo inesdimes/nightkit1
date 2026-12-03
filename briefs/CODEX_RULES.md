@@ -37,6 +37,19 @@ because the brief's cover was a slogan and the title question was never spoken).
 8. **Count everything the story uses up** (arrows, ribs, potions, coins, HP, lives): a small table with the count at frame 0,
    every use with its final second, and what is left at the end. It must match what is on screen, also at the loop point.
 9. **Logic check:** one line per scene showing the title rule still holds.
+10. **First consequence by 5 s (3 Dec 2026 data):** by 5.0 s the rule must already DO something visible on screen (a number jumps,
+    a weapon is lowered, someone appears / vanishes). Mark it in the shot table as `STATE CHANGE:`. No second example of the same
+    rule before 12 s (NPC Line showed it three times and bled viewers); lore / explanation only AFTER a visual payoff
+    (Red Glow lost half its viewers at 3-12 s on explanation over a close-up). Frame 1 shows the thing the title promises;
+    nothing covers the lens at frame 0.
+11. **Constant motion, a living world (Enes, 3 Dec):** nobody waits in place. In every shot every visible character is doing or
+    reacting to something (acting, looking around, shifting weight, fidgeting with a prop, flinching, stepping); no character
+    holds a still pose for 2 s or more, also while someone else talks. The background is alive the whole time (villagers
+    walking past, fire, smoke, wind in cloth / grass / flags, birds, dust, sparks, water) and the camera always drifts a little
+    (push-in, slow orbit, sway). In the shot table, write for every shot what each character DOES and what moves in the background.
+12. **Like moment (Enes, 3 Dec):** the ACHIEVEMENT UNLOCKED / LIKE = +1 XP toast stays **1.5 s** on screen. Pick its second in the
+    brief (`LIKE MOMENT: x.x s`): right after a payoff the viewer enjoys (a joke lands, a satisfying hit, a reveal), between ~50 % and
+    ~80 % of the video. Never over the title question, the twist line, the wordless beat or the last 2 s.
 
 ## 2. Camera plan for 9:16 (vertical)
 - Times are FINAL-video seconds. For every shot: distance, angle, movement, who is in frame, **who must be readable and how big**
@@ -79,6 +92,9 @@ because the brief's cover was a slogan and the title question was never spoken).
 - [ ] "Why do...?" title; first spoken line = the question; cover = the question (3 lines)
 - [ ] frame 1 big + moving + bright, hook clear within 2 s, max one game text besides the cover; second beat in the opening shot
 - [ ] stakes + urgency in 3 s, re-hook every 5-7 s, head fake, BUT/THEREFORE, planted detail, wordless beat
+- [ ] STATE CHANGE by 5 s; no second example of the rule before 12 s; explanation only after a visual payoff
+- [ ] every character moves / reacts in every shot (no 2 s still pose), background alive, camera never fully static
+- [ ] LIKE MOMENT second chosen (after a payoff, 50-80 %, toast 1.5 s)
 - [ ] 30-40 s final at the planned speed, word count in budget (incl. the question)
 - [ ] item count table adds up, also at the loop point
 - [ ] every shot fits 9:16 (who is readable, how big); sides agree with handedness

@@ -1,4 +1,4 @@
-INSERT DISC 2 - STORY RULES FOR GPT  (version 2 Dec 2026: 30 shorts, Instagram + YouTube data; no end question; spoken title question first)
+INSERT DISC 2 - STORY RULES FOR GPT  (version 3 Dec 2026: state change by 5 s, constant motion, like moment 1.5 s; spoken title question first; no end question)
 Paste this whole file at the start of a new chat, then ask for ideas.
 CODEX (since 2 Dec 2026 Codex also writes the design + asset code): read briefs/CODEX_RULES.md as well.
 =====================================================================
@@ -71,6 +71,17 @@ These are the reasons for the rules. Do not break them without saying why.
 - The first story sentence (right after the title question) already tells the story. No intro, no "Have you ever...", no setup line.
 - STAKES IN THE FIRST 3 SECONDS: a character the viewer roots for, something he can LOSE, and urgency
   (a timer, a closing gate, a counter running out, someone coming). "He just wants to get through" is not enough.
+- FIRST CONSEQUENCE BY 5 SECONDS (3 Dec data): by 5 s the rule already does something visible (a number jumps,
+  a weapon is lowered, someone appears or vanishes). Write it in the shot table as "STATE CHANGE:". Never show a second
+  example of the same rule before 12 s; explain lore only after something visual has paid off. Frame 1 shows the thing
+  the title promises, nothing covering the lens.
+- CONSTANT MOTION, LIVING WORLD (Enes, 3 Dec): nobody waits in place. Every visible character is always doing or reacting
+  to something (looking around, shifting, fidgeting, flinching, stepping), also while someone else talks; no still pose of
+  2 s or more. The background is always alive (people passing, fire, smoke, wind in cloth/grass/flags, birds, dust, sparks)
+  and the camera always moves a little. In the shot table, say what each character DOES and what moves behind them.
+- LIKE MOMENT (Enes, 3 Dec): pick one second for the "LIKE = +1 XP" toast (1.5 s on screen): right after a payoff the
+  viewer enjoys (a joke lands, a good hit, a reveal), between ~50 % and ~80 % of the video. Never over the title question,
+  the twist line, the wordless beat or the last 2 s. Write it as "LIKE MOMENT: x.x s".
 - RE-HOOK EVERY 5-7 SECONDS: when a question is answered, open the next one at once (a new problem, a new rule,
   a reveal). Never a stretch of pure talk or explaining with nothing new on screen.
 - ONE HEAD FAKE at least: make the viewer expect A, then snap to B (he looks like he will jump... then he does not).
@@ -129,15 +140,17 @@ STEP 3 - STORY + CAMERA SCRIPT (after my OK), in this order:
      Places: one line each (look, light, time of day)
   4. Shot table:
      | time | camera (distance, angle, movement) | what happens (action + expression) | line (speaker: text) | on-screen game text |
-  5. Planted detail, wordless beat, head fake, loop ending: one line each with the exact seconds
+  5. Planted detail, wordless beat, head fake, STATE CHANGE (by 5 s), LIKE MOMENT, loop ending: one line each with the exact seconds
   6. Stakes + urgency (what can he lose, why now) and the re-hook moments with their seconds
   7. One question for the pinned comment (one word or A-or-B)
 
-SELF-CHECK before sending step 3 (answer in 8 lines):
+SELF-CHECK before sending step 3 (answer in 10 lines):
   [ ] proven mould: "Why do <game rule>?" about bosses/enemies/inventory/shops + lore twist; logic holds in every scene
   [ ] the first spoken line is the title question and the cover text is the same question
   [ ] frame 1 big + moving + bright, hook clear within 2 s, at most one game text besides the cover
   [ ] stakes + urgency in the first 3 s, a re-hook every 5-7 s, at least one head fake
+  [ ] STATE CHANGE by 5 s, no second example of the rule before 12 s
+  [ ] every character moves / reacts in every shot, background alive, LIKE MOMENT chosen (after a payoff, 50-80 %)
   [ ] every beat linked by BUT or THEREFORE (no "and then"), every opened question answered, a trope everyone knows
   [ ] final length 30-40 s, word count inside the budget
   [ ] planted detail + wordless beat + loop ending present
