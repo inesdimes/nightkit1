@@ -16,13 +16,13 @@ D = [('00', 'K', [("And stay down!", 1.0, 0, 0, 0)]),
      ('01', 'K', [("Level ninety-nine.", 1.0, 0, 0, 0), ("Finally.", 1.0, 0, 0, 0.2), ("Mine.", 1.0, 0, 0, 0.25)]),
      ('02', 'N', [("Why do games hide loot behind waterfalls?", 1.0, 0, 0, 0)]),
      ('03', 'K', [("Who's a shiny sword? You are!", 1.0, 0, 0, 0), ("Ha ha ha!", 1.0, 0, 0, 0.1)]),
-     ('04', 'K', [("No no no no!", 1.0, 0, 0, 0)]),
+     ('04', 'K', [("Noooooooo!", 1.0, 0, 0, 0)]),                                    # Enes 3 Dec: one long scream, not 'no no no'
      ('05', 'N', [("A level ninety-nine sword.", 1.0, 0, 0, 0), ("Gone in four seconds.", 1.0, 0, 0, 0.2)]),
      ('06', 'K', [("Come back! I just got you!", 1.0, 0, 0, 0)]),
      ('07', 'N', [("Rivers only flow one way.", 1.0, 0, 0, 0), ("Toward the waterfall.", 1.0, 0, 0, 0.25)]),
      ('08', 'K', [("Nope. Not for a sword.", 1.0, 0, 0, 0)]),
-     ('09', 'K', [("It's a level ninety-nine sword.", 1.0, 0, 0, 0)]),
-     ('10', 'K', [("Worth it!", 1.0, 0, 0, 0)]),
+     ('09', 'K', [("It's a level ninety-nine sword, though.", 1.0, 0, 0, 0)]),
+     ('10', 'K', [("Worth it!", 1.0, 0, 0, 0)]),            # shouted all the way down: take3 + tools/tts/scream.py (the "i" x9)                               # shouted all the way down
      ('11', 'K', [("God damn!", 1.0, 0, 0, 0)]),
      ('12', 'N', [("The current carries everything behind the falls.", 1.0, 0, 0, 0)]),
      ('13', 'K', [("A secret area! I'm rich! I'm rich!", 1.0, 0, 0, 0)]),
@@ -30,13 +30,13 @@ D = [('00', 'K', [("And stay down!", 1.0, 0, 0, 0)]),
      ('15', 'K', [("Wait. That's my shield.", 1.0, 0, 0, 0), ("And my helmet.", 1.0, 0, 0, 0.15), ("And... my tutorial stick?", 1.0, 0, 0, 0.2)]),
      ('16', 'N', [("Most of the loot in this kingdom was his.", 1.0, 0, 0, 0)]),
      ('17', 'N', [("Games call it a secret area.", 1.0, 0, 0, 0), ("He calls it lost and found.", 1.0, 0, 0, 0.25)])]
-EXAG = {'00': 0.9, '01': 0.7, '02': 0.5, '03': 0.85, '04': 0.95, '05': 0.5, '06': 0.9, '07': 0.5, '08': 0.6, '09': 0.65, '10': 1.0,
+EXAG = {'00': 0.9, '01': 0.7, '02': 0.5, '03': 0.85, '04': 1.3, '05': 0.5, '06': 0.9, '07': 0.5, '08': 0.6, '09': 0.65, '10': 1.4,
         '11': 0.85, '12': 0.5, '13': 1.0, '14': 1.0, '15': 0.55, '16': 0.5, '17': 0.5}
-PLAN = {'00': [1.0], '01': [1.1, 0.6, 0.5], '02': [2.6], '03': [1.8, 0.9], '04': [1.3], '05': [1.5, 1.2], '06': [1.6], '07': [1.4, 1.1],
-        '08': [1.4], '09': [1.6], '10': [1.0], '11': [0.8], '12': [2.4], '13': [2.0], '14': [1.4], '15': [1.3, 0.8, 1.4], '16': [2.2], '17': [1.6, 1.5]}
+PLAN = {'00': [1.0], '01': [1.1, 0.6, 0.5], '02': [2.6], '03': [1.8, 0.9], '04': [2.0], '05': [1.5, 1.2], '06': [1.6], '07': [1.4, 1.1],
+        '08': [1.4], '09': [1.9], '10': [1.8], '11': [0.8], '12': [2.4], '13': [2.0], '14': [1.4], '15': [1.3, 0.8, 1.4], '16': [2.2], '17': [1.6, 1.5]}
 REF_SRC = {'N': "nötr.m4a"}
 LTEMPO = {k: (1.06 if s == 'N' else 1.1) for k, s, _ in D}           # the clone reads slowly; the brief's 40 s budget is tight
-LTEMPO.update({'10': 1.0, '11': 1.0, '14': 1.05})
+LTEMPO.update({'04': 1.0, '10': 1.0, '11': 1.0, '14': 1.05})
 PAUSE = {'17': 0.15}
 def refs():
     src = os.path.join(REPO, 'vocal', "betül's vocals"); out = os.path.join(REPO, 'tts', 'lof_refs'); os.makedirs(out, exist_ok=True)
