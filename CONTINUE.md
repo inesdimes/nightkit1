@@ -19,7 +19,19 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (4 Dec 2026) - Tibs APPROVED ("çok tatlı olmuş, sesler de güzel video da"); Help Yourself = next build
+## Newest (4 Dec 2026 midday) - Help Yourself DRAFT v1 rendered, waiting for Enes's verdict
+- `renders/village_loot/why_do_villagers_let_you_loot_their_houses_draft_v1.mp4` (37.5 s at 1.2x, -13.3 LUFS, -2.0 dBTP; check.py 11/13: script length =
+  the 1x/1.2x false alarm, frame pops = UI / flash / shake), phone copy `help_yourself_draft_v1_phone.mp4` sent. Script `examples/villageloot.py`
+  (one take: cottage -> street loot run -> child's room -> rain-cloud wipe -> mirror loop in the cottage). Key stills approved by Enes before the render.
+  Changes vs brief: line 04 split into "Mine." (amulet) / "Mine." (cheese) / "Also mine!" (the chicken); S6 + S7 in the CHILD'S ROOM (he tries to put
+  the doll back on the table -> CANNOT DROP; the woman walks in, the old heroes march past the door); Millbrook's well removed (blocked the cottage door).
+  QA: body_qa / overlap_qa run and fixed (man sits up in bed, chicken out of the actors, smooth pose switches); left = intended contacts (chair, table,
+  hands on items), the fast pot throw, the seated hiccup foot alarm, the seat switch hidden in the 0.3 s cloud plateau.
+  Thumbnails `renders/village_loot/thumbnail_en.png` / `_tr.png`, captions `captions/village_loot.md`.
+- Rules (Enes 4 Dec): Codex's visual storytelling test = `briefs/CODEX_RULES.md` section 7 for the NEXT SIX new shorts (Help Yourself not counted);
+  IG = note only; one take, no hard cuts. ANALYTICS.md has the test table. After the 6th: review the rules with Enes.
+
+## Earlier (4 Dec 2026) - Tibs APPROVED ("çok tatlı olmuş, sesler de güzel video da"); Help Yourself = next build
 - Both stories written WITH Enes in the morning: `briefs/dungeon_torches.md` v2 (Tibs) + `briefs/village_loot.md` v2 (Help Yourself: sick villagers heal
   as the knight weakens, open doors, old heroes leave, mirror loop). Voices: `tools/tts/tib.py`, `tools/tts/hy.py` (Tibs = Betül clone per Enes).
 - Codex kits (Codex worked in its OWN folder `Documents/Codex/2026-12-01/.../outputs/<tibs|help_yourself>`; Claude committed them as [codex]):

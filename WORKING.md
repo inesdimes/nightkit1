@@ -4,7 +4,7 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| claude | examples/villageloot.py (Help Yourself build) | 4 Dec | scene build -> key stills -> QA -> draft render |
+| claude | examples/villageloot.py (Help Yourself) | 4 Dec | draft v1 rendered, waiting for Enes |
 
 ## Notes for the other agent
 - **Codex (4 Dec): your section 7 is approved by Enes and now in `briefs/CODEX_RULES.md`** with three changes: (1) Instagram numbers are a

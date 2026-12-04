@@ -59,12 +59,12 @@ def house(role, p): base, yaw, _ = E.HOUSES[role]; return V(base, float) + hd.Ry
 # S1-S2 cottage: the knight (already inside) has the pot; it shatters, the ring flies to his hand, the cloud glides over
 T_GRAB = -0.55; T_TURN = (-0.45, 0.0)
 T_RATTLE = (0.95, 2.15); T_PEEK = (2.25, 3.05); T_WSNEEZE = 2.6
-T_LIFT = (3.6, 4.08); T_SMASH = 4.28; T_CATCH = 4.85; T_X1 = 4.9       # STATE CHANGE 1: ring, STR 75, the woman CURED
+T_LIFT = (3.55, 3.98); T_THROW = (3.98, 4.16); T_SMASH = 4.28; T_CATCH = 4.85; T_X1 = 4.9       # STATE CHANGE 1: ring, STR 75, the woman CURED
 T_CLOUD = (5.3, 6.9); T_BLANKET = 6.15
 T_KSNEEZE = 8.65; T_LEAVE = 8.95; T_DOOR = 9.95
 # S3 street, S4 loot run
 T_THRESH = 13.5; T_RUB = (13.6, 14.6); T_X2 = 15.35                    # amulet (man)
-T_NECK = (15.5, 15.95); T_MAN_UP = (15.4, 16.2)
+T_NECK = (15.45, 15.8); T_MAN_UP = (15.4, 16.2)
 T_LEAVE2 = 16.0; T_X3 = 19.1                                           # cheese (farmer)
 T_CHICK = (19.35, 20.25); T_STRETCH = (19.35, 20.35)
 T_LEAVE3 = 21.0; T_ZAP = 23.0; T_ZAP_STOP = (23.0, 23.65)
@@ -74,7 +74,7 @@ T_PUT = (30.25, 30.75); T_DROP = 30.75; T_REBOUND = (30.8, 31.3)           # S6 
 T_SILENT = (31.4, 33.05)
 # S7 twist, S8 loop
 T_WOMAN_IN = 35.2; T_SHAWL = (35.25, 35.6); T_TAP = (35.65, 36.0); T_KNIT = (35.95, 36.4)
-T_GROUP = 33.0; T_MARCH = 38.0; T_WIPE = (40.7, 41.5)
+T_GROUP = 33.0; T_MARCH = 38.0; T_WIPE = (40.7, 41.5); WM = 41.1; T_SW = WM - 0.1     # WM: the cloud fully covers the lens (the set change)
 DUR = 45.0; N = int(round(DUR * FPS))
 T_RED = DUR - 1.5                                                      # the red newcomer bursts in (mirror of the opening)
 T_LIKE = T_ZAP + 1.5                                                   # like toast 1.5 s after the lightning gag
@@ -85,7 +85,7 @@ def strength(t):
     if t >= T_WIPE[1]: n = 4
     return STRS[n]
 def weak(t):
-    if t >= T_WIPE[0] + 0.4: return 1.0
+    if t >= T_SW: return 1.0
     w = 0.0
     for i, x in enumerate(X_TIMES): w += 0.25 * ss(t, x, x + 0.7)
     return w
@@ -137,7 +137,7 @@ P_RUN2 = [(T_LEAVE2, K_MAN), (T_LEAVE2 + 0.55, TH['man'] + V((0.2, 0, 0.1))), (T
           (T_X3 - 0.3, K_FARM)]
 P_RUN3a = [(T_LEAVE3, K_FARM), (T_LEAVE3 + 0.9, TH['farmer'] + V((-0.3, 0, 0.3))), (T_ZAP, ZAP_P)]
 P_RUN3b = [(T_ZAP_STOP[1], ZAP_P), (T_X4 - 0.95, TH['child'] + V((0.25, 0, 0.0))), (T_X4 - 0.35, K_CHILD)]
-CH_DST = K_FARM + V((-0.55, 0.0, 0.25))                                 # where the chicken stops (he looks down at it)
+CH_DST = K_FARM + V((-0.75, 0.0, -0.1))                                 # where the chicken stops (he looks down at it)
 def k_track(t):
     """(base, yaw, mode)  mode: stand | walk | run | trudge | seat | hidden"""
     if t < T_LEAVE:                                                       # the cottage
@@ -169,7 +169,7 @@ def k_track(t):
         if t < T_X4 - 0.35:
             p = _walkpath(P_RUN3b, t); return p, ang_to(p, _walkpath(P_RUN3b, t + 0.12)), 'trudge'
         return K_CHILD, Y_CHILD, 'stand'
-    if t < T_WIPE[0] + 0.45:
+    if t < T_SW:
         yaw = Y_CHILD
         if t > T_TAP[0]: yaw = alerp(yaw, ang_to(K_CHILD, W_STOP), 0.55 * ss(t, T_TAP[0] + 0.1, T_TAP[1] + 0.2) * (1 - ss(t, T_MARCH + 0.3, T_MARCH + 1.0)))
         return K_CHILD, yaw, 'stand'
@@ -206,8 +206,9 @@ def pot_hold(b, Wk, t):
         k = win(t, *T_PEEK, r=0.25); c = lerp3(c, b + Wk @ V((0.0, 1.38, 0.42)), k)
     if t >= T_LIFT[0]:
         c = lerp3(c, b + Wk @ V((0.0, 1.98, 0.12)), ss(t, *T_LIFT))
-    if t >= T_LIFT[1] + 0.07:                                             # SMASH: down to the floor
-        c = lerp3(b + Wk @ V((0.0, 1.98, 0.12)), SMASH_P + V((0, 0.15, 0)), seg01(t, T_LIFT[1] + 0.07, T_SMASH) ** 2)
+    rel = b + Wk @ V((0.0, 0.95, 0.5))                                    # thrown down: released at the waist ...
+    if t >= T_THROW[0]: c = lerp3(b + Wk @ V((0.0, 1.98, 0.12)), rel, seg01(t, *T_THROW) ** 1.5)
+    if t >= T_THROW[1]: c = lerp3(rel, SMASH_P + V((0, 0.15, 0)), seg01(t, T_THROW[1], T_SMASH) ** 2)   # ... and falls to the floor
     return c
 
 def knight_pose(t):
@@ -224,15 +225,15 @@ def knight_pose(t):
     rest_l = b + Wk @ V((-0.28, 0.86 - 0.12 * w, 0.1 - 0.18 * sw * (1 - w)))
     P['rh_w'] = tuple(rest_r + V((0, 0.015 * math.sin(t * 2.1), 0))); P['lh_w'] = tuple(rest_l + V((0, 0.015 * math.sin(t * 2.3), 0)))
     P['rpalm'] = tuple(Wk @ V((-1.0, 0, 0.2))); P['lpalm'] = tuple(Wk @ V((1.0, 0, 0.2)))
-    if t < T_SMASH + 0.05 and t >= T_GRAB:                                # holding the pot in both hands
-        c = pot_hold(b, Wk, t)
+    if t < T_SMASH + 0.05 and t >= T_GRAB:                                # holding the pot in both hands (let go at T_THROW[1])
+        c = pot_hold(b, Wk, min(t, T_THROW[1]))
         P['rh_w'] = tuple(c + Wk @ V((0.17, 0.03, 0.0))); P['lh_w'] = tuple(c + Wk @ V((-0.17, 0.03, 0.0)))
         P['rpalm'] = tuple(Wk @ V((-1.0, 0, 0))); P['lpalm'] = tuple(Wk @ V((1.0, 0, 0))); P['rgrip'] = 0.6; P['lgrip'] = 0.6
         P.update(mouth='smile', brow=-0.4, eyes='open')
         if T_RATTLE[0] < t < T_RATTLE[1]: P['head'] = (0.25 * win(t, *T_RATTLE, r=0.3), 0.0, -0.2 * win(t, *T_RATTLE, r=0.3)); P['eyes'] = 'half'
         if T_PEEK[0] < t < T_PEEK[1]: P['head'] = (0.0, -0.35 * win(t, *T_PEEK, r=0.25), 0.0); P['mouth'] = 'o'
         if T_WSNEEZE < t < T_WSNEEZE + 0.6: P['head'] = (0.45 * win(t, T_WSNEEZE, T_WSNEEZE + 0.6, 0.15), 0.0, 0.0)   # glances at her
-        if t > T_LIFT[0]: P.update(mouth='grit', brow=-0.6, eyes='wide', lean=-0.08 * ss(t, *T_LIFT) + 0.2 * seg01(t, T_LIFT[1], T_SMASH))
+        if t > T_LIFT[0]: P.update(mouth='grit', brow=-0.6, eyes='wide', lean=-0.08 * ss(t, *T_LIFT) + 0.28 * ss(t, *T_THROW))
     elif t < T_GRAB:                                                      # (the dash in) reaching for the shelf
         if t > T_GRAB - 0.25:
             pot = CW(E.RING_POT) + V((0, 0.15, 0))
@@ -242,8 +243,10 @@ def knight_pose(t):
     elif t < T_LEAVE:                                                     # the ring: caught, admired, "Best village ever!"
         P.update(mouth='open' if (T0['02'] < t < tend('02') and int(t * 7) % 2) else 'smile', eyes='wide', brow=-0.6)
         up = b + Wk @ V((0.18, 1.5, 0.38))
-        if t < T_CATCH: P['rh_w'] = tuple(lerp3(rest_r, up, ss(t, T_SMASH + 0.05, T_CATCH)))
+        rel_r = pot_hold(b, Wk, T_THROW[1]) + Wk @ V((0.17, 0.03, 0.0))
+        if t < T_CATCH: P['rh_w'] = tuple(lerp3(rel_r, up, ss(t, T_THROW[1], T_CATCH)))
         else: P['rh_w'] = tuple(up + V((0, 0.03 * math.sin(t * 3), 0)))
+        if t < T_CATCH + 0.3: P['lh_w'] = tuple(lerp3(pot_hold(b, Wk, T_THROW[1]) + Wk @ V((-0.17, 0.03, 0.0)), rest_l, ss(t, T_THROW[1], T_CATCH + 0.3)))
         P['rpalm'] = tuple(Wk @ V((0, 0, 1.0))); P['rgrip'] = 0.9
         best = win(t, ws('02', 1) - 0.15, tend('02') + 0.3, 0.3)
         if best > 0:
@@ -253,6 +256,8 @@ def knight_pose(t):
         if sn > 0: P.update(eyes='closed', mouth='o', lean=P['lean'] + 0.25 * sn, head=(0.0, -0.3 * sn, 0.0))
     else:
         P.update(mouth='smile' if w < 0.6 else P['mouth'], eyes='open' if w < 0.6 else P['eyes'])
+        if t < T_LEAVE + 0.45:                                            # lowers the ring hand as he sets off
+            P['rh_w'] = tuple(lerp3(b + Wk @ V((0.18, 1.5, 0.38)), V(P['rh_w']), ss(t, T_LEAVE, T_LEAVE + 0.45)))
     # beats outside the cottage
     if T_RUB[0] <= t < T_RUB[1] + 0.1:                                    # rubs his hands at the man's door
         k = win(t, T_RUB[0], T_RUB[1] + 0.1, 0.2); rb = 0.04 * math.sin(t * 16)
@@ -266,7 +271,7 @@ def knight_pose(t):
             P['rh_w'] = tuple(lerp3(P['rh_w'], tgt + Wk @ V((0.05, 0.0, -0.05)), k)); P['rgrip'] = 0.9
             P.update(eyes='wide', mouth='open', brow=-0.5)
     if T_NECK[0] <= t < T_NECK[1] + 0.1:                                  # puts the amulet over his head
-        k = win(t, T_NECK[0], T_NECK[1] + 0.1, 0.18)
+        k = win(t, T_NECK[0] - 0.1, T_NECK[1] + 0.15, 0.3)
         P['rh_w'] = tuple(lerp3(P['rh_w'], b + Wk @ V((0.14, 1.88, 0.12)), k)); P['lh_w'] = tuple(lerp3(P['lh_w'], b + Wk @ V((-0.14, 1.88, 0.12)), k))
     if t >= T_X3 + 0.1:                                                   # the cheese hangs from his left hand (heavy)
         P['lh_w'] = tuple(b + Wk @ V((-0.33, 0.78 - 0.06 * w, 0.06 + 0.06 * sw))); P['lpalm'] = tuple(Wk @ V((0.3, -1.0, 0))); P['lgrip'] = 0.9
@@ -279,7 +284,7 @@ def knight_pose(t):
         P.update(eyes='wide', mouth='o', brow=0.9, lean=lerp(P['lean'], -0.05, k), crouch=0.0)
         P['rh_w'] = tuple(lerp3(P['rh_w'], b + Wk @ V((0.42, 0.95 + 0.04 * math.sin(t * 50), 0.05)), k))
     if T0['05'] <= t < tend('05'): P.update(mouth='smile' if int(t * 6) % 2 else 'o', eyes='half', brow=0.6)
-    if t >= T_X4 - 0.1 and t < T_WIPE[0] + 0.5:                         # the doll in his right arm
+    if t >= T_X4 - 0.1 and t < T_SW:                         # the doll in his right arm
         hold = doll_hold_hand(b, Wk, t)
         if t >= T_X4 + 0.2: P['rh_w'] = tuple(lerp3(P['rh_w'], hold, ss(t, T_X4 + 0.2, T_X4 + 0.5))); P['rpalm'] = tuple(Wk @ V((0, 1.0, 0))); P['rgrip'] = 0.5
         if T0['06'] < t < tend('06'): P.update(mouth='smile', eyes='half', brow=-0.6, head=(0.0, -0.2, 0.15))
@@ -292,7 +297,7 @@ def knight_pose(t):
     if T_TAP[0] <= t < T_MARCH:                                           # turns to her; takes the knitting with his left hand
         P.update(mouth='o', eyes='open', brow=0.5)
         if t > T_KNIT[0]: P['lh_w'] = tuple(lerp3(P['lh_w'], b + Wk @ V((-0.1, 1.0, 0.4)), ss(t, *T_KNIT))); P['lgrip'] = 0.8
-    if t >= T_MARCH and t < T_WIPE[0] + 0.5: P['lh_w'] = tuple(b + Wk @ V((-0.12, 0.98, 0.38))); P['lgrip'] = 0.8
+    if t >= T_MARCH and t < T_SW: P['lh_w'] = tuple(b + Wk @ V((-0.12, 0.98, 0.38))); P['lgrip'] = 0.8
     if mode == 'seat': return seat_pose(t)
     for k_ in ('rh_w', 'lh_w'):
         if P.get(k_) is None: P.pop(k_, None)
@@ -406,7 +411,7 @@ def knight_items(t, P):
     if T_X4 <= t:                                                         # doll
         d = doll_state(t, P)
         if d is not None: L.append(A.cursed_doll(d[0], d[1], turn=d[2], t=t))
-    if t >= T_KNIT[0] and not seat and t < T_WIPE[0] + 0.5:               # the knitting (handed over in S7)
+    if t >= T_KNIT[0] and not seat and t < T_SW:               # the knitting (handed over in S7)
         c = lerp3(woman_hand_knit(t), V(A._hand(P, 'l')) + Wk @ V((0, 0.02, 0.06)), ss(t, *T_KNIT)) if t < T_KNIT[1] else V(A._hand(P, 'l')) + Wk @ V((0, 0.02, 0.06))
         L.append(A.knitting(c, Wk, t=t))
     if seat:
@@ -432,20 +437,26 @@ def doll_state(t, P):
 
 def chicken_state(t):
     """(base, yaw, peck, speed) - pecks the farmer, then follows the knight"""
-    home = E.house_point('farmer', 'chicken'); fp = farmer_base(t)
+    fp = farmer_base(t); home = V(E.house_point('farmer', 'chicken')); home = home + nz((home - V(fp)) * V((1, 0, 1))) * 0.16   # (pecks at his toes, not his shins)
     if t < T_CHICK[0]:
         return home + V((0.06 * math.sin(t * 1.3), 0, 0.05 * math.cos(t * 0.9))), ang_to(home, fp), 0.5 + 0.5 * math.cos(t * 8.3), 0.15
     kb = V(k_track(t)[0])
     if t < T_CHICK[1]:
         u = sm(seg01(t, *T_CHICK)); return lerp3(home, CH_DST, u), ang_to(home, CH_DST), 0.0, 1.2
     if t < T_LEAVE3 + 0.45: return CH_DST, ang_to(CH_DST, kb), 0.5 + 0.5 * math.cos(t * 7.5), 0.15
-    if t >= T_WIPE[0] + 0.45:                                             # S8: by the rocking chair
+    if t >= T_SW:                                             # S8: by the rocking chair
         c = CW((0.55, 0.0, -0.45)); return c, ang_to(c, CW(E.CHAIR)) + 0.4 * math.sin(t * 0.7), 0.5 + 0.5 * math.cos(t * 7), 0.15
-    lag = 0.45; kb2 = V(k_track(t - lag)[0]); yk = k_track(t - lag)[1]
-    c = kb2 + hd.Ry(yk) @ V((-0.42, 0, -0.3))
+    if t >= T_X4 + 0.4:                                                   # the child's room: it pecks round the rug, out of her way
+        spot = house('child', (-0.35, 0.0, -0.15)); a0 = chicken_follow(T_X4 + 0.4)
+        u = ss(t, T_X4 + 0.4, T_X4 + 1.4); c = lerp3(a0, spot, u)
+        return c, ang_to(c, K_CHILD) + 0.5 * math.sin(t * 0.8) * u, (0.5 + 0.5 * math.cos(t * 7.5)) * u, 1.0 - 0.85 * u
+    c = chicken_follow(t); kb2 = V(k_track(t - 0.45)[0]); yk = k_track(t - 0.45)[1]
     moving = np.linalg.norm((V(k_track(t)[0]) - kb2)[[0, 2]]) > 0.05
     return c, ang_to(c, kb) if not moving else yk, 0.0 if moving else 0.5 + 0.5 * math.cos(t * 7.5), 1.0 if moving else 0.15
 
+def chicken_follow(t):
+    lag = 0.45; kb2 = V(k_track(t - lag)[0]); yk = k_track(t - lag)[1]
+    return kb2 + hd.Ry(yk) @ V((-0.62, 0, -0.5))
 def cloud_state(t):
     """(centre, zap, target)"""
     wh = woman_head(t)
@@ -461,23 +472,33 @@ def cloud_state(t):
 def cure(t, role):
     tx = {'woman': T_X1, 'man': T_X2, 'farmer': T_X3, 'child': T_X4}[role]
     c = ss(t, tx, tx + 1.2)
-    if role == 'woman' and t >= T_WIPE[0] + 0.4: return 0.0               # (S8: the knight's chair: the cottage is sick again)
+    if role == 'woman' and t >= T_SW: return 0.0               # (S8: the knight's chair: the cottage is sick again)
     return c
 def woman_head(t):
     P = woman_cache(t)
     return V(P[0]['_head']) if P is not None else CW(E.CHAIR) + V((0, 1.3, 0))
 _WC = {}
+def woman_key(t):
+    if t < 28.3 or t >= T_SW: return 'chair'
+    return 'walk' if t < T_WOMAN_IN else ('stop' if t < T_MARCH else 'march')
 def woman_cache(t):
     if t not in _WC:
         if len(_WC) > 64: _WC.pop(next(iter(_WC)))
-        _WC[t] = woman_build(t)
+        if woman_key(t) in ('stop', 'march') and woman_key(t - 0.17) != woman_key(t):
+            def pf(x):                                                    # (a dry solve: body_qa sees one woman)
+                lv = hd.human; hd.human = getattr(lv, '__wrapped__', lv)
+                try: return woman_build(x)[0]
+                finally: hd.human = lv
+            st = smooth_switch(t, woman_key, pf, lambda P__: woman_mesh(P__, x_t=t))
+        else: st = woman_build(t)
+        _WC[t] = st
     return _WC[t]
-W_STOP = house('child', (-0.35, 0.0, -0.95))
+W_STOP = house('child', (0.1, 0.0, -1.15))
 W_PATH = [(28.3, CW((-1.6, 0.0, -2.1))), (28.9, DOOR_W), (29.4, OUTSIDE_W), (34.2, TH['child'] + V((0.3, 0, 0.35))), (T_WOMAN_IN - 0.05, W_STOP)]
 W_OUT = [(T_MARCH, W_STOP), (T_MARCH + 0.9, TH['child'] + V((0.6, 0, 0.3))), (T_MARCH + 4.0, V((0.4, 0, 8.5)))]
 def woman_build(t):
-    if t < 28.3 or t >= T_WIPE[0] + 0.4:                                   # in the rocking chair (t<0: not used)
-        if t >= T_WIPE[0] + 0.4: return None
+    if t < 28.3 or t >= T_SW:                                   # in the rocking chair (t<0: not used)
+        if t >= T_SW: return None
         heal = cure(t, 'woman'); P = seat_pose(t, 'woman')
         P.update(mouth='smile' if heal > 0.63 else 'o', head=(0.16 * heal, -0.27 + 0.24 * heal, 0.085 * (1 - heal)))
         if heal > 0.5: P.update(lean=0.15 - 0.1 * heal)
@@ -488,21 +509,33 @@ def woman_build(t):
         an = A.anchors(P); Wc = hd.Ry(P['yaw'])
         q += A.knitting(0.5 * (an['right_grip'] + an['left_grip']) + Wc @ V((0, -0.008, 0.042)), Wc, t=t)
         return P, q
-    if t < T_WOMAN_IN: b = path(W_PATH, t, smooth=False); yaw = ang_to(b, path(W_PATH, t + 0.1, smooth=False)); walking = True
-    elif t < T_MARCH: b = W_STOP; yaw = ang_to(b, V(k_track(t)[0])); walking = False
-    else: b = path(W_OUT, t, smooth=False); yaw = ang_to(b, path(W_OUT, t + 0.1, smooth=False)); walking = True
+    if t < T_WOMAN_IN:
+        b = path(W_PATH, t, smooth=False); walking = True
+        d_ = path(W_PATH, min(t + 0.05, T_WOMAN_IN - 0.06), smooth=False) - path(W_PATH, t - 0.05, smooth=False)
+        yaw = math.atan2(d_[0], d_[2]) if np.linalg.norm(d_) > 1e-4 else ang_to(W_PATH[-2][1], W_STOP)
+    elif t < T_MARCH:
+        b = W_STOP; walking = False; y_in = ang_to(W_PATH[-2][1], W_STOP)
+        yaw = alerp(y_in, ang_to(b, V(k_track(t)[0])), ss(t, T_WOMAN_IN - 0.05, T_WOMAN_IN + 0.45))
+    else:
+        b = path(W_OUT, t, smooth=False); walking = True
+        yaw = alerp(ang_to(W_STOP, V(k_track(T_MARCH)[0])), ang_to(b, path(W_OUT, t + 0.1, smooth=False)), ss(t, T_MARCH, T_MARCH + 0.45))
     P = dict(base=tuple(b), yaw=yaw, eyes='open', mouth='smile', head=(0.0, 0.05, 0.0), lean=0.02, rpole=(1, -.44, -.22), lpole=(-1, -.44, -.22))
     if walking: P.update(walk=(t - 28.0) * 7.5, stride=0.3, lift=0.08)
     Wy = hd.Ry(yaw)
     P['rh'] = (0.3, 0.98, 0.25); P['lh'] = (-0.3, 0.92, 0.12)
-    if T_TAP[0] <= t < T_TAP[1] + 0.1:
-        P['lh_w'] = tuple(V(knight_cache(t)[0]['_chest']) + hd.Ry(k_track(t)[1]) @ V((-0.22, 0.12, 0.0)))
-    if T_KNIT[0] - 0.2 <= t < T_KNIT[1]: P['lh_w'] = tuple(woman_hand_knit(t))
+    rest_l = V(b) + Wy @ V((-0.3, 0.92, 0.12))
+    if T_TAP[0] - 0.25 <= t < T_KNIT[1] + 0.3:                           # pats his shoulder, then holds out the knitting
+        tap = V(knight_cache(t)[0]['_chest']) + hd.Ry(k_track(t)[1]) @ V((-0.22, 0.12, 0.0))
+        h_ = lerp3(rest_l, tap, ss(t, T_TAP[0] - 0.25, T_TAP[0] + 0.05))
+        h_ = lerp3(h_, woman_hand_knit(t), ss(t, T_TAP[1] - 0.05, T_KNIT[0] + 0.25))
+        h_ = lerp3(h_, rest_l, ss(t, T_KNIT[1], T_KNIT[1] + 0.3)); P['lh_w'] = tuple(h_)
     if T0['08'] < t < tend('08'): P['mouth'] = 'smile' if int(t * 6) % 2 else 'open'
-    shawl = t < T_SHAWL[0] + 0.15
-    q = A.villager('woman', P, sick=0.0, shawl=shawl, armor=True, t=t)
+    return P, woman_mesh(P, x_t=t)
+def woman_mesh(P, x_t):
+    t = x_t; Wy = hd.Ry(P['yaw'])
+    q = A.villager('woman', P, sick=0.0, shawl=t < T_SHAWL[0] + 0.15, armor=True, t=t)
     q += A.old_sword(A._hand(P, 'r'), Wy @ hd.Rz(-0.3) if t >= T_MARCH else Wy @ hd.Rz(-2.6))
-    return P, q
+    return q
 def woman_hand_knit(t):
     return W_STOP + hd.Ry(ang_to(W_STOP, K_CHILD)) @ V((-0.15, 1.05, 0.42))
 def woman_layers(t):
@@ -533,18 +566,19 @@ def villager_pose(role, t):
         return P, dict(sick=0.0, armor=True, t=t), 'hero'
     if role == 'man':
         hop = A.hiccup_hop((t * 1.11) % 1) * (1 - c) * V((0, 1, 0))
-        up = ss(t, *T_MAN_UP)
-        P.update(base=tuple(place((.51, .578 + 0.12 * up, -.32)) + hop), pitch=-1.38 + 1.1 * up, lean=.10, head=(.05, .12 - 0.2 * up, .02),
+        up = ss(t, *T_MAN_UP)                                             # sits up in bed: the spine curls up, the legs stay on the mattress
+        P.update(base=tuple(place((.51, .578, -.32)) + hop), pitch=-1.38, lean=.10 + 1.05 * up, head=(.05, .12 + 0.35 * up, .02),
                  rf_w=tuple(place((.33, .648, -.23)) + hop), lf_w=tuple(place((.70, .648, -.28)) + hop), rh=(.30, .91, .20), lh=(-.32, .87, .21))
-        if c > 0.3:
-            wv = math.sin((t - T_X2) * 9); P.update(mouth='smile', eyes='open', rh=(0.36, 1.45 + 0.05 * wv, 0.15 + 0.1 * wv))
+        if c > 0.0:
+            wv = math.sin((t - T_X2) * 9) * c; P.update(mouth='smile' if c > 0.3 else 'o', eyes='open', rh=tuple(lerp3((.30, .91, .20), (0.36, 1.45 + 0.05 * wv, 0.15 + 0.1 * wv), c)))
         return P, kw, 'man'
     if role == 'farmer':
         P.update(head=(-.27, -.35, .07), crouch=.065, rh=(.34, .74, .25), lh=(-.34, .87, .14), roll=.028 * math.sin(t * 9) * (1 - c))
         if t >= T_STRETCH[0]:                                             # stretches, then walks to his door and stands in the sun
             k = win(t, T_STRETCH[0], T_STRETCH[1] + 0.3, 0.3)
-            P.update(head=(0.0, 0.3 * k, 0.0), crouch=0.0, lean=-0.1 * k, mouth='smile', eyes='closed' if k > 0.5 else 'open',
-                     rh=(0.25, 0.74 + 1.2 * k, 0.1), lh=(-0.25, 0.87 + 1.1 * k, 0.1), roll=0.0)
+            P.update(head=tuple(lerp3((-.27, -.35, .07), (0.0, 0.3, 0.0), ss(t, T_STRETCH[0], T_STRETCH[0] + 0.4))), crouch=0.065 * (1 - k), lean=lerp(0.17, -0.1, k),
+                     mouth='smile', eyes='closed' if k > 0.5 else 'open', roll=0.0,
+                     rh=tuple(lerp3((.34, .74, .25), (0.25, 1.94, 0.1), k)), lh=tuple(lerp3((-.34, .87, .14), (-0.25, 1.97, 0.1), k)))
             if t >= T_STRETCH[1]:
                 u = seg01(t, T_STRETCH[1], T_STRETCH[1] + 1.4); a_ = V(E.house_point('farmer', 'actor')); b_ = TH['farmer'] + V((-0.2, 0, -0.5))
                 P['base'] = tuple(lerp3(a_, b_, u)); P['yaw'] = ang_to(a_, b_) if u < 1 else -PI / 2 - 0.4
@@ -560,6 +594,13 @@ def villager_pose(role, t):
                  walk=(t - T_GIGGLE[0]) * 13, stride=0.3, lift=0.12, mouth='open', eyes='closed', head=(0, 0.2, 0), lean=0.15,
                  rh=(0.3, 1.0, 0.3), lh=(-0.3, 1.0, 0.3))
     return P, kw, 'child'
+def v_key(role, t):
+    if t >= T_GROUP: return 'hero'
+    if role == 'man': return 'sick' if t < T_X2 else 'up'
+    if role == 'farmer':
+        if t < T_STRETCH[1]: return 'idle'
+        return 'walk' if t < T_STRETCH[1] + 1.4 else 'sun'
+    return 'idle' if t < T_GIGGLE[0] else 'run'
 _VC = {}
 def villager_layers(t):
     out = []
@@ -570,7 +611,11 @@ def villager_layers(t):
             st = villager_pose(role, t)
             if st is None: _VC[key] = []
             else:
-                P, kw, mode = st; q = A.villager(role, P, **kw); L = [q]
+                P, kw, mode = st
+                if villager_pose(role, t - 0.17) is not None and v_key(role, t - 0.17) != v_key(role, t) and v_key(role, t) != 'hero':
+                    P, q = smooth_switch(t, lambda x: v_key(role, x), lambda x: villager_pose(role, x)[0], lambda P_: A.villager(role, P_, **kw))
+                else: q = A.villager(role, P, **kw)
+                L = [q]
                 if mode == 'hero':
                     g = A._hand(P, 'r'); Wy = hd.Ry(P['yaw'])
                     if role == 'man': L.append(A.retired_bow(g, (0.1, 0.95, 0.15)))
@@ -586,7 +631,7 @@ def villager_layers(t):
 def red_layers(t):
     if t < T_RED - 0.05: return []
     tt = t - DUR                                                          # the opening dash, replayed
-    P = knight_pose(tt); P['base'] = tuple(V(P['base'])); q = [A.knight(P, red=True), QEG.shield_back(P)]
+    P, Qr = smooth_switch(tt, lambda x: k_track(x)[2], knight_pose, lambda P_: A.knight(P_, red=True)); q = [Qr, QEG.shield_back(P)]
     if tt >= T_GRAB: q.append(A.breakable_pot(pot_hold(V(k_track(tt)[0]), hd.Ry(k_track(tt)[1]), tt) - V((0, 0.15, 0)), hd.Ry(P['yaw']), t=t))
     return q
 
@@ -601,7 +646,7 @@ def cam_cottage(tr):
     p = lerp3(p, V((0.16, 1.22, 0.85)), k) + d; g = lerp3(g, V((0.12, 1.25, -1.55)), k)
     return CW(p), CW(g), lerp(f, 60, k)
 CUTS = [('open', 0.0), ('exit', 8.85), ('street', 11.85), ('man', 12.95), ('run1', T_LEAVE2), ('farm', T_X3 - 0.9), ('trudge', T_LEAVE3),
-        ('room', T_DTURN[1] + 0.3), ('twist', tend('07') + 0.3), ('wipe', T_WIPE[0]), ('end', T_WIPE[1])]
+        ('room', T_DTURN[1] + 0.3), ('twist', tend('07') + 0.3), ('wipe', T_WIPE[0]), ('end', WM)]
 _CT = dict(CUTS); _CN = [n for n, _ in CUTS]
 def scene(t):
     nm = CUTS[0][0]
@@ -709,26 +754,33 @@ def street_env(t, **kw):
             return 1.5 < c[0] < 2.9 and -3.5 < c[2] < -2.1 and ps[:, 1].max() > 0.05
         _SB['base'] = [f for f in L[0] if not well(f)]
     L[0] = _SB['base']; return L
+LAYER_NAMES = []
 def world_layers(t, pos=None):
-    L = []
+    L = []; NM = []
+    def add(nm, xs):
+        for x in xs: L.append(x); NM.append(nm)
     pot_on = T_WIPE[1] <= t < DUR + T_GRAB                                # (a new pot on the shelf for the newcomer)
     sword_on = t < 28.3
-    L += street_env(t, sick=sick_map(t), items=env_items(t), pot=pot_on, sword=sword_on)
-    if T_SMASH <= t < T_SMASH + 3.0: L.append(A.breakable_pot(SMASH_P, hd.Ry(0.4), broken=t - T_SMASH, t=t))
-    L += woman_layers(t)
-    L += villager_layers(t)
-    L += knight_layers(t)
-    L += red_layers(t)
-    cs = chicken_state(t); L.append(A.chicken(cs[0], cs[1], t=t, peck=cs[2], speed=cs[3]))
-    cc, zap, tg = cloud_state(t); L.append(A.rain_cloud(cc, t=t, zap=zap, target=tg))
-    if T_ZAP <= t < T_ZAP + 0.7: L.append(fx.sparks(t, T_ZAP, tuple(khead(T_ZAP) + V((0, 0.12, 0))), life=0.6, n=14, r=0.45, seed=7))
-    if T_BLANKET <= t < T_BLANKET + 0.6: L.append(fx.puff(t, T_BLANKET, tuple(CW(E.CHAIR) + V((0, 0.7, 0.2))), life=0.55, n=8, r=0.4, col=(111, 135, 119), seed=3))
-    if T_SMASH <= t < T_SMASH + 0.5: L.append(fx.puff(t, T_SMASH, tuple(SMASH_P + V((0, 0.1, 0))), life=0.45, n=9, r=0.35, col=(190, 140, 110), seed=4))
+    add('env', street_env(t, sick=sick_map(t), items=env_items(t), pot=pot_on, sword=sword_on))
+    for i, n_ in enumerate(('base', 'life', 'room_man', 'room_farmer', 'room_child', 'cot_floor', 'cot_props', 'cot_fire')):
+        if i < len(NM): NM[i] = n_
+    if T_SMASH <= t < T_SMASH + 3.0: add('shards', [A.breakable_pot(SMASH_P, hd.Ry(0.4), broken=t - T_SMASH, t=t)])
+    add('woman', woman_layers(t))
+    add('villagers', villager_layers(t))
+    add('knight', knight_layers(t))
+    add('red', red_layers(t))
+    cs = chicken_state(t); add('chicken', [A.chicken(cs[0], cs[1], t=t, peck=cs[2], speed=cs[3])])
+    cc, zap, tg = cloud_state(t); add('cloud', [A.rain_cloud(cc, t=t, zap=zap, target=tg)])
+    if T_ZAP <= t < T_ZAP + 0.7: add('fx', [fx.sparks(t, T_ZAP, tuple(khead(T_ZAP) + V((0, 0.12, 0))), life=0.6, n=14, r=0.45, seed=7)])
+    if T_BLANKET <= t < T_BLANKET + 0.6: add('fx', [fx.puff(t, T_BLANKET, tuple(CW(E.CHAIR) + V((0, 0.7, 0.2))), life=0.55, n=8, r=0.4, col=(111, 135, 119), seed=3)])
+    if T_SMASH <= t < T_SMASH + 0.5: add('fx', [fx.puff(t, T_SMASH, tuple(SMASH_P + V((0, 0.1, 0))), life=0.45, n=9, r=0.35, col=(190, 140, 110), seed=4)])
     for tx, who in ((T_X1, 'woman'), (T_X2, 'man'), (T_X3, 'farmer'), (T_X4, 'child')):   # green cure sparkles
         if tx <= t < tx + 1.4:
             c = woman_head(t) if who == 'woman' else (V(villager_pose(who, tx)[0]['base']) + V((0, 1.0, 0)))
-            L.append(fx.heal(t, tx, tuple(c), life=1.3, n=10, r=0.4))
-    return [l for l in L if l]
+            add('fx', [fx.heal(t, tx, tuple(c), life=1.3, n=10, r=0.4)])
+    keep = [i for i, l in enumerate(L) if l]
+    LAYER_NAMES[:] = [NM[i] for i in keep]
+    return [L[i] for i in keep]
 def world(t, cam=None, fov=None): return world_layers(t), None
 def lights_for(t, k_in):
     sk = sick_map(t)
@@ -738,7 +790,10 @@ def lights_for(t, k_in):
     if T_ZAP <= t < T_ZAP + 0.25: out.append((tuple(khead(T_ZAP) + V((0, 0.4, 0))), (230, 230, 255), 3.0 * (1 - seg01(t, T_ZAP, T_ZAP + 0.25))))
     return out
 def frame_low(t):
-    pos, tgt, fov = cam_shot(t); cam = Camera.look(tuple(pos), tuple(tgt)); k_in = kin(pos)
+    pos, tgt, fov = cam_shot(t)
+    if os.environ.get('TESTCAM'):                                         # debug: a fixed camera "x,y,z,tx,ty,tz,fov"
+        c_ = [float(x) for x in os.environ['TESTCAM'].split(',')]; pos, tgt, fov = V(c_[:3]), V(c_[3:6]), c_[6]
+    cam = Camera.look(tuple(pos), tuple(tgt)); k_in = kin(pos)
     amb = lerp(0.61, 0.33, k_in); fs, fe = lerp(10, 7, k_in), lerp(36, 25, k_in)
     R_ = Renderer(W, H, fog=E.SKY)
     img, vi, zb = zrender(R_, cam, world_layers(t), lights_for(t, k_in), fov=fov, fog_start=fs, fog_end=fe, ambient=amb, return_z=True)
@@ -765,7 +820,7 @@ def question(d, t):
     for s, c, col in zip(TX['q'], (12, 13, 14), (WHT, WHT, GOLD)):
         c = min(c, int(1020 / (len(s) * 6 - 1))); c = max(4, int(round(c * (0.6 + 0.4 * k)))); ctext(d, s, y, c, col, o=7); y += 8 * c + 30
 def str_hud(d, t):
-    if not (T_X1 - 0.05 <= t < T_WIPE[0] + 0.4): return                    # (hidden again in the cottage: STR 99 is a new round)
+    if not (T_X1 - 0.05 <= t < T_SW): return                    # (hidden again in the cottage: STR 99 is a new round)
     n = strength(t)
     flash = max([win(t, x, x + 0.7, 0.08) for x in X_TIMES] + [0.0])
     x0, y0 = 46, 150; sc_ = 6
@@ -816,9 +871,9 @@ def frame_final(t):
     if T_ZAP <= t < T_ZAP + 0.3: arr = fx.flash(arr, t, T_ZAP, 0.06, (235, 235, 255), 0.3); arr = fx.shake(arr, t, T_ZAP, 0.3, 14)
     if T_SMASH <= t < T_SMASH + 0.3: arr = fx.shake(arr, t, T_SMASH, 0.25, 8)
     if T_DROP <= t < T_DROP + 0.25: arr = fx.flash(arr, t, T_DROP, 0.08, (255, 60, 60), 0.35)
-    wm = 0.5 * (T_WIPE[0] + T_WIPE[1])                                    # the rain-cloud wipe
-    if T_WIPE[0] + 0.25 <= t < T_WIPE[1] + 0.25:
-        k = 1 - min(1.0, abs(t - wm) / 0.4); k = k * k * (3 - 2 * k)
+    wm = WM                                                               # the rain-cloud wipe (a 0.3 s full plateau hides the set change)
+    if WM - 0.45 <= t < WM + 0.45:
+        k = 1 - min(1.0, max(0.0, abs(t - wm) - 0.15) / 0.3); k = k * k * (3 - 2 * k)
         arr = arr * (1 - k) + V(CLOUD, np.float32) * k
     if SUBS: arr = SUBS.apply(arr, t)
     arr = CTA.apply(arr, t)
@@ -836,3 +891,144 @@ if TEST and __name__ == '__main__':
     dd = ImageDraw.Draw(shp)
     for i, (im, x) in enumerate(zip(ims, ts)): shp.paste(im, ((i % per_) * (tw_ + 2), (i // per_) * (th + 18))); dd.text(((i % per_) * (tw_ + 2) + 4, (i // per_) * (th + 18) + th + 3), f'{x:.2f} {x / SPEED:.1f}f {scene(x)}', fill=(255, 255, 0))
     shp.save(os.environ.get('TEST_OUT', 'test_hy.png')); print('test written', DUR, round(DUR / SPEED, 2), SEQS); sys.exit()
+
+QA = dict(fps=FPS, dur=DUR, W=W, frame=lambda t: Image.fromarray(np.clip(frame_final(t), 0, 255).astype(np.uint8)).resize((W, H), Image.BOX), chars={},
+          geom=lambda t, name, st, V_: [], camera=lambda t: cam_shot(t)[0], min_cam_dist=0.3, camera_ok=lambda p: True, allow_jump=[], weapon_events=[],
+          scenes=[dict(id=nm, t0=a, t1=cut_end(nm), action=nm) for nm, a in CUTS],
+          texts=lambda: [('hud', s, 10) for s in TX['q']])
+
+# =====================================================================================================================
+#                                                      AUDIO
+# =====================================================================================================================
+def cues():
+    return [('sick_cottage', 0.0, T_X1), ('first_cure', T_X1, 9.3), ('open_doors', 9.3, T_X2), ('second_cure', T_X2, T_X3),
+            ('third_cure', T_X3, T_X4 - 0.1), ('doll', T_X4 - 0.1, T_DROP - 0.05), ('former_heroes', tend('07') + 0.1, T_WIPE[1]),
+            ('mirror', T_WIPE[1], DUR)]
+def sfx_cues():
+    import examples.villageloot_sfx as VS
+    C = VS.Cue
+    c = [C('sneeze_elder', T_WSNEEZE, .26, -.28), C('pot_break', T_SMASH, .42, .06), C('exchange_ring', T_X1, .25, .01),
+         C('cloud_pass', 0.5 * (T_CLOUD[0] + T_CLOUD[1]) - 0.35, .17, -.12), C('sneeze_knight', T_KSNEEZE - 0.1, .34, .11),
+         C('exchange_amulet', T_X2, .26), C('exchange_cheese', T_X3, .25), C('chicken_cluck', T_CHICK[0] + 0.05, .34, -.23),
+         C('chicken_cluck', T_CHICK[1] + 0.3, .2, -.1), C('helmet_zap', T_ZAP, .46, .07), C('exchange_doll', T_X4, .28),
+         C('doll_turn', T_DTURN[0] + 0.05, .28, .07), C('child_giggle', T_GIGGLE[0] + 0.1, .22, -.30), C('child_giggle', T_GIGGLE[0] + 0.9, .14, .2),
+         C('porcelain_tap', T_DROP - 0.04, .33, .05), C('cannot_drop', T_DROP, .48), C('doll_rebound', T_REBOUND[0] + 0.05, .41, .05),
+         C('cloud_drizzle', T_SILENT[0], .073, .03), C('knitting_ticks', 0.6, .14, -.25), C('knitting_ticks', 2.0, .12, -.25),
+         C('knitting_ticks', T_KNIT[1] - 0.1, .25, -.10), C('cloud_pass', T_WIPE[0] + 0.2, .105), C('knitting_ticks', T_WIPE[1] + 0.4, .18, -.21),
+         C('knitting_ticks', T_WIPE[1] + 1.7, .14, -.21), C('cloud_pass', T_BLANKET - 0.1, .08, -.3)]
+    for k_ in np.arange(12.95, T_X2, 1 / 1.11):                            # the man's hiccups (his bed hop: t * 1.11 cycles)
+        h0 = math.ceil(k_ * 1.11) / 1.11
+        if h0 < T_X2: c.append(C('hiccup_man', h0 + 0.05, .16, -.3))
+    for i, h_ in enumerate(HIC):
+        if h_ < DUR - 0.3 and not (T_WIPE[0] - 0.2 < h_ < T_WIPE[1] + 0.2): c.append(C('hiccup_knight', h_ + 0.02, .36 if i < 2 or T_SILENT[0] < h_ < T_SILENT[1] else .24, .08))
+    pk = []                                                               # chicken pecks: on every peck-down
+    for f in range(int(T_CHICK[0] * FPS), N):
+        t = f / FPS; t2 = (f + 1) / FPS
+        if chicken_state(t)[2] < 0.15 <= chicken_state(t2)[2] and (not pk or t - pk[-1] > 0.4): pk.append(t)
+    for t in pk: c.append(C('chicken_peck', t, .16 if not (T_SILENT[0] < t < T_SILENT[1]) else .26, -.15))
+    for t in np.arange(0.2, T_CHICK[0], 0.9):                             # (pecking the farmer before)
+        if 17.0 < t: c.append(C('chicken_peck', t, .1, .2))
+    return [x for x in c if 0 <= x.time < DUR]
+def step_times(track, a, b, stride_fn):
+    out = []; prev = None
+    for f in range(int(a * 48), int(b * 48)):
+        t = f / 48; m = track(t)[2]
+        if m not in ('walk', 'run', 'trudge'): prev = None; continue
+        ph = gait_phase(t, stride_fn(t, m), track); k = int(ph / PI)
+        if prev is not None and k != prev: out.append((t, m))
+        prev = k
+    return out
+def build_audio(path):
+    import soundfile as _sf
+    from nightkit import sfx
+    from nightkit.audio import Sound, duck_envelope
+    import examples.villageloot_music as VM
+    import examples.villageloot_sfx as VS
+    s = Sound(DUR, loop=False, seed=77); sr = s.sr; n = s.n; t = s.t
+    FX = np.zeros(n)
+    def put(buf, x, t0, v=1.0):
+        i = int(round(t0 * sr))
+        if i >= n or i + len(x) <= 0: return
+        if i < 0: x = x[-i:]; i = 0
+        j = min(n, i + len(x)); buf[i:j] += (x * v)[:j - i]
+    def T_(d): return s.T(d)
+    def thud(t0, f=60, v=0.1, d=0.3): tt = T_(d); put(FX, np.sin(2 * np.pi * f * tt * (1 - 0.3 * tt / d)) * np.exp(-tt * 14), t0, v)
+    def knock(t0, f=420, v=0.2, seed=0):
+        tt = T_(0.12); r = np.random.default_rng(seed)
+        x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 55) + 0.6 * np.sin(2 * np.pi * f * 2.7 * tt) * np.exp(-tt * 80)
+        put(FX, x + sfx.bandpass(r.normal(0, 1, len(tt)) * np.exp(-tt * 160) * 0.5, 1500, 6000), t0, v)
+    def clink(t0, v=0.03, seed=0, f=2600): knock(t0, f, v, seed)
+    def hiss(t0, d, lo, hi, v, seed, att=0.01, dec=8.0):
+        tt = T_(d); r = np.random.default_rng(seed); put(FX, sfx.bandpass(r.normal(0, 1, len(tt)), lo, hi) * np.minimum(1, tt / att) * np.exp(-tt * dec), t0, v)
+    # knight feet (heavier and slower as he weakens) + the sword tip scraping once he is weak
+    st = step_times(k_track, 0.0, T_WIPE[0], lambda tt, m: 0.45 if m == 'run' else (0.34 if m == 'walk' else 0.3 - 0.08 * weak(tt)))
+    for i, (ts, m) in enumerate(st):
+        w = weak(ts); thud(ts, 70 - 15 * w, 0.05 + 0.03 * w, 0.18 + 0.1 * w); clink(ts + 0.01, 0.018, 100 + i)
+        if w > 0.6: hiss(ts + 0.02, 0.22, 1800, 5500, 0.012, 300 + i, 0.02, 9)
+    for i, ts in enumerate(np.arange(T_RED + 0.1, DUR - 0.7, 0.23)): thud(ts, 70, 0.05, 0.18); clink(ts + 0.01, 0.018, 400 + i)   # the newcomer's dash
+    # villagers' feet in S7, the woman's walk, the child running out
+    for k_, (a_, b_, rate) in enumerate(((T_GROUP + 2.2, T_WIPE[0], 0.4), (T_GROUP + 2.4, T_WIPE[0], 0.42), (T_GROUP + 2.6, T_WIPE[0], 0.33),
+                                          (T_WOMAN_IN - 1.6, T_WOMAN_IN, 0.4), (T_MARCH, T_MARCH + 2.0, 0.4), (T_GIGGLE[0], T_GIGGLE[0] + 1.6, 0.17))):
+        x = a_
+        while x < b_: knock(x, 300 + 40 * k_, 0.022, 500 + int(x * 10)); x += rate
+    # props + gags
+    put(FX, sfx.whoosh(0.35, 400, 1800, 600), T_LIFT[1] - 0.05, 0.05)                                         # the pot swung down
+    put(FX, sfx.whoosh(0.5, 900, 2600, 601), T_SMASH + 0.05, 0.03); clink(T_CATCH, 0.06, 602, 3300)          # the ring flies, caught
+    clink(T_NECK[1] - 0.05, 0.05, 603, 2400); put(FX, sfx.whoosh(0.3, 500, 1500, 604), T_NECK[0], 0.03)      # amulet on
+    thud(T_X3 + 0.1, 90, 0.05, 0.2)                                                                           # the cheese is heavy
+    put(FX, sfx.whoosh(0.35, 300, 1200, 605), T_SHAWL[0], 0.05); clink(T_TAP[0] + 0.1, 0.05, 606, 1800)      # shawl off, a tap on the pauldron
+    for k_ in range(6): tt_ = T_RATTLE[0] + 0.15 + 0.17 * k_; clink(tt_, 0.03, 610 + k_, 2900 + 200 * (k_ % 3))   # the ring rattles in the pot
+    put(FX, sfx.whoosh(0.4, 300, 1400, 620), T_RED - 0.1, 0.05); thud(DUR - 0.75, 70, 0.06, 0.2)            # the newcomer bursts in
+    # ambience: the fire inside, birds + breeze outside (by where the lens is)
+    kin_e = np.interp(t, np.arange(0, DUR + 0.1, 0.1), [kin(cam_shot(min(x, DUR - 1e-3))[0]) for x in np.arange(0, DUR + 0.1, 0.1)])
+    r = np.random.default_rng(700); crackle = sfx.bandpass(r.normal(0, 1, n), 800, 5000) * (r.random(n) > 0.988)
+    FX += crackle * 0.05 * kin_e
+    wind = sfx.bandpass(np.random.default_rng(701).normal(0, 1, n), 150, 900) * (0.6 + 0.4 * np.sin(t * 0.7)); FX += wind * 0.012 * (1 - kin_e)
+    for k_, tb in enumerate(np.arange(9.8, T_X4 - 0.5, 1.37)):            # birds
+        f0 = 2600 + 500 * ((k_ * 7) % 5)
+        for j in range(2 + k_ % 2):
+            tt = T_(0.09); put(FX, np.sin(2 * np.pi * (f0 + 900 * tt / 0.09) * tt) * np.sin(np.pi * tt / 0.09), tb + 0.13 * j, 0.012 * (1 - 0.5 * float(kin(cam_shot(tb)[0]))))
+    rain = sfx.rain_bed(DUR, seed=40, drops_per_s=30); rain = rain[:n] if len(rain) >= n else np.concatenate([rain, np.zeros(n - len(rain))])
+    FX += rain * 0.02 * (1 + 1.5 * np.clip((t - T_SILENT[0]) / 0.3, 0, 1) * np.clip((T_SILENT[1] - t) / 0.3, 0, 1))
+    put(FX, cta.chime(sr), CTA.t0, 1.0)
+    # Codex's comedy + foley one-shots, placed on our picture
+    st_ = VS.mix(sfx_cues(), DUR); cf = (st_['comedy'] + st_['foley']).astype(float)
+    cf = cf[:n] if len(cf) >= n else np.vstack([cf, np.zeros((n - len(cf), 2))])
+    # music (Codex score, build seconds)
+    sc_ = VM.score(cues(), DUR, sr); mus = (sc_['music'] + sc_['stings']).astype(float)
+    mus = mus[:n] if len(mus) >= n else np.vstack([mus, np.zeros((n - len(mus), 2))])
+    # voice (line 04 is cut into its three sentences)
+    NB = np.zeros(n); wins = []
+    raw04 = None
+    for k_, t0 in LINES:
+        src = '04' if k_ in SPLIT['04'] else k_
+        a_, ar = _sf.read(os.path.join(TTS_DIR, 'hy', f'{src}.wav')); a_ = a_ if a_.ndim == 1 else a_.mean(1)
+        a_ = np.interp(np.arange(int(len(a_) * sr / ar)) / sr, np.arange(len(a_)) / ar, a_)
+        if src == '04':
+            i_ = SPLIT['04'].index(k_); c0 = int(CUT04[i_] * sr); c1 = int(CUT04[i_ + 1] * sr) if CUT04[i_ + 1] is not None else len(a_)
+            a_ = a_[c0:c1].copy(); fl = int(0.01 * sr); a_[:fl] *= np.linspace(0, 1, fl); a_[-fl:] *= np.linspace(1, 0, fl)
+        act = np.abs(a_) > 0.02 * np.abs(a_).max(); g_ = 0.12 / np.sqrt((a_[act] ** 2).mean())
+        put(NB, a_ * g_, t0); wins.append((t0, t0 + len(a_) / sr))
+    gd = duck_envelope(n, sr, wins, -12.0, 0.04, 0.3)
+    fxx = FX * (0.55 + 0.45 * gd)
+    mg = 0.13 + 0.27 * np.clip((gd - 0.25) / 0.75, 0, 1) ** 2
+    cg = 0.3 + 0.7 * gd                                                    # the one-shots dip a little under the voice too
+    L = fxx + mus[:, 0] * mg + cf[:, 0] * cg; R_ = np.roll(fxx, 200) + mus[:, 1] * mg + cf[:, 1] * cg
+    pk0 = max(np.abs(L).max(), 1e-6); gv = pk0 * 1.1 / np.abs(NB).max()
+    if os.environ.get('MIXREPORT'):
+        for k_, t0 in LINES:
+            i0, i1 = int(t0 * sr), int(min(DUR, t0 + SCR['dur'][k_]) * sr); v_ = NB[i0:i1] * gv; b_ = (L[i0:i1] + R_[i0:i1]) / 2
+            print('mix', k_, SCR['spk'][k_], 'voice/back %+.1f dB' % (20 * np.log10(np.sqrt((v_ ** 2).mean()) / (np.sqrt((b_ ** 2).mean()) + 1e-9))))
+    s.L = L + NB * gv; s.R = R_ + NB * gv; s.reverb(0.08, length=0.9, decay=3.0)
+    fi = np.clip(t / 0.008, 0, 1); s.L = s.L * fi; s.R = s.R * fi
+    return s.save(path, peak=0.9)
+if __name__ == '__main__' and os.environ.get('PART') == 'audio':
+    print(build_audio(os.path.join(OUT, os.environ.get('AUDIO_NAME', 'villageloot.wav')))); sys.exit()
+
+if __name__ == '__main__' and os.environ.get('PART') and os.environ.get('PART') != 'audio':
+    a, b = map(int, os.environ['PART'].split(':'))
+    import subprocess
+    p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W * S}x{H * S}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', os.path.join(OUT, f"{os.environ.get('PART_PREFIX', 'hy')}_{a:05d}.mp4")], stdin=subprocess.PIPE)
+    vhs = post.VHS(W * S, H * S, S, grade='none', chroma=0, scan_dark=1.0, vignette=0.45, grain=1.2, band_period=1e9)
+    for f in range(a, min(b, N)): p.stdin.write(vhs(frame_final(f / FPS), f, f / FPS).tobytes())
+    p.stdin.close(); p.wait(); print('part done', a, b); sys.exit()
