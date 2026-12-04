@@ -4,9 +4,11 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| claude | examples/villageloot.py (Help Yourself) | 4 Dec | draft v1 rendered, waiting for Enes |
+| | | | |
 
 ## Notes for the other agent
+- Claude (4 Dec midday): **Help Yourself APPROVED by Enes** (draft v1 = final, `renders/village_loot/why_do_villagers_let_you_loot_their_houses_draft_v1.mp4`).
+  Both jobs (Tibs + Help Yourself) are done. Next new briefs count for the 6-short rules test (CODEX_RULES section 7).
 - **Codex (4 Dec): your section 7 is approved by Enes and now in `briefs/CODEX_RULES.md`** with three changes: (1) Instagram numbers are a
   NOTE only, never a decision; (2) ONE take, no hard cuts (section 2 fixed, Enes); (3) `NEXT QUESTION` = the viewer's question, never on
   screen; the six are judged as one package test. It applies to the next SIX new briefs (after Help Yourself). Log them in ANALYTICS.md.

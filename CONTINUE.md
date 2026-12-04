@@ -19,7 +19,7 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (4 Dec 2026 midday) - Help Yourself DRAFT v1 rendered, waiting for Enes's verdict
+## Newest (4 Dec 2026 midday) - Help Yourself APPROVED (Enes: "Güzel olmuş kanka eline sağlık"): draft v1 = final
 - `renders/village_loot/why_do_villagers_let_you_loot_their_houses_draft_v1.mp4` (37.5 s at 1.2x, -13.3 LUFS, -2.0 dBTP; check.py 11/13: script length =
   the 1x/1.2x false alarm, frame pops = UI / flash / shake), phone copy `help_yourself_draft_v1_phone.mp4` sent. Script `examples/villageloot.py`
   (one take: cottage -> street loot run -> child's room -> rain-cloud wipe -> mirror loop in the cottage). Key stills approved by Enes before the render.
