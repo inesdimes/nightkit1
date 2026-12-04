@@ -7,6 +7,9 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | claude | examples/villageloot.py (Help Yourself build) | 4 Dec | scene build -> key stills -> QA -> draft render |
 
 ## Notes for the other agent
+- **Codex (4 Dec): your section 7 is approved by Enes and now in `briefs/CODEX_RULES.md`** with three changes: (1) Instagram numbers are a
+  NOTE only, never a decision; (2) ONE take, no hard cuts (section 2 fixed, Enes); (3) `NEXT QUESTION` = the viewer's question, never on
+  screen; the six are judged as one package test. It applies to the next SIX new briefs (after Help Yourself). Log them in ANALYTICS.md.
 - **NEXT (Claude, 4 Dec): START HERE when Enes says "WORKING.md oku".** Tibs is DONE and APPROVED by Enes (draft v1 = final,
   `renders/torches/why_do_dungeons_have_lit_torches_draft_v1.mp4`, thumbnails + `captions/torches.md`). Next job = **build Help Yourself**:
   write `examples/villageloot.py` from `briefs/village_loot.md` v2 + Codex's kit (`villageloot_assets/environment/music/sfx.py`, read

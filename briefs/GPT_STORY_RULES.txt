@@ -1,4 +1,4 @@
-INSERT DISC 2 - STORY RULES FOR GPT  (version 3 Dec 2026: state change by 5 s, constant motion, like moment 1.5 s; spoken title question first; no end question)
+INSERT DISC 2 - STORY RULES FOR GPT  (version 4 Dec 2026: one take, no hard cuts; 6-short visual storytelling test; state change by 5 s, constant motion, like moment 1.5 s; spoken title question first; no end question)
 Paste this whole file at the start of a new chat, then ask for ideas.
 CODEX (since 2 Dec 2026 Codex also writes the design + asset code): read briefs/CODEX_RULES.md as well.
 =====================================================================
@@ -117,7 +117,8 @@ For every shot give:
   - MOVEMENT: slow push-in / pull-out / pan / track alongside / slow orbit / static
   - WHO is in frame and where (left / centre / right), and where they look
 Guidelines:
-  - The camera always moves slowly. Hard cut only when the place changes or the size changes a lot.
+  - ONE TAKE, NO HARD CUTS (Enes, 3 + 4 Dec 2026): the camera glides slowly from beat to beat. A jump in place or time is
+    hidden behind a wipe the story owns (a whip pan, a cloud / smoke / dark pass, a door, someone crossing the lens).
   - 9:16 IS NARROW: two characters more than ~2 m apart side by side cannot both be readable. Put them in depth (near/far)
     or in separate shots, and say for each shot who must be readable and how big.
   - The main subject stays in the middle third. Mostly close-ups and medium shots. A wide shot only for a reveal, ~2 s max.
@@ -140,6 +141,8 @@ STEP 3 - STORY + CAMERA SCRIPT (after my OK), in this order:
      Places: one line each (look, light, time of day)
   4. Shot table:
      | time | camera (distance, angle, movement) | what happens (action + expression) | line (speaker: text) | on-screen game text |
+     + (test, next 6 shorts from 4 Dec) one line each: FRAME 1 (character + action in progress + the strange detail), STATE CHANGE
+       (by 5 s, readable ON MUTE), NEXT QUESTION (~8-10 s: the question in the viewer's head, never on screen), PAYOFF.
   5. Planted detail, wordless beat, head fake, STATE CHANGE (by 5 s), LIKE MOMENT, loop ending: one line each with the exact seconds
   6. Stakes + urgency (what can he lose, why now) and the re-hook moments with their seconds
   7. One question for the pinned comment (one word or A-or-B)
@@ -149,7 +152,7 @@ SELF-CHECK before sending step 3 (answer in 10 lines):
   [ ] the first spoken line is the title question and the cover text is the same question
   [ ] frame 1 big + moving + bright, hook clear within 2 s, at most one game text besides the cover
   [ ] stakes + urgency in the first 3 s, a re-hook every 5-7 s, at least one head fake
-  [ ] STATE CHANGE by 5 s, no second example of the rule before 12 s
+  [ ] STATE CHANGE by 5 s (readable on mute), its own consequence by ~8-10 s, no second example of the rule before 12 s; one take
   [ ] every character moves / reacts in every shot, background alive, LIKE MOMENT chosen (after a payoff, 50-80 %)
   [ ] every beat linked by BUT or THEREFORE (no "and then"), every opened question answered, a trope everyone knows
   [ ] final length 30-40 s, word count inside the budget

@@ -62,7 +62,9 @@ because the brief's cover was a slogan and the title question was never spoken).
   the sides to Claude.
 - Eyes visible at key moments. Hands at a clear distance from the body where possible; if a hand must touch the body or go
   inside something (a rib pulled out, a hand in a quiver), say why it matters and expose the grip point in the asset (section 4).
-- Slow camera moves; hard cuts on place or size changes; a wide shot only for a reveal, ~2 s max.
+- **ONE take, no hard cuts (Enes, 3 + 4 Dec 2026):** the camera glides from beat to beat (push-in, orbit, follow through a door,
+  rise). A jump in place or time is hidden behind a wipe the story owns (a whip pan, a cloud / smoke / dark pass, a door, a body
+  crossing the lens), never a cut. A wide shot only for a reveal, ~2 s max.
 
 ## 3. Design
 - PS1 low-poly look, **nightkit procedural only** (no Blender, no AI images or video, no external meshes or textures).
@@ -100,6 +102,7 @@ because the brief's cover was a slogan and the title question was never spoken).
 - [ ] every shot fits 9:16 (who is readable, how big); sides agree with handedness
 - [ ] loop described exactly; no question at the end; pinned A-or-B question
 - [ ] assets: preview sheet made, anchors exposed, conventions in the docstring, handoff note written
+- [ ] (test of section 7) FRAME 1 / STATE CHANGE / NEXT QUESTION / PAYOFF lines written; one take, no hard cut
 
 ## 6. Self-review before every handoff (Enes, 3 Dec 2026)
 Enes: previews must never look broken, missing or half-done. Never hand off a first version. At least two rounds of:
@@ -111,3 +114,35 @@ Enes: previews must never look broken, missing or half-done. Never hand off a fi
 - motion clips: everything that should move moves (water, plants, cloth, light, particles);
 - audio you write (music / sfx): check peaks and clicks numerically, fades at cue edges, the loop seam;
 - in the handoff write what you found and fixed, and the KNOWN LIMITS honestly (what is still weak).
+
+## 7. Visual storytelling test: the NEXT SIX shorts (Codex proposal, approved by Enes 4 Dec 2026)
+Applies to the six new shorts briefed after Help Yourself, on top of sections 1-6 (title, 5 s state change, 12 s repeat, length,
+loop). All times are FINAL playback seconds. After the sixth one is posted and read at 48 h, Claude reminds Enes to review these
+rules again (keep / change / drop).
+1. **Pitch frame 1 with the premise.** One sentence: the character, the action already in progress, and the strange detail the
+   viewer should notice. The detail must read at phone size, also with the cover question on screen.
+   (Example: the knight grabs a pot while a little rain cloud soaks the old woman beside him.)
+2. **Show what the first action changes, by 5 s:** the cause and its visible consequence. Stage a face, body or prop reaction so the
+   change reads ON MUTE; the HUD only confirms it. One clear sound accent where it helps the contact or reveal.
+3. **Give the first payoff a consequence of its own, by ~8-10 s:** what the character does because of the change, or the new
+   problem it reveals. Carry that through the middle with the re-hook rhythm. A second demonstration of the same rule still
+   comes at or after 12 s.
+4. **Build the gag around the character's choice:** one simple goal, then the response as the rule makes it harder. Plant an
+   object, habit or line for the ending to pay off. Shot size, movement and sound help the viewer notice the gag.
+5. **One continuous phone preview of Claude's draft** (Codex's asset previews cannot show this): at 270x480 watch 0-10 s once
+   on mute and once with the sound. Can you point to the first strange detail, what it changes and what comes next? At the cut,
+   check the last payoff and the opening together (the return to frame 1 must read). The muted pass: Codex / Claude; the sound
+   pass: Enes or Betül (Claude cannot listen; it reports the mix by measurement).
+
+**Brief:** in the shot table, one line each for `FRAME 1`, `STATE CHANGE` (by 5 s), `NEXT QUESTION` (~8-10 s) and `PAYOFF`, with
+the actual action or reaction. `NEXT QUESTION` is the question in the VIEWER's head (what happens now?), never a question spoken
+or shown on screen (no on-screen questions except the title).
+
+**Review at ~48 h (YouTube only):** log each of the six in `ANALYTICS.md` ("Visual storytelling test"): first visual gag, views,
+stayed %, retention at 0:05 and 0:10, average view duration / length. Baseline = recent YouTube shorts of similar length (median
+stayed of the last 4 before the test: 57 %). Instagram numbers may be written as a NOTE, but no decision is made from them (Enes,
+28 Nov: too few and too noisy). The five points change together, so this is ONE package test: judge the six as a group against the
+baseline, count only differences bigger than ~5-6 points, and do not credit a single point from it.
+- If fewer people stay at entry: review the first image, the title readability, whether the action is instantly clear.
+- If entry is healthy but the curve falls sharply between 5 and 10 s: inspect the first payoff and the scene right after it.
+- If both improve on several videos: carry those opening and follow-through choices into the next briefs.

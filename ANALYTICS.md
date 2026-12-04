@@ -504,3 +504,17 @@ Reading (observations, not rules):
   first concrete consequence of the rule by 5 s, no second example of the same rule, exposition only after a visual payoff;
   judge YT stayed % + the 12 s / 3 s ratio (baseline 0.71 / 0.71 / 0.65 / 0.43) at 48 h.
 - Already posted, built before this test (baseline, read at 48 h): Village Respawn, Boss Waits, Skeleton Archer (2 Dec).
+
+## Visual storytelling test - the next six shorts (Codex proposal, Enes approved 4 Dec 2026; rules: briefs/CODEX_RULES.md section 7)
+YouTube only (Instagram may be noted, never decides). One package test: judge the six as a group against the baseline (median stayed
+of the last 4 before the test = 57 %); only differences > ~5-6 points count. After the 6th is read at 48 h: review the rules with Enes.
+
+| # | Video | First visual gag | Views | Stayed % | Ret. 0:05 | Ret. 0:10 | AVD / length | IG note |
+|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | | |
+| 2 | | | | | | | | |
+| 3 | | | | | | | | |
+| 4 | | | | | | | | |
+| 5 | | | | | | | | |
+| 6 | | | | | | | | |
+
