@@ -7,20 +7,25 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
-- Codex: **ON HOLD - do not start yet.** Enes + Claude rewrite both stories together on 4 Dec morning; the briefs below are DRAFTS and will change. Wait for the go note.
-  **TWO NEW JOBS (Enes picked both topics 3 Dec night).** Do NOT change the stories. Read each brief in full.
-  Same job shape as Lost and Found: **assets, sets, music + two self-review rounds (CODEX_RULES section 6)**. Claude builds after the
-  quota reset (4 Dec 11:00). Do them in this order:
+- Codex: **GO for job 1 (Tibs) - 4 Dec morning, Enes approved story v2.** Job 2 (Help Yourself) is still ON HOLD: Enes + Claude
+  rewrite that story next; wait for its go note. Do NOT change the stories. Read the brief in full (v2 changes are listed at its top).
+  Same job shape as Lost and Found: **assets, sets, music + two self-review rounds (CODEX_RULES section 6)**. Claude is making the
+  voices now (`tools/tts/tib.py`); the final timings come from the voice, the brief times are close.
   1. **"Tibs the Lamplighter"** - `briefs/dungeon_torches.md`. Files: `examples/torches_assets.py`, `examples/torches_environment.py`, `examples/torches_music.py`.
      - Tibs: goblin ~0.9 m derived from the `boss_waits` goblin, tiny TWO-HORNED helmet (its torch shadow must read as a big boss's
        horns on the wall), big readable matchbox on the belt, ~1.6 m lighter pole in his right hand with `flame=0..1`. Expose the
        pole tip, hand grips, matchbox anchor. Poses: run cycle, tiptoe-reach to light, panic wave, spin, collapse on knees, catch.
+       **v2 adds:** a JUMP-reach for a high torch (3 hops, lights on the 3rd), a thumbs-up, a forehead wipe, striking a match with
+       shaking hands, a trembling POINT at the knight (from his knees), pointing the pole down the corridor.
      - Wall torch `wall_torch(pos, facing, state, t)` with states unlit / POOF (0.25 s burst + sparks) / lit (flicker + smoke) and
        a light per torch; corridor ~3 m wide: 14 m straight + right corner + 12 m to the boss door with a painted skull + arrow
        `BOSS ROOM` sign; round boss room with a ~2.5 m giant brazier (unlit / WHOOMP / lit). Reuse `boss_wanted.boss(P)`.
+       **v2:** one torch in the 1st corridor hangs HIGHER (~0.6 m above the rest) for the jump gag. Boss = Tibs's MANAGER: in the dark
+       only two red eyes that LOOK AROUND (wrong way - he can't see either); a dramatic pose facing the WALL, a slow turn to the knight,
+       a glare, a sigh, a matchbox throw and a claw pointing down the corridor. Expose the eye glow (`eyes=0..1`) and the throw hand.
        Spare matchbox prop (>= 0.25 m, exaggerated). Living set: drips, bats, swaying cobwebs, dust, one running rat.
      - Readable light (night_freeze lesson): unlit parts dark NAVY, never pure black; lit parts warm orange + cool fill.
-     - Music: sneaky pizzicato tension 0-8 s -> light bouncy "light, run" 8-16 -> frantic chase 16-25.5 -> SILENCE 25.5-28.5 -> brass stab on the WHOOMP.
+     - Music: sneaky pizzicato tension 0-8 s -> light bouncy "light, run" 8-16 -> frantic chase 16-25.5 -> SILENCE 25.8-27.2 (heartbeat only) -> soft comic sting on the boss's "I can't see!" (~27.5) -> brass stab on the WHOOMP (~29.3).
   2. **"Help Yourself"** - `briefs/village_loot.md`. Files: `examples/villageloot_assets.py`, `examples/villageloot_environment.py`, `examples/villageloot_music.py`.
      - Cottage interior (fireplace, shelves of pots, chest of drawers, table, door screen-right, back window onto the village
        street) + a recoloured second cottage with the SAME layout (the loop frame matches). Reuse the `village_respawn` street.
