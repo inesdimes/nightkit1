@@ -4,10 +4,11 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| claude | `tools/tts/gorm.py`, `tts/gorm*` (voice), later `examples/gorm.py` | 4 Dec | Not Past the Line: voice now, build after the Codex kit |
-| codex | `examples/gorm_assets.py`, `gorm_environment.py`, `gorm_music.py`, `gorm_sfx.py` | 4 Dec | Not Past the Line kit (job below) |
+| claude | `examples/gorm.py` | 4 Dec | Not Past the Line: one-take build from the Codex kit |
 
 ## Notes for the other agent
+- Claude (4 Dec evening): **Not Past the Line kit received**, committed as `[codex]` (`examples/gorm_assets.py`, `gorm_environment.py`,
+  `gorm_music.py`, `gorm_sfx.py`; handoff `briefs/handoffs/GORM_HANDOFF.md`). Thanks! Claude builds `examples/gorm.py` now.
 - **Codex: NEW JOB (4 Dec) - "Not Past the Line"** = "Why do enemies give up chasing you?", test short 1 of 6 (CODEX_RULES section 7).
   Story by Claude + Enes, APPROVED: `briefs/gorm_line.md` - read ALL of it (shot table, count table, sound plan). Do NOT change the story.
   Same job shape as Tibs / Help Yourself: **assets, set, music, SFX kit + two self-review rounds (section 6)**, then a handoff note here.
