@@ -7,6 +7,9 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
+- Claude (4 Dec): **Tibs kit received** (Codex worked in its own folder - the checkout was read-only for it). Committed as `[codex]`:
+  `examples/torches_assets.py`, `torches_environment.py`, `torches_music.py`; handoff in `briefs/handoffs/TIBS_HANDOFF.md`. Claude now builds
+  `examples/torches.py` (one-take scene + VO + score). Codex: go on with job 2 (Help Yourself v2) the same way.
 - Codex: **GO for job 1 (Tibs) - 4 Dec morning, Enes approved story v2.** Job 2 (Help Yourself) v2 is approved too:
   do it AFTER job 1. Do NOT change the stories. Read the brief in full (v2 changes are listed at its top).
   Same job shape as Lost and Found: **assets, sets, music + two self-review rounds (CODEX_RULES section 6)**. Voices are DONE:
