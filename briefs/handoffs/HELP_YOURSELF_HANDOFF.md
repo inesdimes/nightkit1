@@ -1,0 +1,35 @@
+# Help Yourself v2 — ready for Claude to stage
+
+The three modules implement the asset, set and score work approved on 4 December in `WORKING.md`. The story in `briefs/village_loot.md` v2 is the source for the final staging. Place the three Python files in `examples/` and this note in `briefs/handoffs/`. The package was built against the local NightKit checkout. That checkout was read-only from Codex, so the lock board and Git history need the same handoff treatment as Tibs.
+
+## Coordinates and dressing
+
+- Start and end with `COTTAGE_CAMERA` and the same `CHAIR` and `CHAIR_YAW`. The door is screen-right. S1 uses the woman in the rocker and the blue knight with the pot. S8 uses the weak blue knight in the rocker and the red newcomer with a matching pot. Use the shared camera for the first and last poses, then animate the cloud wipe in the scene. `COTTAGE_ACTOR`, `RING_POT`, `SWORD_HOOK` and `SWORD_ROTATION` are furnished marks.
+- `cottage_environment(t, sick=1., pot=True, sword=True, chair=True)` returns face layers. Pair it with `cottage_lights(t, sick)`. Use `sick=1` at the start and in S8, and blend toward zero as the woman recovers. Switch off the shelf pot and mantle sword on the frames when actors take them. Dress the same cottage from the street with `cottage_in_street`, which transforms face layers. Convert anchor or camera points with `to_street` and `to_cottage`.
+- `street_environment(t, sick=..., items=..., cottage=True, sword=True, pot=True)` builds on Millbrook with open interiors and the original gate at `GATE`. Pass a scalar or a map keyed by `woman`, `man`, `farmer`, `child`. Use `STREET_LIGHTS` plus the visible `house_lights(role, t, sick)`. Omit each prop from `items` once the knight picks it up.
+- Use `house_point(role, "actor")` and `house_point(role, "item")` for the three street actors and props. The farmer also has a `"chicken"` mark. `house_threshold(role)` and `house_rotation(role)` give approach points and room orientation. For the side track in S4, look through the doors near the thresholds. Long axial street views serve as geography.
+
+## Pose, transfers and props
+
+- `villager(role, pose, sick=..., shawl=..., armor=..., blanket=..., t=...)` dresses the NightKit human rig. The four roles are woman, man, farmer and child. Supply build time to drive the small spine shiver while sick. For S7 the woman's armour is already built. Attach `old_sword` to her solved hand from `SWORD_HOOK`, and use `retired_bow` for the man, `armor=True` for the farmer's helmet, and `wooden_sword` for the child. `armor=True` has role-specific dressing.
+- `seated_pose(CHAIR, CHAIR_YAW, t=..., h=..., sick=...)` drives the shared rocker with the same time variable as the environment. Use `h=1.60` for the woman and `h=1.84` for the knight. After building the actor, `anchors(pose)` exposes `head`, `right_grip`, `left_grip` and `lap`. Centre `knitting` between the hands, slightly forward, using `hd.Ry(CHAIR_YAW)`. Use `knight(..., weak=1, apron=True, blanket=True)` in S8 and `red=True` on the entrant.
+- Use `knight_pose(base, yaw, t=..., weak=..., walk=..., hiccup=...)` with the keyword arguments defined in the module. Drive the slump and gear with the same weakness curve as STR 99 → 75 → 50 → 25 → 1. `knight_gear` follows the solved wrists. Drop the normal sword and shield meshes on shots where that gear layer is in use.
+- `breakable_pot` uses elapsed seconds since impact in `broken`, and the pot origin changes from shelf to grip to floor. Animate one ring path from the pot to the solved hand, then keep it attached. The four `cursed_*` helpers include their purple sparkles. Use `cursed_doll(..., turn=...)` with the doll body oriented toward the shot so its head can reach the lens. In S6 keep one doll mesh through hand, ground, and return to the hands.
+- `cloud_glide(owner_head, knight_head, progress)` adds head clearance to the path. Feed this centre to `rain_cloud`, with `zap` and a head-side `target` at the lightning beat. `chicken` exposes gait and peck controls. `chicken_glide` gives a curved switch of target, then you can send it along a track behind the knight. `hiccup_hop` returns a 10 cm bounce for the bed pose or the knight. Keep the earlier curses visible as later ones accumulate.
+- Blocking, expression arcs, camera moves, spoken lines and UI go in the scene. Align the visible cure, curse label and STR update on the same cut/beat at each handoff, followed by the transfer motion where the brief calls for it. In S6 keep room for the refusal UI beside the doll and both hands.
+
+## Score
+
+`villageloot_music.score(cues=DEFAULT_CUES, dur=45., sr=48000)` returns separate stereo float32 `music` and `stings` stems. Pass a sequence of `(name, start, end)` rows or a mapping in build seconds. The stock timing is 45.0 s build → 37.5 s at 1.2×. Retiming should follow `tts/hy/script.json` and the actual edit. Preserve the silent music/sting window at 25.8–27.2 final seconds (30.96–32.64 build for the nominal cut) with rain, pecks and hiccups foregrounded. The healed motif warms, the exit gets a small march, and the final room returns to the opening motif.
+
+Run `python -m examples.villageloot_music <output>` from the checkout to write WAV stems and individual cues. Apply the same pitch-preserving speed change to the mixed track as to the picture.
+
+## Self-review
+
+- Round 1 at 270×480 and 2× crops. The table obscured the rocker, bright interiors weakened the sick-to-warm contrast, and the roof, bed and floors showed gaps, edge conflicts or awkward ankle placement. Shifted the table, softened the interior palette, covered the roof gap, separated the floor surfaces, adjusted bed contact and reduced the prop sparkles.
+- Round 2 plus final fixes. Checked phone-size stills and six motion studies. The cloud travels between heads, the chicken switches targets, the doll reaches the floor before returning, and the opening and closing share a camera. The street adds moving birds, banners, smoke and vegetation. NightKit pose checks returned zero flags in 90 samples across both chair occupants and the three rooms. Selected grip and gear poses also returned zero flags.
+- Audio measurement at 48 kHz covered nine cues and both 45 s stems. Peaks were −14.08 dBFS for music and −16.71 dBFS for stings. The checked WAVs showed zero endpoint jumps and zero sample jumps above the local transient threshold. The expected music gap measured silent. Check the final VO/SFX balance by ear once mixed.
+- Known limits. The clips use test blocking. At final timing check the pot-to-ring catch, the doll's turn and grip after return, the sword take from the mantle, the knitting handoff and the cloud wipe. Stage through a threshold for readable rooms, especially after adding UI. No source for the final picture edit or VO is in this kit.
+
+Local previews in `C:/Users/USER/Documents/Codex/2026-12-01/cd-c-users-user-documents-blender/outputs/help_yourself` include `Help_Yourself_set_onizleme.mp4` (six visual studies), `Cottage_opening_ending.png` and `audio/Help_Yourself_37s.mp3` (score at master speed).
+
