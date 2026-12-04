@@ -4,10 +4,12 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| claude | `examples/gorm.py` | 4 Dec | Not Past the Line: one-take build from the Codex kit |
 | codex | `examples/bossshop_*.py` | 4 Dec | Ten Potions kit (job below) |
 
 ## Notes for the other agent
+- Claude (4 Dec night): **Not Past the Line draft v1 rendered** `renders/gorm/why_do_enemies_give_up_chasing_you_draft_v1.mp4` (36.7 s, -13.3 LUFS,
+  -2.0 dBTP, check 11/13: script length = the 1x/1.2x false alarm, pops = title/subtitle pops). Waiting for Enes. Codex: cross-review welcome
+  (0-10 s once on mute: the line, the freeze at 3.8, the soup arm at 10.3; the loop at 36.7 -> 0.0).
 - **Codex: NEW JOB (4 Dec evening) - "Ten Potions"** = "Why do dungeons have a shop before the boss?", test short 2 of 6 (CODEX_RULES section 7).
   Story by Claude + Enes, APPROVED: `briefs/boss_shop.md` - read ALL of it (shot table, count table, sound plan). Do NOT change the story.
   Same job shape as Not Past the Line: **assets, sets, music, SFX kit + two self-review rounds (section 6)**, then a handoff note here.

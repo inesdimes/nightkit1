@@ -91,9 +91,9 @@ LX = 4.4                                                                  # the 
 K_LAND1 = V((LX + 0.1, 0.0, 1.55))                                        # after the dive
 K_LINE = V((LX + 0.05, 0.0, 0.42))                                        # at the line (poke / nose to nose)
 G_LINE = V((LX - 0.05, 0.0, -0.36))
-G_REST = V((LX - 0.15, 0.0, -6.1))                                       # by the boulder's right edge (the soup)
+G_REST = V((LX - 0.45, 0.0, -6.6))                                       # by the boulder's right edge (the soup)
 G_PAW = V((LX - 0.4, 0.0, -9.05))
-G_ASIDE = V((LX + 0.95, 0.0, -0.75))                                    # Gorm steps aside when Mama reaches over
+G_ASIDE = V((LX + 1.25, 0.0, -0.75))                                    # Gorm steps aside when Mama reaches over
 T_ASIDE = (34.9, 35.6)
 K_LAND2 = V((LX + 0.2, 0.0, -7.2))                                        # where Mama's toss lands him
 M_HIDE = V((2.5, 0.0, -11.3)); M_STAND = V((LX - 0.15, 0.0, -2.0))
@@ -135,8 +135,8 @@ def k_track(t):
         if t < 11.9: return K_LAND1 + V((0, 0, 0.35)), PI, 'stand'
         u = seg01(t, 11.9, T_POKE[0]); return lerp3(K_LAND1 + V((0, 0, 0.35)), K_LINE + V((0, 0, 0.12)), u), PI, 'walk'
     if t < T_POKE[1]: return K_LINE + V((0, 0, 0.12)), PI, 'crouch'
-    if t < T_TAUNT[0]: return K_LINE + V((0, 0, 0.12 - 0.12 * ss(t, T_POKE[1], T_POKE[1] + 0.4))), PI, 'stand'
-    if t < T_TAUNT[1] + 0.35: return K_LINE + V((0, 0, 0.1)), alerp(PI, 0.0, ss(t, T_TAUNT[0] - 0.2, T_TAUNT[0] + 0.15) * (1 - ss(t, T_TAUNT[1], T_TAUNT[1] + 0.35))), 'taunt'
+    if t < T_TAUNT[0]: return K_LINE + V((0, 0, 0.12 - 0.12 * ss(t, T_POKE[1], T_POKE[1] + 0.4))), alerp(PI, 0.0, ss(t, T_TAUNT[0] - 0.35, T_TAUNT[0] + 0.25)), 'rise'
+    if t < T_TAUNT[1] + 0.35: return K_LINE + V((0, 0, 0.1)), alerp(PI, 0.0, ss(t, T_TAUNT[0] - 0.35, T_TAUNT[0] + 0.25) * (1 - ss(t, T_TAUNT[1], T_TAUNT[1] + 0.35))), 'taunt'
     if t < T_LIFT[0]: return K_LINE, PI, 'stand'
     if t < T_TOSS[1]: return None, PI, 'hang'
     if t < T_LAND: return None, PI, 'fly'
@@ -214,6 +214,9 @@ def knight_pose(t, place=True):
         P.update(crouch=0.03)
         if T_STAND[0] <= t < T_STAND[1]: P['crouch'] = 0.5 * (1 - ss(t, *T_STAND)); P['lean'] = 0.3 * (1 - ss(t, *T_STAND))
         P['mouth'] = 'open' if spk else 'smile'; P['brow'] = -0.2
+    elif mode == 'rise':                                                  # gets up from the poke crouch, slowly
+        k = ss(t, T_POKE[1], T_POKE[1] + 0.6); P.update(crouch=lerp(0.62, 0.03, k), lean=lerp(0.5, 0.06, k), mouth='smile', brow=-0.2)
+        P['rh'] = tuple(lerp3((0.25, 0.9, 0.5), (0.3, 0.95, 0.15), k))
     elif mode == 'walk':
         P.update(walk=gphase([(11.9, *K_LAND1[[0, 2]] + V((0, 0.35))), (T_POKE[0], *(K_LINE + V((0, 0, 0.12)))[[0, 2]])], t, 0.32, 11.9), stride=0.32, lift=0.1)
         P['mouth'] = 'smile'
@@ -230,7 +233,7 @@ def knight_pose(t, place=True):
     elif mode in ('hang', 'fly', 'lie'):
         P.update(mouth='o', eyes='wide', brow=0.9)
         sw_ = math.sin(t * 6.5)
-        P['rf'] = (0.12 + 0.08 * sw_, 0.0, 0.08 * sw_); P['lf'] = (-0.12 - 0.08 * sw_, 0.0, -0.08 * sw_)
+        P['rf'] = (0.12 + 0.08 * sw_, 0.07, 0.08 * sw_); P['lf'] = (-0.12 - 0.08 * sw_, 0.07, -0.08 * sw_)
         P['rh'] = (0.45, 1.05 + 0.15 * sw_, 0.15); P['lh'] = (-0.45, 1.05 - 0.15 * sw_, 0.15)
         if mode == 'fly':
             u = seg01(t, T_TOSS[1], T_LAND); P['pitch'] = -2.2 * u; P['rh'] = (0.5, 1.7, 0.2); P['lh'] = (-0.5, 1.7, 0.2)
@@ -349,9 +352,9 @@ def g_track(t):
     if t < T_TURN[0]: return G_LINE, 0.0, 'freeze'
     if t < T_TURN[1]: return G_LINE, alerp(0.0, PI, ss(t, *T_TURN)), 'stand'
     if t < T_SULK[1]:
-        u = seg01(t, *T_SULK); p = lerp3(G_LINE, G_REST, u); return p, ang_to(G_LINE, G_REST), 'sulk'
-    if t < T_ARM[0]: return G_REST, alerp(PI, 0.35, ss(t, T_SULK[1], T_ARM[0])), 'stand'
-    if t < T_CHARGE[0]: return G_REST, alerp(0.35, 0.0, ss(t, T_ARM[1] + 0.4, T_ARM[1] + 1.2)), 'slurp' if t < T_GIVE[1] else 'stand'
+        u = seg01(t, *T_SULK); p = lerp3(G_LINE, G_REST, u); return p, alerp(ang_to(G_LINE, G_REST), 0.35, ss(t, T_SULK[1] - 0.6, T_SULK[1] + 0.5)), 'sulk'
+    if t < T_ARM[0]: return G_REST, alerp(ang_to(G_LINE, G_REST), 0.35, ss(t, T_SULK[1] - 0.6, T_SULK[1] + 0.5)), 'stand'
+    if t < T_CHARGE[0]: return G_REST, alerp(alerp(ang_to(G_LINE, G_REST), 0.35, ss(t, T_SULK[1] - 0.6, T_SULK[1] + 0.5)), 0.0, ss(t, T_ARM[1] + 0.4, T_ARM[1] + 1.2)), 'slurp' if t < T_GIVE[1] else 'stand'
     if t < T_SKID[0]:
         u = seg01(t, T_CHARGE[0], T_SKID[0]); u = u * u * (1.6 - 0.6 * u)
         return lerp3(G_REST, G_LINE + V((0, 0, -0.45)), u), 0.0, 'charge'
@@ -399,7 +402,7 @@ def gorm_pose(t):
     elif mode == 'slurp':                                                 # bowl in the left hand at his mouth, club on his right shoulder
         u = 0.5 + 0.5 * math.sin((t - T_BOWL) * 2.4)
         P.update(crouch=0.06, lean=0.12, head=(0.0, -0.12 - 0.12 * u, 0.0), mouth=0.25 + 0.2 * u if not spk else mo, grin=0.3,
-                 rh=(0.42, 1.95, 0.05), lh=(-0.12, 1.92 - 0.05 * u, 0.5), lfingers='open', lpalm=(0.6, 0.6, 0.1))
+                 rh=(0.5, 1.75, 0.14), lh=tuple(lerp3((-0.65, 1.6, 0.45), (-0.12, 1.92 - 0.05 * u, 0.5), ss(t, T_BOWL, T_BOWL + 0.45))), lfingers='open', lpalm=(0.6, 0.6, 0.1))
         if t < T_BOWL: P['lh'] = tuple(lerp3((-0.5, 1.07, 0.1), (-0.65, 1.6, 0.45), ss(t, T_ARM[0] + 0.2, T_BOWL)))
         if t > T_GIVE[0]: P['lh'] = tuple(lerp3(P['lh'], (-0.75, 1.55, -0.1), ss(t, *T_GIVE)))
     elif mode == 'charge':
@@ -503,20 +506,20 @@ def mama_pose(t, pinch_fix=None):
     elif mode == 'talk':
         P.update(A.mama_pose('hips', b, yaw)); P.update(frown=0.0, smile=0.25, mouth=mo, head=(0.0, -0.34, 0.0), lean=0.15)
     elif mode in ('reach', 'hold', 'toss'):
-        P.update(A.mama_pose('hips', b, yaw)); P.update(smile=0.55, mouth=mo, head=(0.0, -0.3, 0.0), lean=0.18)
+        P.update(A.mama_pose('hips', b, yaw)); P.update(smile=0.55, mouth=mo, head=(0.0, -0.3, 0.0), lean=0.18, rh=(0.93, 2.48, 0.11))
         kpos = K_LINE + V((0, 1.55, 0.05))                                # the knight's collar before the lift
         if mode == 'reach':
             u = ss(t, *T_REACH); P.update(lean=0.18 + 0.3 * u, crouch=0.35 * u, lfingers='pinch', lpalm=(0.34, 0.56, -0.24))
             tgt = kpos + V((0, 0.0, -0.2)) * (1 - u)
-            if t >= T_LIFT[0]: tgt = kpos + V((0, 1.7, -0.55)) * ss(t, *T_LIFT); P.update(lean=lerp(0.48, 0.15, ss(t, *T_LIFT)), crouch=lerp(0.35, 0.0, ss(t, *T_LIFT)))
+            if t >= T_LIFT[0]: tgt = kpos + V((-0.45, 1.8, 0.25)) * ss(t, *T_LIFT); P.update(lean=lerp(0.48, 0.3, ss(t, *T_LIFT)), crouch=lerp(0.35, 0.0, ss(t, *T_LIFT)))
             P['lh_w'] = tuple(tgt)
         elif mode == 'hold':                                              # holds him up at arm's length, then swings him back
             sw = ss(t, T_CARRY[1] - 0.6, T_CARRY[1])
-            P.update(lfingers='pinch', lpalm=(0.34, 0.56, -0.24), lean=0.15 - 0.2 * sw, twist=-0.3 * sw)
-            P['lh_w'] = tuple(kpos + V((0.0 + 0.04 * math.sin(t * 3), 1.7, -0.55)) + V((0.0, 0.5, -1.2)) * sw)
+            P.update(lfingers='pinch', lpalm=(0.34, 0.56, -0.24), lean=0.3 - 0.35 * sw, twist=-0.3 * sw)
+            P['lh_w'] = tuple(kpos + V((-0.45 + 0.04 * math.sin(t * 3), 1.8, 0.25)) + V((-0.9, 0.5, -0.5)) * sw)
         else:
             u = ss(t, *T_TOSS); P.update(lfingers='pinch' if u < 0.95 else 'open', lpalm=(0.34, 0.56, -0.24), lean=lerp(-0.05, 0.25, u), twist=lerp(-0.3, 0.5, u))
-            P['lh_w'] = tuple(lerp3(kpos + V((0, 2.2, -1.75)), V(b) + V((-0.3, 4.6, -1.4)), u))
+            P['lh_w'] = tuple(lerp3(kpos + V((-1.35, 2.3, -0.25)), V(b) + V((-0.3, 4.6, -1.4)), u))
         if pinch_fix is not None and 'lh_w' in P: P['lh_w'] = tuple(V(P['lh_w']) - pinch_fix)
     elif mode == 'kick':
         u = win(t, *T_KICK, 0.12); P.update(A.mama_pose('kick', b, yaw, u=u)); P['smile'] = 0.6
@@ -545,12 +548,12 @@ def mama_layers(t):
     if (T_ARM[0] <= t < T_BOWL + 0.7) or (T_GIVE[0] - 0.45 <= t < T_GIVE[1] + 0.55):   # the bracelet arm from behind the boulder
         q += arm_layers(t)
     return q
-ARM_SH = V((3.0, 2.05, -7.7))                                             # behind the boulder's right edge (Gorm's chest height)
+ARM_SH = V((2.9, 2.05, -7.0))                                             # behind the boulder's right edge (Gorm's chest height)
 def arm_state(t):
     out = ss(t, T_ARM[0], T_ARM[0] + 0.45) * (1 - ss(t, T_BOWL + 0.15, T_BOWL + 0.7)) + ss(t, T_GIVE[0] - 0.45, T_GIVE[0]) * (1 - ss(t, T_GIVE[1] + 0.1, T_GIVE[1] + 0.55))
-    rest = ARM_SH + V((0.15, -0.9, 0.15))
+    rest = ARM_SH + V((-0.3, -0.4, -0.45))                               # hidden behind the boulder
     if t < T_GIVE[0] - 0.45:
-        hand = lerp3(rest, G_REST + V((-0.05, 1.62, 0.55)) + V((0.25, 0, -0.35)), out)
+        hand = lerp3(rest, V((3.55, 1.62, -5.95)), out)
     else:
         P = gorm_cache(min(max(t, T_GIVE[0]), T_GIVE[1] - 1e-3))[0]; hand = lerp3(rest, V(P['_lwrist']) + V((0.15, 0.0, -0.1)), out)
     return hand
@@ -588,8 +591,8 @@ CK = {                                                                     # key
     'land': (V((LX + 2.9, 1.8, -2.4)), V((LX - 0.1, 1.0, -7.2)), 44),
 }
 CAMKEYS = [  # (t, key) the camera glides between consecutive keys (smooth step); 'open' = cam_open
-    (0.0, 'open'), (4.35, 'open'), (5.2, 'over'), (9.6, 'over'), (10.8, 'deep'), (11.5, 'deep'), (12.1, 'soup'), (13.0, 'soup'), (13.6, 'deep'), (18.3, 'deep'), (19.0, 'side'), (23.25, 'side'),
-    (23.75, 'face'), (24.8, 'face'), (25.75, 'reveal'), (26.9, 'reveal'), (27.6, 'mama'), (32.4, 'mama'), (33.2, 'shoulder'), (35.4, 'shoulder'),
+    (0.0, 'open'), (4.35, 'open'), (5.2, 'over'), (9.6, 'over'), (11.9, 'soup'), (12.9, 'soup'), (14.4, 'deep'), (18.3, 'deep'), (19.0, 'side'), (22.95, 'side'),
+    (23.9, 'face'), (24.8, 'face'), (25.75, 'reveal'), (26.9, 'reveal'), (27.6, 'mama'), (32.4, 'mama'), (33.2, 'shoulder'), (35.4, 'shoulder'),
     (36.2, 'lift'), (40.2, 'lift'), (41.1, 'land'), (42.2, 'land'), (43.3, 'loop')]
 def cam_key(nm, t):
     if nm == 'open': return cam_open(t)
