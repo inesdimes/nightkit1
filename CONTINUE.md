@@ -28,6 +28,8 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   36.7 s, -13.3 LUFS, -2.0 dBTP, voices >= +14 dB over the beds; phone copy `gorm_draft_v1_phone.mp4`; thumbnails EN/TR, `captions/gorm.md`.
   QA: body_qa / overlap_qa run + fixed (kiss, lift, club, boulder, soup arm reach); left = grip contacts, Mama's pinch on the collar.
 - #2 `briefs/boss_shop.md` "Ten Potions" approved; Codex job in WORKING.md. Next with Enes: story #3 (pause freeze).
+- POSTING (Enes, 4 Dec night): Tibs (torches) 4 Dec 22:00, Help Yourself (village loot) 5 Dec 01:00. Read both at 48 h (YT stayed %).
+- Open when Enes is back: his verdict on the Gorm draft v1 (sound, "Gormy", muted first 10 s); Codex's Ten Potions kit; story #3 with Enes.
 
 ## (was newest) (4 Dec 2026 midday) - Help Yourself APPROVED (Enes: "Güzel olmuş kanka eline sağlık"): draft v1 = final
 - `renders/village_loot/why_do_villagers_let_you_loot_their_houses_draft_v1.mp4` (37.5 s at 1.2x, -13.3 LUFS, -2.0 dBTP; check.py 11/13: script length =

@@ -505,6 +505,10 @@ Reading (observations, not rules):
   judge YT stayed % + the 12 s / 3 s ratio (baseline 0.71 / 0.71 / 0.65 / 0.43) at 48 h.
 - Already posted, built before this test (baseline, read at 48 h): Village Respawn, Boss Waits, Skeleton Archer (2 Dec).
 
+## Posted 4-5 Dec 2026 (Enes) - read at 48 h
+- Tibs the Lamplighter ("Why do dungeons have lit torches?", 38.0 s): 4 Dec 22:00.
+- Help Yourself (village loot, 37.5 s): 5 Dec 01:00. Neither counts in the six-short rules test below.
+
 ## Visual storytelling test - the next six shorts (Codex proposal, Enes approved 4 Dec 2026; rules: briefs/CODEX_RULES.md section 7)
 YouTube only (Instagram may be noted, never decides). One package test: judge the six as a group against the baseline (median stayed
 of the last 4 before the test = 57 %); only differences > ~5-6 points count. After the 6th is read at 48 h: review the rules with Enes.
