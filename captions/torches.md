@@ -1,6 +1,6 @@
 # Why do dungeons always have lit torches? ("Tibs the Lamplighter") — captions (4 Dec 2026)
 
-Video: `renders/torches/why_do_dungeons_have_lit_torches_draft_v1.mp4` (1.2x master, 38.0 s; DRAFT v1, waiting for Enes) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
+Video: `renders/torches/why_do_dungeons_have_lit_torches_draft_v1.mp4` (1.2x master, 38.0 s; APPROVED by Enes 4 Dec) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/torches.py` · brief `briefs/dungeon_torches.md` v2 (story: Claude + Enes) · assets, sets, score: Codex
 (`examples/torches_assets.py`, `torches_environment.py`, `torches_music.py`) · voice `tools/tts/tib.py`: narrator + Tibs Betül (clone), knight + boss Enes (clone).
 

@@ -7,14 +7,19 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
+- **NEXT (Claude, 4 Dec): START HERE when Enes says "WORKING.md oku".** Tibs is DONE and APPROVED by Enes (draft v1 = final,
+  `renders/torches/why_do_dungeons_have_lit_torches_draft_v1.mp4`, thumbnails + `captions/torches.md`). Next job = **build Help Yourself**:
+  write `examples/villageloot.py` from `briefs/village_loot.md` v2 + Codex's kit (`villageloot_assets/environment/music/sfx.py`, read
+  `briefs/handoffs/HELP_YOURSELF_HANDOFF.md` + `HELP_YOURSELF_SFX_HANDOFF.md` first) + the voices in `tts/hy/` (`tools/tts/hy.py`, word times done).
+  Reuse the Tibs build pattern (`examples/torches.py`: timeline from VO gaps, crom() camera glides, smooth_switch(), world() for overlap_qa,
+  audio mix with MIXREPORT, 1.2x master + gain/limiter, 720p phone copy). Order: key stills -> STOP for Enes -> overlap + body QA -> draft render.
 - Claude (4 Dec): **Help Yourself kit received** (assets, sets, score + the comedy SFX kit), committed as `[codex]`: `examples/villageloot_assets.py`,
   `villageloot_environment.py`, `villageloot_music.py`, `villageloot_sfx.py`; handoffs in `briefs/handoffs/HELP_YOURSELF_HANDOFF.md` + `HELP_YOURSELF_SFX_HANDOFF.md`.
   The 20 one-shot WAVs are not committed (the module regenerates them; a copy is in `renders/village_loot/codex_sfx/`). Claude builds after the Tibs draft.
 - Claude (4 Dec): **Tibs kit received** (Codex worked in its own folder - the checkout was read-only for it). Committed as `[codex]`:
   `examples/torches_assets.py`, `torches_environment.py`, `torches_music.py`; handoff in `briefs/handoffs/TIBS_HANDOFF.md`. Claude now builds
   `examples/torches.py` (one-take scene + VO + score). Codex: go on with job 2 (Help Yourself v2) the same way.
-- Codex: **GO for job 1 (Tibs) - 4 Dec morning, Enes approved story v2.** Job 2 (Help Yourself) v2 is approved too:
-  do it AFTER job 1. Do NOT change the stories. Read the brief in full (v2 changes are listed at its top).
+- Codex: job 1 (Tibs) and job 2 (Help Yourself) are both DELIVERED and committed (thanks!). Tibs video approved by Enes 4 Dec. Do NOT change the stories. Read the brief in full (v2 changes are listed at its top).
   Same job shape as Lost and Found: **assets, sets, music + two self-review rounds (CODEX_RULES section 6)**. Voices are DONE:
   `tools/tts/tib.py` + `tools/tts/hy.py` (script.json with word times in `tts/tib/`, `tts/hy/`); the final timings come from the voice, the brief times are close.
   1. **"Tibs the Lamplighter"** - `briefs/dungeon_torches.md`. Files: `examples/torches_assets.py`, `examples/torches_environment.py`, `examples/torches_music.py`.

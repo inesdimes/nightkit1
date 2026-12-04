@@ -19,7 +19,18 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
-## Newest (3 Dec 2026, late night) - two new stories by Claude, Enes picked them (pitches #2 + #3 of 5)
+## Newest (4 Dec 2026) - Tibs APPROVED ("çok tatlı olmuş, sesler de güzel video da"); Help Yourself = next build
+- Both stories written WITH Enes in the morning: `briefs/dungeon_torches.md` v2 (Tibs) + `briefs/village_loot.md` v2 (Help Yourself: sick villagers heal
+  as the knight weakens, open doors, old heroes leave, mirror loop). Voices: `tools/tts/tib.py`, `tools/tts/hy.py` (Tibs = Betül clone per Enes).
+- Codex kits (Codex worked in its OWN folder `Documents/Codex/2026-12-01/.../outputs/<tibs|help_yourself>`; Claude committed them as [codex]):
+  Tibs c144faa, Help Yourself 84f4737 (+ comedy SFX kit `examples/villageloot_sfx.py`, WAVs in `renders/village_loot/codex_sfx/`).
+- **Tibs the Lamplighter APPROVED** = `renders/torches/why_do_dungeons_have_lit_torches_draft_v1.mp4` (38.0 s, -13.6 LUFS, -1.9 dBTP), script
+  `examples/torches.py` (one take, torches re-staged via E.TORCHES, staged horned shadow, hop gag, roll race, dark room, WHOOMP, loop tail;
+  `smooth_switch()` glides hands/feet/yaw on pose switches). Thumbnails `renders/torches/thumbnail_en.png` / `_tr.png`, captions `captions/torches.md`.
+  Phone copy `tibs_draft_v1_phone.mp4` (full file is over the 30 MiB send limit).
+- NEXT: build Help Yourself (`examples/villageloot.py`) from the v2 brief + Codex kit + `tts/hy` voices, same pipeline (key stills -> STOP -> QA -> draft).
+
+## (was newest) (3 Dec 2026, late night) - two new stories by Claude, Enes picked them (pitches #2 + #3 of 5)
 - `briefs/dungeon_torches.md` "Why do dungeons always have lit torches?" (Tibs the lamplighter goblin, ~34 s).
 - `briefs/village_loot.md` "Why do villagers let you loot their houses?" (cursed items can't be dropped, ~35 s, mirror loop).
 - Enes (3 Dec late): the TOPICS are fixed, but the stories get written TOGETHER with Enes on 4 Dec morning (before the 11:00 quota reset).
