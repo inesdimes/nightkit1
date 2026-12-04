@@ -84,7 +84,7 @@ T_SIGN = (tend('04') - 0.5, T0['05'] + 0.1)                            # the len
 T_DRAW = (wt('05', 'boss') + 0.1, wt('05', 'boss') + 0.5)
 T_GO = wt('05', 'go') + 0.25
 # S6: the race - rolls (start, x0, x1)
-ROLL_T = 0.72
+ROLL_T = 0.9
 ROLLS = [(T_GO + 0.3, 7.05, 8.35), (T_GO + 1.35, 8.5, 9.85), (T_GO + 2.55, 10.0, 11.35), (T_GO + 3.65, 11.45, 12.55)]
 T_OUT1 = ROLLS[0][0] + ROLL_T - 0.05                                   # roll wind blows Tibs's flame out (match 3 -> strike -> 2)
 T_STRIKE1 = (T_OUT1 + 0.15, T_OUT1 + 0.75)
@@ -202,23 +202,23 @@ def k_track(t):
         return b, PI / 2, 'walk' if t < T_SIGN[1] else 'stand', None
     r = roll_at(t)
     if r is not None:
-        i, u, x0, x1 = r; return V((lerp(x0, x1, u), 0, 14.0 + 0.1 * math.sin(i))), PI / 2, 'roll', u
+        i, u, x0, x1 = r; return V((lerp(x0, x1, u), 0, 14.2 + 0.05 * math.sin(i))), PI / 2, 'roll', u
     if t < ROLLS[-1][0] + ROLL_T:                                         # between rolls: hops up, a running step
         prev = [x for x in ROLLS if x[0] + ROLL_T <= t][-1] if t > ROLLS[0][0] else (T_GO, 6.85, 7.05)
         nxt = [x for x in ROLLS if x[0] > t][0]
         a = prev[0] + ROLL_T if prev[0] != T_GO else T_GO; xa = prev[2]
-        return V((lerp(xa, nxt[1], seg01(t, a, nxt[0])), 0, 14.0)), PI / 2, 'run', None
+        return V((lerp(xa, nxt[1], seg01(t, a, nxt[0])), 0, lerp(14.0, 14.2, ss(t, T_GO, ROLLS[0][0])))), PI / 2, 'run', None
     if t < T_DOOR[1]:
-        b = path([(ROLLS[-1][0] + ROLL_T, V((12.55, 0, 14.0))), (T_DOOR[0], V((12.95, 0, 14.0))), (T_DOOR[1], V((13.5, 0, 14.05)))], t)
+        b = path([(ROLLS[-1][0] + ROLL_T, V((12.55, 0, 14.2))), (T_DOOR[0], V((12.95, 0, 14.05))), (T_DOOR[1], V((13.5, 0, 14.05)))], t)
         return b, PI / 2, 'walk' if t > T_DOOR[0] else 'run', None
     if t < T_KOUT[0]:
-        b = path([(T_INROOM[0], V((13.5, 0, 14.05))), (T_INROOM[1], K_DARK)], t, smooth=False) if t < T_INROOM[1] else K_DARK.copy()
+        b = path([(T_INROOM[0], V((13.5, 0, 14.05))), (lerp(T_INROOM[0], T_INROOM[1], 0.55), V((16.1, 0, 14.85))), (T_INROOM[1], K_DARK)], t, smooth=False) if t < T_INROOM[1] else K_DARK.copy()
         if t >= T_KBACK[0]: b = lerp3(K_DARK, K_DARK + V((-0.22, 0, 0)), ss(t, *T_KBACK))
         yaw = PI / 2 + 0.06
         if T_POINT[0] + 0.5 < t: yaw = alerp(yaw, -PI / 2 - 0.1, ss(t, T_POINT[0] + 0.5, T_POINT[0] + 1.0))   # turns to look at Tibs
         return b, yaw, 'run' if t < T_INROOM[1] - 0.15 else 'stand', None
     if t < T_TURNRUN[0]:
-        pts = [(T_KOUT[0], K_DARK + V((-0.22, 0, 0))), (T_KOUT[0] + 1.6, V((15.6, 0, 15.0))), (T_KOUT[1], V((13.35, 0, 14.25)))]
+        pts = [(T_KOUT[0], K_DARK + V((-0.22, 0, 0))), (T_KOUT[0] + 1.3, V((16.0, 0, 15.75))), (T_KOUT[0] + 2.2, V((14.35, 0, 15.45))), (T_KOUT[1], V((13.35, 0, 14.25)))]
         b = path(pts, t, smooth=False)
         return b, ang_to(b, path(pts, t + 0.1, smooth=False)) if t < T_KOUT[1] - 0.1 else -PI / 2, 'walk', None
     b = V((13.35, 0, 14.25)) + V((-2.4 * max(0.0, t - T_TURNRUN[1] + 0.1), 0, 0))
@@ -268,9 +268,10 @@ def knight_pose(t):
     elif t < T_GO:
         P.update(mouth='smile', brow=-0.3)
         if T_KWAIT[0] + 0.6 <= t < T_KWAIT[1]:                            # waits in the dark: taps his foot, arms crossed
-            tap = abs(math.sin((t - T_KWAIT[0]) * 7.0)); P['rf'] = (0.13, 0.03 + 0.08 * tap, 0.12); P['lf'] = (-0.13, 0.0, -0.02)
-            P['rh_w'] = tuple(b + Wk @ V((-0.12, 1.2, 0.22))); P['lh_w'] = tuple(b + Wk @ V((0.14, 1.17, 0.24)))
-            P['rpalm'] = tuple(Wk @ V((0, -0.3, -1.0))); P['lpalm'] = tuple(Wk @ V((0, -0.3, -1.0)))
+            tap = abs(math.sin((t - T_KWAIT[0]) * 7.0)); P['rf'] = (0.13, 0.09 + 0.07 * tap, 0.12); P['lf'] = (-0.12, 0.08, -0.02)
+            P['rh_w'] = tuple(b + Wk @ V((0.27, 1.0, -0.02))); P['lh_w'] = tuple(b + Wk @ V((-0.27, 1.0, -0.02)))
+            P['rpalm'] = tuple(Wk @ V((-1.0, 0, 0))); P['lpalm'] = tuple(Wk @ V((1.0, 0, 0))); P['rgrip'] = 0.7; P['lgrip'] = 0.7
+            P['rpole_c'] = (1.0, 0.2, -0.6); P['lpole_c'] = (-1.0, 0.2, -0.6)
             P.update(mouth='neutral', brow=0.4, head=(0.0, -0.05, 0.12 * math.sin(t * 2)))
         if T_HIGH < t < T_HIGH + 0.6: P.update(head=(0.0, -0.25 * win(t, T_HIGH, T_HIGH + 0.6, 0.15), 0.0), mouth='smile')   # nods: thanks
         if t >= T_SIGN[0] + 0.3:
@@ -304,24 +305,45 @@ def knight_pose(t):
         P['rh_w'] = tuple(hand); P['_blade'] = blade; P['rgrip'] = 0.95
         P['rpalm'] = tuple(nz(np.cross(blade, fw)) if np.linalg.norm(np.cross(blade, fw)) > 0.2 else Wk @ V((-1, 0, 0)))
     if mode == 'roll':                                                    # tucked forward roll about the hips
-        u = ru; a = 2 * PI * sm(u)
-        P.pop('walk', None); P.update(crouch=0.3, lean=0.5, head=(0.0, -0.5, 0.0), eyes='closed', mouth='grit')
+        u = ru; a = 2 * PI * (0.3 * sm(u) + 0.7 * u)
+        P.pop('walk', None); P.update(crouch=0.36, lean=0.6, head=(0.0, -0.8, 0.0), eyes='closed', mouth='grit')
         P['rh_w'] = None; P['lh_w'] = None; P['rh'] = (0.22, 0.75, 0.35); P['lh'] = (-0.22, 0.75, 0.35)
         P['rf'] = (0.13, 0.28, 0.18); P['lf'] = (-0.13, 0.28, 0.12)
         P['pitch'] = a; piv = V((0.0, 0.55, 0.0)); Rb = hd.Ry(yaw) @ hd.Rx(a)
-        lift = 0.12 * math.sin(PI * u)
+        lift = 0.34 * math.sin(PI * u)
         P['base'] = tuple(b + V((0, lift, 0)) + Wk @ piv - Rb @ piv)
         if '_blade' in P: P['_blade'] = nz(Rb @ V((0.1, 0.35, 1.0)))
         P['_roll'] = True
     for k_ in ('rh_w', 'lh_w'):
         if P.get(k_) is None: P.pop(k_, None)
-    P['rpole_c'] = (1.0, -0.4, -0.3); P['lpole_c'] = (-1.0, -0.4, -0.3)
+    P.setdefault('rpole_c', (1.0, -0.4, -0.3)); P.setdefault('lpole_c', (-1.0, -0.4, -0.3))
     return P
+def _xf(X, Pa, Pb):
+    """a world point of pose Pa carried into pose Pb's base + yaw"""
+    rel = hd.Ry(Pa['yaw']).T @ (V(X, float) - V(Pa['base'], float)); return V(Pb['base'], float) + hd.Ry(Pb['yaw']) @ rel
+def smooth_switch(t, key_fn, pose_fn, build_fn, blend=0.16):
+    """when the motion mode switches, hands + feet + spine glide from the old pose into the new one (no snaps, body_qa 'pop')"""
+    P = pose_fn(t); k0 = key_fn(t); ts = None
+    for i in range(1, int(blend * 48) + 1):
+        if key_fn(t - i / 48) != k0: ts = t - (i - 1) / 48; break
+    if ts is None: return P, build_fn(P)
+    w = sm(min(1.0, (t - ts) / blend)); live = hd.human; hd.human = getattr(live, '__wrapped__', live)   # dry solves are not characters (body_qa)
+    try:
+        Po = pose_fn(ts - 1 / 48); build_fn(Po)
+        P['yaw'] = alerp(Po['yaw'], P['yaw'], w); Pn = dict(P); build_fn(Pn)
+    finally: hd.human = live
+    for sd in 'rl':
+        P[sd + 'h_w'] = tuple(lerp3(_xf(Po['_' + sd + 'wrist'], Po, P), Pn['_' + sd + 'wrist'], w))
+        P[sd + 'f_w'] = tuple(lerp3(_xf(Po['_' + sd + 'ankle'], Po, P), Pn['_' + sd + 'ankle'], w))
+    for k_ in ('lean', 'crouch', 'side', 'twist'):
+        if isinstance(Po.get(k_, 0.0), (int, float)) and isinstance(P.get(k_, 0.0), (int, float)): P[k_] = lerp(Po.get(k_, 0.0), P.get(k_, 0.0), w)
+    if Po.get('head') is not None and P.get('head') is not None: P['head'] = tuple(lerp3(Po['head'], P['head'], w))
+    return P, build_fn(P)
 _KP = {}
 def knight_pose_cache(t):
     if t not in _KP:
         if len(_KP) > 64: _KP.pop(next(iter(_KP)))
-        P = knight_pose(t); Q = QE.knight(P); _KP[t] = (P, Q)
+        _KP[t] = smooth_switch(t, lambda x: k_track(x)[2], knight_pose, QE.knight)
     return _KP[t]
 def hand_grip(P): return V(P['_rwrist']) + 0.07 * V(P['_rdir'])
 def knight_layers(t):
@@ -352,14 +374,15 @@ def reach_base(name, action='reach', apex=1.0, side=0.0):
         if dist > 1.33: hi = d
         else: lo = d
     _SOLVE[key] = (b, yaw); return _SOLVE[key]
-T_TIBS_RUNS = []                                                      # (t0, t1, from, to) legs between torches
+for _n in ('c2_1', 'c2_2', 'c2_3', 'c2_4'): reach_base(_n)
+reach_base('high', 'hop', 1.0)                                        # solved once at load (QA sees one Tibs, not the search)
 def tb_track(t):
     """(base, yaw, action, progress, flame, pole) ; pole = 'reach:<torch>' | 'run' | 'low' | 'left' | 'none'"""
     flame = 1.0
-    if t < 0 or t < T_SNIFF[1]:                                           # ahead of the lens in corridor 1 (never in shot)
+    if t < 0 or t < T_STOP - 0.3:                                         # ahead of the lens in corridor 1 (never in shot)
         z = min(kz_run(max(t, -TAIL)) + 3.4, 12.6)
         return V((0.5, 0, z)), 0.0, 'run', 0.0, 1.0, 'run'
-    if t < T_C1 - 0.55:                                                   # creeps round the corner: pole low ahead -> his shadow on the wall
+    if t < T_C1 - 0.55:                                                   # round the corner already; creeps: pole low ahead -> his shadow on the wall
         u = ss(t, T_SHADOW - 0.3, T_SHADOW + 0.9)
         b = lerp3(V((4.15, 0, 14.2)), V((3.5, 0, 14.0)), u)
         return b, PI, 'run', 0.0, 1.0, 'low'
@@ -372,11 +395,11 @@ def tb_track(t):
         if t < b_t + 0.3:
             pa, ya = reach_base(a_n); pb, yb = reach_base(b_n)
             if t < b_t - 0.35:
-                u = seg01(t, a_t, b_t - 0.35); b = lerp3(pa, pb, u); return b, ang_to(pa, pb), 'run', 0.0, 1.0, 'run'
+                u = ss(t, a_t, b_t - 0.35); b = lerp3(pa, pb, u); return b, ang_to(pa, pb), 'run', 0.0, 1.0, 'run'
             return pb, yb, 'reach', ss(t, b_t - 0.35, b_t), 1.0, 'reach:' + b_n
     hb, hy = reach_base('high', 'hop', 1.0)
     if t < T_HOPS[0]:
-        pa, _ = reach_base('c2_3'); u = seg01(t, T_C3 + 0.3, T_HOPS[0] - 0.3)
+        pa, _ = reach_base('c2_3'); u = ss(t, T_C3 + 0.3, T_HOPS[0] - 0.3)
         if t < T_HOPS[0] - 0.3: return lerp3(pa, hb, u), ang_to(pa, hb), 'run', 0.0, 1.0, 'run'
         return hb, hy, 'reach', ss(t, T_HOPS[0] - 0.3, T_HOPS[0]), 1.0, 'reach:high'
     if t < T_HOPS[2] + 0.55:
@@ -387,14 +410,14 @@ def tb_track(t):
         return hb, hy - 0.9 * win(t, T_THUMB[0], T_THUMB[1] + 0.2, 0.15), act, pr, 1.0, 'rest'
     c4b, c4y = reach_base('c2_4')
     if t < T_C4:
-        u = seg01(t, T_WIPE[1], T_C4 - 0.35)
+        u = ss(t, T_WIPE[1], T_C4 - 0.35)
         if t < T_C4 - 0.35: return lerp3(hb, c4b, u), ang_to(hb, c4b), 'run', 0.0, 1.0, 'run'
         return c4b, c4y, 'reach', ss(t, T_C4 - 0.35, T_C4), 1.0, 'reach:c2_4'
     if t < ROLLS[0][0] + 0.2:                                             # turns: NO NO NO, waves his arm
         u = ss(t, T_C4 + 0.2, T_C4 + 0.6); return c4b, alerp(c4y, -PI / 2, u), 'panic' if t > T0['06'] - 0.4 else 'reach', 0.6, 1.0, 'rest'
-    p_run0 = c4b; p_flee = V((9.35, 0, 13.55))
+    p_run0 = c4b; p_flee = V((9.35, 0, 13.12))
     if t < T_OUT1:                                                        # bolts down the corridor
-        u = seg01(t, ROLLS[0][0] + 0.2, T_OUT1); return lerp3(p_run0, p_flee, u), PI / 2, 'run', 0.0, 1.0, 'run'
+        u = ss(t, ROLLS[0][0] + 0.2, T_OUT1); return lerp3(p_run0, p_flee, u), PI / 2, 'run', 0.0, 1.0, 'run'
     if t < T_STRIKE1[1]:
         return p_flee, PI / 2 - 0.4, 'strike', ss(t, *T_STRIKE1), 0.0, 'left'
     if t < T_PASS:
@@ -403,7 +426,7 @@ def tb_track(t):
         return p_flee, PI / 2, 'spin', seg01(t, *T_SPIN), 0.0, 'run'
     if t < T_STRIKE2[1]:
         return p_flee, PI / 2 - 0.4, 'strike', ss(t, *T_STRIKE2), 0.0, 'left'
-    p_door = V((12.6, 0, 13.05)); p_in = V((15.25, 0, 14.75))
+    p_door = V((12.2, 0, 13.2)); p_in = V((15.25, 0, 14.75))
     if t < T_TIBS_DOOR:                                                   # runs after him (the run wind takes the flame at T_OUT3)
         b = path([(T_STRIKE2[1], p_flee), (T_TIBS_DOOR - 2.0, p_door), (T_TIBS_DOOR, p_in)], t, smooth=False)
         if T_STRIKE2[1] + 2.4 < t < T_TIBS_DOOR - 2.0: b = p_door.copy()       # catches his breath by the door
@@ -418,16 +441,19 @@ def tb_track(t):
     if t < T_BOX[0]: return p_in, alerp(yb, yk, ss(t, T_POINT[0], T_POINT[0] + 0.3)), 'kneeling_point', 1.0, 0.0, 'left'
     if t < T_BOX[1] + 0.3: return p_in, yk, 'catch', ss(t, T_BOX[0], T_BOX[1]), 0.0, 'left'
     return p_in, alerp(yk, ang_to(p_in, V((13.3, 0, 14.2))), ss(t, T0['13'] - 0.3, T0['13'] + 0.2)), 'point_pole', 1.0, 0.0, 'pointdoor'
-def tibs_state(t):
-    """solved pose + pole (grip, rotation, flame) or None"""
+def tibs_pose_at(t):
     b, yaw, act, pr, flame, pole = tb_track(t)
     tt = t * (0.45 if pole == 'low' else 1.0)
     p = A.tibs_pose(b, yaw, act, t=tt, progress=pr)
     if act == 'hop':
         i = int(pole[3]); p['base'] = V(p['base']) - V((0, 0.19 * math.sin(PI * pr) * (1 - (0.45, 0.72, 1.0)[i]), 0))
     if act in ('strike', 'collapse', 'kneeling_point', 'catch') and t > T_TIBS_DOOR: p['crouch'] = 0.3
+    return p
+def tibs_state(t):
+    """solved pose + pole (grip, rotation, flame) or None"""
+    b, yaw, act, pr, flame, pole = tb_track(t)
     sweat = 0.0 if t < T_HOPS[0] else 1.0
-    Q = A.tibs(p, sweat=sweat, t=t)
+    p, Q = smooth_switch(t, lambda x: tb_track(x)[2], tibs_pose_at, lambda P_: A.tibs(P_, sweat=sweat, t=t))
     an = A.tibs_anchors(p); g = an['right_grip']; Wy = hd.Ry(yaw); fw = yfwd(yaw)
     axis = None; grip = g
     if pole.startswith('reach:') or pole.startswith('hop'):
@@ -497,12 +523,19 @@ def boss_state(t):
     if t < T_BTHROW[0]: return A.manager_pose(tuple(B_POS), B_FACE_YAW, 'sigh', progress=ss(t, *T_SIGH)), dict(eyes=1.0, dark=False)
     if t < T_BTHROW[1] + 0.15: return A.manager_pose(tuple(B_POS), B_FACE_YAW + 0.1, 'throw', progress=ss(t, *T_BTHROW)), dict(eyes=1.0, dark=False)
     return A.manager_pose(tuple(B_POS), B_FACE_YAW + 0.12, 'point', progress=1.0), dict(eyes=1.0, dark=False)
+def boss_key(t):
+    for i, c_ in enumerate((T_WHOOMP, T_BTURN[0], T_BTURN[1] + 0.05, T_SIGH[0], T_BTHROW[0], T_BTHROW[1] + 0.15)):
+        if t < c_: return i
+    return 6
 _BS = {}
 def boss_cache(t):
     if t not in _BS:
         if len(_BS) > 64: _BS.pop(next(iter(_BS)))
         st = boss_state(t)
-        _BS[t] = None if st is None else (st[0], A.manager(st[0], t=t, **st[1]))
+        if st is None: _BS[t] = None
+        else:
+            P_, Q_ = smooth_switch(t, boss_key, lambda x: (boss_state(x) or boss_state(T_EYES))[0], lambda P__: A.manager(P__, t=t, **st[1]))
+            _BS[t] = (P_, Q_)
     return _BS[t]
 
 # =====================================================================================================================
@@ -638,6 +671,7 @@ def world_layers(t):
             if tip is not None: L.append(fx.puff(t, tb_, tuple(tip), life=0.7, n=7, r=0.25, col=(140, 140, 150), seed=int(tb_ * 7)))
     if T_WHOOMP <= t < T_WHOOMP + 0.9: L.append(fx.shock_ring(t, T_WHOOMP, tuple(V(E.BRAZIER_CENTER) + V((0, 0.95, 0))), life=0.9, r0=0.6, r1=3.6, col=(255, 170, 90)))
     return [l for l in L if l]
+def world(t, cam=None, fov=None): return world_layers(t - DUR if t >= T_TAIL else t), None
 def lights_for(t):
     st = states(t); extra = []
     tip = pole_tip(t) if t >= T_SHADOW - 0.5 else None
@@ -731,6 +765,132 @@ QA = dict(fps=FPS, dur=DUR, W=W, frame=lambda t: Image.fromarray(np.clip(frame_f
           geom=lambda t, name, st, V_: [], camera=lambda t: cam_shot(t)[0], min_cam_dist=0.3, camera_ok=lambda p: True, allow_jump=[], weapon_events=[],
           scenes=[dict(id=nm, t0=a, t1=cut_end(nm), action=nm) for nm, a in CUTS],
           texts=lambda: [('hud', s, 10) for s in TX['q']])
+
+# =====================================================================================================================
+#                                                      AUDIO
+# =====================================================================================================================
+def cues():
+    c = [('sneak', 0.0, T_C1 - 0.3), ('light_run', T_C1 - 0.3, T_GO - 0.3), ('chase', T_GO - 0.3, T_INROOM[1] + 0.2),
+         ('heartbeat', T_INROOM[1] + 0.3, T0['08'] - 0.05), ('blind_sting', wt('08', 'see') - 0.6, wt('08', 'see') + 0.7),
+         ('whoomp', T_WHOOMP, T_WHOOMP + 0.8), ('reset', T_WHOOMP + 1.1, T_TAIL - 0.05), ('sneak', T_TAIL, DUR)]
+    return c
+def build_audio(path):
+    import soundfile as _sf
+    from nightkit import sfx
+    from nightkit.audio import Sound, duck_envelope
+    import examples.torches_music as TM
+    s = Sound(DUR, loop=False, seed=91); sr = s.sr; n = s.n; t = s.t
+    FX = np.zeros(n)
+    def put(buf, x, t0, v=1.0):
+        i = int(round(t0 * sr))
+        if i >= n or i + len(x) <= 0: return
+        if i < 0: x = x[-i:]; i = 0
+        j = min(n, i + len(x)); buf[i:j] += (x * v)[:j - i]
+    def T_(d): return s.T(d)
+    def tone(t0, m, d, v, dec=3.0, harm=(1.0,)):
+        f = 440 * 2 ** ((m - 69) / 12); tt = T_(d); x = sum(a * np.sin(2 * np.pi * f * (k + 1) * tt) for k, a in enumerate(harm))
+        put(FX, x * np.minimum(1, tt / 0.005) * np.exp(-tt * dec), t0, v)
+    def thud(t0, f=60, v=0.1, d=0.3): tt = T_(d); put(FX, np.sin(2 * np.pi * f * tt * (1 - 0.3 * tt / d)) * np.exp(-tt * 14), t0, v)
+    def knock(t0, f=420, v=0.2, seed=0):
+        tt = T_(0.12); r = np.random.default_rng(seed)
+        x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 55) + 0.6 * np.sin(2 * np.pi * f * 2.7 * tt) * np.exp(-tt * 80)
+        put(FX, x + sfx.bandpass(r.normal(0, 1, len(tt)) * np.exp(-tt * 160) * 0.5, 1500, 6000), t0, v)
+    def clink(t0, v=0.03, seed=0, f=2600): knock(t0, f, v, seed)
+    def hiss(t0, d, lo, hi, v, seed, att=0.01, dec=8.0):
+        tt = T_(d); r = np.random.default_rng(seed); put(FX, sfx.bandpass(r.normal(0, 1, len(tt)), lo, hi) * np.minimum(1, tt / att) * np.exp(-tt * dec), t0, v)
+    def fsst(t0, v=0.05, seed=0): hiss(t0, 0.16, 2500, 7000, v, seed, 0.004, 14)          # the match off-screen
+    def flare(t0, v=0.08, seed=0): put(FX, sfx.poof(0.45, seed), t0, v); hiss(t0, 0.5, 300, 2000, v * 0.5, seed + 1, 0.01, 6)
+    def steps(a, b, rate, v=0.05, heavy=False, seed=0, light=False):
+        x = a; k = 0
+        while x < b:
+            if light: knock(x, 900 + 80 * (k % 3), v, seed + k)                 # goblin feet: quick light pats
+            else: thud(x, 70 if not heavy else 50, v, 0.18); clink(x + 0.01, v * 0.35, seed + k)
+            x += rate; k += 1
+    # torches: fsst (off-screen match) + POOF on every ignition
+    for k_, (nm, a_) in enumerate(sorted(IGN.items(), key=lambda kv: kv[1])):
+        if 0 <= a_ < DUR: fsst(a_ - 0.14, 0.045, 10 + k_); flare(a_, 0.075, 20 + k_)
+    for k_, nm in enumerate(n_ for n_ in IGN if -TAIL <= IGN[n_] < 0):   # the tail = before frame 0: its POOFs too
+        fsst(IGN[nm] + DUR - 0.14, 0.045, 96 + k_); flare(IGN[nm] + DUR, 0.075, 97 + k_)
+    # knight feet
+    steps(0.0, T_DECEL, 0.27, 0.05, seed=100); steps(T_DECEL, T_STOP, 0.38, 0.04, seed=110)
+    steps(T_CREEP[0], T_CREEP[1], 0.55, 0.03, seed=120)
+    steps(T_C1 + 0.6, T_KWAIT[0] + 0.6, 0.42, 0.035, seed=130); steps(T_KWAIT[1], T_SIGN[1], 0.42, 0.035, seed=140)
+    for k_ in range(int((T_KWAIT[1] - T_KWAIT[0] - 0.6) / 0.45)): knock(T_KWAIT[0] + 0.6 + 0.45 * k_, 300, 0.035, 150 + k_)   # foot taps
+    put(FX, sfx.slash(0.3, 160), T_DRAW[0] + 0.1, 0.07); clink(T_DRAW[1] - 0.05, 0.05, 161, 3400)              # sword drawn
+    steps(T_GO - 0.1, ROLLS[0][0], 0.24, 0.05, seed=170)
+    for k_, (a_, x0, x1) in enumerate(ROLLS):                             # rolls: whoosh + armour clatter + landing
+        put(FX, sfx.whoosh(0.5, 250, 1800, 180 + k_), a_, 0.09)
+        for j in range(4): clink(a_ + 0.12 + 0.12 * j, 0.03, 190 + 10 * k_ + j, 2000 + 300 * j)
+        thud(a_ + ROLL_T - 0.05, 55, 0.1, 0.25)
+    steps(ROLLS[-1][0] + ROLL_T, T_DOOR[0], 0.24, 0.05, seed=230)
+    tt = T_(0.9); creak = np.sin(2 * np.pi * np.cumsum(180 + 120 * np.sin(tt * 9) + 60 * tt) / sr) * (0.5 + 0.5 * np.sin(tt * 37)) * np.minimum(1, tt / 0.05) * np.exp(-tt * 2.5)
+    put(FX, creak, T_DOOR[0] + 0.1, 0.04); thud(T_DOOR[0], 70, 0.12, 0.3)                                       # the door
+    steps(T_INROOM[0], T_INROOM[1] - 0.15, 0.26, 0.045, seed=240); thud(T_INROOM[1] - 0.1, 50, 0.08, 0.3)
+    tone(T_GULP[0] + 0.2, 52, 0.18, 0.025, dec=18)                                                              # gulp
+    steps(T_KOUT[0], T_KOUT[1], 0.5, 0.035, seed=250); steps(T_TURNRUN[1], DUR, 0.24, 0.05, seed=260)
+    # Tibs feet + gags
+    for a_, b_ in ((T_C1 + 0.4, T_C2 - 0.35), (T_C2 + 0.35, T_C3 - 0.35), (T_C3 + 0.35, T_HOPS[0] - 0.3), (T_WIPE[1], T_C4 - 0.35),
+                   (ROLLS[0][0] + 0.2, T_OUT1), (T_STRIKE2[1], T_STRIKE2[1] + 2.4), (T_TIBS_DOOR - 2.0, T_TIBS_DOOR)):
+        steps(a_, b_, 0.13, 0.025, seed=int(a_ * 10), light=True)
+    for k_, h_ in enumerate(T_HOPS):                                       # three hops, the third connects
+        put(FX, sfx.whoosh(0.25, 600, 2200, 300 + k_), h_, 0.03); knock(h_ + 0.55, 500, 0.06, 310 + k_)
+        tone(h_ + 0.25, 72 + 3 * k_, 0.12, 0.02, dec=20)
+    for k_, tb_ in enumerate((T_OUT1, T_PASS, T_OUT3)):                    # the flame blown out: pff
+        hiss(tb_, 0.35, 400, 3000, 0.07, 320 + k_, 0.005, 9); tone(tb_ + 0.02, 40, 0.3, 0.02, dec=10)
+    for k_, (a_, b_) in enumerate((T_STRIKE1, T_STRIKE2, T_STRIKE3)):      # shaky strikes on the box, then the flare
+        for j in range(3 if k_ < 2 else 2): put(FX, sfx.scratch(0.18, 330 + 10 * k_ + j), a_ + 0.05 + 0.12 * j, 0.05)
+        flare(a_ + 0.38, 0.06, 340 + k_)
+    put(FX, sfx.whoosh(0.6, 400, 2600, 350), T_SPIN[0], 0.07)                                                 # the spin
+    put(FX, sfx.whoosh(0.5, 300, 1500, 351), T_THROWM[0], 0.05)                                               # the last match flies
+    thud(T_COLLAPSE[0] + 0.2, 70, 0.06, 0.2)
+    # WHOOMP
+    put(FX, sfx.impact(1.4, 80, 30, 352, 1.3), T_WHOOMP, 0.5); hiss(T_WHOOMP, 1.6, 150, 2500, 0.18, 353, 0.02, 2.2)
+    put(FX, sfx.whoosh(0.8, 200, 1200, 354), T_WHOOMP - 0.05, 0.12)
+    tt = T_(DUR - T_WHOOMP - 1.0); crackle = sfx.bandpass(np.random.default_rng(355).normal(0, 1, len(tt)), 800, 5000) * (np.random.default_rng(356).random(len(tt)) > 0.985)
+    put(FX, crackle * np.minimum(1, tt / 0.5), T_WHOOMP + 0.6, 0.12)                                         # the fire keeps crackling
+    put(FX, sfx.whoosh(0.4, 200, 900, 357), T_BTURN[0], 0.05)                                                 # the boss turns (cape)
+    hiss(T_SIGH[0], 0.8, 200, 900, 0.05, 358, 0.15, 2.5)                                                      # the sigh
+    put(FX, sfx.whoosh(0.5, 300, 1800, 359), T_BOX[0], 0.07); knock(T_BOX[1], 650, 0.08, 360)
+    for j in range(5): clink(T_BOX[1] + 0.02 + 0.04 * j, 0.025, 361 + j, 1500 + 200 * j)                     # matches rattle in the box
+    # dungeon life: drips, a squeak, bat flutters (corridor only)
+    for k_ in range(16):
+        td = 0.9 + k_ * 1.9
+        if td < T_INROOM[0]: tone(td, 86 + (k_ * 5) % 9, 0.1, 0.014, dec=28)
+    tone(4.4, 96, 0.08, 0.012, dec=30); tone(4.52, 98, 0.08, 0.01, dec=30)                                    # the rat
+    # the dark room: a slow heartbeat + a low stone hum so the wordless beat is never dead air
+    hb_ = T_INROOM[1] + 0.2
+    while hb_ < T_WHOOMP - 0.3:
+        k_ = 1.0 if hb_ < T0['08'] - 0.2 else 0.35; thud(hb_, 48, 0.16 * k_, 0.22); thud(hb_ + 0.24, 44, 0.11 * k_, 0.2); hb_ += 0.82
+    tt = T_(T_WHOOMP - T_INROOM[0]); hum = (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 82.5 * tt)) * np.minimum(1, tt / 0.8) * np.minimum(1, (tt[-1] - tt) / 0.2)
+    put(FX, hum, T_INROOM[0], 0.012)
+    put(FX, cta.chime(sr), CTA.t0, 1.0)
+    # music (Codex score, build seconds)
+    sc_ = TM.score(cues(), DUR, sr); mus = (sc_['music'] + sc_['stings']).astype(float)
+    mus = mus[:n] if len(mus) >= n else np.vstack([mus, np.zeros((n - len(mus), 2))])
+    # voice
+    NB = np.zeros(n); wins = []
+    for k_, t0 in LINES:
+        a_, ar = _sf.read(os.path.join(TTS_DIR, 'tib', f'{k_}.wav')); a_ = a_ if a_.ndim == 1 else a_.mean(1)
+        a_ = np.interp(np.arange(int(len(a_) * sr / ar)) / sr, np.arange(len(a_)) / ar, a_); act = np.abs(a_) > 0.02 * np.abs(a_).max()
+        g_ = 0.12 / np.sqrt((a_[act] ** 2).mean())
+        if k_ == '01': g_ *= 0.8                                          # whispered
+        put(NB, a_ * g_, t0); wins.append((t0, t0 + len(a_) / sr))
+    gd = duck_envelope(n, sr, wins, -12.0, 0.04, 0.3)
+    fxx = FX * (0.5 + 0.5 * gd)
+    mg = 0.12 + 0.26 * np.clip((gd - 0.25) / 0.75, 0, 1) ** 2              # music well under the voices, up in the gaps
+    mL = mus[:, 0] * mg; mR = mus[:, 1] * mg
+    L = fxx + mL; R_ = np.roll(fxx, 200) + mR
+    pk0 = max(np.abs(L).max(), 1e-6)
+    gv = pk0 * 1.1 / np.abs(NB).max()
+    if os.environ.get('MIXREPORT'):
+        for k_, t0 in LINES:
+            i0, i1 = int(t0 * sr), int(min(DUR, t0 + SCR['dur'][k_]) * sr); v_ = NB[i0:i1] * gv; b_ = (L[i0:i1] + R_[i0:i1]) / 2
+            print('mix', k_, SCR['spk'][k_], 'voice/back %+.1f dB' % (20 * np.log10(np.sqrt((v_ ** 2).mean()) / (np.sqrt((b_ ** 2).mean()) + 1e-9))))
+    s.L = L + NB * gv; s.R = R_ + NB * gv; s.reverb(0.14, length=1.2, decay=2.6)                                # stone corridors
+    fi = np.clip(t / 0.008, 0, 1); s.L = s.L * fi; s.R = s.R * fi
+    return s.save(path, peak=0.9)
+if __name__ == '__main__' and os.environ.get('PART') == 'audio':
+    print(build_audio(os.path.join(OUT, os.environ.get('AUDIO_NAME', 'torches.wav')))); sys.exit()
 
 if __name__ == '__main__' and os.environ.get('PART') and os.environ.get('PART') != 'audio':
     a, b = map(int, os.environ['PART'].split(':'))

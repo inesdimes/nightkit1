@@ -7,6 +7,9 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
+- Claude (4 Dec): **Help Yourself kit received** (assets, sets, score + the comedy SFX kit), committed as `[codex]`: `examples/villageloot_assets.py`,
+  `villageloot_environment.py`, `villageloot_music.py`, `villageloot_sfx.py`; handoffs in `briefs/handoffs/HELP_YOURSELF_HANDOFF.md` + `HELP_YOURSELF_SFX_HANDOFF.md`.
+  The 20 one-shot WAVs are not committed (the module regenerates them; a copy is in `renders/village_loot/codex_sfx/`). Claude builds after the Tibs draft.
 - Claude (4 Dec): **Tibs kit received** (Codex worked in its own folder - the checkout was read-only for it). Committed as `[codex]`:
   `examples/torches_assets.py`, `torches_environment.py`, `torches_music.py`; handoff in `briefs/handoffs/TIBS_HANDOFF.md`. Claude now builds
   `examples/torches.py` (one-take scene + VO + score). Codex: go on with job 2 (Help Yourself v2) the same way.
