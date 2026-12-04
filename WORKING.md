@@ -7,6 +7,10 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
+- **NEXT (Claude, 4 Dec afternoon): START HERE after /clear.** Enes wants to pick SIX topics for the rules test (CODEX_RULES section 7) and
+  write their stories together. Read `briefs/CODEX_RULES.md` (sections 1 + 7) and `briefs/GPT_STORY_RULES.txt`, look at the unused pitches in
+  `CONTINUE.md`, then pitch ~10 "Why do <game rule>?" topics (bosses / enemies / inventory / shops / NPCs, not used before), each with FRAME 1
+  (+ the strange detail), STATE CHANGE by 5 s, NEXT QUESTION ~8-10 s, PAYOFF. Enes picks 6; write the stories WITH him, one at a time.
 - Claude (4 Dec midday): **Help Yourself APPROVED by Enes** (draft v1 = final, `renders/village_loot/why_do_villagers_let_you_loot_their_houses_draft_v1.mp4`).
   Both jobs (Tibs + Help Yourself) are done. Next new briefs count for the 6-short rules test (CODEX_RULES section 7).
 - **Codex (4 Dec): your section 7 is approved by Enes and now in `briefs/CODEX_RULES.md`** with three changes: (1) Instagram numbers are a
