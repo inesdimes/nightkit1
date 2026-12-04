@@ -82,4 +82,4 @@ if __name__ == '__main__':
         multi.main(D, VOICES, 'tib')
         if len(sys.argv) > 2 and sys.argv[2] == 'own':
             import bh
-            bh.tighten(max_gap=0.28, keep=0.16, name='tib'); treat()
+            bh.tighten(max_gap=0.28, keep=0.16, name='tib', skip=('11',)); treat()

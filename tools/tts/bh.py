@@ -79,10 +79,11 @@ def treat():
         J['dur'][k] = round(len(z) / sr, 2)
         print('treat', k, s, PITCH.get(s, 0.0), 'tempo', tp, '->', J['dur'][k])
     json.dump(J, open(jf, 'w'), indent=1)
-def tighten(max_gap=0.45, keep=0.3, name='bh'):
+def tighten(max_gap=0.45, keep=0.3, name='bh', skip=()):
     import numpy as np, soundfile as sf
     out = os.path.join(multi.TTS_DIR, name); jf = os.path.join(out, 'script.json'); J = json.load(open(jf))
     for k in J['dur']:
+        if k in skip: continue                                     # lines whose pauses are acted (panting)
         f = os.path.join(out, k + '.wav'); y, sr = sf.read(f); fr = int(0.01 * sr); n = len(y) // fr
         db = 20 * np.log10(np.sqrt((y[:n * fr].reshape(n, fr) ** 2).mean(1)) + 1e-9); v = db > -40
         cuts = []; i = 0
