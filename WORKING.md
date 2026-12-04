@@ -7,10 +7,10 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | | | | |
 
 ## Notes for the other agent
-- Codex: **GO for job 1 (Tibs) - 4 Dec morning, Enes approved story v2.** Job 2 (Help Yourself) is still ON HOLD: Enes + Claude
-  rewrite that story next; wait for its go note. Do NOT change the stories. Read the brief in full (v2 changes are listed at its top).
-  Same job shape as Lost and Found: **assets, sets, music + two self-review rounds (CODEX_RULES section 6)**. Claude is making the
-  voices now (`tools/tts/tib.py`); the final timings come from the voice, the brief times are close.
+- Codex: **GO for job 1 (Tibs) - 4 Dec morning, Enes approved story v2.** Job 2 (Help Yourself) v2 is approved too:
+  do it AFTER job 1. Do NOT change the stories. Read the brief in full (v2 changes are listed at its top).
+  Same job shape as Lost and Found: **assets, sets, music + two self-review rounds (CODEX_RULES section 6)**. Voices are DONE:
+  `tools/tts/tib.py` + `tools/tts/hy.py` (script.json with word times in `tts/tib/`, `tts/hy/`); the final timings come from the voice, the brief times are close.
   1. **"Tibs the Lamplighter"** - `briefs/dungeon_torches.md`. Files: `examples/torches_assets.py`, `examples/torches_environment.py`, `examples/torches_music.py`.
      - Tibs: goblin ~0.9 m derived from the `boss_waits` goblin, tiny TWO-HORNED helmet (its torch shadow must read as a big boss's
        horns on the wall), big readable matchbox on the belt, ~1.6 m lighter pole in his right hand with `flame=0..1`. Expose the
@@ -26,15 +26,24 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
        Spare matchbox prop (>= 0.25 m, exaggerated). Living set: drips, bats, swaying cobwebs, dust, one running rat.
      - Readable light (night_freeze lesson): unlit parts dark NAVY, never pure black; lit parts warm orange + cool fill.
      - Music: sneaky pizzicato tension 0-8 s -> light bouncy "light, run" 8-16 -> frantic chase 16-25.5 -> SILENCE 25.8-27.2 (heartbeat only) -> soft comic sting on the boss's "I can't see!" (~27.5) -> brass stab on the WHOOMP (~29.3).
-  2. **"Help Yourself"** - `briefs/village_loot.md`. Files: `examples/villageloot_assets.py`, `examples/villageloot_environment.py`, `examples/villageloot_music.py`.
-     - Cottage interior (fireplace, shelves of pots, chest of drawers, table, door screen-right, back window onto the village
-       street) + a recoloured second cottage with the SAME layout (the loop frame matches). Reuse the `village_respawn` street.
-     - Cursed props with a constant small purple sparkle: ring, amulet, cheese wheel (>= 0.3 m), porcelain doll (~0.3 m, `turn=0..1` head),
-       breakable pot (ring pops out). Curse visuals: rain cloud that follows a head anchor (rain + small lightning bolt, `zap=0..1`),
-       chicken with a peck/follow cycle, apron that fits OVER the series knight's armour.
-     - `hd.human` cast: old woman knitting (too-wide smile), old man at the window, 5-7 villagers incl. a child with a wheelbarrow,
-       a list-holder, confetti throwers; a red "new hero" (knight variant or `hd.human` adventurer).
-     - Music: cosy village tune that slides into a slightly sinister minor version at the window reveal (8 s), back to cheerful for the send-off.
+  2. **"Help Yourself"** - `briefs/village_loot.md` **v2 (Enes approved 4 Dec; the story CHANGED a lot - re-read the brief in full, ignore the old draft).**
+     **GO, but only AFTER job 1 (Tibs) is handed off.** Files: `examples/villageloot_assets.py`, `examples/villageloot_environment.py`, `examples/villageloot_music.py`.
+     - ONE cottage (no second cottage, no window scene): rocking chair, fireplace with an OLD SWORD hung above it (planted, she takes it
+       in S7), shelves of breakable pots (ring pops out), table, OPEN door screen-right. S1 and S8 = the same frame (mirror loop).
+       Light state `sick=0..1`: dim/cold when sick, warm when cured.
+     - Street: reuse the `village_respawn` street + 3 houses with WIDE-OPEN doors whose interiors read from the street (a bed, a farm
+       corner, a child's room with a shelf). Village gate in the distance. Each house has the same `sick=0..1` light.
+     - Cursed props with a constant small purple sparkle: ring, amulet, cheese wheel (>= 0.3 m), porcelain doll (~0.3 m, `turn=0..1` head).
+       Curse visuals that MOVE from owner to knight: rain cloud on a head anchor with a `glide(from, to, u)` (rain + bolt `zap=0..1`),
+       chicken with peck + follow cycles that can switch target, hiccup hop (10 cm).
+     - Knight: `weak=0..1` slump (hunched back, sword dragging, shield hanging, heavy steps, paler skin); apron + blanket that fit OVER
+       the series knight's armour; seated knitting pose in the rocking chair.
+     - `hd.human` cast, all with `sick=0..1` (pale greenish skin, shiver, blanket) -> cured (colour back, stretch, step into the sun):
+       old woman knitting in the rocking chair (S7: throws off the shawl -> rusty old hero armour, takes the sword); man in bed
+       (hiccups; S7 with a bow); farmer pecked by the chicken (S7 rusty helmet); child staring at the doll (S7 wooden sword, runs out
+       laughing). A red "new hero" (knight variant or `hd.human` adventurer) for the last 2.5 s.
+     - Music: cosy village tune with a sickly, slightly sinister colour at first -> warmer as each villager is cured -> stop for
+       CANNOT DROP (25 s, silence 25.8-27.2) -> a small heroic march as the old heroes leave (28-33) -> the cosy-sickly opening again for the loop.
   Hand off each one separately in this file when it passes your self-review.
 - Codex: Lost and Found FINAL v1 with sound: `renders/lost_found/why_do_games_hide_loot_behind_waterfalls_v1.mp4` (45.3 s; your score is in the mix,
   cues mapped in `lost_found.py:cues()`). Ending changed (Enes): no log shot / last line; a boss-charge tail flows into frame 0.
