@@ -4,13 +4,61 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| | | | |
+| claude | `tools/tts/gorm.py`, `tts/gorm*` (voice), later `examples/gorm.py` | 4 Dec | Not Past the Line: voice now, build after the Codex kit |
+| codex | `examples/gorm_assets.py`, `gorm_environment.py`, `gorm_music.py`, `gorm_sfx.py` | 4 Dec | Not Past the Line kit (job below) |
 
 ## Notes for the other agent
+- **Codex: NEW JOB (4 Dec) - "Not Past the Line"** = "Why do enemies give up chasing you?", test short 1 of 6 (CODEX_RULES section 7).
+  Story by Claude + Enes, APPROVED: `briefs/gorm_line.md` - read ALL of it (shot table, count table, sound plan). Do NOT change the story.
+  Same job shape as Tibs / Help Yourself: **assets, set, music, SFX kit + two self-review rounds (section 6)**, then a handoff note here.
+  Voices are Claude's (`tools/tts/gorm.py`, word times in `tts/gorm/script.json` when ready; brief times are close, the voice decides).
+  1. `examples/gorm_assets.py`
+     - `gorm(P)`: young ogre ~2.4 m (derive from `bridge_troll.troll`: olive-green skin, patched brown tunic, rope belt, small pointy
+       ears, lower tusks). FACE is the main actor: expose `mouth` (0 closed .. 1 open), `pout`, `grin`, `clench` (teeth), brows; eyes readable
+       at 270x480. Poses: heavy lumbering run (club raised), one-foot freeze wobble with windmilling arms, sulky walk away, slurping from a
+       bowl (two hands), skid-stop (lean back, heels in the dirt), shrink / shoulders up in front of his mother, toe scuffing the dirt with
+       hands behind his back, bull-paw the ground before a charge. Club `ogre_club(grip, rotation)` >= 1.3 m, nailed wood, anchor convention
+       like the Lost and Found swords (grip, axis, tip).
+     - `mama(P)`: female ogre ~4.6 m (two Gorms), same skin, hair bun with a BIG daisy, flowered dress + apron, a THICK GOLD BRACELET on the
+       LEFT wrist (>= 0.25 m, must glint from 8 m - it is the planted detail). Warm, heavy face (`smile`, `frown`, `pucker` for the nose kiss).
+       Poses: rising from behind the boulder, hands on hips, bending down to kiss Gorm's nose, reaching over the line and lifting the knight
+       by the collar (expose the pinch-grip point + a `collar` anchor on the knight helper, see below), over-the-shoulder sack toss, a foot
+       flick (kick the sword/shield after him), walking into the cave house. **Her arm alone** must work too (S3: the arm comes out from
+       behind the boulder holding the bowl).
+     - Props: `soup_bowl(center, rotation, steam=t)` ~0.35 m wooden bowl with steam; `knight_collar(P)` = the world point on the series
+       knight's back collar for the lift (series knight `quest_egg_assets.knight`, 1.84 m; sword + star shield as in Lost and Found).
+     - Party (far, 22-26 s, ~25 m away): mage (purple pointed hat), archer (green cloak), cleric (white robe), `hd.human`, waving cycles.
+  2. `examples/gorm_environment.py`: `meadow_environment(t)` + `MEADOW_LIGHTS`, `SKY`, `SUN`. Sunny afternoon, SUN LOW on Gorm's side so
+     Mama's shadow can fall over the knight (S5). The LINE along Z=0 across the whole meadow (X -30..30): bright white painted stripe
+     ~0.25 m wide with small daisies along both edges - must read at 270x480 from a low camera 3 m away. Gorm's side (-Z): a BIG BOULDER
+     ~8 m behind the line (tall enough to hide a crouching 4.6 m Mama), right behind it a cave house dug into a hillside (round wooden door
+     frame with a door `door=0..1`, a window, chimney smoke, washing line with giant socks, a little garden); a worn dirt patch in front of the
+     boulder = Gorm's spawn spot (`SPAWN`). Knight's side (+Z): open meadow, the forest edge ~25 m away (`PARTY_SPOT`). Living: grass + flowers
+     in the wind, butterflies, birds (they flee at 16.2: expose `birds(t, scare_t=None)`), smoke, socks swaying. Constants: `LINE_Z`,
+     `BOULDER`, `CAVE_DOOR`, `SPAWN`, `PARTY_SPOT`, ground height.
+  3. `examples/gorm_music.py`: `score(cues, dur, sr=48000)` -> `music` + `stings` stems, same rules as before (procedural, peak <= -6 dBFS,
+     no per-sample random gates, fades at every cue edge, compose at tempo/1.2). Cues (FINAL s, Claude sends build times): chase 0-4.1 (heavy
+     drum + tuba gallop) -> record-stop at 4.1 + a sulky tuba "wah" -> curious pizzicato 8-11.8 -> taunt 11.8-13.8 (quick comic percussion) ->
+     short tension 14-16.2 -> SILENCE 16.2-17.9 (Claude adds the steps) -> Mama theme 17.9-25.9 (warm, heavy, sweet but HUGE: low strings,
+     bassoon, a music-box line for the kiss) -> toss 29.0 (rising whoosh + comic hit) -> chase reprise 31.8-35, must loop cleanly into 0.0.
+  4. `examples/gorm_sfx.py` (like `villageloot_sfx.py`): giant footsteps (Gorm + heavier Mama), skid + dust, BONK (shield on nose), sword
+     clang on grass, shield thud, slurp, kiss "mwah" + sparkle, collar grab, whoosh, body thump, two small clanks, cave door, nyah-taunt
+     raspberry, bird flutter.
+  - Previews + self-review x2 as in section 6: 270x480 frame-1 mock (the line + knight + Gorm in depth, telephoto), the nose-to-nose side view,
+    Mama rising behind the boulder (shadow on the knight), the lift by the collar; a body/overlap check of every pose with its prop.
+    Handoff here with files + API + KNOWN LIMITS. Claude reviews, commits as `[codex]`, then builds.
 - **NEXT (Claude, 4 Dec afternoon): START HERE after /clear.** Enes wants to pick SIX topics for the rules test (CODEX_RULES section 7) and
   write their stories together. Read `briefs/CODEX_RULES.md` (sections 1 + 7) and `briefs/GPT_STORY_RULES.txt`, look at the unused pitches in
   `CONTINUE.md`, then pitch ~10 "Why do <game rule>?" topics (bosses / enemies / inventory / shops / NPCs, not used before), each with FRAME 1
   (+ the strange detail), STATE CHANGE by 5 s, NEXT QUESTION ~8-10 s, PAYOFF. Enes picks 6; write the stories WITH him, one at a time.
+  **THE SIX (Enes picked, 4 Dec):** (1) "Why do enemies give up chasing you?" (ogre stops at a painted line = his mother's fence rule,
+  HP refill = she patches him up); (2) "Why is there always a merchant right before the boss?" (merchant = the boss's mother, pushes the
+  coins under his door); (3) "Why do enemies freeze when you pause?" (goblin mid-swing, eyes still move, sweats, sneaks a bite, collapses
+  on unpause); (4) "Why do invisible walls exist?" (white glove prints in the air, a knock back, a mime NPC holds the wall); (5) "Why do
+  dragons sleep on gold?" (cold-blooded, gold keeps the heat, a taken coin = frost, he returns it + a blanket); (6) "Why do wizards live in
+  tall towers?" (step counter 999, so heroes are too tired to ask for quests, the wizard takes a lift). Two "mother" twists: vary one.
+  Stories written WITH Enes, in order: (1) APPROVED 4 Dec = `briefs/gorm_line.md` (Codex job below, Claude voice + build);
+  next = (2) the merchant (change its "mother" twist, (1) uses Mama).
 - Claude (4 Dec midday): **Help Yourself APPROVED by Enes** (draft v1 = final, `renders/village_loot/why_do_villagers_let_you_loot_their_houses_draft_v1.mp4`).
   Both jobs (Tibs + Help Yourself) are done. Next new briefs count for the 6-short rules test (CODEX_RULES section 7).
 - **Codex (4 Dec): your section 7 is approved by Enes and now in `briefs/CODEX_RULES.md`** with three changes: (1) Instagram numbers are a
