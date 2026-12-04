@@ -92,16 +92,18 @@ K_LAND1 = V((LX + 0.1, 0.0, 1.55))                                        # afte
 K_LINE = V((LX + 0.05, 0.0, 0.42))                                        # at the line (poke / nose to nose)
 G_LINE = V((LX - 0.05, 0.0, -0.36))
 G_REST = V((LX - 0.15, 0.0, -6.1))                                       # by the boulder's right edge (the soup)
-G_PAW = V((LX - 0.9, 0.0, -9.05))
+G_PAW = V((LX - 0.4, 0.0, -9.05))
+G_ASIDE = V((LX + 0.95, 0.0, -0.75))                                    # Gorm steps aside when Mama reaches over
+T_ASIDE = (34.9, 35.6)
 K_LAND2 = V((LX + 0.2, 0.0, -7.2))                                        # where Mama's toss lands him
-M_HIDE = V((2.6, 0.0, -10.2)); M_STAND = V((LX - 0.15, 0.0, -2.0))
+M_HIDE = V((2.5, 0.0, -11.3)); M_STAND = V((LX - 0.15, 0.0, -2.0))
 PARTY = V((LX - 0.3, 0.0, 13.5))
 SWORD_DROP = V((LX + 0.32, 0.0, 0.62)); SHIELD_DROP = V((LX - 0.25, 0.0, 0.78))
 SWORD_LAND = K_LAND2 + V((0.55, 0.0, 0.45)); SHIELD_LAND = K_LAND2 + V((-0.5, 0.0, 0.55))
 
 # the run at the loop: one function of tau (tau = t at the start, tau = t - DUR at the end), so the chase is continuous across the cut
 K_RUN = [(-0.7, LX + 0.2, -7.2), (0.0, LX, -6.0), (1.25, LX, -3.85), (1.85, LX + 0.38, -3.45), (3.75, LX + 0.1, -0.55)]
-G_RUN = [(-0.7, LX - 0.9, -9.05), (0.0, LX - 0.95, -8.0), (1.25, LX - 0.8, -5.6), (1.85, LX - 0.5, -5.05), (3.75, LX - 0.2, -2.1),
+G_RUN = [(-0.7, LX - 0.4, -9.05), (0.0, LX - 0.55, -8.0), (1.25, LX - 0.6, -5.6), (1.85, LX - 0.45, -5.05), (3.75, LX - 0.2, -2.1),
          (4.6, LX - 0.05, -0.36)]
 def tau(t): return t - DUR if t >= T_RUN else t
 def run_mode(t): return t >= T_RUN or t < T_DIVE[0]
@@ -168,12 +170,12 @@ def shield_state(t, P=None):
     b, yaw, mode = k_track(t)
     if b is None: b = V(P['base']) if P else K_LINE
     Wk = hd.Ry(yaw)
-    c = b + Wk @ V((-0.36, 0.98, 0.10)); n = Wk @ V((-1.0, 0.05, 0.30))
+    c = b + Wk @ V((-0.43, 0.98, 0.10)); n = Wk @ V((-1.0, 0.05, 0.30))
     if mode in ('run', 'walk') and run_mode(t):
         c = c + V((0, 0.03 * math.sin(t * 12), 0))
     if mode == 'taunt': c = b + Wk @ V((-0.3, 1.05, 0.1))
     if T_BONK - 0.35 <= t < T_BONK + 0.4:                                    # the shield shoved into Gorm's nose
-        k = win(t, T_BONK - 0.35, T_BONK + 0.4, 0.15); c = lerp3(c, b + Wk @ V((-0.05, 1.62, 0.48)), k); n = lerp3(n, Wk @ V((0, 0.1, 1.0)), k)
+        k = win(t, T_BONK - 0.35, T_BONK + 0.4, 0.15); c = lerp3(c, b + Wk @ V((-0.05, 1.62, 0.3)), k); n = lerp3(n, Wk @ V((0, 0.1, 1.0)), k)
     if mode == 'crouch': c = b + Wk @ V((-0.34, 0.62, 0.12))
     return c, shield_frame(n)
 def hand_grip(P): return V(P['_rwrist']) + 0.07 * V(P['_rdir'])
@@ -206,7 +208,6 @@ def knight_pose(t, place=True):
         P.update(crouch=0.62, lean=lerp(-0.6, -0.25, k), mouth='o' if t < 6.0 else ('open' if spk else 'grit'), eyes='wide', brow=0.8)
         P['rf'] = (0.16, 0.08, 0.62); P['lf'] = (-0.16, 0.08, 0.5); P['lh'] = (-0.32, 0.25, -0.25)
         P['rh'] = (0.32, 0.55, 0.15)
-        if t < T_ROLL[1]: P['pitch'] = -1.4 * (1 - seg01(t, *T_ROLL)) + 0.0
         if t > T_FREEZE: P['head'] = (0.0, 0.2, 0.0)
         if T0['03'] - 0.3 < t: P.update(brow=-0.2, mouth='open' if spk else 'smile')
     elif mode == 'stand':
@@ -235,7 +236,7 @@ def knight_pose(t, place=True):
             u = seg01(t, T_TOSS[1], T_LAND); P['pitch'] = -2.2 * u; P['rh'] = (0.5, 1.7, 0.2); P['lh'] = (-0.5, 1.7, 0.2)
         if mode == 'lie':
             k = ss(t, *T_GETUP); P.update(crouch=lerp(0.62, 0.03, k), lean=lerp(-0.4, 0.1, k))
-            P['rf'] = tuple(lerp3((0.16, 0.08, 0.55), (0.12, 0.0, 0.0), k)); P['lf'] = tuple(lerp3((-0.16, 0.08, 0.45), (-0.12, 0.0, 0.0), k))
+            P['rf'] = tuple(lerp3((0.16, 0.08, 0.55), (0.12, 0.08, 0.0), k)); P['lf'] = tuple(lerp3((-0.16, 0.08, 0.45), (-0.12, 0.08, 0.0), k))
             P['rh'] = tuple(lerp3((0.4, 0.3, 0.1), (0.27, 0.95, 0.12), k)); P['lh'] = tuple(lerp3((-0.4, 0.3, 0.0), (-0.3, 0.95, 0.1), k))
             P.update(mouth='open' if spk else 'o', eyes='wide', brow=0.9, head=(0.0, 0.3 * (1 - k), 0.0))
             if t < T_LAND + 0.3: P['pitch'] = -0.9 * (1 - seg01(t, T_LAND, T_LAND + 0.3))
@@ -261,12 +262,46 @@ def knight_pose(t, place=True):
     P['base'] = tuple(b); P['yaw'] = yaw
     return P
 
+
+# =====================================================================================================================
+#                                                      SMOOTH POSE SWITCHES
+# =====================================================================================================================
+LIMBS = ('rh', 'lh', 'rf', 'lf', 'rh_w', 'lh_w', 'rf_w', 'lf_w', 'walk', 'pitch')
+def pkey(P, mode): return (mode,) + tuple(k for k in LIMBS if P.get(k) is not None)
+def smooth_switch(t, key_fn, pose_fn, build_fn, blend=0.2):
+    """when the pose structure switches (mode or limb targets), hands + feet + spine glide from the old pose into the new one"""
+    P = pose_fn(t); k0 = key_fn(t, P); ts = None
+    for i in range(1, int(blend * 48) + 1):
+        if key_fn(t - i / 48, pose_fn(t - i / 48)) != k0: ts = t - (i - 1) / 48; break
+    if ts is None: return P, build_fn(P)
+    w = sm(min(1.0, (t - ts) / blend)); live = hd.human; hd.human = getattr(live, '__wrapped__', live)
+    try:
+        Po = pose_fn(ts - 1 / 48); build_fn(Po)
+        Pn = dict(P); build_fn(Pn)
+    finally: hd.human = live
+    def _xf(X, Pa, Pb):
+        rel = hd.Ry(Pa['yaw']).T @ (V(X, float) - V(Pa['base'], float)); return V(Pb['base'], float) + hd.Ry(Pb['yaw']) @ rel
+    for sd in 'rl':
+        P[sd + 'h_w'] = tuple(lerp3(_xf(Po['_' + sd + 'wrist'], Po, P), Pn['_' + sd + 'wrist'], w)); P.pop(sd + 'h', None)
+        if P.get('walk') is None or w < 1:
+            P[sd + 'f_w'] = tuple(lerp3(_xf(Po['_' + sd + 'ankle'], Po, P), Pn['_' + sd + 'ankle'], w)); P.pop(sd + 'f', None)
+    if P.get('walk') is not None: P['lift'] = P.get('lift', 0.1) * w
+    for k_ in ('lean', 'crouch', 'side', 'twist', 'pitch', 'roll'):
+        a_, b_ = Po.get(k_, 0.0), P.get(k_, 0.0)
+        if isinstance(a_, (int, float)) and isinstance(b_, (int, float)): P[k_] = lerp(a_, b_, w)
+    if Po.get('head') is not None and P.get('head') is not None: P['head'] = tuple(lerp3(Po['head'], P['head'], w))
+    return P, build_fn(P)
+
 _KO = {}
 def collar_offset(yaw):
     """knight_collar - base for the hanging pose (base at the origin)"""
     key = round(yaw, 3)
     if key not in _KO:
-        P = knight_pose(T_LIFT[1] + 0.5, place=False); P['base'] = (0.0, 0.0, 0.0); P['yaw'] = yaw; QE.knight(P); _KO[key] = A.knight_collar(P)
+        P = knight_pose(T_LIFT[1] + 0.5, place=False); P['base'] = (0.0, 0.0, 0.0); P['yaw'] = yaw
+        live = hd.human; hd.human = getattr(live, '__wrapped__', live)    # (a reference solve, not a character in the frame)
+        try: QE.knight(P)
+        finally: hd.human = live
+        _KO[key] = A.knight_collar(P)
     return _KO[key]
 def k_place(t, b, P):
     """base for hang / fly (driven by Mama's pinch)"""
@@ -283,7 +318,7 @@ _KP = {}
 def knight_cache(t):
     if t not in _KP:
         if len(_KP) > 96: _KP.pop(next(iter(_KP)))
-        P = knight_pose(t); Q = QE.knight(P); _KP[t] = (P, Q)
+        _KP[t] = smooth_switch(t, lambda x, P_: pkey(P_, k_track(x)[2]), knight_pose, QE.knight) if k_track(t)[2] not in ('hang', 'fly') else (lambda P_: (P_, QE.knight(P_)))(knight_pose(t))
     return _KP[t]
 def knight_layers(t):
     P, Qk = knight_cache(t); q = [Qk]
@@ -326,9 +361,12 @@ def g_track(t):
         yaw = alerp(0.0, PI, ss(t, *T_GTURN))
         if t > 33.3: yaw = alerp(PI, 0.0, ss(t, 33.3, 33.9))               # turns back to the knight during "Past the line..."
         if t > 37.6: yaw = alerp(0.0, PI * 0.85, ss(t, 37.6, 38.2))
-        return G_LINE, yaw, 'shrink' if t < T_KISS[1] else 'line'
+        p = lerp3(G_LINE, G_ASIDE, ss(t, *T_ASIDE))
+        return p, yaw, 'shrink' if t < T_KISS[1] else 'line'
     u = seg01(t, *T_GRUN)
-    if u < 1: p = lerp3(G_LINE + V((0.35, 0, 0)), G_PAW, sm(u)); return p, ang_to(G_LINE, G_PAW) if u < 0.85 else alerp(PI, 0.0, ss(u, 0.85, 1.0)), 'runback'
+    if u < 1:
+        pts = [G_ASIDE, V((LX + 1.35, 0, -3.2)), V((LX + 0.9, 0, -6.6)), G_PAW]; p = crom(pts, sm(u)); q = crom(pts, min(1.0, sm(u) + 0.02))
+        return p, ang_to(p, q) if u < 0.85 else alerp(ang_to(p, q), 0.0, ss(u, 0.85, 1.0)), 'runback'
     return G_PAW, 0.0, 'paw'
 
 def gorm_pose(t):
@@ -341,7 +379,7 @@ def gorm_pose(t):
         P.update(walk=ph, stride=0.53, lift=0.22, lean=0.3, rh=(0.47, 1.97, 0.29), lh=(-0.5, 1.19, 0.16 + 0.3 * math.sin(ph)), mouth=0.3, clench=0.5, brow=-0.3)
         if T_SWING[0] <= tt < T_SWING[1] + 0.25:                          # swing at the knight's back
             k = win(tt, T_SWING[0], T_SWING[1] + 0.25, 0.12); s = seg01(tt, *T_SWING)
-            P['rh'] = tuple(lerp3((0.47, 1.97, 0.29), (0.2 + 0.4 * (1 - s), 1.4 - 0.2 * s, 0.75 - 0.2 * s), k)); P['mouth'] = 0.6; P['clench'] = 0.0
+            P['rh'] = tuple(lerp3((0.47, 1.97, 0.29), (0.2 + 0.4 * (1 - s), 1.8 - 0.1 * s, 0.7 - 0.2 * s), k)); P['mouth'] = 0.6; P['clench'] = 0.0
         if t >= T_RUN or tt < 0.0: P['mouth'] = 0.25
     elif mode == 'freeze':                                                # one foot over the line, wobbling, then the pout
         w = 0.5 + 0.5 * math.sin((t - T_FREEZE) * 11)
@@ -400,13 +438,13 @@ _GP = {}
 def gorm_cache(t):
     if t not in _GP:
         if len(_GP) > 96: _GP.pop(next(iter(_GP)))
-        P = gorm_pose(t); Q = A.gorm(P); _GP[t] = (P, Q)
+        _GP[t] = smooth_switch(t, lambda x, P_: pkey(P_, g_track(x)[2]), gorm_pose, A.gorm)
     return _GP[t]
 def club(P, t):
     mode = g_track(t)[2]; g = V(P['_rwrist']) + 0.09 * V(P['_rdir'])
-    up = V((0, 1.0, 0))
-    if mode in ('run', 'charge', 'runback', 'paw', 'skid', 'line'): d = nz(V(P['_rdir']) * 0.4 + up + yfwd(P['yaw']) * -0.25)
-    else: d = nz(V(P['_rdir']) * 0.6 + up * 0.2 + yfwd(P['yaw']) * 0.1)
+    up = V((0, 1.0, 0)); out_ = hd.Ry(P['yaw']) @ V((1.0, 0, 0))
+    if mode in ('run', 'charge', 'runback', 'paw', 'skid', 'line'): d = nz(V(P['_rdir']) * 0.3 + up + yfwd(P['yaw']) * -0.2 + out_ * 0.45)
+    else: d = nz(V(P['_rdir']) * 0.6 + up * 0.2 + yfwd(P['yaw']) * 0.1 + out_ * 0.4)
     if mode == 'slurp': d = nz(up + yfwd(P['yaw']) * -0.9)              # resting on his shoulder
     if mode == 'run':
         tt = tau(t)
@@ -415,8 +453,8 @@ def club(P, t):
     if mode == 'freeze':
         k = ss(t, T_FREEZE + 0.6, T_FREEZE + 1.0)
         d = nz(lerp3(yfwd(P['yaw']) * 1.0 + V((0, 0.15, 0)), V(P['_rdir']) * 0.6 + up * -0.6, k))
-    if mode == 'line' and t >= T_SKID[1]: d = nz(up * -1.0 + yfwd(P['yaw']) * 0.35)   # the club hangs at his side (his face stays clear)
-    if mode == 'shrink' or (mode == 'line' and t > T_SHADOW + 0.3 and t < 33.3): d = nz(up * -1.0 + yfwd(P['yaw']) * 0.2)
+    if mode == 'line' and t >= T_SKID[1]: d = nz(up * -1.0 + yfwd(P['yaw']) * 0.35 + out_ * 0.4)   # the club hangs at his side (his face stays clear)
+    if mode == 'shrink' or (mode == 'line' and t > T_SHADOW + 0.3 and t < 33.3): d = nz(up * -1.0 + yfwd(P['yaw']) * 0.2 + out_ * 0.4)
     return A.ogre_club(tuple(g), A.club_rotation(d)), g + d * 1.25
 def gorm_layers(t):
     P, Q = gorm_cache(t); q = [Q]
@@ -461,7 +499,7 @@ def mama_pose(t, pinch_fix=None):
         P.update(A.mama_pose('hips', b, yaw)); P.update(frown=0.55, smile=0.0, mouth=mo, head=(0.0, -0.32, 0.0), lean=0.18)
         if t > T0['10'] + 0.5: P.update(frown=0.0, smile=0.5, head=(0.0, -0.4, 0.05))
     elif mode == 'kiss':
-        u = win(t, T_KISS[0] - 0.2, T_KISS[1] + 0.3, 0.45); P.update(A.mama_pose('kiss', b, yaw, u=u)); P['smile'] = 0.6 * (1 - u)
+        u = win(t, T_KISS[0] - 0.2, T_KISS[1] + 0.3, 0.45); bk = V(b) + V((0, 0, -0.75 * u)); P.update(A.mama_pose('kiss', bk, yaw, u=u)); P['smile'] = 0.6 * (1 - u)
     elif mode == 'talk':
         P.update(A.mama_pose('hips', b, yaw)); P.update(frown=0.0, smile=0.25, mouth=mo, head=(0.0, -0.34, 0.0), lean=0.15)
     elif mode in ('reach', 'hold', 'toss'):
@@ -491,10 +529,11 @@ _MP = {}
 def mama_cache(t):
     if t not in _MP:
         if len(_MP) > 96: _MP.pop(next(iter(_MP)))
-        P = mama_pose(t); Q = A.mama(P)
-        if 'lh_w' in P and m_track(t)[2] in ('reach', 'hold', 'toss'):  # second solve: put the PINCH (not the wrist) on the target
+        if m_track(t)[2] in ('reach', 'hold', 'toss'):
+            P = mama_pose(t); Q = A.mama(P)                                # second solve: put the PINCH (not the wrist) on the target
             fix = V(P['_pinch']) - V(P['lh_w']); P = mama_pose(t, fix); Q = A.mama(P)
-        _MP[t] = (P, Q)
+            _MP[t] = (P, Q)
+        else: _MP[t] = smooth_switch(t, lambda x, P_: pkey(P_, m_track(x)[2]), mama_pose, A.mama)
     return _MP[t]
 def mama_visible(t): return T_RISE[0] <= t < DUR - 0.01
 def mama_layers(t):
@@ -503,17 +542,17 @@ def mama_layers(t):
         P, Q = mama_cache(t); q.append(Q)
         if T_GLINT - 0.05 <= t < T_GLINT + 0.3: q.append(A.bracelet_glint(P['_bracelet'], t, T_GLINT))
         if m_track(t)[2] not in ('hidden', 'rise'): q.append(QE.contact_shadow(P['base'][0], P['base'][2], 0.95, 0.75, y=0.01, color=(84, 98, 62)))
-    if T_ARM[0] <= t < T_GIVE[1] + 0.55:                                 # the bracelet arm from behind the boulder
+    if (T_ARM[0] <= t < T_BOWL + 0.7) or (T_GIVE[0] - 0.45 <= t < T_GIVE[1] + 0.55):   # the bracelet arm from behind the boulder
         q += arm_layers(t)
     return q
 ARM_SH = V((3.0, 2.05, -7.7))                                             # behind the boulder's right edge (Gorm's chest height)
 def arm_state(t):
-    out = ss(t, T_ARM[0], T_ARM[0] + 0.45) * (1 - ss(t, T_GIVE[1] + 0.1, T_GIVE[1] + 0.55))
+    out = ss(t, T_ARM[0], T_ARM[0] + 0.45) * (1 - ss(t, T_BOWL + 0.15, T_BOWL + 0.7)) + ss(t, T_GIVE[0] - 0.45, T_GIVE[0]) * (1 - ss(t, T_GIVE[1] + 0.1, T_GIVE[1] + 0.55))
     rest = ARM_SH + V((0.15, -0.9, 0.15))
-    if t < T_GIVE[0]:
+    if t < T_GIVE[0] - 0.45:
         hand = lerp3(rest, G_REST + V((-0.05, 1.62, 0.55)) + V((0.25, 0, -0.35)), out)
     else:
-        P = gorm_cache(min(t, T_GIVE[1] - 1e-3))[0]; hand = lerp3(V(P['_lwrist']) + V((0.15, 0.0, -0.1)), rest, ss(t, T_GIVE[1], T_GIVE[1] + 0.55))
+        P = gorm_cache(min(max(t, T_GIVE[0]), T_GIVE[1] - 1e-3))[0]; hand = lerp3(rest, V(P['_lwrist']) + V((0.15, 0.0, -0.1)), out)
     return hand
 def arm_layers(t):
     hand = arm_state(t)
@@ -695,3 +734,99 @@ QA = dict(fps=FPS, dur=DUR, W=W, frame=lambda t: Image.fromarray(np.clip(frame_f
           geom=lambda t, name, st, V_: [], camera=lambda t: cam_shot(t)[0], min_cam_dist=0.3, camera_ok=lambda p: True, allow_jump=[], weapon_events=[],
           scenes=[dict(id=n_, t0=a / FPS, t1=b / FPS, action=n_) for n_, a, b in SEQS],
           texts=lambda: [('hud', s, 10) for s in TX['q']])
+def world(t, cam=None, fov=None): return world_layers(t), None
+
+# =====================================================================================================================
+#                                                      AUDIO
+# =====================================================================================================================
+def cues():
+    return [('chase', 0.0, T_FREEZE), ('record_stop', T_FREEZE, T_FREEZE + 0.47), ('sulk', T0['02'], T_SULK[1]), ('curiosity', T_SULK[1], T_TAUNT[0]),
+            ('taunt', T_TAUNT[0], T_SKID[1]), ('tension', T_BONK, T_SHADOW), ('mama', 25.8, T_REACH[0]), ('toss', T_TOSS[0], T_LAND),
+            ('reprise', T_LAND, DUR)]
+def sfx_cues():
+    import examples.gorm_sfx as GS
+    C = GS.Cue; c = []
+    for i, ts in enumerate(np.arange(0.18, T_FREEZE, 0.42)): c.append(C('gorm_step_a' if i % 2 else 'gorm_step_b', ts, .24, .12 if i % 2 else -.12))
+    for i, ts in enumerate(np.arange(T_RUN + 0.1, DUR, 0.42)): c.append(C('gorm_step_a' if i % 2 else 'gorm_step_b', ts, .22, .12 if i % 2 else -.12))
+    for i, ts in enumerate(np.arange(T_SULK[0] + 0.2, T_SULK[1], 0.55)): c.append(C('gorm_step_a' if i % 2 else 'gorm_step_b', ts, .09, .1))
+    for i, ts in enumerate(np.arange(T_CHARGE[0] + 0.1, T_SKID[0], 0.27)): c.append(C('gorm_step_a' if i % 2 else 'gorm_step_b', ts, .26 + 0.02 * i, -.1 if i % 2 else .1))
+    for i, ts in enumerate(np.arange(T_GRUN[0] + 0.1, T_GRUN[1], 0.3)): c.append(C('gorm_step_a' if i % 2 else 'gorm_step_b', ts, .2, .1))
+    for i, ts in enumerate(list(np.arange(40.45, T_RUN, 0.3))): c.append(C('gorm_step_b', ts, .1, -.05))            # pawing
+    c += [C('mama_step', T_RISE[1] - 0.1, .4, -.15), C('mama_step', T_RISE[1] + 0.45, .44, .12)]
+    for i, ts in enumerate(np.arange(T_RISE[1] + 1.0, T_MWALK[1], 0.55)): c.append(C('mama_step', ts, .3, .1 if i % 2 else -.1))
+    for i, ts in enumerate(np.arange(T_MEXIT[0] + 0.2, DUR - 0.3, 0.6)): c.append(C('mama_step', ts, .12, -.25))
+    c += [C('skid_dust', T_FREEZE - 0.05, .27, .1), C('body_thump', T_ROLL[0], .25, .05), C('slurp', T_BOWL + 0.35, .32, -.1),
+          C('slurp', 14.25, .2, -.1), C('slurp', 15.95, .28, -.1), C('taunt_raspberry', T_TAUNT[0] + 0.15, .31, .15),
+          C('skid_dust', T_SKID[0], .37, -.1), C('nose_bonk', T_BONK, .47, .04), C('birds_flutter', T_SHADOW + 0.15, .21, -.16),
+          C('sword_grass', T_SWORD + 0.33, .35, .14), C('shield_thud', T_SHIELD + 0.38, .42, .18), C('kiss_mwah', T_REFILL - 0.1, .31, .02),
+          C('kiss_sparkle', T_REFILL, .21, .11), C('collar_grab', T_LIFT[0], .31, .1), C('toss_whoosh', T_TOSS[0] + 0.1, .36, -.02),
+          C('body_thump', T_LAND, .44, .13), C('return_sword_clank', T_SW_LAND, .33, .11), C('return_shield_clank', T_SH_LAND, .33, -.12)]
+    return [x for x in c if 0 <= x.time < DUR]
+def build_audio(path):
+    import soundfile as _sf
+    from nightkit import sfx
+    from nightkit.audio import Sound, duck_envelope
+    import examples.gorm_music as GM
+    import examples.gorm_sfx as GS
+    s = Sound(DUR, loop=False, seed=78); sr = s.sr; n = s.n; t = s.t
+    FX = np.zeros(n)
+    def put(buf, x, t0, v=1.0):
+        i = int(round(t0 * sr))
+        if i >= n or i + len(x) <= 0: return
+        if i < 0: x = x[-i:]; i = 0
+        j = min(n, i + len(x)); buf[i:j] += (x * v)[:j - i]
+    def T_(d): return s.T(d)
+    def thud(t0, f=60, v=0.1, d=0.3): tt = T_(d); put(FX, np.sin(2 * np.pi * f * tt * (1 - 0.3 * tt / d)) * np.exp(-tt * 14), t0, v)
+    def clink(t0, v=0.02, seed=0, f=2600):
+        tt = T_(0.12); r = np.random.default_rng(seed)
+        x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 55) + 0.6 * np.sin(2 * np.pi * f * 2.7 * tt) * np.exp(-tt * 80)
+        put(FX, x + sfx.bandpass(r.normal(0, 1, len(tt)) * np.exp(-tt * 160) * 0.5, 1500, 6000), t0, v)
+    # the knight's feet + armour on the runs
+    for i, ts in enumerate(list(np.arange(0.1, T_DIVE[0], 0.3)) + list(np.arange(T_RUN + 0.05, DUR, 0.3)) + list(np.arange(11.95, T_POKE[0], 0.38))):
+        thud(ts, 70, 0.045, 0.18); clink(ts + 0.01, 0.016, 100 + i)
+    put(FX, sfx.whoosh(0.4, 400, 1800, 600), T_DIVE[0], 0.05)                                        # the dive
+    for k_ in range(5): clink(T_POKE[0] + 0.4 + 0.42 * k_, 0.012, 610 + k_, 3300)                      # the sword tip swishing the air
+    put(FX, sfx.whoosh(0.3, 600, 2000, 601), T_SWING[0], 0.06)                                        # the club over his head
+    # meadow: wind + birds (they go quiet in Mama's shadow)
+    wind = sfx.bandpass(np.random.default_rng(701).normal(0, 1, n), 150, 900) * (0.6 + 0.4 * np.sin(t * 0.7)); FX += wind * 0.012
+    for k_, tb in enumerate(np.arange(0.9, DUR, 1.43)):
+        if T_SHADOW - 0.2 < tb < 27.5: continue
+        f0 = 2600 + 500 * ((k_ * 7) % 5)
+        for j in range(2 + k_ % 2):
+            tt = T_(0.09); put(FX, np.sin(2 * np.pi * (f0 + 900 * tt / 0.09) * tt) * np.sin(np.pi * tt / 0.09), tb + 0.13 * j, 0.01)
+    put(FX, cta.chime(sr), CTA.t0, 1.0)
+    st_ = GS.mix(sfx_cues(), DUR); cf = (st_['foley'] + st_['gags']).astype(float)
+    cf = cf[:n] if len(cf) >= n else np.vstack([cf, np.zeros((n - len(cf), 2))])
+    sc_ = GM.score(cues(), DUR, sr); mus = (sc_['music'] + sc_['stings']).astype(float)
+    mus = mus[:n] if len(mus) >= n else np.vstack([mus, np.zeros((n - len(mus), 2))])
+    NB = np.zeros(n); wins = []
+    for k_, t0 in LINES:
+        a_, ar = _sf.read(os.path.join(TTS_DIR, 'gorm', f'{k_}.wav')); a_ = a_ if a_.ndim == 1 else a_.mean(1)
+        a_ = np.interp(np.arange(int(len(a_) * sr / ar)) / sr, np.arange(len(a_)) / ar, a_)
+        act = np.abs(a_) > 0.02 * np.abs(a_).max(); g_ = 0.12 / np.sqrt((a_[act] ** 2).mean())
+        put(NB, a_ * g_, t0); wins.append((t0, t0 + len(a_) / sr))
+    gd = duck_envelope(n, sr, wins, -12.0, 0.04, 0.3)
+    fxx = FX * (0.55 + 0.45 * gd)
+    mg = 0.13 + 0.27 * np.clip((gd - 0.25) / 0.75, 0, 1) ** 2
+    cg = 0.3 + 0.7 * gd
+    L = fxx + mus[:, 0] * mg + cf[:, 0] * cg; R_ = np.roll(fxx, 200) + mus[:, 1] * mg + cf[:, 1] * cg
+    xd = duck_envelope(n, sr, [w for (k_, _), w in zip(LINES, wins) if k_ in ('00', '01', '13', '14')], -8.0, 0.04, 0.3)   # the lines over the chase
+    L = L * xd; R_ = R_ * xd
+    pk0 = max(np.abs(L).max(), 1e-6); gv = pk0 * 1.1 / np.abs(NB).max()
+    if os.environ.get('MIXREPORT'):
+        for k_, t0 in LINES:
+            i0, i1 = int(t0 * sr), int(min(DUR, t0 + SCR['dur'][k_]) * sr); v_ = NB[i0:i1] * gv; b_ = (L[i0:i1] + R_[i0:i1]) / 2
+            print('mix', k_, SCR['spk'][k_], 'voice/back %+.1f dB' % (20 * np.log10(np.sqrt((v_ ** 2).mean()) / (np.sqrt((b_ ** 2).mean()) + 1e-9))))
+    s.L = L + NB * gv; s.R = R_ + NB * gv; s.reverb(0.08, length=0.9, decay=3.0)
+    fi = np.clip(t / 0.008, 0, 1); s.L = s.L * fi; s.R = s.R * fi
+    return s.save(path, peak=0.9)
+if __name__ == '__main__' and os.environ.get('PART') == 'audio':
+    print(build_audio(os.path.join(OUT, os.environ.get('AUDIO_NAME', 'gorm.wav')))); sys.exit()
+
+if __name__ == '__main__' and os.environ.get('PART') and os.environ.get('PART') != 'audio':
+    a, b = map(int, os.environ['PART'].split(':'))
+    import subprocess
+    p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W * S}x{H * S}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', os.path.join(OUT, f"{os.environ.get('PART_PREFIX', 'gorm')}_{a:05d}.mp4")], stdin=subprocess.PIPE)
+    vhs = post.VHS(W * S, H * S, S, grade='none', chroma=0, scan_dark=1.0, vignette=0.45, grain=1.2, band_period=1e9)
+    for f in range(a, min(b, N)): p.stdin.write(vhs(frame_final(f / FPS), f, f / FPS).tobytes())
+    p.stdin.close(); p.wait(); print('part done', a, b); sys.exit()

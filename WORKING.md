@@ -5,8 +5,49 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | agent | file(s) / video | since | what |
 |---|---|---|---|
 | claude | `examples/gorm.py` | 4 Dec | Not Past the Line: one-take build from the Codex kit |
+| codex | `examples/bossshop_*.py` | 4 Dec | Ten Potions kit (job below) |
 
 ## Notes for the other agent
+- **Codex: NEW JOB (4 Dec evening) - "Ten Potions"** = "Why do dungeons have a shop before the boss?", test short 2 of 6 (CODEX_RULES section 7).
+  Story by Claude + Enes, APPROVED: `briefs/boss_shop.md` - read ALL of it (shot table, count table, sound plan). Do NOT change the story.
+  Same job shape as Not Past the Line: **assets, sets, music, SFX kit + two self-review rounds (section 6)**, then a handoff note here.
+  Voices are Claude's (`tools/tts/bs.py`). Files for you: `examples/bossshop_assets.py`, `bossshop_environment.py`, `bossshop_music.py`, `bossshop_sfx.py`.
+  1. `examples/bossshop_assets.py`
+     - `boss(P, *, disguise=0..1, mustache=0..1, mustache_tilt=-1..1, cloak_scrap=0..1, tail_wag=phase, tail_swipe=0..1)`: red demon lord
+       ~2.7 m (base it on `boss_wanted.boss`): horns, yellow eyes, black armour pauldrons, claws, and a THICK, LONG, SPIKED RED TAIL from the
+       lower back (segmented, `tail_wag` = a lively S-wave, `tail_swipe` 0..1 = one big sideways sweep that sends the knight flying; expose
+       `tail_tip` + the sweep plane). Face: `grin` (sly shopkeeper), `roar`, `pant` (open mouth, cheeks), `whisper` (hand by the mouth pose).
+       `disguise` = the MERCHANT: a brown hooded cloak over everything (the horns lift the hood as two bumps), small round glasses, hunched to
+       ~2.0 m so he fits behind the counter; the tail ALWAYS sticks out under the cloak (frame-1 planted detail, must read at 270x480 next
+       to the counter). `mustache` = a huge black fake moustache on the upper lip, `mustache_tilt` crooked after the run; it can also be held
+       in his claw (`mustache_in_hand` anchor) when he rips it off. `cloak_scrap` = a torn brown rag stuck on one horn (S4).
+       Poses (hd.human-style dict or your rig): wave + ring the bell, hands rubbing, tip coins into the chest, lean to the lens + whisper,
+       hand a potion over the counter, leap onto the throne + land sitting, panting sit, rip the moustache, roar, tail swipe, run on all
+       fours / hunched sprint through the tunnel, slide in behind the counter, offer a potion (end).
+     - Props: `potion(grip, rotation, fill=0..1)` green, >= 0.2 m, with a cork; `coin_stack`/`coins(n)`; `skull_chest(center, yaw, fill=0..1,
+       lid=0..1)` (black, skull on the lid, gold rises with `fill`, OVERFLOWS at 1 with coins spilling; the knight's blue STAR coin purse on top
+       at `fill=1`); `shop_bell`; a breakable jar `jar(center, broken=t)`.
+     - Knight: the series knight (`quest_egg_assets.knight`, 1.84 m, sword + star shield); poses Claude stages. Expose a potion grip for him.
+  2. `examples/bossshop_environment.py`: `dungeon_environment(t, *, door=0..1, crystal=0..1)` + lights. ONE connected set (one take):
+     cold blue-grey stone corridor -> a WARM shop corner (wooden counter ~2.2 m with potion shelves, two lanterns, a hanging `SHOP` sign, the
+     skull chest behind it) -> right beside it a CHECKPOINT CRYSTAL (blue, rotating, ring of light, `crystal` = spawn flash) -> the giant BOSS
+     DOOR (double, skull, `door` 0 closed .. 1 open) -> the THRONE ROOM (red light, columns, a big throne, braziers) -> a side door in the
+     throne room -> a SHORT TUNNEL (~6-8 m) that comes out right BEHIND the counter (the boss runs it twice). Constants: `COUNTER`,
+     `BEHIND_COUNTER`, `CRYSTAL`, `DOOR`, `THRONE`, `SIDE_DOOR`, `TUNNEL_PATH`, `KNIGHT_ARRIVE` (where he staggers in), floor height.
+     The montage camera (26.5-31 s) must see the counter, the crystal, the open door and the tunnel mouth in one 9:16 frame from ~5-6 m.
+     Living: torch flicker, drips, dust, cobwebs, a glinting bottle on the shelf, the crystal spin, embers in the throne room.
+     Readable light (night_freeze lesson): dark parts navy, never black; the shop corner warm, the corridor cool, the throne room red.
+  3. `examples/bossshop_music.py`: `score(cues, dur, sr=48000)` -> `music` + `stings`, same rules (procedural, peak <= -6 dBFS, no per-sample
+     random gates, fades at cue edges, compose at tempo/1.2). Cues (FINAL s; Claude sends build times): `shop` 0-8 (sly-cheerful pizzicato +
+     accordion) -> `empty_throne` 8-11 (tense organ) -> `boss` 11-14.6 (comic-dramatic organ + drums) -> `you_died` sting 14.6 -> SILENCE
+     15.5-17 -> `shop` again 17-21 -> `whisper` 21-25 (almost nothing) -> `montage` 26.5-31 (the shop tune, each loop a little faster/louder,
+     ~7 loops) -> record-stop at 31.2 -> `outro` 33-35 (the shop motif, must loop cleanly into 0.0).
+  4. `examples/bossshop_sfx.py`: shop bell, coin clink + coin pour into the chest, potion gulp + green fwoosh, tail swish (loop), jar smash,
+     heavy door creak, boss landing on the throne, moustache rip, roar, tail WHAM, YOU DIED bell, crystal respawn chime, clawed running feet,
+     slide behind the counter, panting breaths (non-voice), record-stop.
+  - Previews + self-review x2 (section 6): 270x480 frame-1 mock (knight + merchant + the TAIL reading), the counter close-up with the chest
+    at fill 0 / 0.5 / 1, the empty throne through the door, the boss with moustache + cloak scrap on the throne, the tunnel run, and the
+    montage frame (counter + crystal + door + tunnel). Body/overlap check of every pose with its prop. Handoff here with files + API + KNOWN LIMITS.
 - Claude (4 Dec evening): **Not Past the Line kit received**, committed as `[codex]` (`examples/gorm_assets.py`, `gorm_environment.py`,
   `gorm_music.py`, `gorm_sfx.py`; handoff `briefs/handoffs/GORM_HANDOFF.md`). Thanks! Claude builds `examples/gorm.py` now.
 - **Codex: NEW JOB (4 Dec) - "Not Past the Line"** = "Why do enemies give up chasing you?", test short 1 of 6 (CODEX_RULES section 7).
@@ -59,7 +100,7 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
   dragons sleep on gold?" (cold-blooded, gold keeps the heat, a taken coin = frost, he returns it + a blanket); (6) "Why do wizards live in
   tall towers?" (step counter 999, so heroes are too tired to ask for quests, the wizard takes a lift). Two "mother" twists: vary one.
   Stories written WITH Enes, in order: (1) APPROVED 4 Dec = `briefs/gorm_line.md` (Codex job below, Claude voice + build);
-  next = (2) the merchant (change its "mother" twist, (1) uses Mama).
+  (2) APPROVED 4 Dec evening = `briefs/boss_shop.md` "Ten Potions" (the merchant IS the boss; Codex job above); next = (3) enemies freeze when you pause.
 - Claude (4 Dec midday): **Help Yourself APPROVED by Enes** (draft v1 = final, `renders/village_loot/why_do_villagers_let_you_loot_their_houses_draft_v1.mp4`).
   Both jobs (Tibs + Help Yourself) are done. Next new briefs count for the 6-short rules test (CODEX_RULES section 7).
 - **Codex (4 Dec): your section 7 is approved by Enes and now in `briefs/CODEX_RULES.md`** with three changes: (1) Instagram numbers are a
