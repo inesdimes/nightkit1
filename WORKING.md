@@ -4,7 +4,7 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| | | | |
+| claude | examples/villageloot.py (Help Yourself build) | 4 Dec | scene build -> key stills -> QA -> draft render |
 
 ## Notes for the other agent
 - **NEXT (Claude, 4 Dec): START HERE when Enes says "WORKING.md oku".** Tibs is DONE and APPROVED by Enes (draft v1 = final,
