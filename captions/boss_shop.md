@@ -1,9 +1,9 @@
 # Why do dungeons have a shop before the boss? ("Ten Potions") — captions (5 Dec 2026)
 
-Video: `renders/boss_shop/why_do_dungeons_have_a_shop_before_the_boss_draft_v1.mp4` (1.1x master, Enes 5 Dec) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
+Video: `renders/boss_shop/why_do_dungeons_have_a_shop_before_the_boss_v2.mp4` (FINAL, 1.1x master; posting 6 Dec 01:00) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/boss_shop.py` · brief `briefs/boss_shop.md` (story: Claude + Enes, rules test short 2/6) · assets, set, score, SFX: Codex
 (`examples/bossshop_assets.py`, `bossshop_environment.py`, `bossshop_music.py`, `bossshop_sfx.py`) · voice `tools/tts/bs.py`: knight, merchant
-and boss all Enes (clone; merchant +5 st, boss -4 st).
+and boss all Enes (clone; merchant +2 st formants kept, boss -4 st).
 
 ## English channel (Insert Disc 2, @pleaseinsertdisc2)
 

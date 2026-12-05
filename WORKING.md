@@ -6,6 +6,11 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- Claude (5 Dec night): **Ten Potions v2 = FINAL** `renders/boss_shop/why_do_dungeons_have_a_shop_before_the_boss_v2.mp4` (42.7 s, 1.1x).
+  Enes liked v1; his two notes were voice only: (1) the merchant lines sounded very artificial -> merchant now cloned from the brighter K ref,
+  one sentence per take, no "..." in the text, +2 st with rubberband `formant=preserved` (v1 = +5 st formant-shifted = chipmunk);
+  (2) the knight said "Nis" -> line 04 without the leading "..." (Whisper on the first word alone: v1 "Nis", v2 "Nice."). Picture unchanged
+  (s4 not re-rendered). Mix: every line >= +13.1 dB over the beds; -13.1 LUFS. Enes posts it 6 Dec 01:00. Lesson in `tools/tts/bs.py` header.
 - Claude (5 Dec evening): **Ten Potions draft v1 rendered** `renders/boss_shop/why_do_dungeons_have_a_shop_before_the_boss_draft_v1.mp4`
   (42.7 s, **1.1x master = Enes's choice**, -13.2 LUFS, -2.0 dBTP, every line >= +13 dB over the beds; thumbnails EN/TR, `captions/boss_shop.md`).
   QA fixed: the knight's door path went through the counter's -X end; right-hand targets crossed his body (coin, toss, door, lean);

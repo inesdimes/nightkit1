@@ -16,25 +16,29 @@ import multi
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VOICES = {'K': ('am_adam', 'en-us'), 'M': ('bm_george', 'en-gb'), 'B': ('bm_george', 'en-gb')}
 D = [('00', 'K', [("Why do dungeons have a shop right before the boss?", 1.0, 0, 0, 0)]),        # staggering in, HP 12
-     ('01', 'M', [("Welcome, hero!", 1.0, 0, 0, 0), ("Potion?", 1.0, 0, 0, 0.15), ("Only one hundred gold!", 1.0, 0, 0, 0.15)]),  # sweet seller
+     ('01', 'M', [("Welcome, hero!", 1.0, 0, 0, 0), ("Potion?", 1.0, 0, 0, 0.22), ("Only one hundred gold!", 1.0, 0, 0, 0.22)]),  # sweet seller
      ('02', 'K', [("Best shop ever.", 1.0, 0, 0, 0)]),                                          # HP 100, cocky
      ('03', 'B', [("You dare...", 1.0, 0, 0, 0), ("challenge...", 1.0, 0, 0, 0.2), ("me?", 1.0, 0, 0, 0.2)]),   # panting on the throne
-     ('04', 'K', [("...Nice mustache.", 1.0, 0, 0, 0)]),                                        # deadpan, squinting
-     ('05', 'M', [("Welcome... back... hero!", 1.0, 0, 0, 0), ("Potion?", 1.0, 0, 0, 0.15)]),     # out of breath, moustache crooked
+     ('04', 'K', [("Nice mustache.", 1.0, 0, 0, 0)]),                                        # deadpan, squinting
+     ('05', 'M', [("Welcome back, hero!", 1.0, 0, 0, 0), ("Potion?", 1.0, 0, 0, 0.45)]),        # out of breath, moustache crooked
      ('06', 'B', [("Every hero dies here ten times.", 1.0, 0, 0, 0), ("That's ten potions.", 1.0, 0, 0, 0.3)]),  # whisper to the camera
      ('07', 'M', [("Welcome back!", 1.0, 0, 0, 0)]),                                            # tired
-     ('08', 'M', [("Welcome... back...", 1.0, 0, 0, 0)]),                                       # exhausted
+     ('08', 'M', [("Welcome back.", 1.0, 0, 0, 0)]),                                       # exhausted
      ('09', 'K', [("Hey!", 1.0, 0, 0, 0), ("That's MY gold!", 1.0, 0, 0, 0.1)]),                 # outraged
      ('10', 'M', [("Only one hundred gold!", 1.0, 0, 0, 0)])]                                   # sweet again (the loop line)
-EXAG = {'00': 0.7, '01': 0.9, '02': 0.7, '03': 0.8, '04': 0.3, '05': 0.8, '06': 0.35, '07': 0.6, '08': 0.5, '09': 0.9, '10': 0.9}
+EXAG = {'00': 0.7, '01': 0.8, '02': 0.7, '03': 0.8, '04': 0.35, '05': 0.6, '06': 0.35, '07': 0.6, '08': 0.45, '09': 0.9, '10': 0.9}
 PLAN = {'00': [2.7], '01': [1.0, 0.6, 1.4], '02': [1.0], '03': [0.8, 0.8, 0.4], '04': [1.2], '05': [1.8, 0.6], '06': [1.9, 1.3],
         '07': [0.8], '08': [1.4], '09': [0.4, 1.0], '10': [1.4]}
-REF_SP = {'K': 'K', 'M': 'B', 'B': 'B'}                      # Enes's clone refs in tts/sp_refs
-M_ST, B_ST = 5.0, -4.0
+REF_SP = {'K': 'K', 'M': 'K', 'B': 'B'}                      # Enes's clone refs in tts/sp_refs
+# v2 (5 Dec, Enes: "the merchant lines sound very artificial"): the merchant is now cloned from Enes's brighter K reference (~200 Hz),
+# one sentence per take (tts/bs_own/<key>_<i>.wav, no "..." in the text) and lifted only +2 st with the FORMANTS PRESERVED
+# (v1 = B ref + 5 st formant-shifted rubberband = chipmunk timbre). Line 04 lost its leading "..." (Chatterbox said "Nis").
+M_ST, B_ST = 2.0, -4.0
+FORMANT = {'M'}                                              # speakers pitched with rubberband formant=preserved
 PITCH = {'M': M_ST, 'B': B_ST}
 TEMPO = {'K': 1.05, 'M': 1.05, 'B': 0.97}
 LTEMPO = {'06': 0.95, '08': 0.95}                            # per-line override (the whisper, the exhausted one)
-PAUSE = {'03': 0.15, '05': 0.1}
+PAUSE = {'03': 0.15}
 NAME = 'bs'
 def refs():
     out = os.path.join(REPO, 'tts', NAME + '_refs'); os.makedirs(out, exist_ok=True)
@@ -42,13 +46,20 @@ def refs():
         shutil.copy(os.path.join(REPO, 'tts', 'sp_refs', f'{s}_en.wav'), os.path.join(out, f'{spk}_en.wav')); print(spk, '<-', s, '(Enes)')
 def lines_json(lang):
     return {k: dict(text=' '.join(x[0] for x in ss), spk=s, exag=EXAG.get(k, 0.5)) for k, s, ss in D}
+def shape_fp(y, sr, st, tp):
+    """pitch + tempo with the formants preserved (a lifted voice without the chipmunk timbre)"""
+    import subprocess, tempfile, soundfile as sf
+    p = os.path.join(tempfile.gettempdir(), 'bs_fp_in.wav'); q = os.path.join(tempfile.gettempdir(), 'bs_fp_out.wav'); sf.write(p, y, sr)
+    af = f"rubberband=pitch={2 ** (st / 12):.4f}:tempo={tp:.4f}:formant=preserved:transients=smooth:window=long"
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', p, '-af', af, '-ar', str(sr), '-ac', '1', q], check=True)
+    return sf.read(q)[0]
 def treat():
     """tempo + pitch per speaker, an extra breath between the sentences of some lines"""
     import numpy as np, soundfile as sf, emph
     out = os.path.join(multi.TTS_DIR, NAME); jf = os.path.join(out, 'script.json'); J = json.load(open(jf))
     for k, s, _ in D:
         f = os.path.join(out, k + '.wav'); y, sr = sf.read(f); tp = LTEMPO.get(k, TEMPO.get(s, 1.0)); st = PITCH.get(s, 0.0)
-        z = emph.shape(y, st, tp, 0.0) if (tp != 1.0 or st) else y
+        z = (shape_fp(y, sr, st, tp) if s in FORMANT else emph.shape(y, st, tp, 0.0)) if (tp != 1.0 or st) else y
         z = z / max(1e-9, abs(z).max()) * 0.95; sf.write(f, z, sr)
         J['sent'][k] = [[round(a_ / tp, 3), round(b_ / tp, 3), tx] for a_, b_, tx in J['sent'][k]]
         if k in PAUSE and len(J['sent'][k]) > 1:
@@ -76,4 +87,4 @@ if __name__ == '__main__':
         multi.main(D, VOICES, NAME)
         if len(sys.argv) > 2 and sys.argv[2] == 'own':
             import bh
-            bh.tighten(max_gap=0.28, keep=0.16, name=NAME, skip=('03', '05', '08')); treat()
+            bh.tighten(max_gap=0.28, keep=0.16, name=NAME, skip=('03', '01', '05', '08')); treat()
