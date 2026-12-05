@@ -1,6 +1,6 @@
 # Why do enemies give up chasing you? ("Not Past the Line") — captions (4 Dec 2026)
 
-Video: `renders/gorm/why_do_enemies_give_up_chasing_you_draft_v1.mp4` (1.2x master) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
+Video: `renders/gorm/why_do_enemies_give_up_chasing_you_draft_v2.mp4` (v2: 1x master, 47.0 s; v1 = 1.2x, 36.7 s) · thumbnails `thumbnail_en.png` / `thumbnail_tr.png`
 Script `examples/gorm.py` · brief `briefs/gorm_line.md` (story: Claude + Enes, rules test short 1/6) · assets, set, score, SFX: Codex
 (`examples/gorm_assets.py`, `gorm_environment.py`, `gorm_music.py`, `gorm_sfx.py`) · voice `tools/tts/gorm.py`: knight + Gorm Enes (clone),
 Mama Betül (clone).

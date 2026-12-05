@@ -505,6 +505,26 @@ Reading (observations, not rules):
   judge YT stayed % + the 12 s / 3 s ratio (baseline 0.71 / 0.71 / 0.65 / 0.43) at 48 h.
 - Already posted, built before this test (baseline, read at 48 h): Village Respawn, Boss Waits, Skeleton Archer (2 Dec).
 
+## Update 5 Dec 2026 (13:36-13:41 snapshot, ~3 days) - Skeleton Archer + Village Respawn (baseline, built before the test)
+Screenshots uploaded by Codex: `analysis 48 hours/skeleton archer/`, `analysis 48 hours/village edge/` (files `5ara_YT_*`, `5ara_IG_*`).
+Retention values are read off the phone curves (+-3 points).
+
+| Video | YT views | Stayed % | AVD / length | Ret. 3 s | 5 s | 10 s | 12 s | 12 s / 3 s | End | Subs | IG |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Skeleton Archer (33 s) | 3.1 K ("1.4 K above normal"), 10.0 h watch | **59.6 %** | 0:20 / 0:33 (61 %) | ~105 % | ~90 % | ~68 % | ~64 % | **0.61** | ~40 % | +4 | 2,261 views, skip 20.8 % (lower than typical), 0.9 % likes, AVD 19 s, 47 % at 0:27 |
+| Village Respawn (37 s) | 1.1 K ("about normal"), 2.8 h | 49.3 % | 0:17 / 0:37 (46 %) | ~106 % | ~84 % | ~57 % | ~47 % | **0.44** | ~20 % | +1 | 183 views, skip 29.6 % (higher), 0 likes, AVD 9 s, 19 % at 0:16 |
+
+Both audiences: men 93-100 %, USA first (46 % / 33 %), Philippines second, Canada third.
+
+Reading (observations, not rules):
+- Skeleton Archer = the best stayed % since Loading Tips, above the 57 % baseline; a smooth slope, no cliff, and a second YT push
+  (views rose again after day 1). Frame 1 = the trope itself (skeleton + quiver, the knight with HP 1), the question is spoken.
+- Village Respawn = a cliff between 0:03 and 0:12 (106 -> 47 %), the same shape as Red Glow (0.43). Its frame 1 is a villager
+  walking AWAY with a suitcase (back to the lens), the trope (the dragon / the respawn) comes later. IG confirms (skip 29.6 %, 9 s AVD).
+- Same lesson as Red Glow: when frame 1 does not SHOW the rule from the title, the 3-12 s window bleeds.
+- Not in the screenshots: Tibs + Help Yourself (Enes, 5 Dec: both stuck near ~200 views, retention fell early). Ask for their
+  Studio screens at 48 h (6-7 Dec) before drawing a conclusion.
+
 ## Posted 4-5 Dec 2026 (Enes) - read at 48 h
 - Tibs the Lamplighter ("Why do dungeons have lit torches?", 38.0 s): 4 Dec 22:00.
 - Help Yourself (village loot, 37.5 s): 5 Dec 01:00. Neither counts in the six-short rules test below.

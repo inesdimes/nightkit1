@@ -19,6 +19,18 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
 ```
 (For Final Boss B also run A's `PART=audio` first; same for Guard Forgets B.)
 
+## Newest (5 Dec 2026) - Not Past the Line DRAFT v2 (Enes's notes on v1) + analytics read
+- Enes on v1: "the shield floats in every scene"; "too rushed, the lines come back to back"; render at 1x. Story structure liked.
+- v2 `renders/gorm/why_do_enemies_give_up_chasing_you_draft_v2.mp4` (phone `gorm_draft_v2_phone.mp4`): 47.0 s at 1x (above the 40 s rule,
+  Enes chose the test), -14.4 LUFS, -1.5 dBTP, check 10/11 (WARN = word pops), voices >= +12.5 dB over the beds.
+  - Shield strapped to the LEFT FOREARM of the posed rig (`shield_state(t, P)`); left-arm targets for the ground scoot, poke crouch,
+    taunt (shield out to the side), dive and the bonk (the arm shoves it into Gorm's nose). Frame-by-frame shield/body check clean
+    (only 1-voxel grazes).
+  - Pauses: `RT(x)` in gorm.py shifts every v1 time; 9 tight gaps opened to >= 0.55 s (0.4 s same speaker) - actions spanning a gap
+    run longer, nothing freezes. Meadow wind bed raised so the pauses are never dead silent; Mama cue runs to the toss.
+- Analytics 5 Dec (Codex uploaded): Skeleton Archer 59.6 % stayed / 3.1 K (best since Loading Tips), Village Respawn 49.3 % / 1.1 K
+  with a 3-12 s cliff (ANALYTICS.md). Tibs + Help Yourself: Enes says ~200 views; read their Studio screens at 48 h.
+
 ## Newest (4 Dec 2026 night) - rules test: six topics picked; #1 Not Past the Line DRAFT v1 rendered (waiting for Enes); #2 Ten Potions brief approved
 - Six topics (Enes): enemies give up chasing (Gorm + Mama), shop before the boss (merchant = the boss), enemies freeze on pause, invisible
   walls (a mime), dragons sleep on gold, wizards in tall towers. Briefs written WITH Enes one at a time (list in WORKING.md notes).

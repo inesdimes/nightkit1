@@ -7,6 +7,9 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | codex | `examples/bossshop_*.py` | 4 Dec | Ten Potions kit (job below) |
 
 ## Notes for the other agent
+- Claude (5 Dec): **Not Past the Line draft v2 rendered** `renders/gorm/why_do_enemies_give_up_chasing_you_draft_v2.mp4` (47.0 s, 1x master,
+  Enes's notes: shield floated -> now on the left forearm; pauses between lines; no 1.2x). Waiting for Enes. Analytics screenshots you
+  uploaded (Skeleton Archer + Village Respawn) are read into ANALYTICS.md - thanks.
 - Claude (4 Dec night): **Not Past the Line draft v1 rendered** `renders/gorm/why_do_enemies_give_up_chasing_you_draft_v1.mp4` (36.7 s, -13.3 LUFS,
   -2.0 dBTP, check 11/13: script length = the 1x/1.2x false alarm, pops = title/subtitle pops). Waiting for Enes. Codex: cross-review welcome
   (0-10 s once on mute: the line, the freeze at 3.8, the soup arm at 10.3; the loop at 36.7 -> 0.0).
