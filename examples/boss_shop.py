@@ -7,7 +7,7 @@ EMPTY. The boss bursts in from the side door, still wearing the fake moustache: 
 sticks the moustache back on and runs the tunnel back to the counter; the knight respawns at the crystal and buys again.
 Whisper: "Every hero dies here ten times. That's ten potions." Montage x8, the chest overflows, GOLD 0: "Hey! That's MY gold!"
 -> "Only one hundred gold!" -> frame 0.
-World (Codex set): +Z = the shop, -Z = the throne room, the boss door at Z=0.4. Times are BUILD seconds (1x); master SPEED 1.2x.
+World (Codex set): +Z = the shop, -Z = the throne room, the boss door at Z=0.4. Times are BUILD seconds (1x); master SPEED 1.1x (Enes 5 Dec).
 Stills: TEST=seq python examples/boss_shop.py -> test_bs.png"""
 import os, sys, math, json
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
@@ -22,7 +22,7 @@ import examples.bossshop_environment as E
 import quest_egg_assets as QE
 
 W, H, S = 270, 480, 4
-PI = math.pi; V = np.array; FPS = 24; SPEED = 1.2
+PI = math.pi; V = np.array; FPS = 24; SPEED = 1.1                 # Enes 5 Dec: master at 1.1x
 sm = motion.smooth
 def seg01(t, a, b): return max(0.0, min(1.0, (t - a) / (b - a))) if b > a else (1.0 if t >= b else 0.0)
 def ss(t, a, b): return sm(seg01(t, a, b))
@@ -79,17 +79,17 @@ M_SHOP = V((1.54, 0.0, 2.66))                     # the merchant behind the coun
 B_SEAT = V(E.THRONE_ACTOR)
 B_STAND = V((-0.78, 0.0, -5.3))
 COIN_SPOT = V((0.5, E.COUNTER_TOP + 0.012, 3.62))
-HAND_OFF = V((1.08, 1.36, 3.72))                  # potion handoff over the counter's front edge
+HAND_OFF = V((0.95, 1.36, 3.72))                  # potion handoff over the counter's front edge
 CHEST = V(E.CHEST)
 JAR0 = V((2.17, E.COUNTER_TOP, 3.42)); JAR_FLOOR = V((2.75, 0.0, 3.95))       # v1: on the counter's end (the shelf is out of frame)
 JAR_TOUCH = JAR0 + V((0.02, 0.24, -0.06))
 TUN = list(E.TUNNEL_PATH)                         # throne side -> counter
 PATH_IN = Path(rounded([M_SHOP] + TUN[::-1][1:]))                         # counter -> tunnel -> side door -> throne room
 PATH_OUT = Path(rounded([B_STAND] + TUN[:-1] + [M_SHOP]))                 # throne -> side door -> tunnel -> counter
-K_TO_DOOR = Path(rounded([K_SHOP, (0.1, 0.0, 2.75), K_DOOR], 0.6, 6))
+K_TO_DOOR = Path(rounded([K_SHOP, (-0.45, 0.0, 4.15), (-0.72, 0.0, 2.45), K_DOOR], 0.5, 6))   # v1 QA: round the counter's -X end
 K_IN = Path([K_DOOR, (-0.75, 0.0, -0.6), K_THRONE])
 K_SP_SHOP = Path(rounded([K_SPAWN, (0.2, 0.0, 4.6), K_SHOP], 0.6, 6))
-K_M_DOOR = Path(rounded([K_SHOP, (0.1, 0.0, 2.75), K_DOOR, (-0.77, 0.0, -0.25)], 0.5, 5))   # montage: into the doorway
+K_M_DOOR = Path(rounded([K_SHOP, (-0.45, 0.0, 4.15), (-0.72, 0.0, 2.45), K_DOOR, (-0.77, 0.0, -0.25)], 0.45, 5))   # montage: into the doorway
 M_TO_MOUTH = Path(rounded([M_SHOP] + TUN[::-1][1:4], 0.35))                # counter -> the tunnel mouth (+ 1 m inside)
 MOUTH_TO_M = Path(rounded(TUN[-5:-1] + [M_SHOP], 0.35))
 
@@ -264,8 +264,8 @@ def knight_pose(t):
         u = ss(t, T_PUSH[0], T_DOOR_OPEN[0] + 0.1); k2 = ss(t, T_DOOR_OPEN[0], T_DOOR_OPEN[1])
         P.update(lean=0.12 + 0.25 * u - 0.15 * k2, mouth='grit', brow=-0.2)
         _, g = E.door_leaves(0.0)
-        P['rh_w'] = tuple(lerp3(lerp3(V((-0.5, 1.15, 1.25)), V(g['right']) + V((0, 0, 0.06)), u), V((-0.45, 1.35, 0.6)), k2))
-        P['lh_w'] = tuple(lerp3(lerp3(V((-1.0, 1.0, 1.25)), V(g['left']) + V((0, 0, 0.06)), u), V((-1.1, 1.35, 0.6)), k2))
+        P['rh_w'] = tuple(lerp3(lerp3(V((-1.05, 1.0, 1.0)), V(g['left']) + V((0, 0, 0.06)), u), V((-1.12, 1.35, 0.55)), k2))   # his right = world -X
+        P['lh_w'] = tuple(lerp3(lerp3(V((-0.45, 1.0, 1.0)), V(g['right']) + V((0, 0, 0.06)), u), V((-0.42, 1.35, 0.55)), k2))
         P.pop('lh', None)
     elif mode == 'fly':
         u = ph; P.update(pitch=-1.3 * math.sin(PI * 0.5 * u), mouth='o', eyes='closed', brow=0.9, crouch=0.15)
@@ -276,8 +276,8 @@ def knight_pose(t):
     elif mode == 'lean':                                              # leans over the counter: his own purse on the gold
         k = ss(t, *T_LEAN) * (1 - ss(t, *T_STRAIGHT))
         P.update(crouch=0.08 * k, lean=0.05 + 0.55 * k, head=(0.0, -0.3 * k, 0.0), eyes='wide', brow=0.9, mouth='o')
-        P['rh_w'] = tuple(lerp3(V((0.85, 1.0, 4.15)), V((0.92, E.COUNTER_TOP + 0.05, 3.72)), k))
-        P['lh_w'] = tuple(lerp3(V((1.55, 1.0, 4.15)), V((1.48, E.COUNTER_TOP + 0.05, 3.72)), k)); P.pop('lh', None)
+        P['rh_w'] = tuple(lerp3(kl(P, 0.3, 1.0, 0.1), V((K_SHOP[0] - 0.28, E.COUNTER_TOP + 0.05, 3.72)), k))
+        P['lh_w'] = tuple(lerp3(kl(P, -0.3, 1.0, 0.1), V((K_SHOP[0] + 0.3, E.COUNTER_TOP + 0.05, 3.72)), k)); P.pop('lh', None)
         if t > T0['09'] - 0.1: P.update(mouth='open' if spk else 'grit', brow=1.0, eyes='wide')
         if t > tend('09'): P.update(head=(0.0, 0.1 * k, 0.0), brow=1.0, mouth='grit')
     # the purchase (right hand): coin -> potion -> drink -> toss
@@ -291,6 +291,9 @@ def knight_pose(t):
     if T0['03'] - 0.2 < t < T0['04'] - 0.6 and mode == 'stand': P.update(head=(0.0, 0.2, 0.0), eyes='wide', brow=0.7, mouth='o')
     return P
 
+def kl(P, x, y, z):
+    """knight-local point (local +X = his right, +Z = forward)"""
+    return V(P['base'], float) * V((1, 0, 1)) + hd.Ry(P['yaw']) @ V((x, y, z))
 def mouth_of(P):
     """approx. mouth (world) of the solved knight"""
     return V(P['_head']) + V(P['_RH']) @ V((0.0, -0.075, 0.1))
@@ -300,7 +303,7 @@ def buy_hands(t, B, P):
     q = 0.25 if B['quick'] else 1.0
     if t < B['coin']:
         u = ss(t, B['coin'] - 0.5 * q, B['coin'] - 0.05 * q)
-        P['rh_w'] = tuple(lerp3(V((0.9, 1.0, 4.25)), COIN_SPOT + V((0, 0.06, 0.02)), u))
+        P['rh_w'] = tuple(lerp3(kl(P, 0.28, 1.0, 0.12), COIN_SPOT + V((0, 0.06, 0.02)), u))
     elif t < B['take'] or B['take'] < B['coin']:
         pass
     if B['take'] - 0.35 * q <= t < B['d0'] and t >= B['coin'] - 0.05:
@@ -314,8 +317,7 @@ def buy_hands(t, B, P):
         mth = V(P['base']) + V((0, 1.62, 0)) + fwd * 0.12
         P['rh_w'] = tuple(lerp3(HAND_OFF + V((0, -0.04, 0.05)), mth + fwd * 0.17 + V((0, 0.1, 0)), k))
     if B['d1'] + 0.25 * q <= t < B['toss']:
-        u = ss(t, B['d1'] + 0.25 * q, B['toss']); P['rh_w'] = tuple(lerp3(V(P['base']) + V((0, 1.35, 0)) + V((math.sin(P['yaw']), 0, math.cos(P['yaw']))) * 0.3,
-                                                                       V(P['base']) + V((0.15, 1.85, 0.25)), u))
+        u = ss(t, B['d1'] + 0.25 * q, B['toss']); P['rh_w'] = tuple(lerp3(kl(P, 0.22, 1.35, 0.32), kl(P, 0.38, 1.8, -0.12), u))   # wind-up by his right shoulder
     if t >= B['d1']: P.update(mouth='smile', brow=-0.4)
     return P
 
@@ -422,6 +424,10 @@ def integ_joy(t):
         _JOY = (ts, np.cumsum(j) / 96.0)
     return float(np.interp(t, *_JOY))
 
+_BP_RAW = A.boss_pose
+def _named_pose(mode, *a, **k):
+    P = _BP_RAW(mode, *a, **k); P['mode_'] = mode; return P
+A.boss_pose = _named_pose
 def boss_pose(t):
     """(P, kw for A.boss) or None while he is hidden in the tunnel / throne room off camera"""
     d = m_disguise(t); tilt = m_mustache_tilt(t); ph, joy = wag(t)
@@ -552,7 +558,7 @@ def coin_hands(t, B, P):
 def boss_key(t, P):
     if P is None: return None
     run = m_runs(t)
-    return pkey(P, (run[2] if run else 'x') + str(round(P['kw']['disguise'])))
+    return pkey(P, (run[2] if run else P.get('mode_', 'x')) + str(round(P['kw']['disguise'])) + ('f' if T_FIX[0] <= t < T_OFFER_END else ''))
 _BP = {}
 def boss_cache(t):
     if t not in _BP:
@@ -597,7 +603,7 @@ def potion_layers(t):
     elif not B['quick'] and t < B['toss'] + 0.9:                              # the empty bottle over his shoulder -> smash
         P0 = knight_cache(B['toss'] - 1e-3)[0]
         if P0 is None: return q
-        u = seg01(t, B['toss'], B['toss'] + 0.55); land = V(P0['base']) + V((0.45, 0.04, 1.1))
+        u = seg01(t, B['toss'], B['toss'] + 0.55); land = kl(P0, 0.55, 0.04, -1.15)
         if u < 1: q.append(A.potion(arc(V(P0['_rgrip']), land, 0.6, u), hd.Rx(7 * u) @ hd.Rz(3 * u), 0.0))
         else: q.append(fx.puff(t, B['toss'] + 0.55, tuple(land), life=0.35, n=8, r=0.25, col=(170, 230, 190), seed=11))
     return q
@@ -847,3 +853,102 @@ QA = dict(fps=FPS, dur=DUR, W=W, frame=lambda t: Image.fromarray(np.clip(frame_f
           scenes=[dict(id=n_, t0=a / FPS, t1=b / FPS, action=n_) for n_, a, b in SEQS],
           texts=lambda: [('hud', s, 10) for s in TX['q']])
 def world(t, cam=None, fov=None): return world_layers(t), None
+
+# =====================================================================================================================
+#                                                      AUDIO
+# =====================================================================================================================
+def cues():
+    c = [('shop', 0.0, 10.7), ('empty_throne', 11.0, 13.2), ('boss', 13.2, T_DIED), ('you_died', T_DIED, T_DIED + 0.9),
+         ('shop', T_SWAP2, 28.0), ('whisper', 28.0, MT0), ('montage', MT0, MT1), ('record_stop', T0['09'], T0['09'] + 0.45),
+         ('outro', T0['10'] - 0.3, DUR)]
+    return c
+def sfx_cues():
+    import examples.bossshop_sfx as BS
+    C = BS.Cue; c = [C('shop_bell', T_BELL, .62, .1)]
+    for B in BUYS[:2]:
+        c += [C('coin_clink', B['coin'], .62, -.05), C('potion_gulp', B['d0'] + 0.15, .5), C('heal_fwoosh', B['d1'], .5),
+              C('coin_clink', B['flick'], .3, .05), C('coin_pour', B['land'] - 0.05, .45, .05)]
+    c += [C('tail_swish', T_JAR_HIT - 0.22, .32, .24), C('jar_smash', T_JAR_LAND, .6, .25), C('door_creak', T_DOOR_OPEN[0], .66, -.1)]
+    for i, ts in enumerate(np.arange(11.9, 12.6, 0.2)): c.append(C('claw_step', ts, .3 + 0.05 * i, .3))      # the rumble behind the side door
+    c += [C('throne_land', T_LEAP[1], .64), C('pant', T_LEAP[1] + 0.05, .42), C('mustache_rip', T_RIP[0] + 0.15, .66),
+          C('roar', T_ROAR[0], .69), C('tail_swish', T_SWIPE[0], .5), C('tail_wham', T_HIT, .78), C('pant', T_LOOK[0], .35)]
+    for i, ts in enumerate(np.arange(T_RUN2[0] + 0.05, T_RUN2[1], 0.2)): c.append(C('claw_step', ts, .48, (-.2, .2)[i % 2]))
+    c += [C('pant', T_RUN2[0] + 0.9, .3), C('counter_slide', T_SLIDE[0], .5, .15), C('door_creak', T_DOOR_SHUT[0], .35, -.25),
+          C('respawn_chime', T_SPAWN1 - 0.1, .55, -.2), C('pant', T_SWAP2 + 0.2, .33)]
+    for c0, L, b in MCYC:
+        c += [C('tail_wham', c0 + 0.36 * L, .32, -.1), C('respawn_chime', c0 + 0.46 * L, .25, -.2), C('counter_slide', c0 + 0.66 * L, .22, .15)]
+        if b: c += [C('coin_clink', c0 + 0.84 * L, .35), C('heal_fwoosh', c0 + 0.96 * L, .2)]
+    c += [C('tail_swish', T_LID_SHUT - 0.3, .3, .1), C('throne_land', T_LID_SHUT, .35, -.05), C('tail_swish', DUR - 0.6, .2, .22)]
+    return [x for x in c if 0 <= x.time < DUR]
+def build_audio(path):
+    import soundfile as _sf
+    from nightkit import sfx
+    from nightkit.audio import Sound, duck_envelope
+    import examples.bossshop_music as BM
+    import examples.bossshop_sfx as BS
+    s = Sound(DUR, loop=False, seed=91); sr = s.sr; n = s.n; t = s.t
+    FX = np.zeros(n)
+    def put(buf, x, t0, v=1.0):
+        i = int(round(t0 * sr))
+        if i >= n or i + len(x) <= 0: return
+        if i < 0: x = x[-i:]; i = 0
+        j = min(n, i + len(x)); buf[i:j] += (x * v)[:j - i]
+    def T_(d): return s.T(d)
+    def thud(t0, f=70, v=0.04, d=0.18): tt = T_(d); put(FX, np.sin(2 * np.pi * f * tt * (1 - 0.3 * tt / d)) * np.exp(-tt * 14), t0, v)
+    def clink(t0, v=0.014, seed=0, f=2600):
+        tt = T_(0.12); r = np.random.default_rng(seed)
+        x = np.sin(2 * np.pi * f * tt) * np.exp(-tt * 55) + 0.6 * np.sin(2 * np.pi * f * 2.7 * tt) * np.exp(-tt * 80)
+        put(FX, x + sfx.bandpass(r.normal(0, 1, len(tt)) * np.exp(-tt * 160) * 0.5, 1500, 6000), t0, v)
+    # the knight's armoured steps (sampled from his walk phase)
+    last = None
+    for i, ts in enumerate(np.arange(0, DUR, 1 / 96)):
+        b, yaw, mode, ph = k_track(ts)
+        if mode not in ('stagger', 'walk', 'run', 'back'): last = None; continue
+        stp = int(math.floor(ph / PI))
+        if last is not None and stp != last: thud(ts, 70, 0.04 if mode != 'run' else 0.025); clink(ts + 0.01, 0.012, 300 + i)
+        last = stp
+    # the dungeon: low air, torch crackle, drips
+    air = sfx.bandpass(np.random.default_rng(702).normal(0, 1, n), 80, 500) * (0.8 + 0.2 * np.sin(t * 0.5)); FX += air * 0.035
+    crack = np.random.default_rng(703).normal(0, 1, n) * (np.random.default_rng(704).random(n) > 0.9993); FX += sfx.bandpass(crack, 800, 5000) * 0.05
+    for k_, tb in enumerate(np.arange(0.7, DUR, 2.3)):
+        tt = T_(0.15); put(FX, np.sin(2 * np.pi * (1300 + 300 * (k_ % 3)) * tt * (1 + 0.6 * tt)) * np.exp(-tt * 40), tb, 0.012)
+    # the tail: a soft swish texture whenever he is the merchant at the counter, faster with joy
+    sw = BS.tail_swish_loop(2.0, rate=2.0).astype(float); sw = np.interp(np.arange(int(len(sw) * sr / BS.SR)) * BS.SR / sr, np.arange(len(sw)), sw)
+    tail = np.resize(sw, n) * np.array([0.0 if m_away(x) or (T_LEAP[0] <= x < T_RUN2[1]) else 1.0 for x in t[::480]]).repeat(480)[:n]
+    FX += tail * 0.08
+    put(FX, cta.chime(sr), CTA.t0, 1.0)
+    cf = BS.mix(sfx_cues(), DUR).astype(float); cf = cf[:n] if len(cf) >= n else np.vstack([cf, np.zeros((n - len(cf), 2))])
+    sc_ = BM.score(cues(), DUR, sr); mus = (sc_['music'] + sc_['stings']).astype(float)
+    mus = mus[:n] if len(mus) >= n else np.vstack([mus, np.zeros((n - len(mus), 2))])
+    NB = np.zeros(n); wins = []
+    for k_, t0 in LINES:
+        a_, ar = _sf.read(os.path.join(TTS_DIR, 'bs', f'{k_}.wav')); a_ = a_ if a_.ndim == 1 else a_.mean(1)
+        a_ = np.interp(np.arange(int(len(a_) * sr / ar)) / sr, np.arange(len(a_)) / ar, a_)
+        act = np.abs(a_) > 0.02 * np.abs(a_).max(); g_ = 0.12 / np.sqrt((a_[act] ** 2).mean())
+        if k_ == '06': g_ *= 0.9                                                       # the whisper
+        put(NB, a_ * g_, t0); wins.append((t0, t0 + len(a_) / sr))
+    gd = duck_envelope(n, sr, wins, -14.0, 0.04, 0.3)
+    fxx = FX * (0.5 + 0.5 * gd)
+    mg = 0.11 + 0.29 * np.clip((gd - 0.2) / 0.8, 0, 1) ** 2
+    cg = 0.3 + 0.7 * gd
+    L = fxx + mus[:, 0] * mg + cf[:, 0] * cg; R_ = np.roll(fxx, 200) + mus[:, 1] * mg + cf[:, 1] * cg
+    xd = duck_envelope(n, sr, [w for (k_, _), w in zip(LINES, wins) if k_ in ('05', '07', '08')], -9.0, 0.04, 0.25)   # the lines over the montage
+    L = L * xd; R_ = R_ * xd
+    pk0 = max(np.abs(L).max(), 1e-6); gv = pk0 * 1.15 / np.abs(NB).max()
+    if os.environ.get('MIXREPORT'):
+        for k_, t0 in LINES:
+            i0, i1 = int(t0 * sr), int(min(DUR, t0 + SCR['dur'][k_]) * sr); v_ = NB[i0:i1] * gv; b_ = (L[i0:i1] + R_[i0:i1]) / 2
+            print('mix', k_, SCR['spk'][k_], 'voice/back %+.1f dB' % (20 * np.log10(np.sqrt((v_ ** 2).mean()) / (np.sqrt((b_ ** 2).mean()) + 1e-9))))
+    s.L = L + NB * gv; s.R = R_ + NB * gv; s.reverb(0.1, length=1.1, decay=2.6)
+    fi = np.clip(t / 0.008, 0, 1); s.L = s.L * fi; s.R = s.R * fi
+    return s.save(path, peak=0.9)
+if __name__ == '__main__' and os.environ.get('PART') == 'audio':
+    print(build_audio(os.path.join(OUT, os.environ.get('AUDIO_NAME', 'boss_shop.wav')))); sys.exit()
+
+if __name__ == '__main__' and os.environ.get('PART') and os.environ.get('PART') != 'audio':
+    a, b = map(int, os.environ['PART'].split(':'))
+    import subprocess
+    p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W * S}x{H * S}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', os.path.join(OUT, f"{os.environ.get('PART_PREFIX', 'bs')}_{a:05d}.mp4")], stdin=subprocess.PIPE)
+    vhs = post.VHS(W * S, H * S, S, grade='none', chroma=0, scan_dark=1.0, vignette=0.45, grain=1.2, band_period=1e9)
+    for f in range(a, min(b, N)): p.stdin.write(vhs(frame_final(f / FPS), f, f / FPS).tobytes())
+    p.stdin.close(); p.wait(); print('part done', a, b); sys.exit()

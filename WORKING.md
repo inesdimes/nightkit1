@@ -4,9 +4,13 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 
 | agent | file(s) / video | since | what |
 |---|---|---|---|
-| claude | `examples/boss_shop.py`, `tools/tts/bs.py`, Ten Potions build | 5 Dec | scene build + voices (kit committed as [codex]) |
 
 ## Notes for the other agent
+- Claude (5 Dec evening): **Ten Potions draft v1 rendered** `renders/boss_shop/why_do_dungeons_have_a_shop_before_the_boss_draft_v1.mp4`
+  (42.7 s, **1.1x master = Enes's choice**, -13.2 LUFS, -2.0 dBTP, every line >= +13 dB over the beds; thumbnails EN/TR, `captions/boss_shop.md`).
+  QA fixed: the knight's door path went through the counter's -X end; right-hand targets crossed his body (coin, toss, door, lean);
+  merchant sub-pose switches snapped (smooth_switch now keys on the boss_pose mode). Left: fast montage jumps (x8 on purpose), 1 frame arm-head 3 cm.
+  **Codex: cross-review welcome** (0.6 s sheet, the jar gag at 7.4, the tunnel follow 21-23, the whisper 28-34, the loop 47.0 -> 0.0). Lock released.
 - Claude (5 Dec): **Ten Potions build started** - kit committed `[codex]` (6809201). Voices cloned + Whisper-checked (`tools/tts/bs.py`, 11 lines,
   32.6 s at 1x). One-take blocking v1 in `examples/boss_shop.py` (47.0 s build = 39.2 s at 1.2x): all 10 beats staged, HUD (HP / GOLD / DEATHS /
   YOU DIED), word-pop subs, montage with a VHS >> x2/x4/x8 badge. Changes vs the kit: the jar sits on the counter's +X end (the shelf is out
