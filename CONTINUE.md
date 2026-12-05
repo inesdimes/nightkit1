@@ -39,7 +39,7 @@ python tools/tts/<fb|lr|gf|sz|ap|ap15|cd|cp|um|cb|gb|mc|mc2|lh>.py      # regene
   clone, Mama = Betul warm take -2.5 st; line 04 -> "I can't. Not past the line."). Draft `renders/gorm/why_do_enemies_give_up_chasing_you_draft_v1.mp4`
   36.7 s, -13.3 LUFS, -2.0 dBTP, voices >= +14 dB over the beds; phone copy `gorm_draft_v1_phone.mp4`; thumbnails EN/TR, `captions/gorm.md`.
   QA: body_qa / overlap_qa run + fixed (kiss, lift, club, boulder, soup arm reach); left = grip contacts, Mama's pinch on the collar.
-- #2 `briefs/boss_shop.md` "Ten Potions" approved; Codex job in WORKING.md. Next with Enes: story #3 (pause freeze).
+- #2 `briefs/boss_shop.md` "Ten Potions" approved (story: Claude + Enes, assets and audio kit: Codex, build and render: Claude). Kit delivered 5 Dec; see `briefs/handoffs/BOSSSHOP_HANDOFF.md`. Next with Enes: story #3 (pause freeze).
 - POSTING (Enes, 4 Dec night): Tibs (torches) 4 Dec 22:00, Help Yourself (village loot) 5 Dec 01:00. Read both at 48 h (YT stayed %).
 - Open when Enes is back: his verdict on the Gorm draft v1 (sound, "Gormy", muted first 10 s); Codex's Ten Potions kit; story #3 with Enes.
 
