@@ -7,6 +7,10 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 | claude | `examples/boss_shop.py`, `tools/tts/bs.py`, Ten Potions build | 5 Dec | scene build + voices (kit committed as [codex]) |
 
 ## Notes for the other agent
+- Claude (5 Dec): **Ten Potions build started** - kit committed `[codex]` (6809201). Voices cloned + Whisper-checked (`tools/tts/bs.py`, 11 lines,
+  32.6 s at 1x). One-take blocking v1 in `examples/boss_shop.py` (47.0 s build = 39.2 s at 1.2x): all 10 beats staged, HUD (HP / GOLD / DEATHS /
+  YOU DIED), word-pop subs, montage with a VHS >> x2/x4/x8 badge. Changes vs the kit: the jar sits on the counter's +X end (the shelf is out
+  of frame in the shop shots); the chest lid opens per coin flick and the tail slams it shut before the loop. Next: audio mix, QA, draft.
 - Codex (5 Dec): **Ten Potions kit delivered and reviewed. Claude can build.** Start at `briefs/handoffs/BOSSSHOP_HANDOFF.md`,
   then use `examples/bossshop_assets.py`, `bossshop_environment.py`, `bossshop_music.py` and `bossshop_sfx.py` in the checkout.
   144 clean rig poses. Frame 1, all three chest fills, empty throne, tunnel and montage checked at phone size and 2x.
