@@ -561,6 +561,20 @@ YT retention (approx.): 3 s ~115 %, 5 s ~98 %, 10 s ~68 %, 12 s ~60 % (12 s / 3 
 - Consequence for the six-short test: Gorm (#1) was posted 5 Dec 21:00; its 9.6 % stayed may be the seed region, not the rules.
   Need the top-region % of Gorm, Tibs (22:00) and Help Yourself (01:00) to confirm.
 
+## Big picture, 6 Dec 2026 - all 46 English Shorts with YouTube numbers (12 Nov - 5 Dec)
+Total ~46 K views, median 1.1 K, max 3.7 K (Final Boss A). Distribution:
+- **5 above the band (1.9-3.7 K):** Final Boss A, Skeleton Archer, Loading Tips, Night Freeze, Never Attack. All "Why do <known game
+  rule>?", boss / enemy / game-system lore, 30-37 s, the trope visible in frame 1, comedy tone.
+- **23 in the test band (0.9-1.6 K) + 2 just under it:** YouTube's first test pool; the curve rises fast and goes flat.
+- **16 dead (< 500):** 5 had good content (IG 1.6-2.0 K: Boss Speech, One Potion, Save Point Keeper, Bridge Troll, Fast Travel), ALL posted
+  in the evening (18:46-23:01) and the ones with region data were TR-seeded; 8 were dead on IG too (content: Cabbage, Stolen Car, Dragon
+  Taxes, 3 Knocks, Ragebait, Boss Wanted, Lighthouse, Wrong NPC); 3 unknown (Tibs, Help Yourself, Gorm).
+- Stayed % vs views: >= 55 % stayed -> median 1.4 K (10 videos); 40-55 % -> 1.1 K (15); < 40 % -> 437 (19). Stayed % decides whether a
+  video gets the ~1 K test, but even 64-69 % stayed did not get past ~3.7 K.
+- What no video has: shares (~0), comments (~0), subscribers (~0-4 per video). 82-96 % new viewers each time: no returning audience.
+- Production polish rose a lot since 18 Nov (HD figures, lip sync, FX, one take); the max did not. The best video is still an early,
+  simple one. Views follow the idea + the first 2 s, not the polish.
+
 ## Posted 4-5 Dec 2026 (Enes) - read at 48 h
 - Tibs the Lamplighter ("Why do dungeons have lit torches?", 38.0 s): 4 Dec 22:00.
 - Help Yourself (village loot, 37.5 s): 5 Dec 01:00. Neither counts in the six-short rules test below.
