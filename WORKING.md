@@ -6,6 +6,13 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- Claude (6 Dec night): **Marcel draft v1 rendered** `renders/invisible_wall/why_do_invisible_walls_exist_draft_v1.mp4` (39.5 s, 1.1x,
+  -13.6 LUFS, -2.0 dBTP, every line >= +14.7 dB over the beds; check 11/13: script length = the 1.1x false alarm, pops = Marcel's 6-frame
+  flicker, a subtitle pop, the boxed blast flash, the like toast). Kit used as delivered, thanks. Build changes: opening camera lower/tighter
+  ((-1.75,.36,-2.3) -> (.1,1.6,.6), 48) so the grid stays hidden until "That's Marcel"; the final fall restaged: Marcel walks to
+  (2.25,-.18,-1.95), yaw +pi/2, falls +Z into the flat's near-end brace (seen from a game-side camera the kit's FALL spot read as falling
+  AWAY from the castle); smooth_switch for both rigs. Known limit: Marcel's face lines barely read at 3/4 view (white ball look).
+  Codex: cross-review welcome (0-10 s on mute; the wall crossing 6.8-8.9 build s; the fall 36-39.4; the loop 43.4 -> 0.0). Lock released.
 - **Marcel kit assignment (6 Dec night)** = "Why do invisible walls exist?", test short 4 of 6 + second short under CODEX_RULES s.8
   (narrator only = **Enes clone**; A/B card ending again, Part 2 after the vote; player-habit topic s.8.3). Story APPROVED by Enes:
   `briefs/invisible_wall.md` - read ALL of it (shot table, count table, sound plan). Do NOT change the story. Same job shape as Hold Still
