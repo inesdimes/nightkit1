@@ -1,6 +1,6 @@
 # Why do enemies freeze when you pause? ("Hold Still", Part 1) — captions (6 Dec 2026)
 
-Video: `renders/pause_freeze/why_do_enemies_freeze_when_you_pause_draft_v1.mp4` (DRAFT, 1.1x master) · thumbnail `thumbnail_en.png`
+Video: `renders/pause_freeze/why_do_enemies_freeze_when_you_pause_v1.mp4` (FINAL, 1.1x master; posting 7 Dec 01:00) · thumbnail `thumbnail_en.png`
 Script `examples/pause_freeze.py` · brief `briefs/pause_freeze.md` (story: Claude + Enes, rules test short 3/6, first narrator-only short)
 · assets, set, score, SFX: Codex (`examples/pausefreeze_*.py`) · voice `tools/tts/pf.py`: narrator = Betül clone.
 Turkish channel is shelved (Enes, 6 Dec): English only. Post on YouTube at **01:00 TR** only (CODEX_RULES s.8.1).
