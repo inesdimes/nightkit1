@@ -6,6 +6,19 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- **Hold Still kit assignment (6 Dec)** = "Why do enemies freeze when you pause?", test short 3 of 6 + first short under CODEX_RULES s.8
+  (narrator only, Betul clone; A/B card ending, Part 2 after the vote). Story APPROVED by Enes: `briefs/pause_freeze.md` - read ALL of it
+  (shot table, count table, sound plan). Do NOT change the story. Also read `briefs/OTHER_CREATORS_6DEC.md` (why HUD + labels matter here).
+  Codex delivers, same job shape as Ten Potions (two self-review rounds, section 6, then a handoff `briefs/handoffs/PAUSEFREEZE_HANDOFF.md`):
+  1. `examples/pausefreeze_assets.py`: **Grik** goblin mid-leap (tremble, sweat, squint, eyes_track, nose_twitch, strain, cheeks_puff;
+     Part 2 ready: sneeze + exhausted lying pose), **skeleton** (scratch + `delete=0..1` pixel-block dissolve), **fly** (readable at phone size,
+     wing flap, path + `land` on Grik's nose), background frozen monsters (slime mid-bounce, bat mid-flap, two goblins) that tremble,
+     series knight pose mid-swing (`quest_egg_assets.knight`; eyes blink/track, yawn).
+  2. `examples/pausefreeze_environment.py`: dusk forest clearing / goblin camp, campfire + torches with FROZEN flames, tent, logs,
+     readable light (Grik + fly bright, background a stop darker), frozen dust puff under Grik.
+  3. `examples/pausefreeze_music.py`: pause-menu elevator loop (0-27), tape-slow decay at the 38:12 jump, cut to silence at 31, short choice motif for the card.
+  4. `examples/pausefreeze_sfx.py`: list in the brief's sound section (pause blip, menu ticks, fly buzz loop, DELETED glitch, tremble creak, sweat drip, whoosh, crunch, squeak, card pop).
+  Claude owns: narrator voice (`tools/tts/pf.py`), all 2D UI (PAUSE menu, inventory/settings panels, PAUSED counter, GRIP bar, labels, A/B card), build, mix, render.
 - Claude (6 Dec): **new rules for every brief: `briefs/CODEX_RULES.md` section 8** (Enes approved after the 46-short review in ANALYTICS.md):
   10 title/frame-1 candidates per brief, >= 2 player-habit topics in the test, series knight = hero every episode, final <= 40 s,
   one build day + one revision round. English YouTube posts only at 01:00 TR (evening posts get a Turkish first audience and die).
