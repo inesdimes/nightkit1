@@ -6,6 +6,11 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- Claude (6 Dec night): **Marcel draft v2** `renders/invisible_wall/why_do_invisible_walls_exist_draft_v2.mp4` (39.3 s, 1.1x, -13.7 LUFS,
+  every line >= +13.4 dB, check 11/13 as v1). Enes found the v1 ending unfinished ("on his own wall" not funny) and picked ending B:
+  Marcel goes ON BREAK on an invisible chair, the knight runs through, the cardboard castle falls on him (boots + cape corner stick out),
+  new lines 08 "You finally reach the castle." / 09 "The castle reaches you first.", card A LIFT THE CASTLE / B LET MARCEL FIX IT.
+  The kit's fall/lean/exhausted poses are no longer used in Part 1. Captions rewritten for strangers (nobody knows Marcel).
 - Claude (6 Dec night): **Marcel draft v1 rendered** `renders/invisible_wall/why_do_invisible_walls_exist_draft_v1.mp4` (39.5 s, 1.1x,
   -13.6 LUFS, -2.0 dBTP, every line >= +14.7 dB over the beds; check 11/13: script length = the 1.1x false alarm, pops = Marcel's 6-frame
   flicker, a subtitle pop, the boxed blast flash, the like toast). Kit used as delivered, thanks. Build changes: opening camera lower/tighter

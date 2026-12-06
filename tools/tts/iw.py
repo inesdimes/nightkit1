@@ -21,10 +21,13 @@ D = [('00', 'N', [("You run for that castle.", 1.0, 0, 0, 0), ("The air punches 
      ('05', 'N', [("You try a glitch from a forum.", 1.0, 0, 0, 0), ("He shakes.", 1.0, 0, 0, 0.25)]),
      ('06', 'N', [("You throw a bomb.", 1.0, 0, 0, 0), ("He boxes it.", 1.0, 0, 0, 0.25)]),
      ('07', 'N', [("Two hundred and twelve bonks.", 1.0, 0, 0, 0), ("You give up.", 1.0, 0, 0, 0.35)]),
-     ('08', 'N', [("Marcel finally relaxes.", 1.0, 0, 0, 0), ("On his own wall.", 1.0, 0, 0, 0.4)])]
-EXAG = {'00': 0.5, '01': 0.5, '02': 0.45, '03': 0.45, '04': 0.5, '05': 0.5, '06': 0.5, '07': 0.4, '08': 0.45}
+     ('08', 'N', [("You finally reach the castle.", 1.0, 0, 0, 0)]),
+     ('09', 'N', [("The castle reaches you first.", 1.0, 0, 0, 0)])]
+# v2 (6 Dec night, Enes: the "own wall" ending felt unfinished, he picked ending B): Marcel takes a break, the knight runs through,
+# the cardboard castle falls on him. Old 08 ("Marcel finally relaxes. On his own wall.") dropped.
+EXAG = {'00': 0.5, '01': 0.5, '02': 0.45, '03': 0.45, '04': 0.5, '05': 0.5, '06': 0.5, '07': 0.4, '08': 0.55, '09': 0.5}
 PLAN = {'00': [1.3, 1.4], '01': [1.5, 0.9], '02': [1.9, 2.0], '03': [1.3, 0.9], '04': [1.2, 1.2], '05': [1.6, 0.7], '06': [1.0, 0.9],
-        '07': [1.7, 0.9], '08': [1.4, 1.2]}
+        '07': [1.7, 0.9], '08': [1.7], '09': [1.7]}
 TEMPO = {'N': 1.0}
 def refs():
     out = os.path.join(REPO, 'tts', NAME + '_refs'); os.makedirs(out, exist_ok=True)
@@ -58,4 +61,4 @@ if __name__ == '__main__':
         multi.main(D, VOICES, NAME)
         if len(sys.argv) > 2 and sys.argv[2] == 'own':
             import bh
-            bh.tighten(max_gap=0.28, keep=0.16, name=NAME, skip=('00', '01', '02', '07', '08')); treat()
+            bh.tighten(max_gap=0.28, keep=0.16, name=NAME, skip=('00', '01', '02', '07', '08', '09')); treat()

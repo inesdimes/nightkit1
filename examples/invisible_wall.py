@@ -35,7 +35,7 @@ SCR = json.load(open(os.path.join(TTS_DIR, 'iw', 'script.json')))
 # =====================================================================================================================
 #                                                      TIMELINE (build s)
 # =====================================================================================================================
-LINES = [('00', 0.15), ('01', 3.7), ('02', 7.6), ('03', 13.9), ('04', 17.9), ('05', 21.8), ('06', 25.4), ('07', 30.1), ('08', 34.3)]
+LINES = [('00', 0.15), ('01', 3.7), ('02', 7.6), ('03', 13.9), ('04', 17.9), ('05', 21.8), ('06', 25.4), ('07', 30.1), ('08', 34.6), ('09', 36.7)]
 T0 = dict(LINES)
 def tend(k): return T0[k] + SCR['dur'][k]
 B1, B2 = 0.45, 3.3                             # bonk 1 (frame-1 action), bonk 2 = STATE CHANGE (Marcel flickers in for 6 frames)
@@ -54,17 +54,25 @@ T_LIKE = 28.95                                 # like toast, after the boxed-bom
 LAST = 31.55                                   # the 212th bonk
 SIT = (32.1, 33.0)                             # the knight sits down, back to the wall
 RELX = 32.8                                    # Marcel's hands come down
-WALK = (33.1, 35.0)                            # Marcel walks to the castle flat to rest
-LEAN2 = (36.2, 36.8); HANG = 36.8            # "...on his own wall": he leans on a wall that is not there
-FALL = (37.6, 38.4); TIP = (38.15, 38.95)      # the fall, the cardboard castle topples
-TURN = (38.7, 39.35)                           # the knight turns round, mouth open
-T_CARD = 39.8                                  # A/B card
-DUR = round(max(T_CARD + 3.6, tend('08') + 2.5), 2); N = int(round(DUR * FPS))
+# v2 ending (Enes, 6 Dec night: "b güzel"): Marcel takes a break, the knight runs through, the castle falls on him
+CHAIR = (33.1, 33.7)                           # Marcel sits on an invisible chair (mime classic): ON BREAK
+NOTICE = 33.95                                 # the knight looks back over his shoulder: no wall?
+UP = (34.25, 34.6)                             # he springs up
+RUN = (34.6, 36.0)                             # ... and sprints through to the castle (curves round Marcel)
+REACH = (36.0, 36.4)                           # arms wide: "You finally reach the castle."
+TIP = (37.0, 38.05); HIT = 37.92               # the flat comes down on him ("The castle reaches you...")
+RISE = (38.8, 39.4)                            # Marcel stands up and looks
+T_CARD = 39.6                                  # A/B card
+HANG = TIP[1]
+DUR = round(max(T_CARD + 3.6, tend('09') + 2.5), 2); N = int(round(DUR * FPS))
 
 KX = E.KNIGHT_SPOT[0] - 0.08                   # the knight's contact x (bonk pose head at the wall)
 KZ = E.KNIGHT_SPOT[2]
-FALL_BASE = V((2.25, E.VOID_Y, -1.95))                  # beside the flat's near end: he falls +Z into it
-FALL_YAW = PI / 2
+RUN_PTS = (V((KX - 0.35, 0., KZ)), V((0.45, 0., -1.25)), V((1.35, 0., -0.05)))      # quadratic path round Marcel to the flat
+BOOTS = V((1.32, E.VOID_Y, -0.42))                                                     # where his boots stick out from under the flat
+def run_pos(u):
+    a, b, c = RUN_PTS; p = (1 - u) ** 2 * a + 2 * u * (1 - u) * b + u * u * c; d = 2 * (1 - u) * (b - a) + 2 * u * (c - b)
+    p[1] = E.VOID_Y * ss(p[0], -0.05, 0.25); return p, math.atan2(d[0], d[2])
 BONK_TIMES = [B1, B2] + [c + 0.5 for c in CYC] + [LAST]
 
 def bonks_at(t):
@@ -128,10 +136,12 @@ def knight_state(t):
     if t < LAST: m, b_, y_, u = run_to(LAST - 0.5, LAST, KX - 0.3, KX); return m, b_, y_, u, 0.
     if t < LAST + 0.38: m, b_, y_, u = bonk(LAST, 0.35); return m, b_, y_, u, 0.5
     if t < SIT[0]: return 'bounce', V((KX - 0.35, 0., z)), yaw, 0.3, 0.5 * (1 - seg01(t, LAST + 0.38, SIT[0]))
-    if t < TURN[0]:
+    if t < UP[0]:
         u = ss(t, *SIT); return 'sit', V((KX - 0.35, 0., z)), lerp(PI / 2 + 0.3, PI + 0.6, u) if t < SIT[1] else PI + 0.6, 0.25 + 0.1 * math.sin(t * 1.7), 0.
-    u = ss(t, *TURN); return 'turn', V((KX - 0.35, 0., z)), lerp(PI + 0.6, PI / 2 + 0.15, u), u, 0.
-LSIGN = float(os.environ.get('LSIGN', '-1'))
+    if t < RUN[0]: return 'jump', V((KX - 0.35, 0., z)), lerp(PI + 0.6, run_pos(0.02)[1], ss(t, *UP)), 0.15, 0.
+    if t < RUN[1]:
+        p_, y_ = run_pos(seg01(t, *RUN) ** 0.9); return 'run', p_, y_, 0., 0.
+    p_, y_ = run_pos(1.0); return 'reach', p_, PI / 2, ss(t, *REACH), 0.
 def marcel_z(t):
     """the side-step along the wall (the knight mirrors it)"""
     return 0.42 * math.sin((t - SHUF[0]) * 1.55) * ss(t, SHUF[0], SHUF[0] + 0.5) * (1 - ss(t, SHUF[1] - 0.5, SHUF[1]))
@@ -158,17 +168,10 @@ def marcel_state(t):
         ex['blink'] = max(pulse(t, SOOT[0] + 0.5, 0.09), pulse(t, SOOT[0] + 0.75, 0.09), pulse(t, SOOT[0] + 1.9, 0.09))
         return 'soot', base, yaw, 1.0, 0.1, 1., ex
     if t < RELX: return 'strain', base, yaw, 1.0, sag, 1., ex
-    ex['soot'] = 0.6 * (1 - ss(t, RELX, WALK[0]))
-    if t < WALK[0]: return 'release', base, yaw, 1.0, 0.1, 1., ex
-    if t < WALK[1]:
-        u = ss(t, *WALK); ex['walk'] = (t - WALK[0]) * 6.5
-        d_ = FALL_BASE - base; wy = math.atan2(d_[0], d_[2])
-        y_ = lerp(yaw, wy, ss(t, WALK[0], WALK[0] + 0.35)) if u < 0.8 else lerp(wy, FALL_YAW, ss(t, WALK[1] - 0.45, WALK[1]))
-        return 'release', lerp3(base, FALL_BASE, u), y_, 1.0, 0.1, 1., ex
-    if t < LEAN2[0]: return 'release', FALL_BASE, FALL_YAW, 1.0, 0.0, 1., ex
-    if t < FALL[0]:
-        ex['side'] = LSIGN * 0.30 * ss(t, *LEAN2); ex['twist'] = LSIGN * 0.18 * ss(t, *LEAN2); return 'release', FALL_BASE, FALL_YAW, 1.0, 0.0, 1., ex
-    return 'fall', FALL_BASE, FALL_YAW, ss(t, *FALL), 0.0, 1., ex
+    ex['soot'] = 0.6 * (1 - ss(t, RELX, CHAIR[1]))
+    ex['chair'] = ss(t, *CHAIR) * (1 - ss(t, *RISE))                   # sits on an invisible chair, gets up after the crash
+    ex['look'] = ss(t, RUN[0], RUN[0] + 0.4)                           # watches the knight run past
+    return 'release', base, yaw, 1.0, 0.1, 1., ex
 
 # smooth pose switches (as in boss_shop.py / gorm.py): when the pose structure changes, hands + feet + spine glide
 hd = A.hd
@@ -202,10 +205,16 @@ def smooth_switch(t, key_fn, pose_fn, build_fn, blend=0.16):
     return P, build_fn(P)
 def knight_p(t):
     km, kb, ky, ku, stars = knight_state(t)
-    kp = A.knight_pose(km, kb, ky, t=t, u=ku)
+    kp = A.knight_pose(km if km != 'reach' else 'run', kb, ky, t=t, u=ku)
     if km == 'shuffle' and LEAN1[0] - 0.15 <= t < LEAN1[1] + 0.1:         # the knight looks away: Marcel takes his short lean
         k = win(t, LEAN1[0] - 0.15, LEAN1[1] + 0.1, 0.2); kp['head'] = (0.34 - 1.1 * k, -0.04, 0.08)
-    if km == 'sit': kp['head'] = (0.15, 0.3 + 0.08 * math.sin(t * 1.7), 0.0)
+    if km == 'sit':
+        k = ss(t, NOTICE, NOTICE + 0.25); kp['head'] = (0.15 + 0.9 * k, 0.3 * (1 - k) + 0.08 * math.sin(t * 1.7), 0.0)
+    if km == 'reach':                                                      # arms wide: he has reached the castle
+        u = ku; kp = A.knight_pose('run', kb, ky, t=RUN[1], u=0.)
+        kp.update(walk=None, lean=0.05 - 0.12 * u, rh=(.55, 1.45 + .15 * u, .25), lh=(-.55, 1.45 + .15 * u, .25),
+                  rfingers='spread', lfingers='spread', head=(0., -.25 * u, 0.), yelp=.5 * u, mode='reach')
+        kp.pop('stride', None); kp.pop('lift', None)
     kp['_stars'] = stars
     return kp
 def marcel_p(t):
@@ -215,9 +224,11 @@ def marcel_p(t):
         w_ = ex['walk']; mp.update(walk=w_, stride=.22, lift=.07,
                                   rf=(.15 + .07 * math.cos(w_), .075 + .06 * max(0., math.sin(w_)), -.10),
                                   lf=(-.15 + .07 * math.cos(w_ + PI), .075 + .06 * max(0., -math.sin(w_)), .13))
-    for k_ in ('side', 'twist'):
-        if k_ in ex: mp[k_] = ex[k_]
-    if 'side' in ex: mp['head'] = (.14, .05, .9 * ex['side'])
+    if ex.get('chair'):
+        c_ = ex['chair']; mp.update(crouch=.04 + .42 * c_, lean=.045 - .16 * c_,
+                                   rf=(.17, .075, -.10 + .34 * c_), lf=(-.17, .075, .13 + .21 * c_),
+                                   rh=(.24, .78 + .02 * c_, .21 + .22 * c_), lh=(-.24, .78 + .02 * c_, .21 + .22 * c_))
+    if ex.get('look') is not None and t >= RELX: mp['head'] = (.25 + .5 * ex['look'], -.13 + .1 * ex['look'], .15)
     if ex.get('soot') is not None: mp['soot'] = ex['soot']
     if ex.get('blink') is not None: mp['blink'] = ex['blink']
     mp['_vis'] = vis
@@ -241,15 +252,36 @@ def bomb_pos(t):
         return a + (b - a) * u + V((0., 0.55 * math.sin(PI * u), 0.))
     if t < BURST: return V(E.BOX_CENTER)
     return None
+def boots(t):
+    """the knight's two boots sticking out from under the fallen castle, toes up, twitching"""
+    q = []
+    for i, dx in enumerate((-0.11, 0.11)):
+        tw_ = 0.25 * max(0.0, math.sin((t - HIT) * 9 + i * 2.1)) * (1 - ss(t, HIT + 2.2, HIT + 3.0)) + 0.06 * math.sin(t * 2.3 + i)
+        R_ = hd.Rx(-0.25 - tw_) @ hd.Rz(0.12 * (1 - 2 * i))
+        c = BOOTS + V((dx, 0.10, 0.0))
+        q += hd.bx(c, R_, (.072, .072, .17), (176, 180, 192))                    # silver greave
+        q += hd.bx(c + R_ @ V((0, .09, -.17)), R_, (.078, .11, .065), (70, 72, 86))    # boot, toes up
+        q += hd.bx(c + R_ @ V((0, .09, -.24)), R_, (.08, .115, .01), (38, 36, 46))     # sole
+    wv = 0.04 * math.sin(t * 3.1)                                                      # a corner of his blue cape, flapping
+    q += hd.bx(BOOTS + V((0.0, 0.03, -0.02)), hd.Ry(0.5 + wv), (.2, .012, .14), (46, 86, 206))
+    return q
 def world_layers(t):
     c = cast(t)
     tip = ss(t, *TIP)
     L = [E.map_environment(t, castle_tip=tip)]
-    kb = c['kp']['base']
-    sh = A.quest.contact_shadow(kb[0], kb[2], .32, .25, y=E.FLOOR_Y + .013, color=(93, 121, 77))
+    kb = c['kp']['base']; squashed = t >= HIT
+    sh = [] if squashed else A.quest.contact_shadow(kb[0], kb[2], .32, .25, y=(E.FLOOR_Y if kb[0] < 0.1 else E.VOID_Y) + .013,
+                                                     color=(93, 121, 77) if kb[0] < 0.1 else (67, 61, 86))
     if c['vis'] > 0.5 and c['mmode'] not in ('fall',):
         mb = c['mp']['base']; sh += A.quest.contact_shadow(mb[0] + .04, mb[2], .32, .25, y=E.VOID_Y + .012, color=(67, 61, 86))
-    L += [sh, c['kq'], c['mq']]
+    L += [sh, c['mq']]
+    if not squashed: L.append(c['kq'])
+    else:
+        L.append(boots(t))
+        for i, dz in enumerate((-0.2, 0.9, 2.0, 3.1)):                  # the slam: dust from under the flat's edges
+            L.append(fx.dust(t, HIT + 0.02, (1.3 - 0.25 * i, E.VOID_Y + 0.05, dz), life=1.1, n=10, r0=0.3, r1=1.2, size=0.09,
+                             col0=(150, 140, 160), col1=(200, 195, 210), seed=40 + i))
+        L.append(A.impact_stars(V((1.25, 0.05, -0.55)), t, 0.9 * (1 - ss(t, T_CARD + 1.5, T_CARD + 2.5)) + 0.4))
     for b in (B1, B2):                                                    # the glove prints while Marcel is still invisible
         L.append(A.glove_prints(E.WALL_CONTACT, t, b - 0.02, duration=.45))
     if c['stars'] > 0.02: L.append(A.impact_stars(c['kp']['_head'], t, c['stars']))
@@ -271,12 +303,12 @@ CK = {
     'jump': ((.54, 1.62, -2.45), (-.12, 1.36, .12), 55),
     'box': E.BOX_CAMERA,
     'giveup': ((-3.0, 1.1, -3.0), (.8, .9, -.6), 55),
-    'fall': ((-2.6, 1.15, -3.4), (1.7, .9, -.9), 50),
-    'end': ((-1.6, .9, -2.1), (.5, 1.2, .8), 52),
+    'run': ((-.2, 1.5, -4.2), (1.1, .8, .3), 52),
+    'end': ((0.1, 1.35, -2.4), (1.25, -.05, -.2), 46),
 }
 CAMKEYS = [(0.0, 'open'), (5.6, 'open'), (CROSS[0], 'mime'), ('X', CROSS), (CROSS[1], 'reveal'),
            (13.0, 'reveal'), (14.0, 'profile'), (17.6, 'profile'), (18.3, 'jump'), (21.5, 'jump'), (22.2, 'profile'), (24.9, 'profile'),
-           (26.2, 'box'), (30.4, 'box'), (31.3, 'giveup'), (33.6, 'giveup'), (34.6, 'fall'), (39.0, 'fall'), (39.9, 'end'), (DUR + 1, 'end')]
+           (26.2, 'box'), (30.4, 'box'), (31.3, 'giveup'), (34.3, 'giveup'), (35.3, 'run'), (38.7, 'run'), (39.5, 'end'), (DUR + 1, 'end')]
 def cam_key(nm, t):
     p, g, f = CK[nm]; p = V(p, float); g = V(g, float)
     d = V((0.03 * math.sin(t * 0.5), 0.02 * math.sin(t * 0.7), 0.03 * math.cos(t * 0.45)))
@@ -285,8 +317,8 @@ def cam_key(nm, t):
         p = p + V((0.12, 0.03, 0.18)) * seg01(tt, -3.5, B2)
     if nm == 'blink': p = p + (g - p) * 0.12 * ss(t, B2, 5.5)
     if nm == 'reveal': p = p + V((-0.25, 0.0, 0.2)) * ss(t, CROSS[1], 13.0)
-    if nm == 'fall': p = p + (g - p) * 0.12 * ss(t, 34.4, 38.4)
-    if nm == 'end': p = p + V((0.04, 0.0, 0.06)) * ss(t, 39.9, DUR)
+    if nm == 'run': p = p + (g - p) * 0.10 * ss(t, 35.3, 38.7)
+    if nm == 'end': p = p + V((0.04, 0.0, 0.06)) * ss(t, 39.5, DUR)
     return p + d, g, f
 def cam_shot(t):
     keys = CAMKEYS
@@ -329,7 +361,7 @@ def ctext(d, s, y, sc, col, o=4, x=None):
     look.draw_cells(d, look.text_cells(s, x, y, sc, col), o)
 TX = dict(q=('WHY DO', 'INVISIBLE WALLS', 'EXIST?'), bonks='BONKS', wall='WALL', tag='MARCEL - PART 1',
           todo='TODO: TREE', prop='PROP', gap='LOOKING FOR A GAP', jump='JUMP SPAM X40', glitch='GLITCH FROM A FORUM', bomb='BOMB',
-          gave='GAVE UP', a='A  WALK INTO THE VOID', b='B  HELP MARCEL UP', com='COMMENT A OR B', maj='THE MAJORITY DECIDES PART 2')
+          gave='GAVE UP', a='A  LIFT THE CASTLE', b='B  LET MARCEL FIX IT', brk='MARCEL: ON BREAK', com='COMMENT A OR B', maj='THE MAJORITY DECIDES PART 2')
 for _v in TX.values():
     for _s in ((_v,) if isinstance(_v, str) else _v): font.check(_s)
 WHT = (246, 242, 230); YEL = (255, 214, 90); RED = (232, 52, 46); GREEN = (110, 236, 120); PUR = (176, 132, 255); WHITE = (255, 255, 255)
@@ -363,10 +395,10 @@ def counter(im, t):
 def series_tag(d, t):
     if t >= 3.0: ctext(d, TX['tag'], 82, 4, (200, 196, 220), o=2, x=40)
 def wall_bar(im, t, cf):
-    if t < REV[1] or t >= WALK[0]: return
+    if t < REV[1] or t >= CHAIR[0]: return
     c = cast(t); q = proj(cf, A.anchors(c['mp'])['wall_bar'])
     if q is None: return
-    g = wall_at(t); k = pop(t, REV[1], 0.2) * (1 - ss(t, WALK[0] - 0.3, WALK[0]))
+    g = wall_at(t); k = pop(t, REV[1], 0.2) * (1 - ss(t, CHAIR[0] - 0.3, CHAIR[0]))
     bw, bh = 230, 30; x = int(q[0] - bw / 2); y = int(q[1] - 70)
     x = max(30, min(1080 - bw - 30, x)); y = max(250, min(1150, y))
     box(im, (x - 10, y - 50, x + bw + 10, y + bh + 10), alpha=0.75 * k)
@@ -428,12 +460,15 @@ def overlays(im, t, cf):
     label(im, t, JUMP[0] + 0.1, JUMP[1], TX['jump'], (None, 1480))
     label(im, t, GLIT[0] + 0.1, GLIT[1], TX['glitch'], (None, 1480))
     label(im, t, THROW[0] - 0.5, BURST + 0.9, TX['bomb'], (None, 1480), col=RED)
-    if SIT[0] + 0.3 <= t < 34.3:
+    if SIT[0] + 0.3 <= t < NOTICE:
         c = cast(t); q = proj(cf, c['kp']['_head'] + V((0, .45, 0)))
-        if q is not None: label(im, t, SIT[0] + 0.3, 34.3, TX['gave'], (int(q[0] - tw(TX['gave'], 6) / 2), int(max(300, q[1] - 60))), col=WHT, sc=6)
+        if q is not None: label(im, t, SIT[0] + 0.3, NOTICE, TX['gave'], (int(q[0] - tw(TX['gave'], 6) / 2), int(max(300, q[1] - 60))), col=WHT, sc=6)
+    if CHAIR[0] + 0.2 <= t < HIT + 0.6:
+        q = proj(cf, cast(t)['mp']['_head'] + V((0, .5, 0)))
+        if q is not None: label(im, t, CHAIR[0] + 0.2, HIT + 0.6, TX['brk'], (int(q[0] - tw(TX['brk'], 6) / 2), int(max(300, q[1] - 60))), col=WHT, sc=6)
     card(im, t)
 SUBS = look.WordPop(SCR, LINES, W, H, S, {'N': (244, 240, 58)}, sub_y=0.64,
-                    hil={'CASTLE', 'MARCEL', 'MARCEL.', 'FINISHED', 'GAP', 'CEILING', 'GLITCH', 'BOMB', 'BOXES', 'TWELVE', 'OWN', 'WALL', 'WALL.'}) \
+                    hil={'CASTLE', 'MARCEL', 'MARCEL.', 'FINISHED', 'GAP', 'CEILING', 'GLITCH', 'BOMB', 'BOXES', 'TWELVE', 'FINALLY', 'CASTLE.', 'FIRST.', 'REACHES'}) \
     if 'words' in SCR else None
 CTA = cta.Achievement(t0=T_LIKE, lang='en', dur=1.5 * SPEED, y=330)
 CTA.x = 1080 - CTA.card[0].size[0] - 36
@@ -443,20 +478,20 @@ def frame_final(t):
     for b in (B1, B2):
         if b <= t < b + 0.2: arr = fx.shake(arr, t, b, 0.18, 8 if b == B2 else 5)
     if BURST <= t < BURST + 0.25: arr = fx.flash(arr, t, BURST, 0.2, (255, 220, 160), 0.35)
-    if TIP[1] - 0.05 <= t < TIP[1] + 0.25: arr = fx.shake(arr, t, TIP[1] - 0.05, 0.25, 7)
+    if HIT <= t < HIT + 0.3: arr = fx.shake(arr, t, HIT, 0.3, 10)
     im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).convert('RGBA'); overlays(im, t, cf)
     arr = np.asarray(im.convert('RGB')).astype(np.float32)
     if SUBS: arr = SUBS.apply(arr, t)
     arr = CTA.apply(arr, t)
     return arr
 
-SB = [int(round(x * FPS)) for x in (8.9, 17.6, 25.8, 34.0)]                 # 5 sequences (render_seq rule)
+SB = [int(round(x * FPS)) for x in (8.9, 17.6, 25.8, 33.0)]                 # 5 sequences (render_seq rule)
 SEQS = [('s1', 0, SB[0]), ('s2', SB[0], SB[1]), ('s3', SB[1], SB[2]), ('s4', SB[2], SB[3]), ('s5', SB[3], N)]
 
 TEST = os.environ.get('TEST')
 if TEST and __name__ == '__main__':
     if TEST == 'seq': ts = [0.0, 0.45, 1.2, 2.8, 3.32, 3.9, 5.0, 6.0, 6.5, 7.5, 8.3, 9.2, 10.4, 11.9, 13.5, 14.6, 15.9, 18.3, 20.0, 22.3, 23.6,
-                            26.2, 26.7, 27.2, 27.8, 28.6, 30.0, 31.6, 32.6, 33.8, 35.2, 36.6, 37.2, 38.0, 38.7, 39.5, 40.5, round(DUR - 0.05, 2)]
+                            26.2, 26.7, 27.2, 27.8, 28.6, 30.0, 31.6, 32.6, 33.5, 34.1, 34.5, 35.0, 35.6, 36.1, 36.5, 36.75, 36.9, 37.3, 38.0, 38.6, 39.5, round(DUR - 0.05, 2)]
     elif TEST == 'loop': ts = [round(DUR - 0.5, 2), round(DUR - 0.05, 2), 0.0, 0.3]
     elif TEST == 'sheet': ts = [round(x, 2) for x in np.arange(0, DUR, float(os.environ.get('STEP', '0.6')))]
     else: ts = [float(x) for x in TEST.split(',')]
@@ -479,7 +514,7 @@ def world(t, cam=None, fov=None): return world_layers(t), None
 # =====================================================================================================================
 def music_cues():
     return [('meadow', 0.0, CROSS[0]), ('behind_wall', CROSS[0], SHUF[0]), ('gap', SHUF[0], JUMP[0]), ('jump', JUMP[0], GLIT[0]),
-            ('glitch', GLIT[0], THROW[0]), ('box', THROW[0], LAST), ('exhausted', LAST, HANG), ('choice', T_CARD, DUR)]
+            ('glitch', GLIT[0], THROW[0]), ('box', THROW[0], LAST), ('exhausted', LAST, UP[0]), ('meadow', UP[0], HIT), ('choice', T_CARD, DUR)]
 def sfx_cues():
     import examples.invisiblewall_sfx as IS
     C = IS.Cue
@@ -498,9 +533,11 @@ def sfx_cues():
     c += [C('fuse', THROW[0] - 0.2, .36, -.12), C('boxed_blast', BURST, .59, .14), C('mime_cough', BURST + 0.75, .25, .22),
           C('mime_cough', BURST + 1.5, .18, .22), C('mime_breath', SOOT[0] + 1.6, .16, .2),
           C('knight_sigh', LAST + 0.9, .39, -.23), C('armour_sit', SIT[0] + 0.6, .37, -.22), C('mime_sigh', RELX + 0.2, .26, .14)]
-    for i in range(3): c.append(C('grass_step', WALK[0] + 0.15 + i * 0.4, .16, .2))
-    c += [C('mime_sigh', T0['08'] + 0.1, .3, .16), C('mime_topple', FALL[0] + 0.1, .43, .12), C('cardboard_fall', TIP[1] - 0.1, .58, .28),
-          C('knight_sigh', TURN[0] + 0.1, .2, -.2), C('card_pop', T_CARD, .48, 0.)]
+    c += [C('mime_breath', CHAIR[0] + 0.3, .26, .14), C('mime_hmph', CHAIR[1] + 0.2, .2, .14)]
+    for i in range(int((RUN[1] - RUN[0]) / 0.2)): c.append(C('grass_step', RUN[0] + i * 0.2, .3, -.1 + 0.03 * i))
+    c += [C('helmet_bonk', HIT - 0.02, .3, .05), C('cardboard_fall', HIT - 0.12, .4, .1), C('armour_sit', HIT + 0.05, .24, .05),
+          C('mime_cough', HIT + 0.7, .2, .2), C('jump_boing', HIT + 0.45, .14, .05), C('mime_sigh', RISE[0] + 0.1, .24, .16),
+          C('card_pop', T_CARD, .48, 0.)]
     return [x for x in c if 0 <= x.time < DUR]
 def build_audio(path):
     import soundfile as _sf
@@ -519,7 +556,7 @@ def build_audio(path):
     # meadow air (wind + birds) on the game side, it drops when the camera is behind the wall
     rng = np.random.default_rng(704)
     wind = sfx.bandpass(rng.normal(0, 1, n), 200, 1400) * 0.03 * (0.7 + 0.3 * np.sin(t * 0.9))
-    side = np.clip(1 - np.clip((t - CROSS[0]) / (CROSS[1] - CROSS[0]), 0, 1) + np.clip((t - 39.3) / 0.6, 0, 1), 0.35, 1.0)
+    side = np.clip(1 - np.clip((t - CROSS[0]) / (CROSS[1] - CROSS[0]), 0, 1) + np.clip((t - 38.6) / 0.6, 0, 1), 0.35, 1.0)
     FX = wind * side
     put(FX, cta.chime(sr), CTA.t0, 1.0)
     drone = (IS.Drone(CROSS[0], HANG, .085, .14), IS.Drone(HANG, DUR, .11, .11))

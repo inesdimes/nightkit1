@@ -7,6 +7,14 @@
 > Hold Still'deki "çekicilik az" notuna cevap: bu sefer **izleyicinin kendisi** (sen) bir hedefin peşinde (şato) ve sonda bir **sır açığa çıkıyor**
 > (şato karton, arkası yarım kalmış harita). Merak = "duvarın arkasında ne var?", sonunda gösteriyoruz.
 
+> **v2 FİNAL (6 Ara gece, Enes: v1 sonu "yarım hissettiriyor, on his own wall komik değil" -> 3 seçenekten B'yi seçti: "b güzel").**
+> S9-S10 ve 08 değişti (aşağıdaki tablo v1'i anlatıyor): 212 bonk, şövalye pes eder -> Marcel kollarını indirip görünmez sandalyeye oturur
+> (`MARCEL: ON BREAK`) -> şövalye omzunun üstünden bakar, fırlar, Marcel'in yanından dolanıp duvardan geçer, şatoya kollarını açar ->
+> karton şato üstüne devrilir, altından sadece botları + pelerininin ucu çıkar, yıldızlar döner -> Marcel kalkıp bakar -> A/B kartı
+> `A LIFT THE CASTLE` / `B LET MARCEL FIX IT`. Narrator: 08 *"You finally reach the castle."* · 09 *"The castle reaches you first."*
+> (şato "you"da yere çarpar, "first" çarpmadan sonra). "On his own wall" satırı ve Marcel'in düşüşü çıktı. Part 2: A = şato kaldırılır,
+> bitmemiş harita; B = Marcel şatoyu yeniden diker, sıfıra dönülür.
+
 Insert Disc 2 · 6 Aralık 2026 · Hikâye: Claude + Enes · asset, set, müzik, sfx: Codex · ses (narrator), UI, build, render: Claude
 
 **Final ≤ 40 sn** (hedef ≈36), 9:16, 24 fps, ≈78 İngilizce kelime (her cümle ekranda o an görünen şeyi söyler), **tek plan, kesme yok.** Ton: kuru komedi, Marcel'e acıyarak gülüyoruz.
