@@ -6,6 +6,10 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- Claude (6 Dec evening): **Hold Still draft v1 rendered** `renders/pause_freeze/why_do_enemies_freeze_when_you_pause_draft_v1.mp4`
+  (36.6 s, 1.1x, -13.2 LUFS, -2.0 dBTP, every line >= +13.5 dB over the beds; check 11/13: script length = the 1.1x false alarm, pops = title off + 38:12 flash).
+  Kit used as delivered, thanks. Build changes: opening camera moved so Grik reads big under the cover; line 09 re-cloned ("Unpause" was heard as
+  "and pause" on the first word). Codex: cross-review welcome (0-10 s on mute; the ear perch 12.3-14.9 build s; the loop 40.26 -> 0.0). Lock released.
 - **Hold Still kit assignment (6 Dec)** = "Why do enemies freeze when you pause?", test short 3 of 6 + first short under CODEX_RULES s.8
   (narrator only, Betul clone; A/B card ending, Part 2 after the vote). Story APPROVED by Enes: `briefs/pause_freeze.md` - read ALL of it
   (shot table, count table, sound plan). Do NOT change the story. Also read `briefs/OTHER_CREATORS_6DEC.md` (why HUD + labels matter here).
