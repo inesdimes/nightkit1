@@ -542,6 +542,25 @@ Reading (observations, not rules):
 - Check next: top-region % of Tibs, Help Yourself, Gorm, Lost and Found. If the dead ones are TR-heavy and the living ones US, the
   seed audience (evening TR slot / first viewers from Türkiye) is the lever, not the content.
 
+### Same snapshot - Lost and Found ("Why do games hide loot behind waterfalls?", 48 s, posted 4 Dec 01:00)
+Screenshots: `analysis 48 hours/lost and found/` (`6ara_YT_*`, `6ara_IG_*`).
+
+| Platform | Views | Swipe / skip | AVD / length | Likes | Top region |
+|---|---|---|---|---|---|
+| YouTube | **1.1 K ("about normal")**, 563 engaged, 529 unique, 4.1 h, 0 subs | **stayed 53.7 %** | 0:24 / 0:48 | - | **US 52.2 %**, CA 5, ID 5; men 100 % |
+| Instagram | 428 (316 viewers) | **skip 30.4 % (higher)** | 17 s; ~50 % by 0:07, 31 % at 0:34 | 3 (0.9 %, average) | US 43.6 %, UK 6.9, TR 5.0 |
+
+YT retention (approx.): 3 s ~115 %, 5 s ~98 %, 10 s ~68 %, 12 s ~60 % (12 s / 3 s = **0.52**), flat ~37-40 % from 0:22, end ~31 %.
+
+**Fast Travel vs Lost and Found = a mirror pair (posted 6 h apart):**
+- Instagram (no slot effect, 28 Nov) ranks the content: Fast Travel strong (skip 19 %), Lost and Found weak (skip 30 %; frame 1 = two
+  figures in a forest, no waterfall / no loot, the same "frame 1 does not show the trope" lesson as Red Glow and Village Respawn).
+- YouTube ranks them the other way: Fast Travel (evening, **TR 93 %**) dead at 116, Lost and Found (01:00, **US 52 %**) normal at 1.1 K.
+- So on YouTube the seed region beat the content here. Together with Boss Skip (22:00, TR only, dead on YT, best on IG) that is 2 clear cases.
+  The 27 Nov check (22 videos) found no slot effect, so this may be newer (the Turkish channel started ~26 Nov on the same phone / account?).
+- Consequence for the six-short test: Gorm (#1) was posted 5 Dec 21:00; its 9.6 % stayed may be the seed region, not the rules.
+  Need the top-region % of Gorm, Tibs (22:00) and Help Yourself (01:00) to confirm.
+
 ## Posted 4-5 Dec 2026 (Enes) - read at 48 h
 - Tibs the Lamplighter ("Why do dungeons have lit torches?", 38.0 s): 4 Dec 22:00.
 - Help Yourself (village loot, 37.5 s): 5 Dec 01:00. Neither counts in the six-short rules test below.
