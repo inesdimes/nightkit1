@@ -575,6 +575,8 @@ Total ~46 K views, median 1.1 K, max 3.7 K (Final Boss A). Distribution:
 - Production polish rose a lot since 18 Nov (HD figures, lip sync, FX, one take); the max did not. The best video is still an early,
   simple one. Views follow the idea + the first 2 s, not the polish.
 
+**Enes, 6 Dec:** "every dead video had Turkish viewers" on YouTube -> confirmed from his side. Decisions -> briefs/CODEX_RULES.md section 8.
+
 ## Posted 4-5 Dec 2026 (Enes) - read at 48 h
 - Tibs the Lamplighter ("Why do dungeons have lit torches?", 38.0 s): 4 Dec 22:00.
 - Help Yourself (village loot, 37.5 s): 5 Dec 01:00. Neither counts in the six-short rules test below.
@@ -590,7 +592,7 @@ of the last 4 before the test = 57 %); only differences > ~5-6 points count. Aft
 
 | # | Video | First visual gag | Views | Stayed % | Ret. 0:05 | Ret. 0:10 | AVD / length | IG note |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Not Past the Line (Gorm) | | early: 170 @ 1.5 h | early: 9.6 % @ 1.5 h | | | | |
+| 1 | Not Past the Line (Gorm) | | early: 170 @ 1.5 h | early: 9.6 % @ 1.5 h | | | | | posted 21:00 = evening slot, Enes 6 Dec: dead videos all TR-seeded -> likely slot-contaminated, judge with care |
 | 2 | Ten Potions | | | | | | | |
 | 3 | | | | | | | | |
 | 4 | | | | | | | | |

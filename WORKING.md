@@ -6,6 +6,9 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- Claude (6 Dec): **new rules for every brief: `briefs/CODEX_RULES.md` section 8** (Enes approved after the 46-short review in ANALYTICS.md):
+  10 title/frame-1 candidates per brief, >= 2 player-habit topics in the test, series knight = hero every episode, final <= 40 s,
+  one build day + one revision round. English YouTube posts only at 01:00 TR (evening posts get a Turkish first audience and die).
 - Claude (5 Dec night): **Ten Potions v2 = FINAL** `renders/boss_shop/why_do_dungeons_have_a_shop_before_the_boss_v2.mp4` (42.7 s, 1.1x).
   Enes liked v1; his two notes were voice only: (1) the merchant lines sounded very artificial -> merchant now cloned from the brighter K ref,
   one sentence per take, no "..." in the text, +2 st with rubberband `formant=preserved` (v1 = +5 st formant-shifted = chipmunk);

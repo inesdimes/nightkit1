@@ -3,6 +3,12 @@
 Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 Nov 2026: `misty-pilot` on the PC; the cloud branch `ccr-91720a78-gihjic` contains all of it (merged 20 Nov) plus the newest analytics. PC: `git pull` at the start, push at the end (see CLAUDE.md). A new session may only be allowed to push to its own branch: create it from this one.
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
+
+## (newest) (6 Dec 2026, noon) - 46-short review, new rules (CODEX_RULES section 8)
+- Enes's Fast Travel + Lost and Found screenshots -> mirror pair: YT dies when first shown to Turkey (FT 93 % TR, 116 views), lives when US (LF 52 % US, 1.1 K); IG ranks them the other way. Enes confirmed: every dead YT video had Turkish viewers.
+- Big picture in ANALYTICS.md: 46 Shorts, median 1.1 K, max 3.7 K; no shares / comments / subs. Enes: "apply it" -> CODEX_RULES section 8: EN posts only 01:00 TR, 10 title candidates per brief, player-habit topics (>= 2 of the test), series knight every episode, <= 40 s, one build day + one revision round.
+- Next: story #3 (pause freeze) with the new rules; Gorm / Tibs / Help Yourself region % still to read.
+
 ## Working agreement
 - Posted videos are never re-edited or re-uploaded.
 - New videos use the latest observations (ANALYTICS.md sections 9–10): big, close, moving character in frame 0; story starts within ~6 s; no silent stretches; a payoff at the end. Observations, not rules.

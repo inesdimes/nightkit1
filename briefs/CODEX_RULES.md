@@ -146,3 +146,19 @@ baseline, count only differences bigger than ~5-6 points, and do not credit a si
 - If fewer people stay at entry: review the first image, the title readability, whether the action is instantly clear.
 - If entry is healthy but the curve falls sharply between 5 and 10 s: inspect the first payoff and the scene right after it.
 - If both improve on several videos: carry those opening and follow-through choices into the next briefs.
+
+## 8. Decisions after the 46-short review (Enes, 6 Dec 2026; data: ANALYTICS.md "Big picture, 6 Dec")
+Max 3.7 K views in 46 Shorts, median 1.1 K. Polish went up, the ceiling did not. Views follow the idea + the first 2 s.
+1. **Posting (English channel, YouTube):** only **01:00 TR**, never in the evening. Every video that died on YouTube with good
+   Instagram numbers was posted 18:46-23:01 and first shown to Turkish viewers (Fast Travel 93 % TR). In the first hour nobody opens
+   it from Turkey: not Enes's own account, no WhatsApp links. Studio: video language = English.
+2. **Idea first:** every brief starts with **10 title / frame-1 candidates**. Pick the one a gamer reads and thinks "I always wondered
+   that" AND would send to a friend ("this is so me"). Write the winner and the runner-up in the brief.
+3. **Shareability test:** at least 2 of the remaining test shorts are about something the PLAYER does or sees (pausing, hoarding
+   potions, saving before the boss, talking to every NPC), not only a rule of the game world. Mark them in ANALYTICS.md.
+4. **Series identity:** the series knight (`quest_egg_assets.knight`, blue cape, star shield) is the hero of every episode, and the
+   cover keeps the same 3-line "WHY DO ...?" pattern, so a viewer recognises the series and has a reason to subscribe.
+5. **Format fence:** only game rules (no real-world topics), final **<= 40 s** (Gorm 47 s and Ten Potions 42.7 s were over), comedy
+   tone, no long emotional stories.
+6. **Production budget:** one build day per video and one revision round for Enes's notes. Real bugs (clipping, floating props,
+   wrong voice) are always fixed; extra polish passes are not done.

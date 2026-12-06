@@ -6,7 +6,7 @@ Paste this file (or the repo link) at the start of a new chat so Claude can cont
 - Name: **Insert Disc 2** — handle **@pleaseinsertdisc2** (TikTok done; claim the same on YouTube + Instagram)
 - Format: original 55–65 s PS1-style shorts, 9:16 1080x1920, English voice + subtitles
 - Bios: YouTube "💿 PLEASE INSERT DISC 2 — Tiny stories from retro games that never existed…", TikTok "Tiny retro game stories 💿 New disc every day", IG 3 lines (💿 / 👾 / 📼)
-- Posting plan: YouTube 1/day ~19:00–21:00 TR, TikTok 1–2/day, Reels 1/day
+- Posting plan: YouTube (English) 1/day at **01:00 TR only** (6 Dec 2026: evening posts get a Turkish first audience and die, ANALYTICS.md), TikTok 1–2/day, Reels 1/day
 - Branding: `branding/` (A_disc_profile = profile pic, banner_2560x1440, B/C alt concepts)
 
 ## Videos (scripts in `examples/`)
