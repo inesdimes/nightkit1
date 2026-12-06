@@ -162,3 +162,6 @@ Max 3.7 K views in 46 Shorts, median 1.1 K. Polish went up, the ceiling did not.
    tone, no long emotional stories.
 6. **Production budget:** one build day per video and one revision round for Enes's notes. Real bugs (clipping, floating props,
    wrong voice) are always fixed; extra polish passes are not done.
+7. **Narrator only (Enes, 6 Dec 2026):** characters do NOT speak. One narrator tells the whole story over the picture; the
+   characters act it out (faces, gestures, timing). Non-word sounds from characters (gasp, laugh, grunt, "hm?") are allowed.
+   Briefs write a narration script instead of dialogue; the picture must still show every beat the narrator names.
