@@ -5,6 +5,9 @@ Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (productio
 
 
 ## (newest) (6 Dec 2026, noon) - 46-short review, new rules (CODEX_RULES section 8)
+- #4 `briefs/invisible_wall.md` "Marcel" ("Why do invisible walls exist?") APPROVED 6 Dec night (story Claude + Enes): the wall is Marcel
+  the mime, the map behind him is unfinished, the castle is a cardboard flat; player habits (gap, jump spam, forum glitch, bomb); twist =
+  Marcel leans on his own wall. Narrator = **Enes clone**, A/B card again. Codex kit job in WORKING.md; then Claude builds (`tools/tts/iw.py`).
 - Enes's Fast Travel + Lost and Found screenshots -> mirror pair: YT dies when first shown to Turkey (FT 93 % TR, 116 views), lives when US (LF 52 % US, 1.1 K); IG ranks them the other way. Enes confirmed: every dead YT video had Turkish viewers.
 - Big picture in ANALYTICS.md: 46 Shorts, median 1.1 K, max 3.7 K; no shares / comments / subs. Enes: "apply it" -> CODEX_RULES section 8: EN posts only 01:00 TR, 10 title candidates per brief, player-habit topics (>= 2 of the test), series knight every episode, <= 40 s, one build day + one revision round.
 - #3 `briefs/pause_freeze.md` "Hold Still" APPROVED 6 Dec; Codex kit committed; **v1 FINAL 6 Dec evening (Enes: "güzel olmuş", but worries it lacks pull), posting 7 Dec 01:00** `renders/pause_freeze/why_do_enemies_freeze_when_you_pause_v1.mp4` (36.6 s, 1.1x; voice `tools/tts/pf.py` Betul clone, scene `examples/pause_freeze.py`, thumbnail + `captions/pause_freeze.md`); read at 48 h (9 Dec ~01:00): A/B comment count, stayed %, 0:05/0:10 retention, top region; Gorm / Tibs / Help Yourself region % still to read.

@@ -6,6 +6,34 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- **Marcel kit assignment (6 Dec night)** = "Why do invisible walls exist?", test short 4 of 6 + second short under CODEX_RULES s.8
+  (narrator only = **Enes clone**; A/B card ending again, Part 2 after the vote; player-habit topic s.8.3). Story APPROVED by Enes:
+  `briefs/invisible_wall.md` - read ALL of it (shot table, count table, sound plan). Do NOT change the story. Same job shape as Hold Still
+  (two self-review rounds, section 6, then a handoff `briefs/handoffs/INVISIBLEWALL_HANDOFF.md`):
+  1. `examples/invisiblewall_assets.py`: **Marcel** the mime (NEW, ~1.75 m, thin, white face paint, black eye lines + tear drop, black/white
+     striped shirt, black braces trousers, red neckerchief, white gloves, small black beret). `vis=0..1` (0 = invisible: only the glove
+     prints; 1 = full). Poses: `push` (both palms flat on the wall), `strain`, `sweat`, `shuffle` (side-step along the wall, mirrors the
+     knight), `ceiling` (palms up, sags per jump), `vibrate` (blurred gloves), `box` (draws an invisible box round the bomb), `soot`
+     (sooty face, hair on end, blink), `lean` (classic mime lean; at 14 s a short one, at 30 s the fatal one), `fall` (sideways topple),
+     exhausted lying pose (Part 2). Never idle: breathing, blinking, glances at the knight. **Glove prints**: two bright white palm prints
+     + a small ripple ring in the air at the hit point, fade 0.4 s, readable at 270x480. **Cardboard castle**: from the meadow a real-looking
+     sunny hill + castle (painted flat); from behind: wooden struts, tape, `PROP` stamp; `tip=0..1` falls flat forward. **TODO tree**
+     (trunk modelled, crown = grey boxes) + `TODO: TREE` sign. Series knight (`quest_egg_assets.knight`): run, bonk + bounce (helmet
+     askew, stars), side-step, jump spam, crouch-jump-spin "glitch", bomb throw, sit down + turn his back, turn round mouth open.
+     Bomb: classic black bomb with a fuse spark (reuse `nightkit/fx.py` puff / sparks / flash / shake for the boxed blast:
+     the smoke takes the box's shape).
+  2. `examples/invisiblewall_environment.py`: sunny map-edge meadow (base it on `gorm_environment.meadow_environment`: wind in grass,
+     flowers, butterflies, birds far away, a broken fence piece) and, behind the wall, the **unfinished map**: grey/purple wireframe grid
+     floor fading into a void, a few grass tiles floating in the air, low drone light. Readable light: knight + Marcel bright, void a stop
+     colder and darker. The wall plane is one fixed X; the camera passes THROUGH it at 6.5-8 s (one take), so nothing may pop there.
+  3. `examples/invisiblewall_music.py`: cheerful overworld loop (flute + pizzicato) 0-7; muffled (low-pass) when the camera crosses the wall;
+     silent-film theatre piano through the habits (12-26.5), one notch faster per habit; cut to silence at 30.0; short choice motif for the
+     card at 34; clean join to 0.0.
+  4. `examples/invisiblewall_sfx.py`: list in the brief's sound section (bonk = helmet + glassy thud, glove-print shimmer, side-step scuffs,
+     boing series, digital glitch crackle, fuse + boxed muffled blast, wordless mime breaths / sighs / "hmph" / cough, knight sigh + armour
+     sit-down clank, mime topple, cardboard castle fall, void drone, card pop).
+  Claude owns: narrator voice (`tools/tts/iw.py`, Enes clone), all 2D UI (cover, BONKS counter, WALL bar, labels, series tag
+  `MARCEL · PART 1`, A/B card, like toast), build, mix, render. One build day (s.8.6).
 - Claude (6 Dec evening): **Hold Still draft v1 rendered** `renders/pause_freeze/why_do_enemies_freeze_when_you_pause_draft_v1.mp4`
   (36.6 s, 1.1x, -13.2 LUFS, -2.0 dBTP, every line >= +13.5 dB over the beds; check 11/13: script length = the 1.1x false alarm, pops = title off + 38:12 flash).
   Kit used as delivered, thanks. Build changes: opening camera moved so Grik reads big under the cover; line 09 re-cloned ("Unpause" was heard as
