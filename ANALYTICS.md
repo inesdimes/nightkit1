@@ -525,6 +525,23 @@ Reading (observations, not rules):
 - Not in the screenshots: Tibs + Help Yourself (Enes, 5 Dec: both stuck near ~200 views, retention fell early). Ask for their
   Studio screens at 48 h (6-7 Dec) before drawing a conclusion.
 
+## Update 6 Dec 2026 (12:08 snapshot, ~2.5 days) - Fast Travel ("Why do fights block fast travel?", 34 s, posted 3 Dec evening)
+Screenshots: `analysis 48 hours/fast travel/` (files `6ara_YT_*`, `6ara_IG_*`). Built before the test, does not count in the six.
+
+| Platform | Views | Swipe / skip | AVD / length | Likes | Top region | Note |
+|---|---|---|---|---|---|---|
+| YouTube | **116** ("724 below normal"), 17 engaged views, 16 unique viewers, 0.1 h, 0 subs | **stayed 11.9 %** (88.1 % swiped) | 0:19 / 0:34 | - | **Türkiye 93 %** | computer 16.8 % + tablet 8 % (odd for Shorts) |
+| Instagram | 1,955 (1,337 viewers), 100 % non-followers, 94.7 % Reels tab | **skip 19.0 % (lower than typical)** | 20 s; 84 % at 0:03, ~54 % at 0:13, ~38 % at the end | 14 (1.0 %, higher) | US 53.3 %, CA 6.2, AU 4.5, UK 3.4, PH 2.8 | 0 shares / saves / comments |
+
+Reading (observations, not rules):
+- Same video, two results: on IG (US audience) it sits with the best group (skip 19.0 % vs Loading Tips 17.7 %, Skeleton Archer 20.8 %);
+  on YT the first test batch was 93 % Turkish viewers and 88 % swiped. The ~17 people who did watch stayed 19 s of 34 s, same as IG.
+  The YT retention curve rests on ~17 viewers (1 person = ~6 points): do not read its shape.
+- Second clear case of "good on IG, dead on YT, YT audience = Türkiye" after Boss Skip (25 Nov, 22:00 slot, TR only, 120 views).
+  Recent evening posts were all weak on YT (Fast Travel evening, Tibs 22:00, Gorm 21:00); Help Yourself (01:00) too, so not proven.
+- Check next: top-region % of Tibs, Help Yourself, Gorm, Lost and Found. If the dead ones are TR-heavy and the living ones US, the
+  seed audience (evening TR slot / first viewers from Türkiye) is the lever, not the content.
+
 ## Posted 4-5 Dec 2026 (Enes) - read at 48 h
 - Tibs the Lamplighter ("Why do dungeons have lit torches?", 38.0 s): 4 Dec 22:00.
 - Help Yourself (village loot, 37.5 s): 5 Dec 01:00. Neither counts in the six-short rules test below.
