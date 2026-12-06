@@ -165,3 +165,4 @@ Max 3.7 K views in 46 Shorts, median 1.1 K. Polish went up, the ceiling did not.
 7. **Narrator only (Enes, 6 Dec 2026):** characters do NOT speak. One narrator tells the whole story over the picture; the
    characters act it out (faces, gestures, timing). Non-word sounds from characters (gasp, laugh, grunt, "hm?") are allowed.
    Briefs write a narration script instead of dialogue; the picture must still show every beat the narrator names.
+   Narrator voice is chosen per video with Enes: Enes clone or Betul clone (write the choice in the brief).
