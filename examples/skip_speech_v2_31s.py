@@ -287,6 +287,7 @@ def lights(t):
     dim=0.35 if night(t) else 1.0
     L=[((x*0.85,y+0.4,z+0.4),(255,90,45),(1.1+0.15*math.sin(t*11+k))*dim) for k,(x,y,z) in enumerate(FB.TORCHES)]
     L+=[((x,0.6,z),(255,170,80),0.35) for x,z in CANDLES[:4]]
+    if CUTS[2]<=t<CUTS[6]: L.append(((0.9,4.4,11.6),(255,170,120),1.6))     # v2 fix: warm back light, the dark helmet reads against the wall
     if night(t): L.append(((0.0,7.0,6.0),(110,130,255),0.9))
     else: L.append(((0.0,5.0,5.0),(150,160,230),0.8))
     return L
@@ -306,10 +307,10 @@ def cam_shot(t):
         tgt=(0.0,1.9,10.2); return dict(cam=motion.dolly((5.0,3.4,4.4),tgt,creep(t,CUTS[1],0.0016)),tgt=tgt,fov=62)
     if t<CUTS[5]:      # C: over the boss's shoulder towards the gate (variants per hero)
         i=[c for c in (CUTS[2],CUTS[3],CUTS[4]) if t>=c].__len__()-1
-        P=[(2.7,2.5,14.9),(-2.8,2.4,14.7),(2.4,2.3,14.4)][i]; tgt=[(0.0,1.5,4.0),(0.0,1.5,4.6),(0.2,1.5,5.0)][i]
+        P=[(3.2,2.9,16.4),(-2.8,2.4,14.7),(2.9,2.8,16.2)][i]; tgt=[(-0.8,1.7,4.0),(0.0,1.5,4.6),(-0.6,1.6,5.0)][i]    # v2 fix 7 Dec: C1/C3 pulled back, the helmet was cut at the frame edge
         return dict(cam=motion.dolly(P,tgt,creep(t,CUTS[2+i],0.0018)),tgt=tgt,fov=[50,50,48][i])
     if t<CUTS[6]:      # C4: the listener walks in
-        tgt=(0.0,1.5,4.0); return dict(cam=motion.dolly((2.7,2.5,14.9),tgt,creep(t,CUTS[5],0.0016)),tgt=tgt,fov=50)
+        tgt=(-0.8,1.7,4.0); return dict(cam=motion.dolly((3.2,2.9,16.4),tgt,creep(t,CUTS[5],0.0016)),tgt=tgt,fov=50)   # v2 fix: same as C1
     if t<CUTS[7]:      # D: side two-shot, the prompt fades
         tgt=(0.0,1.6,8.3); return dict(cam=motion.dolly((5.4,1.5,7.0),tgt,creep(t,CUTS[6],0.0012)),tgt=tgt,fov=66)
     if t<CUTS[8]:      # A2: close on the boss: froze, eyes flicker; tilts down to the scroll
@@ -353,7 +354,6 @@ def otext(d,s,x,y,col,sc=1):
 def ctext(d,s,y,col,sc=1): otext(d,s,(W-font.width(s,sc))//2,y,col,sc)
 def prompt_state(t):
     """(visible, pressed, colour factor) of the PRESS X TO SKIP prompt"""
-    if t<CUTS[1]: return True,False,1.0
     for i,s in enumerate(SKIP):
         if CUTS[2+i]<=t<s: return True,False,1.0
         if s<=t<s+0.22: return True,True,1.0
@@ -392,14 +392,10 @@ def plus_text(d,x,y,col,sc):
 HY=30                                                          # top HUD row below the Shorts top bar (v1: y 8)
 def scroll_tag(d,t):
     """line 2: '30 YEARS OLD' + a running page counter, pinned above the scroll in the boss's left hand"""
-    if not (T0['2']<=t<CUTS[1]-0.1) or VI[0] is None: return
-    bs=bstate(t); st=dict(base=bs['base'],yaw=bs['yaw'],lean=bs['lean'],head=bs['head'])
-    p=RND.project(tuple(bT(st,np.array(bs['lh'])+np.array([0,0.45,0.12]))),VI[0])
-    if p is None: return
-    pop=seg01(t,T0['2'],T0['2']+0.15); n=int(1206*sm(seg01(t,T0['2']+0.2,T0['2']+2.2)))
+    if not (T_TAG<=t<CUTS[1]-0.1): return
+    pop=seg01(t,T_TAG,T_TAG+0.12); n=int(1206*sm(seg01(t,T_TAG+0.1,T_TAG+1.8)))
     s1='30 YEARS OLD'; s2='PAGES: '+fmt_int(n); sc=2 if pop>=1 else 1
-    x=int(min(max(p[0]-font.width(s1,sc)/2,8),W-14-font.width(s1,sc))); y=int(min(max(p[1]-40,HY+4),112))
-    otext(d,s1,x,y,YEL,sc); otext(d,s2,x,y+18,WHT,1)
+    otext(d,s1,(W-font.width(s1,sc))//2,28,YEL,sc); ctext(d,s2,48,WHT,2)        # v2 fix 7 Dec: same rows as REHEARSAL / #10,950 (was pinned over the boss's face)
 def hud(d,t):
     big_skip(d,t); skip_prompt(d,t); scroll_tag(d,t)
     if night(t):
@@ -444,10 +440,11 @@ def _subs():
     a,b,tx=SCR['sent']['1'][0]
     return [(0.0,T0['1']+b+0.5,_rows(tx,14),'1')]
 SUBS=_subs()
+T_TAG=SUBS[0][1]                                               # the scroll tag starts when the title card leaves
 WP=look.WordPop(SCR,[x for x in LINES if x[0]!='1'],W,H,S,hil=('THIRTY','YEARS','NIGHT.','CAPE','SKIP.','NEXT','ANYTHING.','FROZE.','SECOND',
-                'ELEVEN','MINUTES.','CLAPPED.','HAPPY','ONE','LIFE.'),sub_y=0.62)
+                'ELEVEN','MINUTES.','CLAPPED.','HAPPY','ONE','LIFE.'),sub_y=0.62,size=88)   # 88: the 1.45x pop-in of 'He was' touched the Shorts button column at 92
 # ----- last 2 s: the comment question, plain text, bottom centre (inside the Shorts safe area: above the title / channel row)
-Q_TXT=('Be honest \u2014','do you skip or listen?'); Q_T0=DUR-2.0; Q_PX=62; Q_Y=(0.705,0.75)
+Q_TXT=('Be honest \u2014','do you skip or listen?'); Q_T0=DUR-2.0; Q_PX=62; Q_Y=(0.18,0.22)      # v2 fix 7 Dec: top 18-22 %, the empty wall above +1 FAN (was 70-75 %, under the Shorts bottom UI)
 def _qfont():
     from PIL import ImageFont
     for p in (r'C:\Windows\Fonts\ARLRDBD.TTF',r'C:\Windows\Fonts\arialbd.ttf','arialbd.ttf'):

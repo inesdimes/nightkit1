@@ -20,7 +20,7 @@ D=[('1',[("Why do final bosses give a speech before the *fight*?",S,0.3,1.5,0)])
    ('7',[("The boss *froze*.",S,-0.1,0.5,0),("Nobody had ever heard his *second* sentence.",S,0.1,0.5,0.08)]),
    ('8',[("He spoke for *eleven minutes*.",S,0.1,0.5,0)]),
    ('9',[("When it ended, the knight *clapped*.",S,0.1,0.5,0)]),
-   ('10',[("Then the fight began.",S,0,0.5,0),("He was too *happy* to dodge.",S,0.2,0.5,0.12)]),
+   ('10',[("Then the fight began.",S,0,0.5,0),("He was too *happy* to dodge.",S,0.2,0.5,0.20)]),
    ('11',[("He lost in *one* hit.",S,0,0.5,0),("Best day of his *life*.",S*0.95,-0.3,1.0,0.06)])]
 D=[(k,[(sx,sp,st-0.6,g,pause) for sx,sp,st,g,pause in s_]) for k,s_ in D]          # same pitch trim as ss.py
 NAME='ss2'
