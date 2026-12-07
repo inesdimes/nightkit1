@@ -4,7 +4,14 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (7 Dec 2026, evening) - Boss Heal v1 rendered from Enes's second-by-second spec (waiting for his verdict)
+## (newest) (7 Dec 2026, late evening) - Boss Heal end line kept, Marcel packaging
+- Boss Heal: Enes asked if the end line sounds cut; measured: "potion" is complete (decays by 31.1 s), only the flat tone reads final.
+  Enes: keep it as is. v1 stands.
+- Marcel (invisible_wall): new EN + TR thumbnails (17.0 s frame, "THE INVISIBLE WALL / IS A GUY", "GÖRÜNMEZ DUVAR / ASLINDA BIR ADAM"),
+  captions refreshed with 10 Why/What-if titles + A/B options + TR block (54b060c). Flagged: 39.3 s > 38 s cap and the first line
+  does not ask the title question (7 Dec data rules) - re-cut only if Enes asks.
+
+## (7 Dec 2026, evening) - Boss Heal v1 rendered from Enes's second-by-second spec
 - "Why do final bosses let you heal mid-fight?" brief `briefs/boss_heal.md` (Enes's spec + rules filter), scene `examples/boss_heal.py`
   (imports final_boss arena / knight / boss + the skip_speech_v2 cape; one take, the only cut is the loop), voice `tools/tts/bh2.py`
   (Enes clone narrator via Kokoro -> ChatterboxVC; NOT `tools/tts/bh.py` = the posted Boss Waits voice, kept untouched).
