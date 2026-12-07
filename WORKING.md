@@ -6,6 +6,9 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- Claude (7 Dec): **Skip Speech v2 31 s re-cut** `examples/skip_speech_v2_31s.py` -> `renders/skip_speech/why_do_final_bosses_give_a_speech_before_the_fight_v2_31s.mp4`
+  (30.58 s). New data rules in CLAUDE.md (7 Dec) apply to every new short: 28-35 s, title = first spoken line, no twist before the end, one visual gag,
+  loop end. Marcel (invisible walls) is shelved by Enes. Lock released.
 - Claude (6 Dec night): **Marcel draft v2** `renders/invisible_wall/why_do_invisible_walls_exist_draft_v2.mp4` (39.3 s, 1.1x, -13.7 LUFS,
   every line >= +13.4 dB, check 11/13 as v1). Enes found the v1 ending unfinished ("on his own wall" not funny) and picked ending B:
   Marcel goes ON BREAK on an invisible chair, the knight runs through, the cardboard castle falls on him (boots + cape corner stick out),

@@ -23,3 +23,23 @@ Then someone finally listened. 📜⚔️
 
 ## Pinned comment
 Be honest: do you skip boss speeches? 📜👇
+
+---
+# v2 - 31 s re-cut (7 Dec 2026) - `renders/skip_speech/why_do_final_bosses_give_a_speech_before_the_fight_v2_31s.mp4`
+Script `examples/skip_speech_v2_31s.py` · voice `tools/tts/ss2.py` · thumbnail `renders/skip_speech/thumbnail_v2_en.png`.
+Rules: CLAUDE.md data rules (7 Dec): title = the spoken first line, no twist before 20 s, question on screen in the last 2 s.
+
+## YouTube Shorts (English, video language English, post 01:00 TR)
+**Title:** Why do final bosses give a speech before the fight?
+**Description:**
+He wrote it thirty years ago. Every hero pressed skip.
+#pleaseinsertdisc2 #ps1 #retrogaming #finalboss
+
+**Pinned comment:** Be honest — do you skip or listen? 👇
+
+## Instagram Reels
+Thirty years of rehearsal. Every hero pressed skip. 📜
+#pleaseinsertdisc2 #ps1 #retrogaming #finalboss
+
+## TikTok
+every final boss has a speech. every hero presses skip. do you? 📜 #pleaseinsertdisc2 #ps1 #retrogaming #finalboss
