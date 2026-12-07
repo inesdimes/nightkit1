@@ -1,0 +1,2472 @@
+{
+ "olusturma_tarihi": "2026-12-07",
+ "kaynaklar": {
+  "youtube_tablo": "Başlıksız e-tablo.xlsx (YouTube Studio dışa aktarımı, 57 video, \"Table data\")",
+  "proje": "blender-shorts/nightkit1 (examples, briefs, captions, tools/tts) + blender-shorts/renders",
+  "instagram": "analysis 48 hours/IG_YT_birlesik_28kas.csv (yalniz 12-28 Kasim videolari)"
+ },
+ "notlar": [
+  "yayin_tarihi YouTube Studio tarihidir (ABD saati); TR 01:00 paylasimlari bir onceki gune duser.",
+  "sure_sn tablodaki YouTube suresidir; render suresi 1.2x/1.0x surum farkiyla 1 sn kadar sapabilir.",
+  "aktif_izlenme = YouTube \"Aktif izlenme\" (engaged views). toplam_sure_bolu_goruntuleme_sn = izlenme_suresi_saat*3600/goruntuleme; Studio nun \"ort. izlenme süresi\" değeri DEĞİLDİR (o yalnızca kaydırmayanları sayar, genelde daha yüksek). \"YT kaldi %\" tabloda yok; yalniz 28 Kasim CSV'sinden.",
+  "acilis_cumlesi = narrator'un ilk konusulan cumlesi (tts script.json veya ses modulu); script yoksa ekran yazisi/baslik kullanildi ve kaynak alaninda belirtildi. script.json son kayitli surumdur, yayinlanan montajla birebir olmayabilir.",
+  "eslesme.guven: yuksek = ad+tarih+sure tutuyor, orta = kismi ipucu, dusuk = tahmin, yok = projede karsiligi yok."
+ ],
+ "toplam_youtube": {
+  "video_sayisi": 57,
+  "goruntuleme": 59802,
+  "begeni": 612,
+  "izlenme_suresi_saat": 180.4341,
+  "abone": 40
+ },
+ "videolar": [
+  {
+   "video_id": "KlYtLOJFGAs",
+   "youtube_url": "https://www.youtube.com/shorts/KlYtLOJFGAs",
+   "baslik": "Speed was NOT ready for this 😭",
+   "yayin_tarihi": "2026-11-09",
+   "sure_sn": 15,
+   "eslesme": {
+    "durum": "projede_karsiligi_yok",
+    "guven": "yok",
+    "proje_adi": null,
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "Projede karşılığı yok: erken dönem klip (\"Speed was NOT ready for this\").",
+   "acilis_cumlesi": {
+    "metin": null,
+    "kaynak": null
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1266,
+    "aktif_izlenme": 393,
+    "aktif_izlenme_orani": 0.31,
+    "izlenme_suresi_saat": 1.6518,
+    "toplam_sure_bolu_goruntuleme_sn": 4.7,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.313,
+    "begeni": 11,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 62,
+    "kucuk_resim_tiklama_orani_yuzde": 3.23
+   }
+  },
+  {
+   "video_id": "bukXCD_zvXU",
+   "youtube_url": "https://www.youtube.com/shorts/bukXCD_zvXU",
+   "baslik": "Massage gun saves the day",
+   "yayin_tarihi": "2026-11-10",
+   "sure_sn": 34,
+   "eslesme": {
+    "durum": "projede_karsiligi_yok",
+    "guven": "yok",
+    "proje_adi": null,
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "Projede karşılığı yok: kanalın erken dönem içeriği (\"Massage gun saves the day\").",
+   "acilis_cumlesi": {
+    "metin": null,
+    "kaynak": null
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1308,
+    "aktif_izlenme": 520,
+    "aktif_izlenme_orani": 0.398,
+    "izlenme_suresi_saat": 3.4259,
+    "toplam_sure_bolu_goruntuleme_sn": 9.4,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.277,
+    "begeni": 18,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 55,
+    "kucuk_resim_tiklama_orani_yuzde": 1.82
+   }
+  },
+  {
+   "video_id": "j2wWtHxHNWE",
+   "youtube_url": "https://www.youtube.com/shorts/j2wWtHxHNWE",
+   "baslik": "Be honest, what time did you actually stop last night? 👀",
+   "yayin_tarihi": "2026-11-10",
+   "sure_sn": 46,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "dusuk",
+    "proje_adi": "Window Stop (trafik kontrolü)",
+    "script": "examples/window_stop.py",
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "\"Dün gece en son ne zaman durdun?\" sorusuyla trafik polisi parodisi (PS1 \"Traffic Stop Simulator '98\"). Eşleşme yalnızca tema ipucuna dayanıyor; kesin değil.",
+   "acilis_cumlesi": {
+    "metin": null,
+    "kaynak": null
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1271,
+    "aktif_izlenme": 525,
+    "aktif_izlenme_orani": 0.413,
+    "izlenme_suresi_saat": 2.9394,
+    "toplam_sure_bolu_goruntuleme_sn": 8.3,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.181,
+    "begeni": 8,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 36,
+    "kucuk_resim_tiklama_orani_yuzde": 13.89
+   }
+  },
+  {
+   "video_id": "yJ8GtOf-Au4",
+   "youtube_url": "https://www.youtube.com/shorts/yJ8GtOf-Au4",
+   "baslik": "Waiting for GTA 6 since FOREVER 😭 #shorts",
+   "yayin_tarihi": "2026-11-11",
+   "sure_sn": 16,
+   "eslesme": {
+    "durum": "projede_karsiligi_yok",
+    "guven": "yok",
+    "proje_adi": null,
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "Projede karşılığı yok: erken dönem klip (\"Waiting for GTA 6 since FOREVER\").",
+   "acilis_cumlesi": {
+    "metin": null,
+    "kaynak": null
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1226,
+    "aktif_izlenme": 287,
+    "aktif_izlenme_orani": 0.234,
+    "izlenme_suresi_saat": 1.3976,
+    "toplam_sure_bolu_goruntuleme_sn": 4.1,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.256,
+    "begeni": 11,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 4,
+    "kucuk_resim_gosterimi": 46,
+    "kucuk_resim_tiklama_orani_yuzde": 2.17
+   }
+  },
+  {
+   "video_id": "-T5FSciRQeE",
+   "youtube_url": "https://www.youtube.com/shorts/-T5FSciRQeE",
+   "baslik": "GTA 6 is almost here 🌴 #shorts",
+   "yayin_tarihi": "2026-11-11",
+   "sure_sn": 22,
+   "eslesme": {
+    "durum": "projede_karsiligi_yok",
+    "guven": "yok",
+    "proje_adi": null,
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "Projede karşılığı yok: erken dönem klip (\"GTA 6 is almost here\").",
+   "acilis_cumlesi": {
+    "metin": null,
+    "kaynak": null
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 148,
+    "aktif_izlenme": 16,
+    "aktif_izlenme_orani": 0.108,
+    "izlenme_suresi_saat": 0.08,
+    "toplam_sure_bolu_goruntuleme_sn": 1.9,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.088,
+    "begeni": 1,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 29,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "LGhTbwTDclI",
+   "youtube_url": "https://www.youtube.com/shorts/LGhTbwTDclI",
+   "baslik": "lI was the last player online...",
+   "yayin_tarihi": "2026-11-12",
+   "sure_sn": 31,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "Last Player Online",
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "\"Son çevrimiçi oyuncuydum...\" 30 sn kısa video. Projede script/render dosyası bulunamadı; yalnızca CSV'de kayıtlı.",
+   "acilis_cumlesi": {
+    "metin": "I was the last player online... (başlık)",
+    "kaynak": "YT başlığı"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1005,
+    "aktif_izlenme": 221,
+    "aktif_izlenme_orani": 0.22,
+    "izlenme_suresi_saat": 1.527,
+    "toplam_sure_bolu_goruntuleme_sn": 5.5,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.176,
+    "begeni": 5,
+    "yorum": 2,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 197,
+    "kucuk_resim_tiklama_orani_yuzde": 0.51
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "12 Nov 23:14",
+    "ig_izlenme": 125,
+    "ig_erisim": 106,
+    "ig_ort_izlenme_sn": 6,
+    "ig_begeni": 1,
+    "ig_yorum": 1,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 20.1
+   }
+  },
+  {
+   "video_id": "SFZlnHNH9Ck",
+   "youtube_url": "https://www.youtube.com/shorts/SFZlnHNH9Ck",
+   "baslik": "If this cat was a PS1 fighting game 🥊🐱",
+   "yayin_tarihi": "2026-11-13",
+   "sure_sn": 7,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "Boxing Cat (PS1 dövüş)",
+    "script": "examples/boxing_cat2.py",
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "Kedi bir PS1 dövüş oyunu olsaydı: FIGHT! -> yumruk yağmuru -> zafer pozu. 7 sn. (boxing_cat2.py \"laser trap\" 2.0 sürümü; yayınlanan v1 dosyası repoda yok.)",
+   "acilis_cumlesi": {
+    "metin": "FIGHT! (ekran yazısı)",
+    "kaynak": "examples/boxing_cat2.py sahne 1"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1345,
+    "aktif_izlenme": 198,
+    "aktif_izlenme_orani": 0.147,
+    "izlenme_suresi_saat": 0.9635,
+    "toplam_sure_bolu_goruntuleme_sn": 2.6,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.368,
+    "begeni": 6,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 2,
+    "kucuk_resim_gosterimi": 651,
+    "kucuk_resim_tiklama_orani_yuzde": 1.23
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "13 Nov 20:29",
+    "ig_izlenme": 198,
+    "ig_erisim": 133,
+    "ig_ort_izlenme_sn": 5,
+    "ig_begeni": 1,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 15.3
+   }
+  },
+  {
+   "video_id": "KM54hgd0EVI",
+   "youtube_url": "https://www.youtube.com/shorts/KM54hgd0EVI",
+   "baslik": "He left one game after 80 hours and missed the token #fortnite",
+   "yayin_tarihi": "2026-11-13",
+   "sure_sn": 27,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "Token (I DON'T GET IT)",
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "80 saat oynayıp bir oyundan ayrılan oyuncunun token'ı kaçırması (Fortnite temalı kısa komedi). Projede script/render dosyası bulunamadı; yalnızca ANALYTICS.md ve CSV'de kayıtlı.",
+   "acilis_cumlesi": {
+    "metin": "HE SEARCHED FOR THE TOKEN ALL GAME... (ekran yazısı)",
+    "kaynak": "ANALYTICS.md (açılış karesi)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1313,
+    "aktif_izlenme": 510,
+    "aktif_izlenme_orani": 0.388,
+    "izlenme_suresi_saat": 2.7562,
+    "toplam_sure_bolu_goruntuleme_sn": 7.6,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.28,
+    "begeni": 16,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 3,
+    "kucuk_resim_gosterimi": 202,
+    "kucuk_resim_tiklama_orani_yuzde": 1.49
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "13 Nov 21:52",
+    "ig_izlenme": 130,
+    "ig_erisim": 103,
+    "ig_ort_izlenme_sn": 10,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 37.7
+   }
+  },
+  {
+   "video_id": "LXc99J2APVw",
+   "youtube_url": "https://www.youtube.com/shorts/LXc99J2APVw",
+   "baslik": "She Hid Her Boyfriend From 10,000 Viewers 💀",
+   "yayin_tarihi": "2026-11-14",
+   "sure_sn": 35,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "Streamer Boyfriend",
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "\"Sevgilisini 10.000 izleyiciden sakladı\" yayıncı komedisi. Projede script/render dosyası bulunamadı; yalnızca ANALYTICS.md/CSV'de kayıtlı.",
+   "acilis_cumlesi": {
+    "metin": "She Hid Her Boyfriend From 10,000 Viewers (başlık)",
+    "kaynak": "YT başlığı"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1191,
+    "aktif_izlenme": 501,
+    "aktif_izlenme_orani": 0.421,
+    "izlenme_suresi_saat": 3.4065,
+    "toplam_sure_bolu_goruntuleme_sn": 10.3,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.294,
+    "begeni": 7,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 41,
+    "kucuk_resim_tiklama_orani_yuzde": 2.44
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "14 Nov 20:14",
+    "ig_izlenme": 191,
+    "ig_erisim": 129,
+    "ig_ort_izlenme_sn": 18,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 1,
+    "yt_kaldi_yuzde_28kas": 45.7
+   }
+  },
+  {
+   "video_id": "P-ny-rXjk5Y",
+   "youtube_url": "https://www.youtube.com/shorts/P-ny-rXjk5Y",
+   "baslik": "I Stole From The Wrong Rat 💀",
+   "yayin_tarihi": "2026-11-14",
+   "sure_sn": 61,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Rat King",
+    "script": "examples/rat_king.py",
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "\"I Stole From The Wrong Rat\": 60 sn PS1 RPG; Fare Kral (LV 99) ilk kareden kadrajı dolduruyor, kılıç 0.35. saniyede iniyor.",
+   "acilis_cumlesi": {
+    "metin": "I Stole From The Wrong Rat (başlık)",
+    "kaynak": "YT başlığı; narrator script.json repoda yok"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1107,
+    "aktif_izlenme": 544,
+    "aktif_izlenme_orani": 0.491,
+    "izlenme_suresi_saat": 4.9103,
+    "toplam_sure_bolu_goruntuleme_sn": 16.0,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.262,
+    "begeni": 15,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 379,
+    "kucuk_resim_tiklama_orani_yuzde": 0.53
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "14 Nov 22:24",
+    "ig_izlenme": 144,
+    "ig_erisim": 115,
+    "ig_ort_izlenme_sn": 16,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 52.6
+   }
+  },
+  {
+   "video_id": "-lzKcSwyTLg",
+   "youtube_url": "https://www.youtube.com/shorts/-lzKcSwyTLg",
+   "baslik": "Never Trust The Last Save Point 🔴",
+   "yayin_tarihi": "2026-11-15",
+   "sure_sn": 61,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "Never Trust The Last Save Point",
+    "script": "examples/last_save.py",
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "60 sn PS1 hayatta kalma-korku shortu: son kayıt noktasına güvenme. Narrator script'i repoda yok; yalnızca örnek script ve ANALYTICS kayıtları var.",
+   "acilis_cumlesi": {
+    "metin": "Never Trust The Last Save Point (başlık)",
+    "kaynak": "YT başlığı; narrator script.json repoda yok"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1107,
+    "aktif_izlenme": 630,
+    "aktif_izlenme_orani": 0.569,
+    "izlenme_suresi_saat": 5.0959,
+    "toplam_sure_bolu_goruntuleme_sn": 16.6,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.272,
+    "begeni": 18,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 101,
+    "kucuk_resim_tiklama_orani_yuzde": 0.99
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "15 Nov 20:02",
+    "ig_izlenme": 620,
+    "ig_erisim": 528,
+    "ig_ort_izlenme_sn": 13,
+    "ig_begeni": 9,
+    "ig_yorum": 0,
+    "ig_paylasim": 1,
+    "ig_kaydet": 1,
+    "yt_kaldi_yuzde_28kas": 58.0
+   }
+  },
+  {
+   "video_id": "s7XDV2_T2Wk",
+   "youtube_url": "https://www.youtube.com/shorts/s7XDV2_T2Wk",
+   "baslik": "He Picked The Wrong NPC 💀",
+   "yayin_tarihi": "2026-11-15",
+   "sure_sn": 61,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Wrong NPC",
+    "script": "examples/wrong_npc.py",
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "\"He Picked The Wrong NPC\": 60 sn PS1 açık dünya şehir shortu; bir yabancıya \"hayır\" diyen oyuncu \"SIDE QUEST ACTIVATED: PROTECT THE STRANGER\" ile tüm sokağı karşısına alır.",
+   "acilis_cumlesi": {
+    "metin": "NPC THREAT DETECTED (ekran yazısı)",
+    "kaynak": "examples/wrong_npc.py; narrator script.json repoda yok"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 499,
+    "aktif_izlenme": 279,
+    "aktif_izlenme_orani": 0.559,
+    "izlenme_suresi_saat": 2.1845,
+    "toplam_sure_bolu_goruntuleme_sn": 15.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.258,
+    "begeni": 14,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 82,
+    "kucuk_resim_tiklama_orani_yuzde": 1.22
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "15 Nov 22:04",
+    "ig_izlenme": 122,
+    "ig_erisim": 103,
+    "ig_ort_izlenme_sn": 13,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 55.8
+   }
+  },
+  {
+   "video_id": "OMllqSw9bFo",
+   "youtube_url": "https://www.youtube.com/shorts/OMllqSw9bFo",
+   "baslik": "Why Do Final Bosses Never Leave Their Rooms? 💿",
+   "yayin_tarihi": "2026-11-16",
+   "sure_sn": 61,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Final Boss B (60 sn)",
+    "script": "examples/final_boss_b.py",
+    "brief": null,
+    "ses_modulu": "tools/tts/fb.py",
+    "caption": "captions/final_boss.md",
+    "render": null
+   },
+   "tema": "Final Boss A ile aynı hikâye; 60 sn, daha yavaş gerilimli kuruluş (A/B deneyi). İlk 4 sn A ile birebir aynı.",
+   "acilis_cumlesi": {
+    "metin": "Why do final bosses never leave their rooms?",
+    "kaynak": "tts/fb/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1591,
+    "aktif_izlenme": 877,
+    "aktif_izlenme_orani": 0.551,
+    "izlenme_suresi_saat": 8.1793,
+    "toplam_sure_bolu_goruntuleme_sn": 18.5,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.303,
+    "begeni": 33,
+    "yorum": 0,
+    "paylasim": 4,
+    "abone": 2,
+    "kucuk_resim_gosterimi": 383,
+    "kucuk_resim_tiklama_orani_yuzde": 2.09
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "16 Nov 21:24",
+    "ig_izlenme": 2300,
+    "ig_erisim": 1600,
+    "ig_ort_izlenme_sn": 27,
+    "ig_begeni": 54,
+    "ig_yorum": 1,
+    "ig_paylasim": 0,
+    "ig_kaydet": 3,
+    "yt_kaldi_yuzde_28kas": 66.5
+   }
+  },
+  {
+   "video_id": "1_E2Q2YBzkk",
+   "youtube_url": "https://www.youtube.com/shorts/1_E2Q2YBzkk",
+   "baslik": "Why Do Game Guards Forget You So Fast? 💿",
+   "yayin_tarihi": "2026-11-16",
+   "sure_sn": 31,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Guard Forgets A",
+    "script": "examples/guard_forgets.py",
+    "brief": null,
+    "ses_modulu": "tools/tts/gf.py",
+    "caption": "captions/guard_forgets.md",
+    "render": null
+   },
+   "tema": "Oyunlardaki gardiyanlar seni 10 saniyede neden unutur? Gizlilik komedisi: hırsız not yazar, uyarı/hafıza çubuğu dolup boşaldıkça gardiyan her şeyi unutur.",
+   "acilis_cumlesi": {
+    "metin": "Why do guards in video games forget you after ten seconds?",
+    "kaynak": "tools/tts/gf.py (ilk metin)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1282,
+    "aktif_izlenme": 434,
+    "aktif_izlenme_orani": 0.339,
+    "izlenme_suresi_saat": 2.9534,
+    "toplam_sure_bolu_goruntuleme_sn": 8.3,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.268,
+    "begeni": 14,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 98,
+    "kucuk_resim_tiklama_orani_yuzde": 3.06
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "16 Nov 20:34",
+    "ig_izlenme": 163,
+    "ig_erisim": 121,
+    "ig_ort_izlenme_sn": 13,
+    "ig_begeni": 2,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 37.1
+   }
+  },
+  {
+   "video_id": "CNTjiFx7fks",
+   "youtube_url": "https://www.youtube.com/shorts/CNTjiFx7fks",
+   "baslik": "Why Can RPG Heroes Carry 99 Swords But Not ONE Apple? 🍎",
+   "yayin_tarihi": "2026-11-17",
+   "sure_sn": 31,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "One Apple",
+    "script": "examples/one_apple.py",
+    "brief": null,
+    "ses_modulu": "tools/tts/ap.py",
+    "caption": "captions/one_apple.md",
+    "render": null
+   },
+   "tema": "RPG kahramanları 99 kılıç taşır ama tek bir elmayı neden taşıyamaz? Envanter dolu (OVERENCUMBERED); altın kılıcı atıp elmayı yer, ejderha gelince boş kılıf kalır.",
+   "acilis_cumlesi": {
+    "metin": "Why can RPG heroes carry 99 swords... but not ONE apple?",
+    "kaynak": "tools/tts/ap.py (ilk metin)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1496,
+    "aktif_izlenme": 778,
+    "aktif_izlenme_orani": 0.52,
+    "izlenme_suresi_saat": 4.9548,
+    "toplam_sure_bolu_goruntuleme_sn": 11.9,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.385,
+    "begeni": 12,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 469,
+    "kucuk_resim_tiklama_orani_yuzde": 1.28
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "17 Nov 22:48",
+    "ig_izlenme": 1800,
+    "ig_erisim": 1300,
+    "ig_ort_izlenme_sn": 17,
+    "ig_begeni": 15,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 58.9
+   }
+  },
+  {
+   "video_id": "yE6CQB9Kc6g",
+   "youtube_url": "https://www.youtube.com/shorts/yE6CQB9Kc6g",
+   "baslik": "POV: Your Cat Is Trying To Steal Your Food 🐱🍕",
+   "yayin_tarihi": "2026-11-17",
+   "sure_sn": 16,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Cat POV",
+    "script": "examples/cat_pov.py",
+    "brief": null,
+    "ses_modulu": "tools/tts/cp.py",
+    "caption": "captions/cat_pov.md",
+    "render": null
+   },
+   "tema": "POV: kedi yemeğini çalmaya çalışıyor. Gizlilik oyunu parodisi: ayak siper, \"line of sight\" çubuğu dolar. 15 sn.",
+   "acilis_cumlesi": {
+    "metin": "Cat is trying to steal your food.",
+    "kaynak": "tools/tts/cp.py (ilk metin)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1484,
+    "aktif_izlenme": 489,
+    "aktif_izlenme_orani": 0.33,
+    "izlenme_suresi_saat": 2.1631,
+    "toplam_sure_bolu_goruntuleme_sn": 5.2,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.328,
+    "begeni": 14,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 55,
+    "kucuk_resim_tiklama_orani_yuzde": 1.82
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "17 Nov 19:04",
+    "ig_izlenme": 1400,
+    "ig_erisim": 1000,
+    "ig_ort_izlenme_sn": 10,
+    "ig_begeni": 8,
+    "ig_yorum": 3,
+    "ig_paylasim": 1,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 34.7
+   }
+  },
+  {
+   "video_id": "kX7ZGUEGxuM",
+   "youtube_url": "https://www.youtube.com/shorts/kX7ZGUEGxuM",
+   "baslik": "Why Don't Monsters Attack You Inside Shops? 🛡️💀",
+   "yayin_tarihi": "2026-11-17",
+   "sure_sn": 53,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "Safe Zone (dükkânda canavar)",
+    "script": "examples/safe_zone.py",
+    "brief": null,
+    "ses_modulu": "tools/tts/sz.py",
+    "caption": "captions/safe_zone.md",
+    "render": null
+   },
+   "tema": "Canavarlar dükkânın içinde neden saldırmaz? Güvenli bölge bariyeri, ödeme terminali ve bekçi ile PS1 fantezi-RPG komedisi (v2, ~52 sn).",
+   "acilis_cumlesi": {
+    "metin": "Why do monsters NEVER attack you inside shops?",
+    "kaynak": "tools/tts/sz.py (ilk metin)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1319,
+    "aktif_izlenme": 771,
+    "aktif_izlenme_orani": 0.585,
+    "izlenme_suresi_saat": 7.5122,
+    "toplam_sure_bolu_goruntuleme_sn": 20.5,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.387,
+    "begeni": 27,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 2,
+    "kucuk_resim_gosterimi": 74,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "18 Nov 02:01",
+    "ig_izlenme": 2200,
+    "ig_erisim": 1500,
+    "ig_ort_izlenme_sn": 28,
+    "ig_begeni": 23,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 69.2
+   }
+  },
+  {
+   "video_id": "_LX7foK54KE",
+   "youtube_url": "https://www.youtube.com/shorts/_LX7foK54KE",
+   "baslik": "Why Do Final Bosses NEVER Leave Their Rooms? 💀 #Shorts",
+   "yayin_tarihi": "2026-11-18",
+   "sure_sn": 31,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Final Boss A (30 sn)",
+    "script": "examples/final_boss.py",
+    "brief": null,
+    "ses_modulu": "tools/tts/fb.py",
+    "caption": "captions/final_boss.md",
+    "render": null
+   },
+   "tema": "Final boss'lar neden odalarından hiç çıkmaz? Şövalye boss'un peşinden koşar; cevap bir hikâye bükümü: boss çıkmaz çünkü şövalye bir sonraki boss olur. Kanalın ilk büyük hit'i.",
+   "acilis_cumlesi": {
+    "metin": "Why do final bosses never leave their rooms?",
+    "kaynak": "tts/fb/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 3715,
+    "aktif_izlenme": 1968,
+    "aktif_izlenme_orani": 0.53,
+    "izlenme_suresi_saat": 11.7061,
+    "toplam_sure_bolu_goruntuleme_sn": 11.3,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.366,
+    "begeni": 35,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 216,
+    "kucuk_resim_tiklama_orani_yuzde": 3.24
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "18 Nov 23:01",
+    "ig_izlenme": 2100,
+    "ig_erisim": 1300,
+    "ig_ort_izlenme_sn": 18,
+    "ig_begeni": 31,
+    "ig_yorum": 0,
+    "ig_paylasim": 1,
+    "ig_kaydet": 2,
+    "yt_kaldi_yuzde_28kas": 64.6
+   }
+  },
+  {
+   "video_id": "uxg-a5lCYsM",
+   "youtube_url": "https://www.youtube.com/shorts/uxg-a5lCYsM",
+   "baslik": "Why Do Lighthouses Blink? 🌊",
+   "yayin_tarihi": "2026-11-18",
+   "sure_sn": 61,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Lighthouse",
+    "script": "examples/lighthouse.py",
+    "brief": null,
+    "ses_modulu": "tools/tts/lh.py",
+    "caption": null,
+    "render": null
+   },
+   "tema": "Deniz fenerleri neden yanıp söner? 60 sn denizcilik korkusu: sisli denizde iki ışık gören kaptan yanlış feneri takip edip kaybolur; gerçek bilgi + korku büküm formatı.",
+   "acilis_cumlesi": {
+    "metin": "Why do lighthouses blink?",
+    "kaynak": "tools/tts/lh.py (ilk metin)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 450,
+    "aktif_izlenme": 202,
+    "aktif_izlenme_orani": 0.449,
+    "izlenme_suresi_saat": 1.8266,
+    "toplam_sure_bolu_goruntuleme_sn": 14.6,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.24,
+    "begeni": 7,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 21,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "19 Nov 02:01",
+    "ig_izlenme": 135,
+    "ig_erisim": 110,
+    "ig_ort_izlenme_sn": 29,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 45.9
+   }
+  },
+  {
+   "video_id": "5I2rGF7FOvM",
+   "youtube_url": "https://www.youtube.com/shorts/5I2rGF7FOvM",
+   "baslik": "Why Do Cats Knock Things Over? 🐈💀 #Shorts",
+   "yayin_tarihi": "2026-11-19",
+   "sure_sn": 16,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "Cats Knock Things",
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "Kediler eşyaları neden düşürür? 16 sn komedi. Projede script/render dosyası bulunamadı (cat_dodge.py farklı bir hikâye); yalnızca CSV'de kayıtlı.",
+   "acilis_cumlesi": {
+    "metin": "Why Do Cats Knock Things Over? (başlık)",
+    "kaynak": "YT başlığı"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1100,
+    "aktif_izlenme": 266,
+    "aktif_izlenme_orani": 0.242,
+    "izlenme_suresi_saat": 1.4746,
+    "toplam_sure_bolu_goruntuleme_sn": 4.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.302,
+    "begeni": 6,
+    "yorum": 0,
+    "paylasim": 1,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 34,
+    "kucuk_resim_tiklama_orani_yuzde": 2.94
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "19 Nov 04:01",
+    "ig_izlenme": 302,
+    "ig_erisim": 225,
+    "ig_ort_izlenme_sn": 8,
+    "ig_begeni": 5,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 24.3
+   }
+  },
+  {
+   "video_id": "HApOBriYaQk",
+   "youtube_url": "https://www.youtube.com/shorts/HApOBriYaQk",
+   "baslik": "Why Does Purple Cabbage Juice Change Color? 🧪👀",
+   "yayin_tarihi": "2026-11-19",
+   "sure_sn": 53,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Anthocyanin (lahana)",
+    "script": "examples/anthocyanin_loop.py",
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": "renders/anthocyanin/anthocyanin_loop_v1_en_short.mp4"
+   },
+   "tema": "Mor lahana suyu neden renk değiştirir? 2D piksel-art bilim döngüsü: limon -> pembe, karbonat -> mavi; \"suçlu: anthocyanin\". Oyun temalı olmayan tek bilim videosu.",
+   "acilis_cumlesi": {
+    "metin": "I squeezed lemon into cabbage juice... PINK!",
+    "kaynak": "examples/anthocyanin_loop.py (ilk ses cümlesi)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 120,
+    "aktif_izlenme": 52,
+    "aktif_izlenme_orani": 0.433,
+    "izlenme_suresi_saat": 0.2646,
+    "toplam_sure_bolu_goruntuleme_sn": 7.9,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.15,
+    "begeni": 0,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 19,
+    "kucuk_resim_tiklama_orani_yuzde": 5.26
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "19 Nov 23:00",
+    "ig_izlenme": 130,
+    "ig_erisim": 125,
+    "ig_ort_izlenme_sn": 5,
+    "ig_begeni": 1,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 1,
+    "yt_kaldi_yuzde_28kas": 42.2
+   }
+  },
+  {
+   "video_id": "t5e6n2dOTOQ",
+   "youtube_url": "https://www.youtube.com/shorts/t5e6n2dOTOQ",
+   "baslik": "Why Do Final Bosses Always Have Three Phases? 💿",
+   "yayin_tarihi": "2026-11-20",
+   "sure_sn": 31,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Four Phases",
+    "script": "examples/four_phases.py",
+    "brief": "briefs/four_phases.md",
+    "ses_modulu": "tools/tts/fp.py",
+    "caption": "captions/four_phases.md",
+    "render": "renders/four_phases/why_do_final_bosses_have_three_phases_30s.mp4"
+   },
+   "tema": "Final boss'lar neden üç fazlıdır? Peleriniyle devasa görünen boss'u altta yorgun yaşlı goblin 30 yıldır ayakta tutuyor; şövalye kazanmak yerine yardım etmeyi seçer.",
+   "acilis_cumlesi": {
+    "metin": "Why do final bosses always have three phases?",
+    "kaynak": "tts/fp/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1143,
+    "aktif_izlenme": 370,
+    "aktif_izlenme_orani": 0.324,
+    "izlenme_suresi_saat": 3.1198,
+    "toplam_sure_bolu_goruntuleme_sn": 9.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.317,
+    "begeni": 13,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 129,
+    "kucuk_resim_tiklama_orani_yuzde": 2.33
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "21 Nov 02:01",
+    "ig_izlenme": 1000,
+    "ig_erisim": 737,
+    "ig_ort_izlenme_sn": 15,
+    "ig_begeni": 10,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 1,
+    "yt_kaldi_yuzde_28kas": 34.2
+   }
+  },
+  {
+   "video_id": "bwHELmx3f1E",
+   "youtube_url": "https://www.youtube.com/shorts/bwHELmx3f1E",
+   "baslik": "What Happens to the Guy Whose Car You Steal? 🚗💿",
+   "yayin_tarihi": "2026-11-20",
+   "sure_sn": 33,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Stolen Car (Gary)",
+    "script": "examples/stolen_car.py",
+    "brief": "briefs/stolen_car.md",
+    "ses_modulu": "tools/tts/sc.py",
+    "caption": "captions/stolen_car.md",
+    "render": "renders/stolen_car/what_happens_to_the_guy_whose_car_you_steal_33s.mp4"
+   },
+   "tema": "Arabanı çaldığın adama ne olur? Gary'nin arabası 900 kez çalındı; anahtar, sandviç ve not bırakır; sürücüyü \"kasabanın en iyi adamı\" sanır, oysa 5 yıldızlı aranan.",
+   "acilis_cumlesi": {
+    "metin": "What happens to the guy whose car you steal?",
+    "kaynak": "tts/sc/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 74,
+    "aktif_izlenme": 5,
+    "aktif_izlenme_orani": 0.068,
+    "izlenme_suresi_saat": 0.0339,
+    "toplam_sure_bolu_goruntuleme_sn": 1.6,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.05,
+    "begeni": 0,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 18,
+    "kucuk_resim_tiklama_orani_yuzde": 5.56
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "20 Nov 23:00",
+    "ig_izlenme": 205,
+    "ig_erisim": 167,
+    "ig_ort_izlenme_sn": 7,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 6.4
+   }
+  },
+  {
+   "video_id": "7zLeVWlcB54",
+   "youtube_url": "https://www.youtube.com/shorts/7zLeVWlcB54",
+   "baslik": "Why Don't Enemies Ever Attack All at Once? 💿",
+   "yayin_tarihi": "2026-11-21",
+   "sure_sn": 38,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Enemies Queue",
+    "script": "examples/enemies_queue.py",
+    "brief": "briefs/enemies_queue.md",
+    "ses_modulu": "tools/tts/eq2.py",
+    "caption": "captions/enemies_queue.md",
+    "render": "renders/enemies_queue/why_do_enemies_attack_one_at_a_time_38s.mp4"
+   },
+   "tema": "Düşmanlar neden hiç aynı anda saldırmaz? İlk kahramana dokuz goblin birden saldırınca kahraman bir daha dönmedi; goblinler \"tek tek\" kuralını yazdı, sonraki kahraman yaşadı.",
+   "acilis_cumlesi": {
+    "metin": "Why don't enemies ever attack all at once?",
+    "kaynak": "tts/eq2/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1276,
+    "aktif_izlenme": 630,
+    "aktif_izlenme_orani": 0.494,
+    "izlenme_suresi_saat": 3.8796,
+    "toplam_sure_bolu_goruntuleme_sn": 10.9,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.288,
+    "begeni": 12,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 151,
+    "kucuk_resim_tiklama_orani_yuzde": 0.66
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "22 Nov 02:01",
+    "ig_izlenme": 1900,
+    "ig_erisim": 1400,
+    "ig_ort_izlenme_sn": 17,
+    "ig_begeni": 20,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 1,
+    "yt_kaldi_yuzde_28kas": 53.3
+   }
+  },
+  {
+   "video_id": "JQmgVMCfwm0",
+   "youtube_url": "https://www.youtube.com/shorts/JQmgVMCfwm0",
+   "baslik": "Why Do Final Bosses Give a Speech Before the Fight? 💿",
+   "yayin_tarihi": "2026-11-21",
+   "sure_sn": 41,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Skip Speech",
+    "script": "examples/skip_speech.py",
+    "brief": "briefs/skip_speech.md",
+    "ses_modulu": "tools/tts/ss.py",
+    "caption": "captions/skip_speech.md",
+    "render": "renders/skip_speech/why_do_final_bosses_give_a_speech_40s.mp4"
+   },
+   "tema": "Final boss'lar dövüşten önce neden konuşma yapar? Ekranda hep \"PRESS X TO SKIP\"; konuşmayı 30 yıl önce yazmış, kimse dinlemiyor.",
+   "acilis_cumlesi": {
+    "metin": "Why do final bosses give a speech nobody hears?",
+    "kaynak": "tts/ss/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 116,
+    "aktif_izlenme": 17,
+    "aktif_izlenme_orani": 0.147,
+    "izlenme_suresi_saat": 0.0911,
+    "toplam_sure_bolu_goruntuleme_sn": 2.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.069,
+    "begeni": 0,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 238,
+    "kucuk_resim_tiklama_orani_yuzde": 2.52
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "21 Nov 21:56",
+    "ig_izlenme": 1800,
+    "ig_erisim": 1300,
+    "ig_ort_izlenme_sn": 18,
+    "ig_begeni": 46,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 5,
+    "yt_kaldi_yuzde_28kas": 13.6
+   }
+  },
+  {
+   "video_id": "meCT-V4pcQE",
+   "youtube_url": "https://www.youtube.com/shorts/meCT-V4pcQE",
+   "baslik": "Why Do NPCs Repeat the Same Line? 💿",
+   "yayin_tarihi": "2026-11-22",
+   "sure_sn": 53,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "NPC Well (40 yıl)",
+    "script": "examples/npc_well.py",
+    "brief": "briefs/npc_well.md",
+    "ses_modulu": "tools/tts/nw.py",
+    "caption": "captions/npc_well.md",
+    "render": "renders/npc_well/why_do_npcs_repeat_the_same_line_own_1.2x.mp4"
+   },
+   "tema": "NPC'ler neden aynı cümleyi tekrarlar? Kuru kuyunun başındaki yaşlı köylü 40 yıldır \"The well is dry, traveler\" der; karısı yüzüğü için kuyuya inip dönmedi.",
+   "acilis_cumlesi": {
+    "metin": "Why has this man said the same line for forty years?",
+    "kaynak": "tts/nw/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 901,
+    "aktif_izlenme": 411,
+    "aktif_izlenme_orani": 0.456,
+    "izlenme_suresi_saat": 2.8281,
+    "toplam_sure_bolu_goruntuleme_sn": 11.3,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.213,
+    "begeni": 10,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 74,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "23 Nov 01:00",
+    "ig_izlenme": 391,
+    "ig_erisim": 316,
+    "ig_ort_izlenme_sn": 15,
+    "ig_begeni": 2,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 45.3
+   }
+  },
+  {
+   "video_id": "xd9CjgYrQV0",
+   "youtube_url": "https://www.youtube.com/shorts/xd9CjgYrQV0",
+   "baslik": "Why Do Mimics Pretend to Be Chests? 💿",
+   "yayin_tarihi": "2026-11-22",
+   "sure_sn": 27,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Mimic",
+    "script": "examples/mimic.py",
+    "brief": "briefs/mimic.md",
+    "ses_modulu": "tools/tts/mm.py",
+    "caption": "captions/mimic.md",
+    "render": "renders/mimic/why_do_mimics_pretend_to_be_chests_own_1.2x.mp4"
+   },
+   "tema": "Mimikler neden sandık taklidi yapar? Yüz yıldır herkes sandığı boşaltmış, kimse bir şey geri koymamış; bir gün ısırmayı öğrenmiş. Şövalye dişleri görür, bir şey almadan gider ve bir altın bırakır.",
+   "acilis_cumlesi": {
+    "metin": "Why did this chest learn to bite?",
+    "kaynak": "tts/mm/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 801,
+    "aktif_izlenme": 255,
+    "aktif_izlenme_orani": 0.318,
+    "izlenme_suresi_saat": 1.3638,
+    "toplam_sure_bolu_goruntuleme_sn": 6.1,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.227,
+    "begeni": 3,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 323,
+    "kucuk_resim_tiklama_orani_yuzde": 1.86
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "22 Nov 22:30",
+    "ig_izlenme": 1700,
+    "ig_erisim": 1200,
+    "ig_ort_izlenme_sn": 14,
+    "ig_begeni": 18,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 4,
+    "yt_kaldi_yuzde_28kas": 30.8
+   }
+  },
+  {
+   "video_id": "Cn9pAPJvjdc",
+   "youtube_url": "https://www.youtube.com/shorts/Cn9pAPJvjdc",
+   "baslik": "What If Every Healing Potion Made Someone Forget You? 💿",
+   "yayin_tarihi": "2026-11-23",
+   "sure_sn": 44,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Forget Potion",
+    "script": "examples/forget_potion.py",
+    "brief": "briefs/forget_potion.md",
+    "ses_modulu": "tools/tts/fpo.py",
+    "caption": "captions/forget_potion.md",
+    "render": "renders/forget_potion/what_if_every_healing_potion_made_someone_forget_you_enes_44s.mp4"
+   },
+   "tema": "Her iyileştirme iksiri seni unutturursa? Yaralı maceracı son iksirini içer; yanındaki genç kadın uyanınca onu tanımaz, kılıç çeker; yüzüğünde kadının minik portresi var.",
+   "acilis_cumlesi": {
+    "metin": "What if every healing potion made someone forget you?",
+    "kaynak": "tts/fpo/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 180,
+    "aktif_izlenme": 85,
+    "aktif_izlenme_orani": 0.472,
+    "izlenme_suresi_saat": 0.4579,
+    "toplam_sure_bolu_goruntuleme_sn": 9.2,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.208,
+    "begeni": 4,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 162,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "23 Nov 22:31",
+    "ig_izlenme": 1600,
+    "ig_erisim": 1200,
+    "ig_ort_izlenme_sn": 20,
+    "ig_begeni": 11,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 1,
+    "yt_kaldi_yuzde_28kas": 46.4
+   }
+  },
+  {
+   "video_id": "eq71_wFBfYM",
+   "youtube_url": "https://www.youtube.com/shorts/eq71_wFBfYM",
+   "baslik": "What If the Dragon Was Stealing the King's Taxes Back? 💿",
+   "yayin_tarihi": "2026-11-23",
+   "sure_sn": 45,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Dragon Taxes",
+    "script": "examples/dragon_taxes.py",
+    "brief": "briefs/dragon_taxes.md",
+    "ses_modulu": "tools/tts/dt.py",
+    "caption": "captions/dragon_taxes.md",
+    "render": "renders/dragon_taxes/what_if_the_dragon_was_stealing_the_kings_taxes_back_enes_45s.mp4"
+   },
+   "tema": "Ejderha kralın vergilerini geri çalıyorsa? Ejderhanın götürdüğü altın aslında Hearthmoor köyünden toplanan vergi çuvalları; köylü kadın çuvallardaki mührü tanır.",
+   "acilis_cumlesi": {
+    "metin": "What if the dragon was stealing the king's taxes back?",
+    "kaynak": "tts/dt/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 24,
+    "aktif_izlenme": 4,
+    "aktif_izlenme_orani": 0.167,
+    "izlenme_suresi_saat": 0.0251,
+    "toplam_sure_bolu_goruntuleme_sn": 3.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.084,
+    "begeni": 0,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 73,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "24 Nov 01:00",
+    "ig_izlenme": 229,
+    "ig_erisim": 200,
+    "ig_ort_izlenme_sn": 12,
+    "ig_begeni": 1,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 15.4
+   }
+  },
+  {
+   "video_id": "TTCXs-2NJdk",
+   "youtube_url": "https://www.youtube.com/shorts/TTCXs-2NJdk",
+   "baslik": "What Does the Knight Says?",
+   "yayin_tarihi": "2026-11-24",
+   "sure_sn": 14,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "What Does the Knight Say",
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": null
+   },
+   "tema": "\"Şövalye ne der?\" 14 sn kısa gag. Projede script/render dosyası bulunamadı; yalnızca CSV'de kayıtlı.",
+   "acilis_cumlesi": {
+    "metin": "What Does the Knight Say? (başlık)",
+    "kaynak": "YT başlığı"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1248,
+    "aktif_izlenme": 506,
+    "aktif_izlenme_orani": 0.405,
+    "izlenme_suresi_saat": 1.6922,
+    "toplam_sure_bolu_goruntuleme_sn": 4.9,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.349,
+    "begeni": 4,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 63,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "24 Nov 19:32",
+    "ig_izlenme": 167,
+    "ig_erisim": 141,
+    "ig_ort_izlenme_sn": 5,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 41.6
+   }
+  },
+  {
+   "video_id": "6WLp5hYsnRk",
+   "youtube_url": "https://www.youtube.com/shorts/6WLp5hYsnRk",
+   "baslik": "What If the Boss's Health Bar Was the Village's? 💿",
+   "yayin_tarihi": "2026-11-24",
+   "sure_sn": 21,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Boss Health Bar",
+    "script": "examples/boss_health_bar.py",
+    "brief": "briefs/boss_health_bar.md",
+    "ses_modulu": "tools/tts/bhb.py",
+    "caption": "captions/boss_health_bar.md",
+    "render": "renders/boss_health_bar/what_if_the_boss_health_bar_was_the_villages_v4_voiced_20s.mp4"
+   },
+   "tema": "Boss'un can çubuğu köyün canı olsaydı? Koruyucuya her vuruş bir köylünün canını alır; kralın mührü her yarayı köye gönderir. 21 sn.",
+   "acilis_cumlesi": {
+    "metin": "What if every hit on the guardian killed a villager?",
+    "kaynak": "tts/bhb/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1013,
+    "aktif_izlenme": 202,
+    "aktif_izlenme_orani": 0.199,
+    "izlenme_suresi_saat": 1.1046,
+    "toplam_sure_bolu_goruntuleme_sn": 3.9,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.187,
+    "begeni": 13,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 2,
+    "kucuk_resim_gosterimi": 115,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "24 Nov 22:16",
+    "ig_izlenme": 1800,
+    "ig_erisim": 1200,
+    "ig_ort_izlenme_sn": 12,
+    "ig_begeni": 8,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 19.3
+   }
+  },
+  {
+   "video_id": "-17rVaxj6Ao",
+   "youtube_url": "https://www.youtube.com/shorts/-17rVaxj6Ao",
+   "baslik": "The Last Time He Heard Those Three Knocks, His Brother Was Dying 🕯️",
+   "yayin_tarihi": "2026-11-24",
+   "sure_sn": 67,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "The Last Echo (Three Knocks)",
+    "script": "examples/the_last_echo.py",
+    "brief": "briefs/the_last_echo.md",
+    "ses_modulu": "tools/tts/le.py",
+    "caption": "captions/the_last_echo.md",
+    "render": "renders/the_last_echo/the_last_echo_v3_voiced_66s.mp4"
+   },
+   "tema": "Aren adlı şövalyenin ölü kardeşinin son anısını tekrar oynatan mum: her tekrar sesini hafızadan siler; mum sönünce ses sonsuza dek kaybolur. 67 sn duygusal hikâye.",
+   "acilis_cumlesi": {
+    "metin": "The last time Aren heard those three knocks, his brother was dying.",
+    "kaynak": "tts/le/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 390,
+    "aktif_izlenme": 149,
+    "aktif_izlenme_orani": 0.382,
+    "izlenme_suresi_saat": 0.8615,
+    "toplam_sure_bolu_goruntuleme_sn": 8.0,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.119,
+    "begeni": 2,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 26,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "25 Nov 01:16",
+    "ig_izlenme": 139,
+    "ig_erisim": 131,
+    "ig_ort_izlenme_sn": 8,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 33.2
+   }
+  },
+  {
+   "video_id": "crByUMlfOqs",
+   "youtube_url": "https://www.youtube.com/shorts/crByUMlfOqs",
+   "baslik": "The First Ragebait in RPG History 🔥",
+   "yayin_tarihi": "2026-11-25",
+   "sure_sn": 17,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Sorceress Ragebait",
+    "script": "examples/sorceress_rage.py",
+    "brief": "briefs/sorceress_rage_beatmap.md",
+    "ses_modulu": null,
+    "caption": "captions/sorceress_rage.md",
+    "render": "renders/sorceress_rage/ragebait_vertical_17s.mp4"
+   },
+   "tema": "\"RPG tarihinin ilk ragebait'i\": kaynak reel'in görsel uyarlaması (büyücü kız, yüz rigi); orijinal ses korunmuş, 17 sn dikey kesim.",
+   "acilis_cumlesi": {
+    "metin": "The First Ragebait in RPG History (başlık; ses orijinal reel)",
+    "kaynak": "captions/sorceress_rage.md"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 439,
+    "aktif_izlenme": 102,
+    "aktif_izlenme_orani": 0.232,
+    "izlenme_suresi_saat": 0.456,
+    "toplam_sure_bolu_goruntuleme_sn": 3.7,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.22,
+    "begeni": 4,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 127,
+    "kucuk_resim_tiklama_orani_yuzde": 1.57
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "25 Nov 20:49",
+    "ig_izlenme": 140,
+    "ig_erisim": 123,
+    "ig_ort_izlenme_sn": 6,
+    "ig_begeni": 2,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 23.1
+   }
+  },
+  {
+   "video_id": "d_N6TXi3oiI",
+   "youtube_url": "https://www.youtube.com/shorts/d_N6TXi3oiI",
+   "baslik": "Why Does the Final Boss Have a Help Wanted Sign? 💿",
+   "yayin_tarihi": "2026-11-25",
+   "sure_sn": 44,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Boss Wanted",
+    "script": "examples/boss_wanted.py",
+    "brief": "briefs/FINAL_BOSS_HELP_WANTED_FULL_BRIEF.txt",
+    "ses_modulu": "tools/tts/bw.py",
+    "caption": "captions/boss_wanted.md",
+    "render": "renders/boss_wanted/why_does_the_final_boss_have_a_help_wanted_sign_voiced_43s.mp4"
+   },
+   "tema": "Final boss'un neden \"Help Wanted\" tabelası var? Boss saldırmıyordu, eleman arıyordu: \"Want my job?\"",
+   "acilis_cumlesi": {
+    "metin": "The boss wasn't attacking. He was hiring.",
+    "kaynak": "tts/bw/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 166,
+    "aktif_izlenme": 38,
+    "aktif_izlenme_orani": 0.229,
+    "izlenme_suresi_saat": 0.3783,
+    "toplam_sure_bolu_goruntuleme_sn": 8.2,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.186,
+    "begeni": 0,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 334,
+    "kucuk_resim_tiklama_orani_yuzde": 0.6
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "26 Nov 01:00",
+    "ig_izlenme": 198,
+    "ig_erisim": 154,
+    "ig_ort_izlenme_sn": 14,
+    "ig_begeni": 0,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 27.0
+   }
+  },
+  {
+   "video_id": "gnxw_Vudqxg",
+   "youtube_url": "https://www.youtube.com/shorts/gnxw_Vudqxg",
+   "baslik": "Why does the save point keeper count your deaths?",
+   "yayin_tarihi": "2026-11-26",
+   "sure_sn": 35,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Save Point Keeper",
+    "script": "examples/save_point.py",
+    "brief": "briefs/SAVE_POINT_FULL_BRIEF.txt",
+    "ses_modulu": "tools/tts/sp.py",
+    "caption": "captions/save_point.md",
+    "render": "renders/save_point/why_does_the_save_point_keeper_count_your_deaths_34s_v3.mp4"
+   },
+   "tema": "Kayıt noktası bekçisi ölümlerini neden sayar? 99 kez ölen şövalye her seferinde aynı ateşin başında uyanır; yaşlı bekçi her ölüme kepçesine bir çentik açar.",
+   "acilis_cumlesi": {
+    "metin": "Again?",
+    "kaynak": "tts/sp/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 289,
+    "aktif_izlenme": 106,
+    "aktif_izlenme_orani": 0.367,
+    "izlenme_suresi_saat": 0.7842,
+    "toplam_sure_bolu_goruntuleme_sn": 9.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.279,
+    "begeni": 1,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 57,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "26 Nov 18:46",
+    "ig_izlenme": 1900,
+    "ig_erisim": 1300,
+    "ig_ort_izlenme_sn": 17,
+    "ig_begeni": 31,
+    "ig_yorum": 1,
+    "ig_paylasim": 0,
+    "ig_kaydet": 2,
+    "yt_kaldi_yuzde_28kas": 38.7
+   }
+  },
+  {
+   "video_id": "RkCMNstJ8DA",
+   "youtube_url": "https://www.youtube.com/shorts/RkCMNstJ8DA",
+   "baslik": "Why do bridge trolls want tolls?",
+   "yayin_tarihi": "2026-11-26",
+   "sure_sn": 38,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Bridge Troll",
+    "script": "examples/bridge_troll.py",
+    "brief": "briefs/BRIDGE_TROLL_FULL_BRIEF.txt",
+    "ses_modulu": "tools/tts/bt.py",
+    "caption": "captions/bridge_troll.md",
+    "render": "renders/bridge_troll/why_do_bridge_trolls_want_tolls_v2_hook_38s.mp4"
+   },
+   "tema": "Köprü trolleri neden geçiş parası ister? Bir sikke ister, yoksa ikiye böler; hikâye sonunda şövalyeyi geçirir. v2: ilk cümle başlığın sözlü hali.",
+   "acilis_cumlesi": {
+    "metin": "Why do bridge trolls want tolls?",
+    "kaynak": "tts/bt/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 66,
+    "aktif_izlenme": 6,
+    "aktif_izlenme_orani": 0.091,
+    "izlenme_suresi_saat": 0.0457,
+    "toplam_sure_bolu_goruntuleme_sn": 2.5,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.066,
+    "begeni": 0,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 146,
+    "kucuk_resim_tiklama_orani_yuzde": 0.68
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "26 Nov 23:01",
+    "ig_izlenme": 2000,
+    "ig_erisim": 1300,
+    "ig_ort_izlenme_sn": 19,
+    "ig_begeni": 34,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 1,
+    "yt_kaldi_yuzde_28kas": 6.0
+   }
+  },
+  {
+   "video_id": "tVuEKgq65Wo",
+   "youtube_url": "https://www.youtube.com/shorts/tVuEKgq65Wo",
+   "baslik": "What if you never attack the final boss?",
+   "yayin_tarihi": "2026-11-27",
+   "sure_sn": 37,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Never Attack",
+    "script": "examples/never_attack.py",
+    "brief": "briefs/never_attack.md",
+    "ses_modulu": "tools/tts/na.py",
+    "caption": "captions/never_attack.md",
+    "render": "renders/never_attack/what_if_you_never_attack_the_final_boss_v2_37s.mp4"
+   },
+   "tema": "Final boss'a hiç saldırmazsan ne olur? Bekleme sayacı 9.999 -> MAX'a taşar, glitch ile başa sarar; boss yine \"Kneel before me, mortal!\" der, sonra fısıldar: tekrar çay ister misin?",
+   "acilis_cumlesi": {
+    "metin": "What if you never attack the final boss?",
+    "kaynak": "tts/na/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 2094,
+    "aktif_izlenme": 993,
+    "aktif_izlenme_orani": 0.474,
+    "izlenme_suresi_saat": 6.8878,
+    "toplam_sure_bolu_goruntuleme_sn": 11.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.32,
+    "begeni": 30,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 130,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "28 Nov 01:00",
+    "ig_izlenme": 1900,
+    "ig_erisim": 1400,
+    "ig_ort_izlenme_sn": 18,
+    "ig_begeni": 27,
+    "ig_yorum": 0,
+    "ig_paylasim": 0,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 51.5
+   }
+  },
+  {
+   "video_id": "WmgwMOtdLVE",
+   "youtube_url": "https://www.youtube.com/shorts/WmgwMOtdLVE",
+   "baslik": "Why do shopkeepers buy your junk?",
+   "yayin_tarihi": "2026-11-27",
+   "sure_sn": 32,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Mimic Shop",
+    "script": "examples/mimic_shop.py",
+    "brief": "briefs/MIMIC_SHOP_FULL_BRIEF.txt",
+    "ses_modulu": "tools/tts/ms.py",
+    "caption": "captions/mimic_shop.md",
+    "render": "renders/mimic_shop/why_do_shopkeepers_buy_your_junk_32s.mp4"
+   },
+   "tema": "Dükkâncılar senin çöp eşyanı neden satın alır? Dükkânın kendisi bir mimic; dükkâncı onun yemi. Ürpertici ton (\"şaşırtalım, merak uyandıralım\").",
+   "acilis_cumlesi": {
+    "metin": "Why do shopkeepers buy your junk?",
+    "kaynak": "tts/ms/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1123,
+    "aktif_izlenme": 440,
+    "aktif_izlenme_orani": 0.392,
+    "izlenme_suresi_saat": 2.9288,
+    "toplam_sure_bolu_goruntuleme_sn": 9.4,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.293,
+    "begeni": 16,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 25,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   },
+   "metrikler_instagram_ve_yt_kaldi": {
+    "kaynak": "analysis 48 hours/IG_YT_birlesik_28kas.csv (28 Kas anlik goruntusu)",
+    "paylasim_saati_TR": "27 Nov 22:50",
+    "ig_izlenme": 2100,
+    "ig_erisim": 1400,
+    "ig_ort_izlenme_sn": 20,
+    "ig_begeni": 25,
+    "ig_yorum": 0,
+    "ig_paylasim": 1,
+    "ig_kaydet": 0,
+    "yt_kaldi_yuzde_28kas": 42.7
+   }
+  },
+  {
+   "video_id": "25nuQXHFAyw",
+   "youtube_url": "https://www.youtube.com/shorts/25nuQXHFAyw",
+   "baslik": "Why do NPCs stand still at night?",
+   "yayin_tarihi": "2026-11-28",
+   "sure_sn": 33,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Night Freeze",
+    "script": "examples/night_freeze.py",
+    "brief": "briefs/night_freeze.md",
+    "ses_modulu": "tools/tts/nf.py",
+    "caption": "captions/night_freeze.md",
+    "render": "renders/night_freeze/why_do_npcs_stand_still_at_night_v3_32s.mp4"
+   },
+   "tema": "NPC'ler geceleri neden donmuş durur? \"Gözcü\" yalnızca hareket edeni görür; köylüler durarak hayatta kalır, hep hareket eden kahraman yakalanır.",
+   "acilis_cumlesi": {
+    "metin": "Why do NPCs stand still at night?",
+    "kaynak": "tts/nf/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 2111,
+    "aktif_izlenme": 955,
+    "aktif_izlenme_orani": 0.452,
+    "izlenme_suresi_saat": 6.0075,
+    "toplam_sure_bolu_goruntuleme_sn": 10.2,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.31,
+    "begeni": 22,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 54,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "71UHE9peP-Q",
+   "youtube_url": "https://www.youtube.com/shorts/71UHE9peP-Q",
+   "baslik": "Why do tutorials make you jump?",
+   "yayin_tarihi": "2026-11-28",
+   "sure_sn": 29,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Tutorial Jump",
+    "script": "examples/tutorial_jump.py",
+    "brief": null,
+    "ses_modulu": "tools/tts/tj.py",
+    "caption": null,
+    "render": "renders/tutorial_jump/why_do_tutorials_make_you_jump_28s.mp4"
+   },
+   "tema": "Eğitim bölümleri seni neden zıplatır? Tek zıplama kapıyı açar; her eğitimde bir kısayol vardır (JUMPS 0/1 sayacı).",
+   "acilis_cumlesi": {
+    "metin": "Why do tutorials make you jump?",
+    "kaynak": "tts/tj/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1572,
+    "aktif_izlenme": 808,
+    "aktif_izlenme_orani": 0.514,
+    "izlenme_suresi_saat": 5.0763,
+    "toplam_sure_bolu_goruntuleme_sn": 11.6,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.401,
+    "begeni": 7,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 96,
+    "kucuk_resim_tiklama_orani_yuzde": 1.04
+   }
+  },
+  {
+   "video_id": "kjEJZSBh9n4",
+   "youtube_url": "https://www.youtube.com/shorts/kjEJZSBh9n4",
+   "baslik": "Why do loading screens show tips?",
+   "yayin_tarihi": "2026-11-29",
+   "sure_sn": 34,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Loading Tips",
+    "script": "examples/loading_tips.py",
+    "brief": "briefs/loading_tips.md",
+    "ses_modulu": "tools/tts/lt.py",
+    "caption": "captions/loading_tips.md",
+    "render": "renders/loading_tips/why_do_loading_screens_show_tips_v4.mp4"
+   },
+   "tema": "Yükleme ekranı ipuçları neden var? Yüklenirken goblin ekibi (ustabaşı Bob) sonraki seviyeyi gerçekten inşa ediyor; ipuçlarını Bob, çubuk yavaşlasın diye yazıyor. Hızlı komedi.",
+   "acilis_cumlesi": {
+    "metin": "Why do loading screens show tips?",
+    "kaynak": "tts/lt/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 2779,
+    "aktif_izlenme": 1586,
+    "aktif_izlenme_orani": 0.571,
+    "izlenme_suresi_saat": 11.0476,
+    "toplam_sure_bolu_goruntuleme_sn": 14.3,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.421,
+    "begeni": 32,
+    "yorum": 0,
+    "paylasim": 1,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 148,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "sDHukBdBKlU",
+   "youtube_url": "https://www.youtube.com/shorts/sDHukBdBKlU",
+   "baslik": "Why do bosses glow red before they attack?",
+   "yayin_tarihi": "2026-11-29",
+   "sure_sn": 32,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Red Glow",
+    "script": "examples/red_glow.py",
+    "brief": "briefs/red_glow.md",
+    "ses_modulu": "tools/tts/rg.py",
+    "caption": "captions/red_glow.md",
+    "render": "renders/red_glow/why_do_bosses_glow_red_before_they_attack.mp4"
+   },
+   "tema": "Boss'lar saldırmadan önce neden kırmızı parlar? Parlayan boss değil; zırhın içine hapsolmuş son düşmüş şövalye bir sonraki kahramanı uyarıyor.",
+   "acilis_cumlesi": {
+    "metin": "Why do bosses glow red before they attack?",
+    "kaynak": "tts/rg/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1147,
+    "aktif_izlenme": 532,
+    "aktif_izlenme_orani": 0.464,
+    "izlenme_suresi_saat": 2.7957,
+    "toplam_sure_bolu_goruntuleme_sn": 8.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.274,
+    "begeni": 8,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 43,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "u-6FEl0IdaI",
+   "youtube_url": "https://www.youtube.com/shorts/u-6FEl0IdaI",
+   "baslik": "Why do heroes equip the wrong item?",
+   "yayin_tarihi": "2026-11-30",
+   "sure_sn": 20,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Wrong Item",
+    "script": "examples/wrong_item.py",
+    "brief": "briefs/wrong_item.md",
+    "ses_modulu": "tools/tts/wi.py",
+    "caption": "captions/wrong_item.md",
+    "render": "renders/wrong_item/why_do_heroes_equip_the_wrong_item.mp4"
+   },
+   "tema": "Kahramanlar neden yanlış eşyayı kuşanır? Şövalye kılıç yerine ekmek kuşanır, boss ekmeği yiyip iyileşir; absürt komedi, kadro başa döner (loop).",
+   "acilis_cumlesi": {
+    "metin": "Why do heroes equip the wrong item?",
+    "kaynak": "tts/wi/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1253,
+    "aktif_izlenme": 580,
+    "aktif_izlenme_orani": 0.463,
+    "izlenme_suresi_saat": 3.2453,
+    "toplam_sure_bolu_goruntuleme_sn": 9.3,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.466,
+    "begeni": 11,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 41,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "4UtxNUbwiSQ",
+   "youtube_url": "https://www.youtube.com/shorts/4UtxNUbwiSQ",
+   "baslik": "Why can't NPCs say anything new?",
+   "yayin_tarihi": "2026-11-30",
+   "sure_sn": 65,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "NPC Line",
+    "script": "examples/npc_line.py",
+    "brief": "briefs/npc_line.md",
+    "ses_modulu": "tools/tts/nl.py",
+    "caption": "captions/npc_line.md",
+    "render": "renders/npc_line/why_cant_npcs_say_anything_new_v4.mp4"
+   },
+   "tema": "NPC'ler neden yeni bir şey söyleyemez? \"Bu kasabada herkes sonsuza dek aynı cümleyi söyler\"; ejderha gölgesi geçerken sadece Tobin yukarı bakar. 65 sn (uzun format testi).",
+   "acilis_cumlesi": {
+    "metin": "In this town, everyone says the same line forever.",
+    "kaynak": "tts/nl/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 883,
+    "aktif_izlenme": 430,
+    "aktif_izlenme_orani": 0.487,
+    "izlenme_suresi_saat": 4.4515,
+    "toplam_sure_bolu_goruntuleme_sn": 18.1,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.279,
+    "begeni": 17,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 36,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "niH_D9mtdIc",
+   "youtube_url": "https://www.youtube.com/shorts/niH_D9mtdIc",
+   "baslik": "Why do monsters level up with you?",
+   "yayin_tarihi": "2026-12-01",
+   "sure_sn": 75,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Monsters Level Up",
+    "script": "examples/monsters_level.py",
+    "brief": "briefs/monsters_level.md",
+    "ses_modulu": "tools/tts/ml.py",
+    "caption": "captions/monsters_level.md",
+    "render": "renders/monsters_level/why_do_monsters_level_up_with_you_v3.mp4"
+   },
+   "tema": "Canavarlar neden seninle seviye atlar? \"Bu dünyada her canavar, baktığı kişi kadar güçlü\" kuralı; uzun format testi (~75 sn).",
+   "acilis_cumlesi": {
+    "metin": "In this world, every monster is exactly as strong as whoever it's looking at.",
+    "kaynak": "tts/ml/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1272,
+    "aktif_izlenme": 807,
+    "aktif_izlenme_orani": 0.634,
+    "izlenme_suresi_saat": 9.5425,
+    "toplam_sure_bolu_goruntuleme_sn": 27.0,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.36,
+    "begeni": 19,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 90,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "fTe1LuvXz1c",
+   "youtube_url": "https://www.youtube.com/shorts/fTe1LuvXz1c",
+   "baslik": "Why do you heal when you level up?",
+   "yayin_tarihi": "2026-12-01",
+   "sure_sn": 31,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Level-up Fairy",
+    "script": "examples/levelup_fairy.py",
+    "brief": "briefs/levelup_fairy.md",
+    "ses_modulu": "tools/tts/lf.py",
+    "caption": "captions/levelup_fairy.md",
+    "render": "renders/levelup_fairy/why_do_you_heal_when_you_level_up_v2.mp4"
+   },
+   "tema": "Seviye atlayınca neden iyileşirsin? Her iyileştirmeyi bir peri elle yapar; biletler sırayla işlenir (önce boss, şövalye ikinci). 300 biletlik kuyruk gagı.",
+   "acilis_cumlesi": {
+    "metin": "Why do you heal when you level up?",
+    "kaynak": "tts/lf/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1073,
+    "aktif_izlenme": 449,
+    "aktif_izlenme_orani": 0.418,
+    "izlenme_suresi_saat": 2.6195,
+    "toplam_sure_bolu_goruntuleme_sn": 8.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.284,
+    "begeni": 5,
+    "yorum": 0,
+    "paylasim": 1,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 28,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "lNDxoHjeceI",
+   "youtube_url": "https://www.youtube.com/shorts/lNDxoHjeceI",
+   "baslik": "Why do skeleton archers never run out of arrows?",
+   "yayin_tarihi": "2026-12-02",
+   "sure_sn": 33,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Skeleton Archer",
+    "script": "examples/skeleton_archer.py",
+    "brief": "briefs/skeleton_archer.md",
+    "ses_modulu": "tools/tts/sa.py",
+    "caption": "captions/skeleton_archer.md",
+    "render": "renders/skeleton_archer/why_do_skeleton_archers_never_run_out_of_arrows_v4.mp4"
+   },
+   "tema": "İskelet okçuların oku neden hiç bitmez? Şövalye 1 HP ile dar taş köprüde sıkışmış; cevap: oklarını kendi kaburgalarından yapıyor.",
+   "acilis_cumlesi": {
+    "metin": "Why do skeleton archers never run out of arrows?",
+    "kaynak": "tts/sa/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 3198,
+    "aktif_izlenme": 1640,
+    "aktif_izlenme_orani": 0.513,
+    "izlenme_suresi_saat": 10.1808,
+    "toplam_sure_bolu_goruntuleme_sn": 11.5,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.347,
+    "begeni": 24,
+    "yorum": 0,
+    "paylasim": 1,
+    "abone": 4,
+    "kucuk_resim_gosterimi": 123,
+    "kucuk_resim_tiklama_orani_yuzde": 3.25
+   }
+  },
+  {
+   "video_id": "4lrZUyfNllE",
+   "youtube_url": "https://www.youtube.com/shorts/4lrZUyfNllE",
+   "baslik": "Why Can't You Drop Quest Items?",
+   "yayin_tarihi": "2026-12-02",
+   "sure_sn": 189,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Quest Egg (uzun bölüm)",
+    "script": "examples/quest_egg.py",
+    "brief": "briefs/quest_egg.md",
+    "ses_modulu": "tools/tts/qe.py",
+    "caption": "captions/quest_egg.md",
+    "render": "renders/quest_egg/quest_egg_v4.mp4"
+   },
+   "tema": "Görev eşyası neden bırakılamaz? Şövalye sahipsiz bir yumurta alır, her bıraktığında eline döner; kapanan şehir kapısına yetişmeye çalışır. ~3 dk uzun format (yatay deneme; sonra yatay kararı kaldırıldı).",
+   "acilis_cumlesi": {
+    "metin": "You can't drop a quest item. Every player knows that rule.",
+    "kaynak": "tts/qe/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 2284,
+    "aktif_izlenme": 682,
+    "aktif_izlenme_orani": 0.299,
+    "izlenme_suresi_saat": 13.6177,
+    "toplam_sure_bolu_goruntuleme_sn": 21.5,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.114,
+    "begeni": 21,
+    "yorum": 1,
+    "paylasim": 1,
+    "abone": 2,
+    "kucuk_resim_gosterimi": 8266,
+    "kucuk_resim_tiklama_orani_yuzde": 4.25
+   }
+  },
+  {
+   "video_id": "kYQIBHUm0vE",
+   "youtube_url": "https://www.youtube.com/shorts/kYQIBHUm0vE",
+   "baslik": "Why can't NPCs leave their village?",
+   "yayin_tarihi": "2026-12-02",
+   "sure_sn": 38,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Village Respawn",
+    "script": "examples/village_respawn.py",
+    "brief": "briefs/village_respawn.md",
+    "ses_modulu": "tools/tts/vr.py",
+    "caption": "captions/village_edge.md",
+    "render": "renders/village_respawn/why_cant_npcs_leave_respawn_betul_v4.mp4"
+   },
+   "tema": "NPC'ler köyünden neden çıkamaz? Tabelayı geçen NPC pikselleşip kendi yatağında uyanır; büküm: ejderha da bir NPC, yatağı üç dağ ötedeki altın yığını.",
+   "acilis_cumlesi": {
+    "metin": "In my village, if you walk past the sign, you wake up in your bed.",
+    "kaynak": "tts/vr/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1138,
+    "aktif_izlenme": 561,
+    "aktif_izlenme_orani": 0.493,
+    "izlenme_suresi_saat": 2.9009,
+    "toplam_sure_bolu_goruntuleme_sn": 9.2,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.241,
+    "begeni": 13,
+    "yorum": 1,
+    "paylasim": 0,
+    "abone": 1,
+    "kucuk_resim_gosterimi": 97,
+    "kucuk_resim_tiklama_orani_yuzde": 1.03
+   }
+  },
+  {
+   "video_id": "r9oh5MUDQw4",
+   "youtube_url": "https://www.youtube.com/shorts/r9oh5MUDQw4",
+   "baslik": "Why do games hide loot behind waterfalls?",
+   "yayin_tarihi": "2026-12-03",
+   "sure_sn": 48,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Lost and Found (şelale)",
+    "script": "examples/lost_found.py",
+    "brief": "briefs/waterfall_lost_found.md",
+    "ses_modulu": "tools/tts/lof.py",
+    "caption": "captions/lost_found.md",
+    "render": "renders/lost_found/why_do_games_hide_loot_behind_waterfalls_v6.mp4"
+   },
+   "tema": "Oyunlar loot'u neden şelalenin arkasına saklar? Kahraman efsanevi kılıcı şelale arkasında bulur; tek bir neden-sonuç zinciriyle anlatılan \"kayıp ve bulunan\" hikâyesi (v6, 47.9 sn = YT 48 sn).",
+   "acilis_cumlesi": {
+    "metin": "And stay down!",
+    "kaynak": "tts/lof/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1180,
+    "aktif_izlenme": 584,
+    "aktif_izlenme_orani": 0.495,
+    "izlenme_suresi_saat": 4.2971,
+    "toplam_sure_bolu_goruntuleme_sn": 13.1,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.273,
+    "begeni": 15,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 25,
+    "kucuk_resim_tiklama_orani_yuzde": 4
+   }
+  },
+  {
+   "video_id": "bhwQU1VbPDY",
+   "youtube_url": "https://www.youtube.com/shorts/bhwQU1VbPDY",
+   "baslik": "Why do fights block fast travel?",
+   "yayin_tarihi": "2026-12-03",
+   "sure_sn": 35,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Fast Travel",
+    "script": "examples/fast_travel.py",
+    "brief": "briefs/fast_travel_combat.md",
+    "ses_modulu": "tools/tts/ft.py",
+    "caption": "captions/fast_travel.md",
+    "render": "renders/fast_travel/why_do_fights_block_fast_travel_v1.mp4"
+   },
+   "tema": "Savaşlar hızlı seyahati neden engeller? Gerilimle açılır, iki karakterin uzlaşmasıyla sıcak komediye döner (IN COMBAT: FAST TRAVEL LOCKED).",
+   "acilis_cumlesi": {
+    "metin": "Why do fights block fast travel?",
+    "kaynak": "tts/ft/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 116,
+    "aktif_izlenme": 17,
+    "aktif_izlenme_orani": 0.147,
+    "izlenme_suresi_saat": 0.123,
+    "toplam_sure_bolu_goruntuleme_sn": 3.8,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.109,
+    "begeni": 1,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 73,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "OSxRHuSJ1vU",
+   "youtube_url": "https://www.youtube.com/shorts/OSxRHuSJ1vU",
+   "baslik": "Dungeons always have lit torches",
+   "yayin_tarihi": "2026-12-04",
+   "sure_sn": 39,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Tibs the Lamplighter (torches)",
+    "script": "examples/torches.py",
+    "brief": "briefs/dungeon_torches.md",
+    "ses_modulu": "tools/tts/tib.py",
+    "caption": "captions/torches.md",
+    "render": "renders/torches/why_do_dungeons_have_lit_torches_draft_v1.mp4"
+   },
+   "tema": "Zindanlarda meşaleler neden hep yanık? Meşale yakıcı Tibs'in işi; patronu boss karanlıkta \"TIBS! I can't see!\" diye bağırır. 6'lı kural testi öncesi.",
+   "acilis_cumlesi": {
+    "metin": "Why do dungeons always have lit torches?",
+    "kaynak": "tts/tib/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 335,
+    "aktif_izlenme": 111,
+    "aktif_izlenme_orani": 0.331,
+    "izlenme_suresi_saat": 0.8323,
+    "toplam_sure_bolu_goruntuleme_sn": 8.9,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.229,
+    "begeni": 5,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 165,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "0ZCauMGtOws",
+   "youtube_url": "https://www.youtube.com/shorts/0ZCauMGtOws",
+   "baslik": "your turn, dear.",
+   "yayin_tarihi": "2026-12-04",
+   "sure_sn": 38,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Village Loot (Help Yourself)",
+    "script": "examples/villageloot.py",
+    "brief": "briefs/village_loot.md",
+    "ses_modulu": "tools/tts/hy.py",
+    "caption": null,
+    "render": "renders/village_loot/why_do_villagers_let_you_loot_their_houses_draft_v1.mp4"
+   },
+   "tema": "Köylüler evlerinin yağmalanmasına neden izin verir? Eşyası alınan köylü önce hasta, kahraman topladıkça iyileşir ama aynı oranda güçten düşer (STR sayacı, +1 CURSED = CURED). YT başlığı \"your turn, dear.\"",
+   "acilis_cumlesi": {
+    "metin": "Why do villagers let you loot their houses?",
+    "kaynak": "tts/hy/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 266,
+    "aktif_izlenme": 17,
+    "aktif_izlenme_orani": 0.064,
+    "izlenme_suresi_saat": 0.1273,
+    "toplam_sure_bolu_goruntuleme_sn": 1.7,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.045,
+    "begeni": 1,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 27,
+    "kucuk_resim_tiklama_orani_yuzde": 3.7
+   }
+  },
+  {
+   "video_id": "qozhJiYNvO0",
+   "youtube_url": "https://www.youtube.com/shorts/qozhJiYNvO0",
+   "baslik": "Gormie listening his mom",
+   "yayin_tarihi": "2026-12-05",
+   "sure_sn": 48,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Gorm / Not Past the Line",
+    "script": "examples/gorm.py",
+    "brief": "briefs/gorm_line.md",
+    "ses_modulu": "tools/tts/gorm.py",
+    "caption": "captions/gorm.md",
+    "render": "renders/gorm/why_do_enemies_give_up_chasing_you_draft_v2.mp4"
+   },
+   "tema": "Düşmanlar seni kovalamayı neden bırakır? Ogre Gorm annesinin çizdiği papatya çizgisini geçemez; anne şövalyeyi çizginin Gorm tarafına fırlatır. YT başlığı \"Gormie listening his mom\".",
+   "acilis_cumlesi": {
+    "metin": "Why do enemies give up chasing you?!",
+    "kaynak": "tts/gorm/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1035,
+    "aktif_izlenme": 344,
+    "aktif_izlenme_orani": 0.332,
+    "izlenme_suresi_saat": 2.8798,
+    "toplam_sure_bolu_goruntuleme_sn": 10.0,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.209,
+    "begeni": 8,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 14,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "5mLisG-7_xQ",
+   "youtube_url": "https://www.youtube.com/shorts/5mLisG-7_xQ",
+   "baslik": "Why do dungeons have a shop before the boss?",
+   "yayin_tarihi": "2026-12-05",
+   "sure_sn": 43,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Ten Potions (boss shop)",
+    "script": "examples/boss_shop.py",
+    "brief": "briefs/boss_shop.md",
+    "ses_modulu": "tools/tts/bs.py",
+    "caption": "captions/boss_shop.md",
+    "render": "renders/boss_shop/why_do_dungeons_have_a_shop_before_the_boss_v2.mp4"
+   },
+   "tema": "Zindanlarda boss'tan önce neden dükkân var? Tüccar boss'un kendisi: kılık değiştirip iksir satar, yan tünelden tahtına koşar ve kahramanı öldürür. 6'lı testin 2. videosu.",
+   "acilis_cumlesi": {
+    "metin": "Why do dungeons have a shop right before the boss?",
+    "kaynak": "tts/bs/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 80,
+    "aktif_izlenme": 8,
+    "aktif_izlenme_orani": 0.1,
+    "izlenme_suresi_saat": 0.0728,
+    "toplam_sure_bolu_goruntuleme_sn": 3.3,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.076,
+    "begeni": 0,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 19,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "poA7eRpF7LY",
+   "youtube_url": "https://www.youtube.com/shorts/poA7eRpF7LY",
+   "baslik": "He Ran at 500× Speed for a Treasure Chest",
+   "yayin_tarihi": "2026-12-06",
+   "sure_sn": 28,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "orta",
+    "proje_adi": "Altın Sandığa Koşuş (harici video)",
+    "script": null,
+    "brief": null,
+    "ses_modulu": null,
+    "caption": null,
+    "render": "renders/Altin_Sandiga_Kosus_Felaketler.mp4"
+   },
+   "tema": "Hazine sandığına koşuşun felaketleri (YT başlığı: \"He Ran at 500× Speed for a Treasure Chest\"). Proje script/brief'i yok; yalnızca render dosyası süre (27.5 sn = YT 28 sn) ve tarih (5 Ara) ile eşleşti.",
+   "acilis_cumlesi": {
+    "metin": null,
+    "kaynak": null
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 1022,
+    "aktif_izlenme": 272,
+    "aktif_izlenme_orani": 0.266,
+    "izlenme_suresi_saat": 1.5464,
+    "toplam_sure_bolu_goruntuleme_sn": 5.4,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.195,
+    "begeni": 8,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 2,
+    "kucuk_resim_gosterimi": 4,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  },
+  {
+   "video_id": "x4ae1YnxQ0g",
+   "youtube_url": "https://www.youtube.com/shorts/x4ae1YnxQ0g",
+   "baslik": "Why do enemies freeze when you pause?",
+   "yayin_tarihi": "2026-12-06",
+   "sure_sn": 37,
+   "eslesme": {
+    "durum": "eslesti",
+    "guven": "yuksek",
+    "proje_adi": "Hold Still (pause freeze)",
+    "script": "examples/pause_freeze.py",
+    "brief": "briefs/pause_freeze.md",
+    "ses_modulu": "tools/tts/pf.py",
+    "caption": "captions/pause_freeze.md",
+    "render": "renders/pause_freeze/why_do_enemies_freeze_when_you_pause_v1.mp4"
+   },
+   "tema": "Duraklatınca düşmanlar neden donar? Anlatıcı Betül; goblin pozunu tutar. 6'lı testin 3. videosu, A/B kartı ile Part 2.",
+   "acilis_cumlesi": {
+    "metin": "You hit pause. If this goblin moves now, he's deleted.",
+    "kaynak": "tts/pf/script.json (ilk konusulan cumle)"
+   },
+   "metrikler_youtube": {
+    "goruntuleme": 61,
+    "aktif_izlenme": 1,
+    "aktif_izlenme_orani": 0.016,
+    "izlenme_suresi_saat": 0.0161,
+    "toplam_sure_bolu_goruntuleme_sn": 1.0,
+    "toplam_sure_bolu_goruntuleme_yuzde_video_suresi": 0.026,
+    "begeni": 0,
+    "yorum": 0,
+    "paylasim": 0,
+    "abone": 0,
+    "kucuk_resim_gosterimi": 5,
+    "kucuk_resim_tiklama_orani_yuzde": 0
+   }
+  }
+ ]
+}
