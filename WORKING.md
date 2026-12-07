@@ -6,6 +6,8 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- Claude (7 Dec evening): **Boss Heal v1** `examples/boss_heal.py` -> `renders/boss_heal/why_do_final_bosses_let_you_heal_mid_fight_v1.mp4`
+  (31.25 s, Enes's spec). Voice is `tools/tts/bh2.py` (bh.py = Boss Waits, untouched). Lock released.
 - Claude (7 Dec): **Skip Speech v2 31 s re-cut** `examples/skip_speech_v2_31s.py` -> `renders/skip_speech/why_do_final_bosses_give_a_speech_before_the_fight_v2_31s.mp4`
   (30.58 s). New data rules in CLAUDE.md (7 Dec) apply to every new short: 28-35 s, title = first spoken line, no twist before the end, one visual gag,
   loop end. Marcel (invisible walls) is shelved by Enes. Lock released.

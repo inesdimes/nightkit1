@@ -4,6 +4,19 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
+## (newest) (7 Dec 2026, evening) - Boss Heal v1 rendered from Enes's second-by-second spec (waiting for his verdict)
+- "Why do final bosses let you heal mid-fight?" brief `briefs/boss_heal.md` (Enes's spec + rules filter), scene `examples/boss_heal.py`
+  (imports final_boss arena / knight / boss + the skip_speech_v2 cape; one take, the only cut is the loop), voice `tools/tts/bh2.py`
+  (Enes clone narrator via Kokoro -> ChatterboxVC; NOT `tools/tts/bh.py` = the posted Boss Waits voice, kept untouched).
+- `renders/boss_heal/why_do_final_bosses_let_you_heal_mid_fight_v1.mp4` 31.25 s, -13.9 LUFS, -1.5 dBTP, check 12/13 (WARN pops = head twist,
+  word pops, like toast in/out); voice at 0.08 s, sentence gaps 0.06-0.16 s, beats +0.25..+0.62 s; every sentence >= +14 dB over the beds.
+- QA: `PART=qa` (Enes's 4 rules per frame: 2D vs boss face box, question band 18-22 %, near-plane >= 0.75 m, camera accel) = clean except the
+  like toast's first slide-in frame; `tools/qa/scene_qa.py` no issues; critique round 1 in `reviews/boss_heal.md`.
+- Changes vs spec: the payoff is staged from the boss's front-side (a back view made the pale horns read as raised arms), the stat card is 3 rows
+  (no '|' glyph, one row too wide), the closing question is one row (2 rows spilled to 16.6-23.7 %), POTIONS counter + "+100 HP" for the cheese.
+- New tool `tools/tts/vc_pick.py` (VC seeds + Whisper pick, `--pull` hears it after ss.build's pitch pull, which had turned "Why" into "I").
+- Thumbnails `renders/boss_heal/thumbnail_en.png` / `_tr.png`, captions `captions/boss_heal.md`.
+
 ## (newest) (6 Dec 2026, noon) - 46-short review, new rules (CODEX_RULES section 8)
 - #4 `briefs/invisible_wall.md` "Marcel" ("Why do invisible walls exist?") APPROVED 6 Dec night (story Claude + Enes): the wall is Marcel
   the mime, the map behind him is unfinished, the castle is a cardboard flat; player habits (gap, jump spam, forum glitch, bomb); twist =
