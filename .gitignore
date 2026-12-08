@@ -1,11 +1,29 @@
-out/
-__pycache__/
-*.pyc
-test.png
-*.onnx
-voices-v1.0.bin
-/tts/
-deliverables/
+# --- Video ve büyük medya (renderlar repoya girmez) ---
 *.mp4
+*.mov
+*.avi
+*.wav
+*.mp3
+renders/
+out/
+deliverables/
 voice/
 vocal/
+/tts/
+*.onnx
+voices-v1.0.bin
+# kök dizindeki QA test kareleri
+/test*.png
+
+# --- Python / sistem çöpü ---
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+
+# --- Gizli anahtarlar ve yerel veriler ---
+.env
+*secret*
+*credentials*
+*.xlsx

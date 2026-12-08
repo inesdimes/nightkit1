@@ -99,3 +99,4 @@ Yayın ve ölçüm
 
 ## End of every session
 Update `CONTINUE.md` (video table + newest work) and `ANALYTICS.md` (new numbers, same day), commit, and **push** (changed 20 Nov 2026, Enes's decision: the PC stays the home of the repo, but GitHub is the shared copy so cloud sessions see the same analytics and state). Start of every PC session: `git pull`. Videos are never committed.
+Her yeni bölüm veya kural değişikliği tamamlandığında kullanıcı onayıyla sadece kod/brief/caption/kural dosyalarını commit edip push et.
