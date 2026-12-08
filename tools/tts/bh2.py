@@ -20,7 +20,7 @@ D=[('1',[("*Why* do final bosses let you heal *mid-fight*?",S*1.13,0.3,1.5,0)]),
    ('5',[("The second you heal, he's stretching behind his *cape*.",S,0.1,0.5,0),("Popping *painkillers*.",S,0.0,0.5,0.08),
          ("Begging his knees to *hold*.",S,0.0,0.5,0.08)]),
    ('6',[("He's not *polite*.",S,0.0,0.5,0),("He just needs five seconds to *breathe*.",S*0.97,-0.1,0.5,0.08)]),
-   ('7',[("So next time you drink a potion...",S*0.97,0.0,0.5,0)])]
+   ('7',[("Just stop and ask yourself...",S*0.97,0.0,0.5,0)])]    # v2 (8 Dec, Enes): flows into line 1 on the loop
 D=[(k,[(sx,sp,st-0.6,g,pause) for sx,sp,st,g,pause in s_]) for k,s_ in D]          # same pitch trim as ss.py (VC follows the source pitch)
 NAME='bh2'
 def collect():

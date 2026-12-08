@@ -6,6 +6,8 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- Claude (8 Dec morning): **Boss Heal v2** `renders/boss_heal/why_do_final_bosses_let_you_heal_mid_fight_v2.mp4` (30.92 s): like toast +0.8 s,
+  last line "Just stop and ask yourself..." (only 7_0 re-voiced). Lock released.
 - Claude (7 Dec evening): **Boss Heal v1** `examples/boss_heal.py` -> `renders/boss_heal/why_do_final_bosses_let_you_heal_mid_fight_v1.mp4`
   (31.25 s, Enes's spec). Voice is `tools/tts/bh2.py` (bh.py = Boss Waits, untouched). Lock released.
 - Claude (7 Dec): **Skip Speech v2 31 s re-cut** `examples/skip_speech_v2_31s.py` -> `renders/skip_speech/why_do_final_bosses_give_a_speech_before_the_fight_v2_31s.mp4`

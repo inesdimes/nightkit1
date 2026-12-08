@@ -18,7 +18,7 @@ Narrator only (Enes clone, same pipeline as Skip Speech v2). Characters do not s
 | 4 PAYOFF | 12.5-18.5 | the camera whips to the boss's side / back: he leans on the giant sword like a cane, holds his lower back, bends backwards. 2D "CRACK!" + crunch SFX. Stat card on the upper wall above his head: ARMOR: 420 LBS / AGE: 64 / BACK: CRITICAL | "No. That armor weighs four hundred pounds. His lower back is screaming." |
 | 5 SECOND HIT | 18.5-25.5 | the knight rummages in his bag far away; the boss secretly pulls a tiny white PAIN RELIEF bottle from behind his cape, downs it, knees wobble | "The second you heal, he's stretching behind his cape. Popping painkillers. Begging his knees to hold." |
 | 6 RECOVER | 25.5-29.2 | the knight is at HP: 100/100 and draws his sword; the boss hides the bottle and snaps back into the scary pose in one move | "He's not polite. He just needs five seconds to breathe." |
-| 7 LOOP | 29.2-31.5 | back to the frame-0 shot: the sword in the air, the knight pulls out a SECOND wheel of cheese. Hard loop cut (dead silence at the end <= 0.2 s). On-screen question for the last 2 s, top 18-22 %: "Which boss waited for your 12 potions?" | "So next time you drink a potion..." |
+| 7 LOOP | 29.2-31.5 | back to the frame-0 shot: the sword in the air, the knight pulls out a SECOND wheel of cheese. Hard loop cut (dead silence at the end <= 0.2 s). On-screen question for the last 2 s, top 18-22 %: "Which boss waited for your 12 potions?" | "Just stop and ask yourself..." (v2, 8 Dec; v1 was "So next time you drink a potion...") |
 
 ## QA (before the render)
 1. No 2D text (stat card, HUD, closing question) on the boss's face / eyes.
@@ -30,5 +30,6 @@ Narrator only (Enes clone, same pipeline as Skip Speech v2). Characters do not s
 - The title question = the first spoken line, word for word, no spoiler in it (the back-pain reveal waits until 12.5 s): OK.
 - One visual gag that reads on mute: the giant boss leaning on his sword like a cane, holding his back, CRACK: OK.
 - The last line runs into the first ("So next time you drink a potion... / Why do final bosses let you heal mid-fight?"): OK.
+- v2 (8 Dec, Enes): last line -> "Just stop and ask yourself..." so it reads as one sentence with line 1 on the loop; the like toast +0.8 s (after the PAIN RELIEF tag).
 - The comment question is on screen in the last 2 s (Enes asked for it here; the 30 Nov "question only in the pinned comment" rule is overridden for this video).
 - Built: one take (the camera glides / whips between beats, no hard cuts except the loop), "+20 HP" per potion with the HERO HP bar filling to 100/100 and staying there (extra potions = wasted).

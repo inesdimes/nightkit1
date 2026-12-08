@@ -599,3 +599,19 @@ of the last 4 before the test = 57 %); only differences > ~5-6 points count. Aft
 | 5 | | | | | | | | |
 | 6 | | | | | | | | |
 
+
+## 8 Dec 2026 - Village Loot re-read + Gorm (Not Past the Line), from Enes's screenshots
+| | Torches | Village Loot | Gorm |
+|---|---|---|---|
+| YT views | 335 | 267 (18 engaged) | 1.0K (350 engaged, 47 below normal) |
+| YT Türkiye share | 41.5 % | 94.4 % | 36.1 % (US 24.9, PH 5.3) |
+| YT stayed | 37 % | 5.6 % | 34.5 % |
+| YT avg watch | 0:24 / 38 s | 0:11 / 38 s | 0:27 / 47 s |
+| IG views | 2,071 | 2,336 | 2,410 |
+| IG skip rate | 27.5 % | 21.4 % | 19.4 % |
+| IG avg watch | 20 s | 22 s | 42 s / 47 s (replays) |
+| IG likes / saves / shares | 33 / 0 / 0 | 32 / 1 / 0 | 35 / 1 / 0 |
+- Village Loot has stalled (YT +1 view in a day, IG flat since day 1). IG views go flat after day 1 for every reel.
+- Gorm: YT curve starts above 100 % (opening replayed = loop works), slides to ~33 % at the end, no cliff; IG ~50 % at the end, US 59 %.
+- YT stayed % follows the Türkiye share again. Gorm is 47 s at 1x with spoken character lines and still won on watch time (one video, no rule change).
+- 0 shares on all three: shares are the missing lever, not retention.

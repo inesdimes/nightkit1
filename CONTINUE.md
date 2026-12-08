@@ -4,7 +4,16 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (7 Dec 2026, late evening) - Boss Heal end line kept, Marcel packaging
+## (newest) (8 Dec 2026, morning) - Boss Heal v2 + analytics reads
+- Boss Heal v2 (Enes's 2 fixes, rest unchanged): like toast +0.8 s (`CTA_T`), now 23.2-24.7 s after the PAIN RELIEF tag ends (22.8 s);
+  last line -> "Just stop and ask yourself..." (only `tts/bh2_src|vc/7_0.wav` regenerated, vc_pick seed 3000 heard exactly; lines 1-6
+  byte-identical), word-pop highlight POTION -> ASK. `renders/boss_heal/why_do_final_bosses_let_you_heal_mid_fight_v2.mp4` 30.92 s,
+  -14.1 LUFS, -1.4 dBFS peak, every line >= +18.9 dB over the beds; PART=qa = only the toast's slide-in frame. v1 voice backup in
+  `../scratch_old/bh2_v1_backup/`. Thumbnails + captions unchanged (they never quoted the last line). Waiting for Enes.
+- Analytics 8 Dec: Village Loot stalled (YT 267, 18 engaged; IG 2,336 flat). Gorm (Not Past the Line) best of 3: YT 1.0K / 36 % TR /
+  34.5 % stayed / 0:27 of 0:47; IG 2,410, skip 19.4 %, avg 42 s of 47. 0 shares on all three (see ANALYTICS.md).
+
+## (7 Dec 2026, late evening) - Boss Heal end line kept, Marcel packaging
 - Boss Heal: Enes asked if the end line sounds cut; measured: "potion" is complete (decays by 31.1 s), only the flat tone reads final.
   Enes: keep it as is. v1 stands.
 - Marcel (invisible_wall): new EN + TR thumbnails (17.0 s frame, "THE INVISIBLE WALL / IS A GUY", "GÖRÜNMEZ DUVAR / ASLINDA BIR ADAM"),

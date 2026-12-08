@@ -97,7 +97,7 @@ T_BACK=(we('6',1)-0.55,ws('7',0)+0.5)          # camera: two-shot -> the frame-0
 T_SHEATH=(we('6',1)+0.02,we('6',1)+0.22)
 T_CHEESE2=(ws('7',0)+0.05,ws('7',0)+0.5)
 T_PAINTAG=(T_BOTTLE+0.15,we('5',1)+0.2)
-CTA_T=we('5',1)-0.25                           # like toast ~1.5 s after the painkiller payoff, top of the frame (no HUD there then)
+CTA_T=we('5',1)-0.25+0.8                       # like toast: v2 (8 Dec, Enes) +0.8 s so it comes after the PAIN RELIEF tag, not over it
 SEC=[0.0,ws('2',0),ws('3',0)-0.05,ws('4',0),T_SIDE[0],T_TWO[0],T_BACK[0],DUR]    # the seven beats (for QA / the manifest)
 
 # ======================= props =======================
@@ -502,7 +502,7 @@ def pain_tag(d,t):
 # ======================= subtitles (word-pop), the closing question, the like toast =======================
 LINES=[(f'{k}.{i}',SENT_T[(k,i)]) for k,i in ORDER]
 WP=look.WordPop(SCRX,LINES,W,H,S,hil=('WHY','MID-FIGHT','THREE','TWELVE','CHEESE','ONCE','HONOR','NO','POUNDS','SCREAMING','CAPE',
-                'PAINKILLERS','HOLD','POLITE','BREATHE','POTION'),sub_y=0.62,size=88)
+                'PAINKILLERS','HOLD','POLITE','BREATHE','ASK'),sub_y=0.62,size=88)
 Q_TXT=('Which boss waited for your 12 potions?',); Q_T0=DUR-2.0; Q_PX=48; Q_Y=(0.20,)     # one row: the whole text inside 18-22 %
 def _qfont():
     from PIL import ImageFont
