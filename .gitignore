@@ -9,6 +9,7 @@ out/
 deliverables/
 voice/
 vocal/
+audio/voice_raw/
 /tts/
 *.onnx
 voices-v1.0.bin

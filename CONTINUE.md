@@ -4,7 +4,21 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (10 Dec 2026) - textures by default, PS1 mode test, new section 5, Codex retired
+## (newest) (10 Dec 2026, afternoon) - Potion Hoarder v1 (first Gemini brief, first textured episode)
+- "Why do RPG players never use their best potions?" brief `briefs/potion_hoarder.md` (Enes's Gemini spec + rules filter + 10 titles),
+  scene `examples/potion_hoarder.py`, new modular set `scenes/obsidian_lava_bridge.py`, props `assets/mega_elixir.py` + `assets/moldy_apple.py`,
+  voice `tools/tts/ph.py` (Enes clone; line 2 "follows one sacred rule"; 1_0 = vc_pick seed 5). Font: '(' ')' glyphs added.
+- `renders/potion_hoarder/why_do_rpg_players_never_use_their_best_potions_v1.mp4` 31.04 s, -14.1 LUFS, -1.6 dBTP, check 12/13 (WARN = like
+  toast in/out); every line >= +13.9 dB over the beds; `PART=qa` clean (faces, 18-22 % band, popups, near-plane, camera).
+  Thumbnail `thumbnail_en.png` (CAM_OVR noted in captions), packaging `captions/potion_hoarder.md` (s.5, 5 blocks).
+- **v2 (Enes's 6 QA notes via Gemini, rest untouched)** `..._v2.mp4` 31.54 s, -14.4 LUFS: one-pass VC narrator (`tools/tts/vc_whole.py` +
+  `ph.py build vcg`, "two voices" fixed), voice at 0.10 s, sign fully in frame, stamp top right after the credits (like toast dropped for
+  this episode), pixel-font question, bottle glints. Details at the end of `briefs/potion_hoarder.md`.
+- **v3 (Enes's own voice)** `..._v3.mp4` 32.71 s, -14.3 LUFS / -1.0 dBTP: `tools/tts/voice_raw.py` (his FFmpeg chain + dead-air squeeze +
+  atempo 1.214 + word-based sentence cuts), `VOICE=phr`; snap whip to the boss. Raw takes in `../hoarder/` (not in the repo). **APPROVED: Enes posts v3 on 10 Dec at 20:00** (read at 48 h, ~12 Dec 20:00).
+- Lesson: run `PART=...` from the repo root (OUT='out' is cwd-relative; from examples/ it writes examples/out).
+
+## (10 Dec 2026) - textures by default, PS1 mode test, new section 5, Codex retired
 - Posted: **Boss Heal v2** and **Marcel v2** (Enes, by 10 Dec) - waiting for the 48 h numbers. Crash Court: warm-up continues, no render yet.
 - **Rules:** CLAUDE.md s.5 replaced by Enes's "ZORUNLU THUMBNAIL VE PAKETLEME ÇIKTISI" (thumbnail: no spoiler, 3-6 word hook, middle 60 %
   safe frame, grid variety; captions file = 5 blocks incl. IG/TikTok caption + thumbnail concept note). s.7: no brand tag, EN thumbnail only.
