@@ -4,7 +4,24 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (10 Dec 2026, afternoon) - Potion Hoarder v1 (first Gemini brief, first textured episode)
+## (newest) (10 Dec 2026, evening) - Dungeon Night Shift: first 16:9 long-form episode (no narrator yet)
+- Enes's Gemini brief "What Happens Inside an RPG Dungeon When You Quit the Game?" - fully automatic, no approvals in between, NO TTS narrator and
+  NO narrator subtitles (Enes records the narrator later = Stage 3). 5 acts, 16:9 320x180 x6 = 1920x1080, 24 fps, textured clean look.
+- Code: `examples/dns_common.py` (engine: Timeline from `projects/dungeon_night_shift/timings.json`, CamPath, PS1 DialogBox / Menu + 8-bit blips,
+  world text decals, Mix with stems), `examples/dns_act0..4.py`, thumbnail `examples/dns_thumb.py`, driver `tools/render_dns.py`.
+  New sets `scenes/backstage_breakroom.py`, `scenes/dev_void.py`; lava bridge + staff_wall / secret_door / door_glow / niche (opt-in).
+  New assets: clay_pot, wall_chicken, ice_pack, coffee_mug_boss, skeleton_steve, iron_dagger_pile, tpose_villager, potion_crate, goblin_clipboard,
+  night_shift_props. `final_boss.boss` got opt-in `sit=` and `sword=None` (defaults unchanged).
+- Renders `renders/dungeon_night_shift/` (act0_cold_open .. act4_new_game, preview_full_no_voice, thumbnail_16x9.png, report.json); packaging
+  `captions/dungeon_night_shift.md`.
+- 11 Dec: look B (DNS_LOOK=soft, default) after Enes found A eye-straining; 4 fixes (act0 door push-in, act1 pot in front of the worker,
+  act3 taller door wall + silver daggers, act3 bip loop removed). Stage 3 DONE with Enes's own 13 recordings: tools/tts/dns_voice.py (chain + trim,
+  slots fitted -> 232.85 s), tools/tts/dns_words.py (Whisper), tools/dns_final.py -> `dungeon_night_shift_FINAL_1080p.mp4` (-14.0 LUFS / -1.0 dBTP)
+  + `dungeon_night_shift.srt` (mishearings fixed by hand, see FIX). Chapters 0:00 / 0:29 / 1:15 / 2:09 / 2:59. Enes posts it on 11 Dec evening.
+- Stage 3: set each narrator segment "dur" in timings.json to the recorded length, `python examples/dns_common.py timings`,
+  `python tools/render_dns.py --acts <touched>`; remix the stems `out/dns<k>_{bed,mus,fx,ui}.wav` with the voice (music is pre-ducked -6 dB in the slots).
+
+## (10 Dec 2026, afternoon) - Potion Hoarder v1 (first Gemini brief, first textured episode)
 - "Why do RPG players never use their best potions?" brief `briefs/potion_hoarder.md` (Enes's Gemini spec + rules filter + 10 titles),
   scene `examples/potion_hoarder.py`, new modular set `scenes/obsidian_lava_bridge.py`, props `assets/mega_elixir.py` + `assets/moldy_apple.py`,
   voice `tools/tts/ph.py` (Enes clone; line 2 "follows one sacred rule"; 1_0 = vc_pick seed 5). Font: '(' ')' glyphs added.

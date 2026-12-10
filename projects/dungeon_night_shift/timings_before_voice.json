@@ -1,0 +1,279 @@
+{
+ "episode": "dungeon_night_shift",
+ "title": "What Happens Inside an RPG Dungeon When You Quit the Game?",
+ "fps": 24,
+ "resolution": "1920x1080 (320x180 x6 nearest)",
+ "total": 262.0,
+ "how_to_update": "Stage 3: set each narrator segment \"dur\" to the recorded line length (+ ~0.4 s air), run \"python examples/dns_common.py timings\", re-render the touched acts (tools/render_dns.py --acts ...). Beats inside a narrator slot are placed as fractions of the slot, so they stretch with it.",
+ "acts": {
+  "act0_cold_open": {
+   "file": "act0_cold_open.mp4",
+   "set": "obsidian_lava_bridge",
+   "duration": 30.0,
+   "preview_start": 0.0,
+   "segments": [
+    {
+     "id": "fight_and_quit",
+     "kind": "scene",
+     "dur": 5.0,
+     "note": "frozen mid-jump, QUIT TO TITLE SCREEN? > YES, music tape-stops",
+     "start": 0.0,
+     "end": 5.0
+    },
+    {
+     "id": "boss_logged_off",
+     "kind": "scene",
+     "dur": 6.0,
+     "note": "2 s silence, sword down, back crack, looks up",
+     "dialog": [
+      {
+       "speaker": "FINAL BOSS",
+       "text": "Bob... he logged off again.",
+       "start": 3.15,
+       "end": 5.95,
+       "abs_start": 8.15,
+       "abs_end": 10.95
+      }
+     ],
+     "start": 5.0,
+     "end": 11.0
+    },
+    {
+     "id": "01_cold_open",
+     "kind": "narrator",
+     "dur": 19.0,
+     "target": 17.0,
+     "note": "orbit round the frozen knight, the secret door opens",
+     "start": 11.0,
+     "end": 30.0
+    }
+   ]
+  },
+  "act1_reset_crew": {
+   "file": "act1_reset_crew.mp4",
+   "set": "obsidian_lava_bridge",
+   "duration": 55.0,
+   "preview_start": 30.0,
+   "segments": [
+    {
+     "id": "bob_arrives",
+     "kind": "scene",
+     "dur": 8.0,
+     "note": "Bob + 2 workers walk out of the door, Bob shakes his head",
+     "dialog": [
+      {
+       "speaker": "GOBLIN BOB",
+       "text": "Left himself mid-jump. Classic. Sweep the pots, boys.",
+       "start": 3.0,
+       "end": 7.95,
+       "abs_start": 3.0,
+       "abs_end": 7.95
+      }
+     ],
+     "start": 0.0,
+     "end": 8.0
+    },
+    {
+     "id": "02_meet_bob",
+     "kind": "narrator",
+     "dur": 15.0,
+     "target": 15.0,
+     "note": "Bob ticks the clipboard, workers start tidying",
+     "start": 8.0,
+     "end": 23.0
+    },
+    {
+     "id": "03_pots_and_crates",
+     "kind": "narrator",
+     "dur": 15.0,
+     "target": 15.0,
+     "note": "pot glued shard by shard, crate hammered back",
+     "start": 23.0,
+     "end": 38.0
+    },
+    {
+     "id": "04_wall_chicken",
+     "kind": "narrator",
+     "dur": 17.0,
+     "target": 17.0,
+     "note": "roast chicken bricked into the wall, Bob shrugs",
+     "start": 38.0,
+     "end": 55.0
+    }
+   ]
+  },
+  "act2_breakroom": {
+   "file": "act2_breakroom.mp4",
+   "set": "backstage_breakroom",
+   "duration": 65.0,
+   "preview_start": 85.0,
+   "segments": [
+    {
+     "id": "through_the_wall",
+     "kind": "scene",
+     "dur": 7.0,
+     "note": "Bob + Boss walk through STAFF ONLY - NO COLLISION, chalkboard",
+     "start": 0.0,
+     "end": 7.0
+    },
+    {
+     "id": "05_breakroom_intro",
+     "kind": "narrator",
+     "dur": 14.0,
+     "target": 14.0,
+     "note": "tiny chair, ice pack, PHASE 3 SURVIVOR mug",
+     "start": 7.0,
+     "end": 21.0
+    },
+    {
+     "id": "boss_cheese_line",
+     "kind": "scene",
+     "dur": 7.0,
+     "note": "boss looks at Bob, tired",
+     "dialog": [
+      {
+       "speaker": "FINAL BOSS",
+       "text": "He paused mid-fight and ate fourteen wheels of cheese. Fourteen.",
+       "start": 0.6,
+       "end": 6.95,
+       "abs_start": 21.6,
+       "abs_end": 27.95
+      }
+     ],
+     "start": 21.0,
+     "end": 28.0
+    },
+    {
+     "id": "06_cheese_wheels",
+     "kind": "narrator",
+     "dur": 16.0,
+     "target": 16.0,
+     "note": "replay on the breakroom TV: 14 cheese wheels",
+     "start": 28.0,
+     "end": 44.0
+    },
+    {
+     "id": "07_steve_skeleton",
+     "kind": "narrator",
+     "dur": 21.0,
+     "target": 21.0,
+     "note": "Skeleton Steve tapes his ribs, one falls",
+     "start": 44.0,
+     "end": 65.0
+    }
+   ]
+  },
+  "act3_the_void": {
+   "file": "act3_the_void.mp4",
+   "set": "dev_void",
+   "duration": 58.0,
+   "preview_start": 150.0,
+   "segments": [
+    {
+     "id": "08_void_intro",
+     "kind": "narrator",
+     "dur": 13.0,
+     "target": 13.0,
+     "note": "flashlight click, out of the back door into the void",
+     "start": 0.0,
+     "end": 13.0
+    },
+    {
+     "id": "09_forgotten_loot",
+     "kind": "narrator",
+     "dur": 21.0,
+     "target": 21.0,
+     "note": "400 daggers, T-pose villager, NEVER USED x99 crate",
+     "start": 13.0,
+     "end": 34.0
+    },
+    {
+     "id": "tpose_line",
+     "kind": "scene",
+     "dur": 7.0,
+     "note": "push in on the T-pose villager",
+     "dialog": [
+      {
+       "speaker": "T-POSE NPC",
+       "text": "Still waiting on those five wolf pelts... any day now...",
+       "start": 0.5,
+       "end": 6.95,
+       "abs_start": 34.5,
+       "abs_end": 40.95
+      }
+     ],
+     "start": 34.0,
+     "end": 41.0
+    },
+    {
+     "id": "10_memory_card",
+     "kind": "narrator",
+     "dur": 17.0,
+     "target": 17.0,
+     "note": "tilt up: the giant PS1 memory card in the sky",
+     "start": 41.0,
+     "end": 58.0
+    }
+   ]
+  },
+  "act4_new_game": {
+   "file": "act4_new_game.mp4",
+   "set": "backstage_breakroom + obsidian_lava_bridge",
+   "duration": 54.0,
+   "preview_start": 208.0,
+   "segments": [
+    {
+     "id": "alarm",
+     "kind": "scene",
+     "dur": 10.0,
+     "note": "red lights, LOADING SAVE FILE..., whistle, panic",
+     "start": 0.0,
+     "end": 10.0
+    },
+    {
+     "id": "11_rush_back",
+     "kind": "narrator",
+     "dur": 15.0,
+     "target": 15.0,
+     "note": "boss sprints to his spot, phase-3 pose, boss music back",
+     "start": 10.0,
+     "end": 25.0
+    },
+    {
+     "id": "new_game",
+     "kind": "scene",
+     "dur": 9.0,
+     "note": "knight lands, 2 s still, CONTINUE -> NEW GAME -> OVERWRITE SAVE? > YES",
+     "start": 25.0,
+     "end": 34.0
+    },
+    {
+     "id": "12_new_game_twist",
+     "kind": "narrator",
+     "dur": 8.0,
+     "target": 8.0,
+     "note": "music cut, lights click off one by one",
+     "start": 34.0,
+     "end": 42.0
+    },
+    {
+     "id": "13_outro",
+     "kind": "narrator",
+     "dur": 9.0,
+     "target": 9.0,
+     "note": "Bob alone under one light, crosses RESET EVERYTHING",
+     "start": 42.0,
+     "end": 51.0
+    },
+    {
+     "id": "logo",
+     "kind": "scene",
+     "dur": 3.0,
+     "note": "black, INSERT DISC 2 logo 1.8 s, chime",
+     "start": 51.0,
+     "end": 54.0
+    }
+   ]
+  }
+ }
+}

@@ -182,3 +182,78 @@ def lights(t):
     for k, (x, z) in enumerate(BRAZIERS):
         L.append(((x, 2.0, z), (255, 150, 70), 1.2 + 0.18 * math.sin(t * 11 + k * 2)))
     return L
+
+# ======================= 16:9 additions (10 Dec 2026, Dungeon Night Shift) =======================
+# The staff wall: a basalt wall block on the LEFT edge of the boss platform with the hidden staff door (it slides into the wall)
+# and a brick niche (where the wall chicken goes). Opt-in: static() is unchanged, scenes that want it add staff_wall() to layer 0.
+SW_X0, SW_X1 = -3.95, -3.0                       # wall thickness (front face at x = SW_X1, facing +x = the platform)
+SW_Z0, SW_Z1, SW_H = 10.0, 15.6, 4.4
+DOOR_Z0, DOOR_Z1, DOOR_H = 11.75, 13.05, 2.45     # the door hole in the front face
+NICHE_Z0, NICHE_Z1, NICHE_Y0, NICHE_Y1, NICHE_D = 10.45, 11.07, 0.95, 1.43, 0.42
+DOOR_C = np.array([SW_X1, 0.0, (DOOR_Z0 + DOOR_Z1) / 2]); NICHE_C = np.array([SW_X1, (NICHE_Y0 + NICHE_Y1) / 2, (NICHE_Z0 + NICHE_Z1) / 2])
+WIDE_COLS = [(-12.5, 4.0, 8.5), (12.0, 8.0, 9.5), (-13.0, 12.0, 11.0), (13.5, 15.0, 8.0), (-11.0, -2.0, 7.0), (11.5, 1.0, 6.5)]
+def _rect_x(x, z0, z1, y0, y1, col, facing=1):
+    pts = [(x, y0, z0), (x, y0, z1), (x, y1, z1), (x, y1, z0)]
+    if facing > 0: pts = pts[::-1]
+    q = quad(pts, col); q['wind'] = None; return q
+def _rect_z(z, x0, x1, y0, y1, col):
+    q = quad([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], col); q['wind'] = None; return q
+def staff_wall():
+    """the wall block with the door hole + the niche (layer 0 / world UVs); a blocky silhouette with a broken top"""
+    Q = []; x = SW_X1; step = 0.8
+    def facecol(i, j): return BAS if (i + j) % 2 else (68, 49, 83)
+    rects = [(SW_Z0, NICHE_Z0, 0, SW_H), (NICHE_Z1, DOOR_Z0, 0, SW_H), (DOOR_Z1, SW_Z1, 0, SW_H), (DOOR_Z0, DOOR_Z1, DOOR_H, SW_H),
+             (NICHE_Z0, NICHE_Z1, 0, NICHE_Y0), (NICHE_Z0, NICHE_Z1, NICHE_Y1, SW_H)]
+    for z0, z1, y0, y1 in rects:
+        zs = list(np.arange(z0, z1, step)) + [z1]; ys = list(np.arange(y0, y1, step)) + [y1]
+        for i in range(len(zs) - 1):
+            for j in range(len(ys) - 1):
+                if zs[i + 1] - zs[i] > 1e-4 and ys[j + 1] - ys[j] > 1e-4: Q.append(_rect_x(x, zs[i], zs[i + 1], ys[j], ys[j + 1], facecol(i, j), 1))
+    for z0, z1, y0, y1 in ((SW_Z0, DOOR_Z0, 0, SW_H), (DOOR_Z1, SW_Z1, 0, SW_H), (DOOR_Z0, DOOR_Z1, DOOR_H, SW_H)):   # back (with the door hole)
+        Q.append(_rect_x(SW_X0, z0, z1, y0, y1, BAS_D, -1))
+    Q.append(_rect_z(SW_Z0, SW_X0, SW_X1, 0, SW_H, BAS)); Q.append(_rect_z(SW_Z1, SW_X0, SW_X1, 0, SW_H, BAS))
+    for k, z0 in enumerate(np.arange(SW_Z0, SW_Z1 - 0.01, 0.7)):                                 # broken top: uneven blocks
+        hh = SW_H + (0.25 if k % 3 == 0 else (0.5 if k % 3 == 1 else 0.0)); z1 = min(SW_Z1, z0 + 0.7)
+        q = quad([(SW_X0, hh, z0), (SW_X1, hh, z0), (SW_X1, hh, z1), (SW_X0, hh, z1)], BAS_E); q['wind'] = None; Q.append(q)
+        if hh > SW_H: Q.append(_rect_x(SW_X1, z0, z1, SW_H, hh, BAS_L, 1)); Q.append(_rect_x(SW_X0, z0, z1, SW_H, hh, BAS_D, -1))
+    # door reveal (the hole's sides + lintel) and the corridor behind it (dark stone, warm back panel = door_glow)
+    for z in (DOOR_Z0, DOOR_Z1): Q.append(_rect_z(z, SW_X0 - 0.4, SW_X1, 0, DOOR_H, BAS_D))
+    q = quad([(SW_X0 - 0.4, DOOR_H, DOOR_Z0), (SW_X1, DOOR_H, DOOR_Z0), (SW_X1, DOOR_H, DOOR_Z1), (SW_X0 - 0.4, DOOR_H, DOOR_Z1)], BAS_D); q['wind'] = None; Q.append(q)
+    q = quad([(SW_X0 - 0.4, 0.0, DOOR_Z0), (SW_X1, 0.0, DOOR_Z0), (SW_X1, 0.0, DOOR_Z1), (SW_X0 - 0.4, 0.0, DOOR_Z1)], DECK_B); q['wind'] = None; Q.append(q)
+    # the niche: a box recess
+    x1 = SW_X1 - NICHE_D
+    Q.append(_rect_x(x1, NICHE_Z0, NICHE_Z1, NICHE_Y0, NICHE_Y1, BAS_D, 1))
+    for z in (NICHE_Z0, NICHE_Z1): Q.append(_rect_z(z, x1, SW_X1, NICHE_Y0, NICHE_Y1, CURB))
+    for y in (NICHE_Y0, NICHE_Y1):
+        q = quad([(x1, y, NICHE_Z0), (SW_X1, y, NICHE_Z0), (SW_X1, y, NICHE_Z1), (x1, y, NICHE_Z1)], CURB); q['wind'] = None; Q.append(q)
+    for k, (x_, z_, h_) in enumerate(WIDE_COLS):
+        Q += _hexcol(x_, z_, LAVA_Y - 0.3, h_, 0.7 + 0.1 * (k % 2), BAS_D if k % 2 else BAS, BAS_E, seed=90 + k)
+    return tag(Q, 'rock')
+def secret_door(u):
+    """the stone door slab: u = 0 closed (flush, a thin seam) -> 1 open (recessed 0.2 m, then slid into the wall towards -z)"""
+    a = min(1.0, u / 0.25); b = max(0.0, (u - 0.25) / 0.75)
+    xo = SW_X1 - 0.04 - 0.22 * a; dz = -(DOOR_Z1 - DOOR_Z0) * b
+    Q = []
+    v = [(xo - 0.22, 0.0, DOOR_Z0 + dz), (xo, 0.0, DOOR_Z0 + dz), (xo, DOOR_H - 0.02, DOOR_Z0 + dz), (xo - 0.22, DOOR_H - 0.02, DOOR_Z0 + dz)]
+    import numpy as _np
+    def bx(x0, x1, y0, y1, z0, z1, col):
+        return _box(x0, x1, y0, y1, z0, z1, col)
+    Q += bx(xo - 0.22, xo, 0.0, DOOR_H - 0.02, DOOR_Z0 + 0.02 + dz, DOOR_Z1 - 0.02 + dz, BAS_L)
+    for k in range(3):                                                                  # carved rune lines (so it reads as a door when closed)
+        Q += bx(xo, xo + 0.01, 0.5 + k * 0.6, 0.56 + k * 0.6, DOOR_Z0 + 0.25 + dz, DOOR_Z1 - 0.25 + dz, BAS_D)
+    return tag(Q, 'rock')
+def door_glow(k):
+    """warm light from the staff corridor: the back panel + the reveal sides glow, a light pool spills onto the platform (k = 0..1)"""
+    if k <= 0.01: return []
+    def c(base, f=1.0): return tuple(int(v * k * f + 20 * (1 - k)) for v in base)
+    x = SW_X0 - 0.38; Q = []
+    q = quad([(x, 0.0, DOOR_Z1), (x, DOOR_H, DOOR_Z1), (x, DOOR_H, DOOR_Z0), (x, 0.0, DOOR_Z0)], c((255, 200, 126)), True); Q.append(q)
+    for z, sg in ((DOOR_Z0 + 0.01, 1), (DOOR_Z1 - 0.01, -1)):                      # the reveal sides: warm, brighter towards the light
+        for i in range(3):
+            xa = x + (SW_X1 - x) * i / 3; xb = x + (SW_X1 - x) * (i + 1) / 3
+            Q.append(quad([(xa, 0.0, z), (xb, 0.0, z), (xb, DOOR_H - 0.01, z), (xa, DOOR_H - 0.01, z)], c((236, 150, 90), 0.85 - 0.22 * i), True))
+    Q.append(quad([(x, DOOR_H - 0.01, DOOR_Z0), (SW_X1, DOOR_H - 0.01, DOOR_Z0), (SW_X1, DOOR_H - 0.01, DOOR_Z1), (x, DOOR_H - 0.01, DOOR_Z1)], c((200, 120, 70), 0.6), True))
+    Q.append(quad([(x, 0.006, DOOR_Z0 + 0.01), (x, 0.006, DOOR_Z1 - 0.01), (SW_X1 + 1.1 * k, 0.006, DOOR_Z1 + 0.5 * k), (SW_X1 + 1.1 * k, 0.006, DOOR_Z0 - 0.5 * k)], c((255, 180, 110), 0.55), True))
+    for q in Q: q['wind'] = None
+    return Q
+def door_light(k): return [] if k <= 0.01 else [((SW_X1 + 0.6, 1.4, DOOR_C[2]), (255, 190, 120), 2.2 * k)]
