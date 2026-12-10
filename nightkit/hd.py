@@ -348,7 +348,21 @@ def human(S, P):
         if S.get('cloak_hd'): Q += cloak_hd(chest, neck, RW, RP, Rb, pel, base, S, P, k, bw)   # opt-in soft cloth cloak
         else: Q += cloak(chest, neck, RW, RP, pel, S, P, k, bw)
     P['_head'] = hc; P['_chest'] = chest; P['_pel'] = pel; P['_RH'] = RH; P['_RW'] = RW; P['_waist'] = waist; P['_neck'] = neck
+    _tag_human(Q, S)
     return Q
+
+def _tag_human(Q, S):
+    """material tags for nightkit/textures.py (10 Dec 2026): nearest spec colour -> skin / cloth / leather / metal; hair, eyes,
+    brows, lips, buckle stay untextured. Only adds q['mat']; renderers without textures ignore it."""
+    from nightkit.textures import tag_nearest
+    tun = S['tunic']
+    refs = [(S['skin'], 'skin'), (tun, 'cloth'), (S['tunic2'] or shade(tun, 0.82), 'cloth'), (S['pants'], 'cloth'),
+            (S['boots'], 'leather'), (S['belt'], 'leather'), (S['hair'], None), (S['eye'], None), (S['buckle'], None)]
+    for key, m in (('cloak', 'cloth'), ('collar', 'cloth'), ('apron', 'cloth'), ('gloves', 'leather'), ('helmet', 'metal'),
+                   ('brow', None), ('lip', None), ('beard', None)):
+        c = S.get(key)
+        if isinstance(c, (tuple, list)) and len(c) == 3: refs.append((tuple(c), m))
+    tag_nearest(Q, [(tuple(c), m) for c, m in refs if c is not None], max_dist=18)
 
 def head(hc, RH, S, P, k):
     """shaped head + face details + hair. P keys: eyes ('open','closed','blank','wide','half','sad'), mouth ('neutral','smile',

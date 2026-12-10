@@ -67,6 +67,8 @@ def knight(pose, helmet_on=True):
     """Series knight. As in hd.human, pose receives the joint positions."""
     original = knight_assets()
     faces = original.knight(pose)
+    from nightkit.textures import tag_nearest, KNIGHT_REFS
+    tag_nearest(faces, KNIGHT_REFS, max_dist=26, force=True)       # material tags (textures, 10 Dec): his grey tunic is steel, not cloth
     if helmet_on:
         return faces
     return faces[:-len(original.knight_helmet(pose))]

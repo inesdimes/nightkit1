@@ -6,9 +6,11 @@ Enes writes in Turkish; answer in Turkish.
 1. Read `CONTINUE.md` (video table, open work, next steps) and `PIPELINE.md` (production + QA). Nothing else unless needed.
 2. For a new short or a revision, follow the skill `.claude/skills/nightkit-short` (stop at every STOP gate).
 
-## Two agents (since 1 Dec 2026)
-Codex works in this repo too. Follow `AGENTS.md` (lock board `WORKING.md`, `[claude]`/`[codex]` commit prefix, one render at a time,
-backward-compatible changes to `nightkit/*.py`, cross-review before a video goes to Enes).
+## Codex retired (10 Dec 2026, Enes)
+Codex is no longer used. Claude does everything: story check, design, asset code, build, render, thumbnail, captions.
+Stories now come from Enes (written with Gemini): run the rules filter on them as before (skill step 0a), fill gaps, report changes.
+`AGENTS.md`, `WORKING.md` and `briefs/CODEX_RULES.md` stay as history; their visual storytelling + narrator rules (CODEX_RULES s.7-8) still apply.
+Commit prefix stays `[claude]`.
 
 ## This PC (local, not a cloud container)
 - Windows 10, NVIDIA RTX 4060 8 GB. Shell: PowerShell (Bash also available).
@@ -54,12 +56,24 @@ Ana kural seti (Enes, 8 Dec 2026). 7 Dec "Veriye dayali uretim kurallari" listes
 - **Near-Plane Clipping:** Omuz üstü ve yakın çekim kameralarda karakterin miğferi/kafası/boynuzu kesilmeyecek (`clip_start` ve kamera mesafesi kontrol edilecek).
 - Standart clipping, teleporting ve 9:16 kadraj QA testleri her render öncesi geçilecek.
 
-### 5. ZORUNLU PAKETLEME ÇIKTISI (`captions/<proje>.md`)
-Her yeni bölümde `captions/<proje>.md` dosyası şu 4 bloğu eksiksiz içerecek:
-1. **YouTube Başlığı:** Evrensel İngilizce soru + net oyun terimi + 1-2 emoji.
-2. **YouTube Açıklaması:** 1-2 kısa İngilizce oyun bağlamı cümlesi + 3-4 etiket (`#gaming #rpg #retrogaming #ps1`) — global oyun havuzu sinyali için zorunlu.
-3. **YouTube Sabitlenmiş Yorum (Pinned Comment):** İzleyiciye kendi oyun anısını sorduran tek bir spesifik tartışma sorusu.
-4. **Instagram DM-Paylaşım Açıklaması (IG Caption):** Instagram'da izlenme süresi yüksek ama paylaşım %0 olduğu için, mutlaka arkadaş etiketleme/DM gönderme tetikleyicisi içeren tek cümle (`"Send this to your friend who..."` / `"Tag the friend who..."`) + kısa etiketler.
+### 5. ZORUNLU THUMBNAIL VE PAKETLEME ÇIKTISI (`captions/<proje>.md` + thumbnail)
+
+#### A. THUMBNAIL (KAPAK GÖRSELİ) KURALLARI
+- **Ters Köşeyi SPOIL ETME:** Kapak görselinde final cevabı, sürpriz karakter veya punchline yazısı KESİNLİKLE yer almaz (örn. "THE INVISIBLE WALL IS A GUY" yerine gerilim/soru anı kullanılır). Kapak merak uyandırır, cevabı vermez.
+- **Okunaklı Kısa Kanca Yazısı:** Kapakta mobilde küçük boyutta bile okunan, yüksek kontrastlı 3–6 kelimelik piksel soru veya kanca bulunur (tamamen yazısız düz kare kullanılmaz).
+- **IG 4:5 + YT 9:16 Güvenli Çerçeve:** Instagram profil ızgarası 9:16 kapağı ortadan 4:5 kırptığı için, kapak yazısı ve ana karakter kesinlikle dikeyin **orta %60'lık** alanında (üst ve alt %20'ye taşmadan) konumlanır.
+- **Kanal Izgarası Çeşitliliği:** Üst üste iki bölümün thumbnail'ı aynı arka plan rengini, aynı mekanı veya aynı karakter pozunu kullanmaz; kanal sayfasına uzaktan bakıldığında her bölüm farklı bir hikâye gibi görünür.
+
+#### B. PAKETLEME DOSYASI (`captions/<proje>.md`)
+Her yeni bölümde şu 5 blok eksiksiz üretilir:
+1. **YouTube Başlığı:** Evrensel İngilizce soru + en az bir net oyun terimi (`Final Boss`, `RPG`, `NPC`, `Health Bar`, `Loot` vb.) + max 1–2 emoji. Mobilde kesilmemesi için **max 60 karakter**.
+2. **YouTube Açıklaması:** Her video için kopya şablon değil, **o bölüme özel** 1–2 kısa İngilizce oyun bağlamı cümlesi + kısa üretim imzası (`Original PS1-style 3D comedy short coded in Python.`) + 3–5 net oyun etiketi (`#gaming #rpg #retrogaming #ps1 #shorts`).
+3. **YouTube Sabitlenmiş Yorum (Pinned Comment):** Genel soru ("What do you think?") yasak; izleyiciyi spesifik bir oyun adı veya kendi oyun anısını yazmaya zorlayan tek cümlelik tartışma sorusu.
+4. **Instagram Reels & TikTok Caption:**
+   - **1. Satır (ilk 80 karakter):** "Daha fazla"ya basmadan görünen, doğrudan arkadaşa DM göndermeyi tetikleyen cümle (`"Send this to your friend who..."` / `"Tag the gamer who..."`).
+   - **2. Satır:** Kısa taraf seçtirme veya oyun anısı sorusu.
+   - **Etiketler:** 4–5 hedefli İngilizce retro/RPG etiketi (`#fyp`, `#viral` gibi çöp etiketler yasak).
+5. **Thumbnail Konsept Notu:** Kapakta hangi sahne karesinin/pozun kullanıldığı, üzerindeki kısa yazı ve bir önceki bölümden nasıl görsel olarak ayrıldığı tek satırda belirtilir.
 
 ### 6. YAYIN DİSİPLİNİ
 - Günde **EN FAZLA 1 Shorts** yüklenecek (aynı gün 2. video yükleme yasak).
@@ -69,6 +83,9 @@ Her yeni bölümde `captions/<proje>.md` dosyası şu 4 bloğu eksiksiz içerece
 ### 7. EKSİK KALANLAR - önceki kararlardan, hâlâ geçerli (Claude, 8 Dec; kaynak tarihleri parantezde)
 Üretim
 - Motor her zaman nightkit HD figürler (`nightkit/hd.py`), brief "Blender" dese bile (23 Nov). Sadece dikey 9:16 1080x1920, 16:9 bölüm yok (2 Dec).
+- Yeni bölümler `nightkit.ps1.render_textured` ile çizilir (zrender yerine; aynı temiz görüntü + malzeme dokuları `nightkit/textures.py`).
+  Her asset yüzeyi `q['mat']` taşır: `hd.human` ve seri şövalye kendini etiketler, diğer asset'ler asset kodunda `textures.tag`/`tag_nearest`;
+  sabit set layer 0. PS1 modu (titreme/affine/240 satır) kullanılmaz - Enes temiz görüntüyü seçti (10 Dec).
 - Kare 1'de oyun klişesi tek bakışta okunur: karakter yakın, aksiyon başlamış; karanlık / boş / geniş açılış yok. Başlık 0-2 sn ekranda yazılı. 5. saniyeye kadar bir durum değişimi (25 Nov).
 - Tek anlatıcı, karakterler konuşmaz; nefes/gülme/homurtu olur. Anlatıcı sesi (Enes veya Betül klonu) her brief'te birlikte seçilir (6 Dec).
   Farklı konuşanlar olursa aralarında >= 0.5 sn boşluk (Gorm v1 "acele" bulundu, 5 Dec).
@@ -87,8 +104,8 @@ Görsel QA (madde 4'e ek)
 - Eldeki prop el boyunda ve bileği/önkolu takip eder, gövde ofseti değil (Gorm kalkanı, 5 Dec). Gözler görünür (miğfer siperi gözü kapatmaz).
 - Işık okunur: kaynakta parıltı + zeminde yumuşak ışık havuzu (28 Nov).
 Paketleme (madde 5'e ek)
-- Her render'dan sonra (yeni versiyon dahil) istenmeden: kapak EN + TR (`tools/thumb.py`) + `captions/<proje>.md` (25 Nov).
-- Etiketler toplam 3-5: marka etiketi önce (`#pleaseinsertdisc2`), sonra madde 5'teki oyun etiketleri; `#shorts #funny #memes` gibi boş etiketler yok (25 Nov).
+- Her render'dan sonra (yeni versiyon dahil) istenmeden: sadece EN kapak (`tools/thumb.py`, TR kapak yok - 10 Dec) + `captions/<proje>.md` (25 Nov).
+- Marka etiketi (`#pleaseinsertdisc2`) kullanılmaz (10 Dec); etiket sayısı ve türü madde 5'teki gibi.
 Yayın ve ölçüm
 - İngilizce YouTube yüklemesi 01:00 TR; ilk saatte Türkiye'den trafik gönderilmez; YouTube video dili English (6-7 Dec).
 - Testler YouTube'da: video başına tek değişiklik, 48. saatte "izlemeye devam edenler" %; IG/TikTok A/B yok (28 Nov).

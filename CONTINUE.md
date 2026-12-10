@@ -4,7 +4,22 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (8 Dec 2026, morning) - Boss Heal v2 + analytics reads
+## (newest) (10 Dec 2026) - textures by default, PS1 mode test, new section 5, Codex retired
+- Posted: **Boss Heal v2** and **Marcel v2** (Enes, by 10 Dec) - waiting for the 48 h numbers. Crash Court: warm-up continues, no render yet.
+- **Rules:** CLAUDE.md s.5 replaced by Enes's "ZORUNLU THUMBNAIL VE PAKETLEME ÇIKTISI" (thumbnail: no spoiler, 3-6 word hook, middle 60 %
+  safe frame, grid variety; captions file = 5 blocks incl. IG/TikTok caption + thumbnail concept note). s.7: no brand tag, EN thumbnail only.
+- **Codex retired** (Enes): Claude does story check, assets, build, render. Stories come from Enes via Gemini -> rules filter as before.
+- **PS1 mode test** (`nightkit/ps1.py` ps1render: vertex snap, affine textures, Gouraud, 135x240 option; demo `examples/ps1_mode_demo.py`,
+  clips in `renders/ps1_mode/`): Enes kept our cleaner picture -> NOT used.
+- **NEW DEFAULT - hand-drawn material textures** (Enes, 10 Dec): `nightkit/textures.py` (15 pixel-art 32x32 maps: wood, bark, grass, dirt,
+  stone, rock, canvas, cloth, leather, metal, bone, skin, slime, pine, membrane; they multiply the face colour, palette unchanged).
+  New shorts render with `nightkit.ps1.render_textured` (same call/returns as zrender; identical picture + textures; ~2x slower).
+  Faces with `q['mat']` get textured: `hd.human` tags itself from its spec, the series knight (`quest_egg_assets.knight`) re-tags steel
+  as metal; tag everything else in the asset code (`textures.tag` / `tag_nearest`); static set = layer 0 (world UVs, pattern runs on).
+  Old scripts are unchanged (zrender ignores 'mat'). Test clip: `renders/ps1_mode/final_tex.mp4` / `compare_now_vs_textured.mp4`.
+- Next: Enes sends the new episode brief (Gemini story) -> rules filter -> build with textures.
+
+## (8 Dec 2026, morning) - Boss Heal v2 + analytics reads
 - Boss Heal v2 (Enes's 2 fixes, rest unchanged): like toast +0.8 s (`CTA_T`), now 23.2-24.7 s after the PAIN RELIEF tag ends (22.8 s);
   last line -> "Just stop and ask yourself..." (only `tts/bh2_src|vc/7_0.wav` regenerated, vc_pick seed 3000 heard exactly; lines 1-6
   byte-identical), word-pop highlight POTION -> ASK. `renders/boss_heal/why_do_final_bosses_let_you_heal_mid_fight_v2.mp4` 30.92 s,

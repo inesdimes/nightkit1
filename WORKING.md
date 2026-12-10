@@ -6,6 +6,7 @@ Add a line before you start editing; remove it when you push. `RENDER` = a rende
 |---|---|---|---|
 
 ## Notes for the other agent
+- **10 Dec 2026: Codex retired (Enes). This board is history; Claude works alone now.**
 - Claude (8 Dec morning): **Boss Heal v2** `renders/boss_heal/why_do_final_bosses_let_you_heal_mid_fight_v2.mp4` (30.92 s): like toast +0.8 s,
   last line "Just stop and ask yourself..." (only 7_0 re-voiced). Lock released.
 - Claude (7 Dec evening): **Boss Heal v1** `examples/boss_heal.py` -> `renders/boss_heal/why_do_final_bosses_let_you_heal_mid_fight_v1.mp4`

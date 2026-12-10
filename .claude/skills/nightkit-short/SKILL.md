@@ -7,7 +7,7 @@ description: Production order for a new Insert Disc 2 short (or a revision) in t
 Read `CONTINUE.md` and `PIPELINE.md` first. Reuse existing models, sets and tools; never rewrite what did not change.
 Stop at every gate marked STOP, show the result in a few lines and wait for Enes.
 
-0a. **Rules filter** (Enes, 27 Nov 2026) - every story Enes sends (GPT, Codex or his own; also briefs Enes already approved - since 2 Dec 2026 Codex writes story + design + assets, see `briefs/CODEX_RULES.md`) is checked against `briefs/GPT_STORY_RULES.txt`
+0a. **Rules filter** (Enes, 27 Nov 2026) - every story Enes sends (Gemini since 10 Dec, GPT, Codex or his own; also briefs Enes already approved - since 2 Dec 2026 Codex writes story + design + assets, see `briefs/CODEX_RULES.md`) is checked against `briefs/GPT_STORY_RULES.txt`
    (sections 2-4 + the self-check). Claude completes whatever is missing or weak itself, without asking, and lists in a few lines
    what was added / changed and why (spoken title question first + the same question as the cover, stakes + urgency in 3 s, re-hook every 5-7 s, head fake, frame 1, hook by 2 s, loop, length, pinned-comment question; no question spoken at the end).
 0. **Script lint** - `python tools/qa/script_lint.py <narration>`; read the hints (pace, hook, pivot, last line).

@@ -1,5 +1,7 @@
 # Insert Disc 2 / nightkit - for Codex (and any agent besides Claude)
 
+> **RETIRED 10 Dec 2026 (Enes): Codex is no longer used; Claude does story check, assets, build and render. Kept as history.**
+
 Two agents work in this repo on Enes's PC: **Claude** (Claude Code) and **Codex**. Same rules for both.
 
 ## Read first
