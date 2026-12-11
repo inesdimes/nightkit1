@@ -1,0 +1,67 @@
+{
+ "episode": "tavern_rats",
+ "title": "Why does EVERY RPG start with basement rats?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 31.0,
+ "narrator": "not recorded yet",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project tavern_rats  and  python scripts/voice_pipeline.py --project tavern_rats --mix --video ../renders/tavern_rats/tavern_rats_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.1,
+   "end": 3.1,
+   "dur": 3.0,
+   "note": "from the URGENT: 5 RATS board to the bar: the innkeeper points at the cellar hatch, the knight nods",
+   "text": "Why does every RPG start with rats in the basement?"
+  },
+  {
+   "id": "02_setup",
+   "start": 3.3,
+   "end": 7.6,
+   "dur": 4.3,
+   "note": "the knight goes down the hatch; the innkeeper fakes panic - his other hand holds a calm coffee behind his back",
+   "text": "The innkeeper is terrified. Allegedly."
+  },
+  {
+   "id": "03_rat_faceoff",
+   "start": 7.9,
+   "end": 11.2,
+   "dur": 3.3,
+   "note": "down in the cellar: face to face with a giant rat in a tiny wooden helmet - LVL 1 RAT (2 HP)",
+   "text": "Down there: your first enemy. Two hit points. Tiny helmet."
+  },
+  {
+   "id": "04_mid_beat",
+   "start": 11.5,
+   "end": 16.8,
+   "dur": 5.3,
+   "note": "the back door: Goblin Bob brings a crate TUTORIAL RATS - FRESH DELIVERY; five helmeted rats march out and queue",
+   "text": "But nobody tells you where the rats come from. They are delivered. Every week."
+  },
+  {
+   "id": "05_twist",
+   "start": 17.2,
+   "end": 22.3,
+   "dur": 5.1,
+   "note": "the innkeeper signs the delivery; the wall sign: WITHOUT RATS: PLAYERS DIE IN 4 SECONDS",
+   "text": "Because without rats, new players die in four seconds. The tavern pays for it."
+  },
+  {
+   "id": "06_payoff",
+   "start": 22.7,
+   "end": 26.6,
+   "dur": 3.9,
+   "note": "one swing: LEVEL UP! - and the next rat is already waiting with a stopwatch",
+   "text": "One swing, level up. Next."
+  },
+  {
+   "id": "07_loop",
+   "start": 27.0,
+   "end": 30.8,
+   "dur": 3.8,
+   "note": "up through the hatch, back to the URGENT: 5 RATS board; closing question in the top band",
+   "text": "So, what was your first Level 1 enemy?"
+  }
+ ]
+}

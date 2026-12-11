@@ -615,3 +615,24 @@ of the last 4 before the test = 57 %); only differences > ~5-6 points count. Aft
 - Gorm: YT curve starts above 100 % (opening replayed = loop works), slides to ~33 % at the end, no cliff; IG ~50 % at the end, US 59 %.
 - YT stayed % follows the Türkiye share again. Gorm is 47 s at 1x with spoken character lines and still won on watch time (one video, no rule change).
 - 0 shares on all three: shares are the missing lever, not retention.
+
+## 11 Dec 2026 - Skip Speech v2 (posted Tue 8 Dec 01:00), read at ~3 days from Enes's screenshots
+Screenshots + Turkish note: `../analysis 48 hours/skip speech v2/` (11ara_YT_1..5 + 11ara_analiz.md).
+First video built under the 7 Dec data rules (spoken title question at 0.1 s, throne + blinking [X] SKIP at frame 0, on-screen end question, loop, 30.6 s).
+
+| | Torches | Village Loot | Gorm | **Skip Speech v2** |
+|---|---|---|---|---|
+| Length | 38 s | 38 s | 47 s | **31 s** |
+| YT views | 335 | 267 | 1.0K | **1.0K** ("about the same as usual") |
+| Engaged / unique viewers | - | 18 / - | 350 / 337 | **416 / 400**, watch time 3.7 h |
+| Türkiye share | 41.5 % | 94.4 % | 36.1 % | **15.0 %** (US 16.4, UK 2.4) |
+| Stayed | 37 % | 5.6 % | 34.5 % | **40.3 %** (59.7 % swiped) |
+| Avg watch | 0:24 | 0:11 | 0:27 | **0:29 / 0:31 (~94 %)** |
+| Curve end | - | - | ~33 % | **~82-85 %** |
+- Curve: starts ~125 % (the opening is replayed = the loop works), reaches 100 % at ~0:08, then almost flat to ~82-85 % at 0:31. No cliff.
+  Whoever stays watches to the end: the 31 s length, <= 0.15 s silences and the on-screen end question hold.
+- The lever left is the first second: 59.7 % still swipe. Next improvements go to frame 0 + the first word, not the middle.
+- Lowest TR share so far and the first video where the US beats Türkiye: stayed % still tracks the TR share (one video; the English
+  video language + question title setup of 7 Dec looks right, keep it).
+- 0 subs, 0 Hype, reach stuck in the ~1K test band again: good retention alone did not push it out. 100 % male; 97.7 % no captions, 2.3 % English.
+- Next: add Boss Heal + Marcel 48 h reads to this table (does stayed stay > 40 % with TR share < 20 %?).

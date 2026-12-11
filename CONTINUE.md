@@ -4,7 +4,24 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (10 Dec 2026, night) - Production infrastructure: voice pipeline, auto pre-QA, 5 new modular sets
+## (newest) (11 Dec 2026, morning) - Batch: 3 no-voice Shorts + 3 sets + characters + catalog v2 (+ Crash Court pilot in its own repo)
+Enes's Gemini batch brief (5 jobs, no approvals in between). Progress log: `BATCH_PROGRESS.md`.
+- Shared 9:16 engine `examples/sh_common.py` (imports dns_common read-only: 180x320 x6, ps1 dither, CamPath, Frame3D, decals, Actor, Mix;
+  BigText / Card / label_at HUD, write_timings, make_thumb, qa_run = face boxes + popup gaps + question band + bottom zone + near plane)
+  + driver `tools/render_short.py` (parallel parts, two-pass loudnorm -14 / -1, qa_check, thumbnail).
+- `examples/prison_start.py` (dungeon_prison, green) -> `renders/prison_start/prison_start_no_voice.mp4` 31.0 s; `examples/tavern_rats.py`
+  (tavern_inn + its cellar, amber) -> `renders/tavern_rats/..._no_voice.mp4` 31.0 s; `examples/escort_speed.py` (moonlit_courtyard, navy)
+  -> `renders/escort_speed/..._no_voice.mp4` 31.0 s. Each: `projects/<slug>/timings.json` (7 narrator slots + suggested lines),
+  `renders/<slug>/thumbnail.png`, `captions/<slug>.md`. NO narrator yet: record one take per slot, then scripts/voice_pipeline.py --project <slug> (--mix).
+- New assets: hero_clone, tutorial_rat, tavern_keeper, escort_npc, town_guard. New sets: snowy_mountain_pass, save_crystal_shrine,
+  boss_waiting_lobby (+ tools/scene_catalog.py v2 -> renders/catalog/catalog_overview_v2.png, tools/cast_catalog.py -> cast_v2.png); CATALOG.md v2.
+- Crash Court (job 5) lives in its own repo `Documents/traffic-shorts` (engine/, assets/vehicles.py, scenes/roads.py, pilot01_left_turn).
+- QA added: `tools/qa/jump_check.py <slug>` (head + wrists > 0.15 m/frame). It caught yaw snaps (dns_common.Walker starts a move from the
+  previous move's heading, not the facing after a `faces` turn; a yaw switch without a blend) -> fixed with explicit yaw blends + longer pose blends.
+- Lessons: iron_cell_door u > 0 swings INTO the cell; keep cameras off the line through a character standing at the foot of stairs (near plane);
+  a twist sign must stay out of every shot before the reveal (check each camera's background wall); thumbnails get their own composition.
+
+## (10 Dec 2026, night) - Production infrastructure: voice pipeline, auto pre-QA, 5 new modular sets
 - `scripts/voice_pipeline.py`: raw takes (wav/m4a/mp3/ogg) -> PS1 narrator chain (hp 90 / lp 7500, acompressor, dynaudnorm), trim with
   >= 0.06 s pad + 0.015 s fade (soft tails followed to -50 dB), pauses squeezed to 0.40 s (never < 0.08), ffprobe vs `projects/<slug>/timings.json`
   (> 1.0 s -> new "dur" suggested). `--mix --video`: -9 dB ducking, voice-over-bed per line, two-pass -14 LUFS / -1 dBTP, `.srt` (not burned).

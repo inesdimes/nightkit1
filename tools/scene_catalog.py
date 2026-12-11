@@ -1,5 +1,5 @@
 """SCENE CATALOG - test stills of the modular sets in scenes/ + one overview collage (Insert Disc 2, 10 Dec 2026).
-    python tools/scene_catalog.py                       # the 5 catalog sets: <set>_16x9.png + <set>_9x16.png + catalog_overview.png
+    python tools/scene_catalog.py                       # all catalog sets: <set>_16x9.png + <set>_9x16.png + catalog_overview_v2.png
     python tools/scene_catalog.py tavern_inn --all      # every camera preset of one set (<set>_<aspect>_<preset>.png)
     python tools/scene_catalog.py --t 2.5               # another moment (fire / screens / swing animate with t)
 Out: ../renders/catalog/ (outside the repo, like every render). Each still = scenes.kit.render_still: 180x320 / 320x180 internal,
@@ -10,7 +10,8 @@ from PIL import Image, ImageDraw
 from scenes.kit import render_still
 from nightkit import font
 
-SETS = ['tavern_inn', 'dungeon_prison', 'moonlit_courtyard', 'item_shop', 'hud_control_room']
+SETS = ['tavern_inn', 'dungeon_prison', 'moonlit_courtyard', 'item_shop', 'hud_control_room',
+        'snowy_mountain_pass', 'save_crystal_shrine', 'boss_waiting_lobby']          # v2 (11 Dec): + 3 sets
 OUT = os.path.abspath(os.path.join(ROOT, '..', 'renders', 'catalog'))
 
 def label(im, text, sc=4):
@@ -32,6 +33,7 @@ def overview(paths, out):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('sets', nargs='*', default=SETS); ap.add_argument('--all', action='store_true')
     ap.add_argument('--t', type=float, default=1.0); ap.add_argument('--out', default=OUT); ap.add_argument('--no-overview', action='store_true')
+    ap.add_argument('--overview-name', default='catalog_overview_v2.png', help='collage file name (v1 = catalog_overview.png, 5 sets)')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); done = []
     for name in a.sets:
         mod = importlib.import_module('scenes.' + name); res = {}
@@ -43,7 +45,7 @@ def main():
                 res.setdefault(aspect, fn); print(f'{name:<18} {aspect} {pr:<8} {time.time() - t0:5.1f} s  {fn}')
         done.append((name, res['16x9'], res['9x16']))
     if not a.no_overview and not a.all and len(done) > 1:
-        print('overview', overview(done, os.path.join(a.out, 'catalog_overview.png')))
+        print('overview', overview(done, os.path.join(a.out, a.overview_name)))
 
 if __name__ == '__main__':
     main()
