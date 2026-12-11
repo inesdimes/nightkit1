@@ -17,8 +17,7 @@ from assets.trash_pile_props import rusty_spoon
 from assets.iron_cell_door import lock_point
 from nightkit import sfx
 
-SLUG = 'prison_start'; TITLE = 'Why do RPG heroes ALWAYS start in prison?'
-DUR = 31.0; N = int(round(DUR * FPS))
+SLUG = 'prison_start'; TITLE = "You just started an RPG and you're ALREADY in jail"          # FINAL (Enes 11 Dec): new 0:00 hook + narrator
 BEATS = [('01_hook', 0.1, 3.1, 'glide in from the corridor, the knight wakes on the cell floor, NEW GAME STARTS HERE over the door',
           'Why do RPG heroes always start in prison?'),
          ('02_setup', 3.3, 7.8, 'he gets up, looks around; WELCOME LEVEL 1 HERO! poster + a tiny gift box with a red ribbon',
@@ -33,7 +32,12 @@ BEATS = [('01_hook', 0.1, 3.1, 'glide in from the corridor, the knight wakes on 
           'And ten minutes later, you are off to kill a god.'),
          ('07_loop', 27.0, 30.8, 'fast push into NEW GAME STARTS HERE; closing question in the top band',
           'So tell me: which RPG put you in jail first?')]
-def write_timings_file(): return write_timings(SLUG, TITLE, DUR, BEATS)
+# FINAL (Enes 11 Dec 2026): his new narration (tools/tts/shv.py, one clone voice), placed on the beats; word-pop subtitles
+VOICE_ANCHORS = {'02_setup': 3.4, '03_bob_arrives': 7.6, '04_mid_beat': 11.3, '05_twist': 15.6, '06_payoff': 20.9}
+VOICE, DUR = place_voice_tight(SLUG, VOICE_ANCHORS)                  # 11 Dec evening: the video ends 0.12 s after the last word (no padding to 31 s)
+N = int(round(DUR * FPS))
+BEATS = voice_beats(BEATS, VOICE, SLUG)
+def write_timings_file(): return write_timings(SLUG, TITLE, DUR, BEATS, extra=dict(narrator='Enes clone (tools/tts/shv.py, seed 3000, one pass)') if VOICE else None)
 
 # ======================= beats =======================
 T_BLINK = (0.55, 1.25, 1.75); T_SIT = (2.15, 2.95); T_STAND = (3.35, 4.25); T_LOOK = (4.3, 6.2)
@@ -47,11 +51,11 @@ T_SPOON = 13.15                                           # the spoon springs up
 T_LOCK = (13.1, 13.55)                                    # the open padlock drops out, through the bars, onto the corridor floor
 T_BACK = (14.0, 14.6)                                     # the knight steps back from the door (drops the empty box)
 T_PUSH = (14.55, 15.0); T_DOOR = (15.0, 16.0)             # one finger on the door: it creaks wide open (inwards)
-T_TURN = (16.85, 17.35); T_STAMP = 17.95                  # Bob turns the clipboard to us; the red stamp slams
-T_CLONES = (18.95, 19.75, 20.45)                          # three more Level 1 heroes wake, sit up, stand, stare (the camera glides past)
-T_STEP = (21.6, 22.5)                                     # the knight steps into the open doorway
+T_TURN = (16.85, 17.35); T_STAMP = 17.4                   # Bob turns the clipboard to us; the red stamp slams (FINAL: held still to 19.6)
+T_CLONES = (19.85, 20.3, 20.75)                           # three more Level 1 heroes wake, sit up, stand, stare (the camera glides past)
+T_STEP = (21.95, 22.65)                                   # the knight steps into the open doorway
 T_RAISE = (22.7, 23.5); T_TICK = (24.6, 25.4)
-CARD_KIT = (11.7, 13.6); TAG = (14.4, 16.6); QUEST = (23.6, 26.15); Q_T0 = 27.0
+CARD_KIT = (11.7, 13.6); TAG = (14.4, 16.6); QUEST = (23.55, 24.85); Q_T0 = 25.65   # tight end: the question 0.8 s after QUEST, >= 2.5 s on screen
 POPUPS = [('STARTER KIT card', *CARD_KIT), ('UN-LOCKED tag', *TAG), ('QUEST: KILL GOD', *QUEST), ('closing question', Q_T0, DUR)]
 
 # ======================= set =======================
@@ -330,9 +334,10 @@ SH_CLIP = shot(CLIP_CAM, (-0.84, 0.82, 5.8), 50, 0.0, 0.012)                    
 SH_CLONES = shot((-1.25, 1.45, 4.2), (2.13, 1.1, 5.7), 66, 0.01, 0.03)        # across the corridor: the clones wake in cells 2 + 3, one by one
 SH_RAISE = shot((-0.25, 0.95, 5.25), (-1.95, 1.85, 5.45), 58, 0.01, 0.03)        # the spoon raised in the open doorway, low and heroic
 SH_SIGN = shot((0.1, 2.45, 5.4), (-1.55, 2.74, 5.4), 52, 0.03, 0.0)             # the push into NEW GAME STARTS HERE
+SH_SIGN_A = shot((-0.04, 1.85, 5.34), (-1.63, 2.38, 5.42), 54.4, 0.02, 0.0)      # half way up: the sign already below the 18-22 % band
 CAM = CamPath([(0, 0, SH_HOOK0), (0.0, 2.3, SH_HOOK), (5.0, 6.3, SH_POSTER), (7.45, 8.4, SH_BOB), (11.1, 12.1, SH_HAND),
-               (13.9, 14.8, SH_DOOR), (16.6, 17.6, SH_CLIP), (18.55, 19.3, SH_CLONES), (21.25, 22.5, SH_RAISE),
-               (26.85, 29.4, SH_SIGN)])
+               (13.9, 14.8, SH_DOOR), (16.5, 17.35, SH_CLIP), (19.6, 20.3, SH_CLONES), (22.0, 22.8, SH_RAISE),
+               (24.7, 25.6, SH_SIGN_A), (25.6, DUR, SH_SIGN)])                    # the sign is under the question band before it shows
 def cam_at(t): return CAM(t)
 
 # ======================= render =======================
@@ -359,8 +364,11 @@ def render3d(t, cam=None):
     return fr
 
 # ======================= 2D =======================
-TITLE_T = BigText([[('WHY DO RPG HEROES', WHT)], [('ALWAYS START', WHT)], [('IN PRISON?', YEL)]], 0.0, 3.1, 0.04, sc=7, pop=False)
-QUESTION = BigText([[('WHICH RPG PUT YOU ', WHT), ('IN JAIL FIRST?', YEL)]], Q_T0, 1e9, 0.191, sc=5)
+TITLE_T = BigText([[('JAIL', WHT), (' AGAIN?!', YEL)]], 0.0, 3.0, 0.045, sc=13, pop=False)                # 0:00 hook: 2 words, one glance
+QUESTION = BigText([[('WHICH RPG PUT YOU', WHT)], [('IN JAIL FIRST?', YEL)]], Q_T0, 1e9, 0.1805, sc=5, gap=6)   # 2 rows inside 18-22 %
+SUBS = voice_subs(SLUG, VOICE, hil=('jail', 'hairstyle', 'trial', 'crime', 'guard', 'spoon', 'never', 'locked', 'criminal', 'budget', 'tutorial',
+                                    'tavern', 'level-one', 'kill', 'god', 'game'),
+                  line_y={'01_hook': 0.78, '04_mid_beat': 0.78, '05_twist': 0.78, '06_payoff': [(0, 0.70), (22.56, 0.74), (24.88, 0.78), (25.14, 0.50)]})   # frame scan (sub_place --table): the glide + the push lower his face   # tools/qa/sub_place.py: off faces, the UN-LOCKED tag + padlock
 KIT_CARD = Card('STARTER KIT card', [('STARTER KIT:', GOLD, 2), ('1 RUSTY SPOON', WHT, 2)], *CARD_KIT, cx=0.5, y=0.165)
 def ui(t, fr):
     cv = Canvas(); KIT_CARD.draw(cv, t)
@@ -388,6 +396,7 @@ def frame_final(t):
     fr = render3d(t); arr = final_rgb(fr.img)
     for c, tex, kw in DECALS + [clip_decal(fr, t)]: arr = decal(arr, fr, c, tex, **kw)
     arr = ui(t, fr).apply(arr); arr = TITLE_T.apply(arr, t); arr = QUESTION.apply(arr, t)
+    if SUBS is not None: arr = SUBS.apply(arr, t)
     return arr
 def frame_clean(t, cam=None):
     fr = render3d(t, cam); arr = final_rgb(fr.img)
@@ -400,6 +409,8 @@ def thumbnail(out):
 def qa_frame(t):
     fr = render3d(t); cv = ui(t, fr); boxes = list(cv.boxes)
     if QUESTION.on(t): boxes.append(('question', QUESTION.box))
+    if TITLE_T.on(t): boxes.append(('hook text', TITLE_T.box))
+    boxes.append(('subtitle', sub_box(SUBS, t)))
     heads = [('knight', head_c(fr.KP), 0.2), ('bob', head_c(fr.BP), 0.22)] + fr.cheads
     near = [('knight', knight_q(dict(fr.KP))), ('bob', goblin_q(LT.BOB, dict(fr.BP)))]
     return fr, dict(boxes=boxes, heads=heads, near=near, near_min=0.45)
@@ -439,7 +450,7 @@ def build_audio(path):
         m.tone(T_RAISE[0] + 0.1 + k * 0.13, mm, 0.35 if k < 7 else 1.2, 0.045, 'sq', duty=0.5 if k % 2 else 0.25, dec=4 if k < 7 else 1.6, buf='mus')
         m.tone(T_RAISE[0] + 0.1 + k * 0.13, mm - 12, 0.3, 0.03, 'tri', dec=4, buf='mus')
     m.pad(T_RAISE[0] + 1.2, DUR + 0.5, [48, 55, 60, 64], 0.022)
-    loop(26.9, DUR + 0.1, 0.55)                                                                                                   # runs to the end (no dead air)
+    loop(Q_T0 - 0.1, DUR + 0.1, 0.55)                                                                                                   # runs to the end (no dead air)
     # ---- sfx
     m.nb(T_SIT[0], 0.5, 300, 2500, 0.05, 101); m.clank(T_SIT[0] + 0.3, 0.05, 102, 1.3); m.clank(T_STAND[0] + 0.3, 0.06, 103, 1.1)
     for k in range(3): m.nb(T_STAND[0] + 0.15 * k, 0.12, 400, 3000, 0.03, 110 + k)
@@ -460,7 +471,7 @@ def build_audio(path):
     for k, tw in enumerate(T_CLONES): m.nb(tw, 0.5, 300, 2500, 0.03, 480 + k); m.clank(tw + 0.3, 0.035, 490 + k, 1.2 + 0.1 * k)
     m.whoosh(T_RAISE[0], 0.4, 0.06, 500, 600, 5000); m.put('fx', sfx.sparkle(1.0, 10, 501), T_RAISE[1] - 0.05, 0.08)
     for k in range(2): m.nb(T_TICK[0] + 0.3 + k * 0.16, 0.07, 2500, 8000, 0.05, 510 + k)
-    m.menu_tick(QUEST[0], 0.04); m.whoosh(26.85, 0.9, 0.05, 520, 300, 2400); m.menu_tick(Q_T0, 0.05)
+    m.menu_tick(QUEST[0], 0.04); m.whoosh(24.7, 0.9, 0.05, 520, 300, 2400); m.menu_tick(Q_T0, 0.05)
     return m.save(path, mus_duck_db=0.0, bed_duck_db=0.0, fade_out=0.02)
 
 if __name__ == '__main__':

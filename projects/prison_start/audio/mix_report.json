@@ -1,0 +1,59 @@
+{
+ "out": "../renders/prison_start/prison_start_FINAL.mp4",
+ "srt": "../renders/prison_start/prison_start_FINAL.srt",
+ "lufs": -14.0,
+ "true_peak": -1.2,
+ "duration": 28.25,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.1,
+   "voice_db": -14.8,
+   "bed_db": -35.5,
+   "over": 20.6
+  },
+  {
+   "clip": 2,
+   "start": 3.4,
+   "voice_db": -15.6,
+   "bed_db": -32.6,
+   "over": 17.0
+  },
+  {
+   "clip": 3,
+   "start": 7.6,
+   "voice_db": -15.1,
+   "bed_db": -33.5,
+   "over": 18.3
+  },
+  {
+   "clip": 4,
+   "start": 11.3,
+   "voice_db": -14.8,
+   "bed_db": -34.8,
+   "over": 20.1
+  },
+  {
+   "clip": 5,
+   "start": 15.6,
+   "voice_db": -16.9,
+   "bed_db": -31.6,
+   "over": 14.6
+  },
+  {
+   "clip": 6,
+   "start": 20.9,
+   "voice_db": -16.4,
+   "bed_db": -33.3,
+   "over": 16.9
+  },
+  {
+   "clip": 7,
+   "start": 25.94,
+   "voice_db": -14.7,
+   "bed_db": -38.6,
+   "over": 23.9
+  }
+ ]
+}

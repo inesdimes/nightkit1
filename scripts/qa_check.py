@@ -51,13 +51,17 @@ def ebur128(path):
     I = re.search(r'I:\s+(-?[\d.]+|-inf) LUFS', tail); P = re.search(r'Peak:\s+(-?[\d.]+|-inf) dBFS', tail)
     f = lambda m: float(m.group(1)) if m and m.group(1) != '-inf' else -math.inf
     return f(I), f(P)
-def text_mask(rgb):
+def text_mask(rgb, yellow=False):
     """pixels that look like on-screen text: bright (luma > 180) with a dark pixel (luma < 70) within 3 px - the pixel font's
     black outline / drop shadow. Smooth bright 3D surfaces (a lit wall, the moon) have no dark rim and do not count.
     Calibrated 10 Dec 2026 on Potion Hoarder v3 at 540 px wide: title on frame 0 = 3.8 % of the top quarter (HUD only 0.6 %);
-    a busy bottom (lava, glowing potion pile) = 0.3-0.4 % of the bottom 15 %."""
-    L = rgb.astype(np.float32) @ np.array([0.299, 0.587, 0.114], np.float32)
-    bright = L > 180; dark = L < 70; near = np.zeros_like(dark)
+    a busy bottom (lava, glowing potion pile) = 0.3-0.4 % of the bottom 15 %.
+    yellow=True (frame-0 title only, 11 Dec 2026): the house highlight yellow (255, 210, 60) drops under luma 180 after the VHS pass, so a
+    big white + yellow hook text measured 1.9 %; saturated yellow pixels count as bright too (escort FINAL 4.1 %, PH v3 5.0 %, old titles 3.1-6.9 %)."""
+    f = rgb.astype(np.float32); L = f @ np.array([0.299, 0.587, 0.114], np.float32)
+    bright = L > 180
+    if yellow: bright |= (f[..., 0] > 190) & (f[..., 1] > 140) & (f[..., 2] < 120) & (f[..., 0] - f[..., 2] > 110)
+    dark = L < 70; near = np.zeros_like(dark)
     for dy in range(-3, 4):
         for dx in range(-3, 4):
             near |= np.roll(np.roll(dark, dy, 0), dx, 1)
@@ -123,7 +127,7 @@ def check(path, mode, out_dir=None):
         if f0 is None or f5 is None: add('frame 0', 'FAIL', 'n/a', 'could not read frames 0.0 / 0.5 s')
         else:
             motion = float(np.abs(f0.astype(np.float32) - f5.astype(np.float32)).mean())
-            txt = float(text_mask(f0)[:ah // 4].mean() * 100)
+            txt = float(text_mask(f0, yellow=True)[:ah // 4].mean() * 100)
             moving, titled = motion >= 1.5, txt >= 2.0
             st = 'PASS' if (moving and titled) else ('WARN' if (moving or titled) else 'FAIL')
             add('frame 0 motion', 'PASS' if moving else 'WARN', f'{motion:.1f}', 'mean pixel change 0.0 -> 0.5 s (>= 1.5)')

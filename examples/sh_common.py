@@ -63,10 +63,10 @@ def big_text_layer(rows, sc, y0, gap=None, outline=None):
     box = (min(x for x, _ in xs) / FW, y0 / FH, max(x for _, x in xs) / FW, (y - gap) / FH)
     return np.asarray(ov).astype(np.float32), a, box
 class BigText:
-    """a big pixel text block shown t0..t1 (pop-in 0.1 s); y = top as a fraction of the height"""
-    def __init__(self, rows, t0, t1, y, sc=5, pop=True):
+    """a big pixel text block shown t0..t1 (pop-in 0.1 s); y = top as a fraction of the height; gap = px between rows (None = auto)"""
+    def __init__(self, rows, t0, t1, y, sc=5, pop=True, gap=None):
         self.t0, self.t1, self.pop = t0, t1, pop
-        self.rgb, self.a, self.box = big_text_layer(rows, sc, int(FH * y))
+        self.rgb, self.a, self.box = big_text_layer(rows, sc, int(FH * y), gap=gap)
     def on(self, t): return self.t0 <= t < self.t1
     def apply(self, arr, t):
         if not self.on(t): return arr
@@ -131,6 +131,99 @@ def kit_decal(dcl):
     """scenes.kit.Decal -> (corners, tex, kwargs) for decal()"""
     return (dcl.corners, dcl.tex(), dict(light=dcl.lit, front=None))
 
+# ======================= narrator (FINAL versions, 11 Dec 2026): placement on the beats + word-pop subtitles =======================
+def place_voice(slug, anchors, dur, gap=0.15, end_air=0.12, lead=0.10):
+    """the clean narrator clips (projects/<slug>/audio/voice_report.json, scripts/voice_pipeline.py) placed on the picture's beats.
+    anchors = {id: wanted speech start}. The first line speaks at `lead`; every next line at max(anchor, previous speech end + gap);
+    the LAST line ends `end_air` before the end (it runs into frame 0 on the loop); lines that do not fit are pulled earlier, never
+    closer than `gap` (house rule >= 0.08 s). Returns [(id, clip_start, clip_end, speech_start, speech_end)], or None without a voice."""
+    rp = os.path.join(ROOT, 'projects', slug, 'audio', 'voice_report.json')
+    if not os.path.exists(rp): return None
+    clips = json.load(open(rp, encoding='utf-8'))['clips']
+    ids = [os.path.splitext(os.path.basename(c['clip']))[0][3:] for c in clips]          # voice_clean/NN_<id>.wav (raw takes are named <id>.wav)
+    pads = [c.get('pad', 0.08) for c in clips]; S_ = [c['dur'] - 2 * p for c, p in zip(clips, pads)]
+    st = []
+    for i in range(len(clips)):
+        if i == 0: st.append(lead); continue
+        st.append(max(anchors.get(ids[i], 0.0), st[i - 1] + S_[i - 1] + gap))
+    st[-1] = max(st[-2] + S_[-2] + gap if len(st) > 1 else lead, dur - end_air - S_[-1])
+    lim = dur - end_air                                                     # pull back what does not fit
+    for i in range(len(st) - 1, -1, -1): st[i] = min(st[i], lim - S_[i]); lim = st[i] - gap
+    if st[0] < lead - 1e-6: raise SystemExit(f'{slug}: the narration ({sum(S_):.2f} s + gaps) does not fit in {dur:.2f} s')
+    return [(ids[i], round(st[i] - pads[i], 3), round(st[i] - pads[i] + clips[i]['dur'], 3), round(st[i], 3), round(st[i] + S_[i], 3))
+            for i in range(len(clips))]
+def _speech_edges(path, floor_db=40.0):
+    """(first, last) time in a clean clip where the 10 ms RMS is within floor_db of its peak = the real first / last word edge"""
+    import soundfile as sf
+    x, sr = sf.read(path); x = x if x.ndim == 1 else x.mean(1); w = int(sr * 0.01)
+    e = np.array([np.sqrt(np.mean(x[i:i + w] ** 2)) for i in range(0, len(x) - w, w)]); db = 20 * np.log10(e + 1e-9)
+    on = np.where(db > db.max() - floor_db)[0]; return on[0] * 0.01, (on[-1] + 1) * 0.01
+def place_voice_tight(slug, anchors, gap=0.15, lead=0.10, last_gap=0.35, end_air=0.12, max_air=0.15, dur0=31.0, measure=False):
+    """like place_voice, but the video length follows the voice (Enes, 11 Dec 2026 evening: no padding to 31.0 s).
+    Lines 1..n-1 as place_voice (anchors, >= gap apart); the LAST line starts `last_gap` after the speech end of the line before;
+    the video ends `end_air` (<= max_air, frame-rounded) after the last word, so the loop runs straight into frame 0.
+    Returns (placed, dur); (None, dur0) without a voice."""
+    rp = os.path.join(ROOT, 'projects', slug, 'audio', 'voice_report.json')
+    if not os.path.exists(rp): return None, dur0
+    clips = json.load(open(rp, encoding='utf-8'))['clips']
+    ids = [os.path.splitext(os.path.basename(c['clip']))[0][3:] for c in clips]
+    pads = [c.get('pad', 0.08) for c in clips]; S_ = [c['dur'] - 2 * p for c, p in zip(clips, pads)]
+    if measure:                                                             # the last two lines: measured word edges, not the nominal pad
+        for i in (len(clips) - 2, len(clips) - 1):
+            a_, b_ = _speech_edges(os.path.join(ROOT, 'projects', slug, clips[i]['clip'].replace(chr(92), '/'))); pads[i] = a_; S_[i] = b_ - a_
+    st = [lead]
+    for i in range(1, len(clips) - 1): st.append(max(anchors.get(ids[i], 0.0), st[i - 1] + S_[i - 1] + gap))
+    st.append(st[-1] + S_[-2] + last_gap)
+    e = st[-1] + S_[-1]; n = math.ceil((e + end_air) * FPS - 1e-6); dur = n / FPS
+    if dur - e > max_air: st[-1] += dur - e - (end_air + 0.01)               # frame rounding: move the last line a hair later, not the end
+    placed = [(ids[i], round(st[i] - pads[i], 3), round(st[i] - pads[i] + clips[i]['dur'], 3), round(st[i], 3), round(st[i] + S_[i], 3))
+              for i in range(len(clips))]
+    return placed, round(dur, 4)
+def voice_beats(beats, placed, slug):
+    """BEATS (id, start, end, note, text) -> the same with the clip start / end of the placed voice (timings.json for voice_pipeline --mix)"""
+    if not placed: return beats
+    pl = {p[0]: p for p in placed}; txt = voice_texts(slug); out = []
+    for i, a, b, n, tx in beats:
+        p = pl.get(i)
+        out.append((i, p[1], p[2], n, txt.get(i, tx)) if p else (i, a, b, n, tx))
+    return out
+_TXT = {}
+def voice_texts(slug):
+    """subtitle text per line id (tools/tts/shv.py, Enes's wording)"""
+    if slug not in _TXT:
+        sys.path.insert(0, os.path.join(ROOT, 'tools', 'tts')); import shv; _TXT[slug] = dict(shv.sub_text(slug))
+    return _TXT[slug]
+class LineY:
+    """a WordPop whose height changes per narrator line (line_y = {id: y}): lines whose shots have faces low in the frame go lower"""
+    def __init__(self, wp, placed, line_y):
+        self.wp, self.y0 = wp, wp.y; st = [p[1] - 0.15 for p in placed] + [1e9]          # a line owns the time up to the next line's clip
+        self.win = []                                                                   # y, or [(from t, y), ...] inside one line (camera moves)
+        for k, p in enumerate(placed):
+            if p[0] not in line_y: continue
+            v = line_y[p[0]]; v = [(st[k], v)] if isinstance(v, (int, float)) else [(st[k], v[0][1])] + list(v[1:])
+            for j, (a, y) in enumerate(v): self.win.append((a, v[j + 1][0] if j + 1 < len(v) else st[k + 1], y))
+    def _set(self, t):
+        self.wp.y = next((y for a, b, y in self.win if a <= t < b), self.y0)
+    def at(self, t): self._set(t); return self.wp.at(t)
+    def apply(self, arr, t): self._set(t); return self.wp.apply(arr, t)
+def voice_subs(slug, placed, hil=(), sub_y=0.62, size=78, line_y=None):
+    """WordPop (one word at a time, yellow + thick black outline, no box) from projects/<slug>/audio/voice_words.json
+    (tools/tts/clip_words.py, word times measured on the clean clips) at the placed clip starts; None without a voice.
+    line_y = {line id: y} moves single lines (faces low in those shots)"""
+    wp = os.path.join(ROOT, 'projects', slug, 'audio', 'voice_words.json')
+    if not placed or not os.path.exists(wp): return None
+    from nightkit import look
+    words = json.load(open(wp, encoding='utf-8'))
+    scr = {'words': {i: words[i]['words'] for i, *_ in placed if i in words}}
+    wp = look.WordPop(scr, [(i, a) for i, a, *_ in placed if i in words], W, H, S, hil=tuple(w.upper() for w in hil), sub_y=sub_y, size=size)
+    return LineY(wp, placed, line_y) if line_y else wp
+def sub_box(subs, t):
+    """screen box (fractions) of the word-pop subtitle at t, or None"""
+    if subs is None: return None
+    so = subs.at(t)
+    if not so: return None
+    im, (x0, y0) = so; return (x0 / FW, y0 / FH, (x0 + im.width) / FW, (y0 + im.height) / FH)
+
 # ======================= thumbnail =======================
 def make_thumb(mod, t, rows, out, sc=11, y=0.42, cam=None):
     """frame_clean(t) (optionally with a camera override) + a big hook text centred in the 4:5-safe middle 60 % band"""
@@ -154,8 +247,14 @@ def qa_run(mod, step=4):
     for p in popup_gaps(mod.POPUPS): issues.append((0.0, 'popup', p))
     for f in range(0, mod.N, step):
         t = f / FPS; fr, info = mod.qa_frame(t)
+        bx = [(nm, b) for nm, b in info.get('boxes', []) if b is not None]
+        for nm, b in bx:
+            if nm == 'subtitle':
+                for nm2, b2 in bx:
+                    if nm2 != 'subtitle' and _hit(b, b2): issues.append((t, 'overlap', f'subtitle over {nm2}'))
         for nm, b in info.get('boxes', []):
             if b is None: continue
+            if nm.startswith('3D '): continue                                     # a 3D decal's screen box: only for the subtitle check
             if b[3] > 0.85 and nm != 'thumb': issues.append((t, 'bottom', f'{nm} in the bottom 15 % UI zone'))
             for who, c, r in info.get('heads', []):
                 if not fr.depth_ok(c, 1.15): continue

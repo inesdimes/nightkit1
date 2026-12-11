@@ -1,12 +1,13 @@
 # Why does EVERY RPG start with basement rats? - packaging (11 Dec 2026)
-Video `renders/tavern_rats/tavern_rats_no_voice.mp4` (31.0 s, NO narrator yet) · script `examples/tavern_rats.py` (engine `examples/sh_common.py`)
+FINAL video `renders/tavern_rats/tavern_rats_FINAL.mp4` (29.83 s, tight loop end, narrator + word-pop subtitles; 11 Dec 2026, Enes's 0:00 hook rewrite) · script `examples/tavern_rats.py` (engine `examples/sh_common.py`)
 · set `scenes/tavern_inn` (warm amber) + its cellar (built in the script) · new assets `assets/tutorial_rat.py`, `assets/tavern_keeper.py`
 · timings `projects/tavern_rats/timings.json` (7 narrator slots + suggested lines) · thumbnail `renders/tavern_rats/thumbnail.png`.
-Narrator: one take per line (01_..07_), then `python scripts/voice_pipeline.py --project tavern_rats` and
-`python scripts/voice_pipeline.py --project tavern_rats --mix --video ../renders/tavern_rats/tavern_rats_no_voice.mp4`.
+Narrator (FINAL): Enes clone, one voice for every line (`tools/tts/shv.py`: Kokoro -> ChatterboxVC, ONE pass, seed 3000, ONE shared pitch shift),
+clean + mix `scripts/voice_pipeline.py --project tavern_rats --mix` (pad >= 0.06 s, ducking -9 dB, -14 LUFS / -1 dBTP), 0:00 hook text "LVL 1: 5 RATS".
 
 ## 1. YouTube title (max 60 chars)
-Why does EVERY RPG start with basement rats? 🐀⚔️
+Every RPG starts with 5 basement rats... here's the dark reason 🐀⚔️
+(Enes's title, 11 Dec; 67 characters incl. emoji - over the 60-character mobile limit, may be cut on phones)
 
 ## 2. YouTube description
 Every RPG hero's first quest: clear the rats out of the tavern cellar, armed with a sword and zero experience.

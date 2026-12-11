@@ -1,67 +1,67 @@
 {
  "episode": "tavern_rats",
- "title": "Why does EVERY RPG start with basement rats?",
+ "title": "Every RPG starts with 5 basement rats... here's the dark reason",
  "fps": 24,
  "resolution": "1080x1920 (180x320 x6 nearest)",
- "total": 31.0,
- "narrator": "not recorded yet",
+ "total": 29.833,
+ "narrator": "Enes clone (tools/tts/shv.py, seed 3000, one pass)",
  "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project tavern_rats  and  python scripts/voice_pipeline.py --project tavern_rats --mix --video ../renders/tavern_rats/tavern_rats_no_voice.mp4. Each line must fit its slot (start..end).",
  "lines": [
   {
    "id": "01_hook",
-   "start": 0.1,
-   "end": 3.1,
-   "dur": 3.0,
+   "start": 0.02,
+   "end": 3.89,
+   "dur": 3.87,
    "note": "from the URGENT: 5 RATS board to the bar: the innkeeper points at the cellar hatch, the knight nods",
-   "text": "Why does every RPG start with rats in the basement?"
+   "text": "You came to slay dragons... and they locked you in a basement with five rats."
   },
   {
    "id": "02_setup",
-   "start": 3.3,
+   "start": 3.92,
    "end": 7.6,
-   "dur": 4.3,
+   "dur": 3.68,
    "note": "the knight goes down the hatch; the innkeeper fakes panic - his other hand holds a calm coffee behind his back",
-   "text": "The innkeeper is terrified. Allegedly."
+   "text": "The innkeeper acts panicked, begging for a hero to save his tavern."
   },
   {
    "id": "03_rat_faceoff",
-   "start": 7.9,
-   "end": 11.2,
-   "dur": 3.3,
+   "start": 7.82,
+   "end": 11.57,
+   "dur": 3.75,
    "note": "down in the cellar: face to face with a giant rat in a tiny wooden helmet - LVL 1 RAT (2 HP)",
-   "text": "Down there: your first enemy. Two hit points. Tiny helmet."
+   "text": "So you march downstairs to fight five slightly angry rodents."
   },
   {
    "id": "04_mid_beat",
-   "start": 11.5,
-   "end": 16.8,
-   "dur": 5.3,
+   "start": 11.56,
+   "end": 17.07,
+   "dur": 5.51,
    "note": "the back door: Goblin Bob brings a crate TUTORIAL RATS - FRESH DELIVERY; five helmeted rats march out and queue",
-   "text": "But nobody tells you where the rats come from. They are delivered. Every week."
+   "text": "Except it's not an infestation. Backstage crew drops off a fresh crate of rats every Tuesday."
   },
   {
    "id": "05_twist",
-   "start": 17.2,
-   "end": 22.3,
-   "dur": 5.1,
+   "start": 17.12,
+   "end": 22.52,
+   "dur": 5.4,
    "note": "the innkeeper signs the delivery; the wall sign: WITHOUT RATS: PLAYERS DIE IN 4 SECONDS",
-   "text": "Because without rats, new players die in four seconds. The tavern pays for it."
+   "text": "Because if a level-one hero walks straight into the forest, a wolf deletes them in four seconds."
   },
   {
    "id": "06_payoff",
-   "start": 22.7,
-   "end": 26.6,
-   "dur": 3.9,
+   "start": 22.52,
+   "end": 27.34,
+   "dur": 4.82,
    "note": "one swing: LEVEL UP! - and the next rat is already waiting with a stopwatch",
-   "text": "One swing, level up. Next."
+   "text": "These aren't monsters. They're unionized tutorial interns taking hits so you can level up."
   },
   {
    "id": "07_loop",
-   "start": 27.0,
-   "end": 30.8,
-   "dur": 3.8,
+   "start": 27.53,
+   "end": 29.79,
+   "dur": 2.26,
    "note": "up through the hatch, back to the URGENT: 5 RATS board; closing question in the top band",
-   "text": "So, what was your first Level 1 enemy?"
+   "text": "Next time you enter a tavern, remember..."
   }
  ]
 }

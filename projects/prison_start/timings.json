@@ -1,67 +1,67 @@
 {
  "episode": "prison_start",
- "title": "Why do RPG heroes ALWAYS start in prison?",
+ "title": "You just started an RPG and you're ALREADY in jail",
  "fps": 24,
  "resolution": "1080x1920 (180x320 x6 nearest)",
- "total": 31.0,
- "narrator": "not recorded yet",
+ "total": 28.25,
+ "narrator": "Enes clone (tools/tts/shv.py, seed 3000, one pass)",
  "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project prison_start  and  python scripts/voice_pipeline.py --project prison_start --mix --video ../renders/prison_start/prison_start_no_voice.mp4. Each line must fit its slot (start..end).",
  "lines": [
   {
    "id": "01_hook",
-   "start": 0.1,
-   "end": 3.1,
-   "dur": 3.0,
+   "start": 0.02,
+   "end": 3.14,
+   "dur": 3.12,
    "note": "glide in from the corridor, the knight wakes on the cell floor, NEW GAME STARTS HERE over the door",
-   "text": "Why do RPG heroes always start in prison?"
+   "text": "You're already in jail. You didn't even pick a hairstyle yet."
   },
   {
    "id": "02_setup",
-   "start": 3.3,
-   "end": 7.8,
-   "dur": 4.5,
+   "start": 3.32,
+   "end": 7.03,
+   "dur": 3.71,
    "note": "he gets up, looks around; WELCOME LEVEL 1 HERO! poster + a tiny gift box with a red ribbon",
-   "text": "You wake up. No memory. No weapon. But someone made you a welcome poster."
+   "text": "No trial, no crime - just a welcome banner and a gift box."
   },
   {
    "id": "03_bob_arrives",
-   "start": 8.1,
-   "end": 11.3,
-   "dur": 3.2,
+   "start": 7.52,
+   "end": 10.66,
+   "dur": 3.14,
    "note": "Goblin Bob hurries in with his clipboard and knocks on the bars",
-   "text": "Then the jailer shows up. Except... he is not a jailer."
+   "text": "Two seconds later, a guard strolls right up to your cell."
   },
   {
    "id": "04_mid_beat",
-   "start": 11.6,
-   "end": 16.6,
-   "dur": 5.0,
+   "start": 11.22,
+   "end": 15.18,
+   "dur": 3.96,
    "note": "the box: 1 rusty spoon + an UN-LOCKED padlock; Bob pushes the door - it was never locked",
-   "text": "Your starter kit: one rusty spoon. And the door? Never locked."
+   "text": "Hands you a rusty spoon... and opens a door that was never even locked."
   },
   {
    "id": "05_twist",
-   "start": 17.0,
-   "end": 22.3,
-   "dur": 5.3,
+   "start": 15.52,
+   "end": 20.11,
+   "dur": 4.59,
    "note": "Bob shows the clipboard: BUDGET CUT: NO TUTORIAL TAVERN; three more Level 1 heroes wake up in the other cells",
-   "text": "The studio cut the tutorial tavern. A cell is cheaper. Three walls, one door, done."
+   "text": "Turns out you aren't a criminal. The kingdom just cut the budget for a tutorial tavern."
   },
   {
    "id": "06_payoff",
-   "start": 22.7,
-   "end": 26.6,
-   "dur": 3.9,
+   "start": 20.82,
+   "end": 25.67,
+   "dur": 4.85,
    "note": "the knight raises the spoon like a legendary sword - QUEST: KILL GOD; Bob ticks the box",
-   "text": "And ten minutes later, you are off to kill a god."
+   "text": "So they dump every level-one hero in cell block A and tell them to go kill god."
   },
   {
    "id": "07_loop",
-   "start": 27.0,
-   "end": 30.8,
-   "dur": 3.8,
+   "start": 25.86,
+   "end": 28.19,
+   "dur": 2.33,
    "note": "fast push into NEW GAME STARTS HERE; closing question in the top band",
-   "text": "So tell me: which RPG put you in jail first?"
+   "text": "Press New Game, wake up, and somehow..."
   }
  ]
 }

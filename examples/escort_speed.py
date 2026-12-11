@@ -15,11 +15,10 @@ from scenes.kit import box
 from assets.escort_npc import NOBLE, escort_npc, arrow_tip, watch_pos
 from nightkit import sfx
 
-SLUG = 'escort_speed'; TITLE = 'Why do RPG escort NPCs walk at THAT speed?'
-DUR = 31.0; N = int(round(DUR * FPS))
+SLUG = 'escort_speed'; TITLE = 'The most evil speed in gaming history (Walk 2.0 vs NPC 3.1)'   # FINAL (Enes 11 Dec): new 0:00 hook + narrator
 BEATS = [('01_hook', 0.1, 3.1, 'side tracking shot: the knight and the escort NPC (yellow PROTECT arrow) walk across the moonlit courtyard',
           'Why do escort NPCs walk at that cursed speed?'),
-         ('02_speed_mismatch', 3.3, 7.6, 'WALK 2.0: the NPC overtakes him (NPC 3.1); RUN 5.0: now the knight shoots far ahead',
+         ('02_setup', 3.3, 7.6, 'WALK 2.0: the NPC overtakes him (NPC 3.1); RUN 5.0: now the knight shoots far ahead',
           'Walk, and he overtakes you. Run, and you leave him behind.'),
          ('03_npc_stops', 7.9, 11.2, 'three steps too far: the NPC freezes and stares at a blank wall - TOO FAR!',
           'Three steps too far, and he just... stops. Stares at a wall.'),
@@ -31,7 +30,12 @@ BEATS = [('01_hook', 0.1, 3.1, 'side tracking shot: the knight and the escort NP
           'Two metres from the exit. One pebble. Gone.'),
          ('07_loop', 27.0, 30.8, 'the camera pulls back over the moonlit courtyard; closing question in the top band',
           'So, what was the worst escort mission you ever played?')]
-def write_timings_file(): return write_timings(SLUG, TITLE, DUR, BEATS)
+# FINAL (Enes 11 Dec 2026): his new narration (tools/tts/shv.py, one clone voice), placed on the beats; word-pop subtitles
+VOICE_ANCHORS = {'02_setup': 3.3, '03_npc_stops': 8.2, '04_mid_beat': 11.6, '05_twist': 17.3, '06_payoff': 22.3}
+VOICE, DUR = place_voice_tight(SLUG, VOICE_ANCHORS, measure=True)                # 11 Dec evening: the video ends 0.12 s after the last word (no padding to 31 s)
+N = int(round(DUR * FPS))
+BEATS = voice_beats(BEATS, VOICE, SLUG)
+def write_timings_file(): return write_timings(SLUG, TITLE, DUR, BEATS, extra=dict(narrator='Enes clone (tools/tts/shv.py, seed 3000, one pass)') if VOICE else None)
 
 # ======================= beats =======================
 T_PASS = (3.2, 5.2)                      # the NPC speeds past the walking knight
@@ -42,7 +46,7 @@ T_STUTTER = [(11.5, 12.4), (13.4, 14.2), (15.2, 16.1)]   # the knight's runs (be
 T_WATCH = (17.4, 18.0)                   # the NPC lifts the wrist, checks the stopwatch, smirks
 T_TRIP = (22.6, 23.05); T_TOWALL = (23.05, 24.2); T_WALLWALK = 24.2
 T_HEAD = (24.3, 24.8)                    # the knight grabs his head
-TAGS = (3.3, 7.4); TOO_FAR = (8.3, 10.6); METER = (11.5, 16.6); BADGE = (17.55, 22.0); Q_T0 = 27.0
+TAGS = (3.3, 7.4); TOO_FAR = (8.3, 10.6); METER = (11.5, 16.6); BADGE = (17.55, 22.0); Q_T0 = 26.75   # tight end: just before 07_loop, >= 2.5 s on screen
 POPUPS = [('speed tags', *TAGS), ('TOO FAR!', *TOO_FAR), ('speed meter', *METER), ('PAID BY THE HOUR badge', *BADGE), ('closing question', Q_T0, DUR)]
 
 # ======================= paths =======================
@@ -139,8 +143,9 @@ def cam_close(t):
 SH_FROZEN = shot((2.0, 1.45, 6.2), (0.25, 1.3, 9.2), 60, 0.008, 0.02)            # the NPC frozen in front, the knight far ahead
 SH_GATE = shot((-0.2, 1.45, 13.1), (0.6, 1.1, 15.6), 64, 0.006, 0.02)          # the pebble, the wall walk, the knight at the gate
 SH_PULL = shot((0.4, 6.2, 4.6), (0.8, 1.6, 14.8), 62, 0.0, 0.0)                 # pull back over the courtyard
-CAM = CamPath([(0, 0, cam_track), (7.6, 8.6, SH_FROZEN), (11.15, 11.9, cam_side), (16.7, 17.5, cam_close), (22.1, 22.75, SH_GATE),
-               (26.8, 30.4, SH_PULL)])
+CAM = CamPath([(0, 0, cam_track), (7.6, 8.6, SH_FROZEN), (11.15, 11.9, cam_side), (16.7, 17.5, cam_close),
+               (22.1, 22.75, SH_GATE, dict(orbit=(NX, 14.85))),        # FINAL fix: round the NPC (the straight glide went through his hat, 22.38 s)
+               (26.35, DUR - 0.25, SH_PULL)])                         # the pull back fits the tight end
 def cam_at(t): return CAM(t)
 
 # ======================= render =======================
@@ -168,8 +173,10 @@ def render3d(t, cam=None):
     return fr
 
 # ======================= 2D =======================
-TITLE_T = BigText([[('WHY DO ESCORT NPCS', WHT)], [('WALK AT THAT', WHT)], [('CURSED SPEED?', YEL)]], 0.0, 3.1, 0.04, sc=7, pop=False)
-QUESTION = BigText([[('WORST ESCORT MISSION ', WHT), ('IN GAMING?', YEL)]], Q_T0, 1e9, 0.191, sc=5)
+TITLE_T = BigText([[('WALK: 2.0', WHT)], [('NPC: 3.1', YEL)]], 0.0, 3.0, 0.04, sc=15, pop=False)       # 0:00 hook: 2 rows, one glance (white: contrast on navy)
+SUBS = voice_subs(SLUG, VOICE, hil=('evil', 'speed', 'history', 'walk', 'npc', 'sprint', 'freeze', 'wall', 'two', 'five', 'three', 'point', 'one',
+                                    'purpose', 'coding', 'guild', 'hour', 'exit', 'pebble', 'twenty', 'minutes', 'escort', 'closely'))
+QUESTION = BigText([[('WORST ESCORT MISSION', WHT)], [('IN GAMING?', YEL)]], Q_T0, 1e9, 0.1805, sc=5, gap=6)   # 2 rows inside 18-22 %, >= 8 % side margins
 def ui(t, fr):
     cv = Canvas()
     if TAGS[0] <= t < TAGS[1]:                                                      # speed tags over the heads
@@ -226,6 +233,7 @@ def frame_final(t):
     for c, tex, kw in decs: arr = decal(arr, fr, c, tex, **kw)
     arr = ui(t, fr).apply(arr)
     for b in (TITLE_T, QUESTION): arr = b.apply(arr, t)
+    if SUBS is not None: arr = SUBS.apply(arr, t)
     return arr
 def frame_clean(t, cam=None):
     fr = render3d(t, cam); arr = final_rgb(fr.img)
@@ -247,6 +255,8 @@ def thumbnail(out):
 def qa_frame(t):
     fr = render3d(t); cv = ui(t, fr); boxes = list(cv.boxes)
     if QUESTION.on(t): boxes.append(('question', QUESTION.box))
+    if TITLE_T.on(t): boxes.append(('hook text', TITLE_T.box))
+    boxes.append(('subtitle', sub_box(SUBS, t)))
     heads = [('knight', head_c(fr.KP), 0.2), ('npc', head_c(fr.NP), 0.2)]
     near = [('knight', knight_q(dict(fr.KP))), ('npc', escort_npc(dict(fr.NP), t))]
     return fr, dict(boxes=boxes, heads=heads, near=near, near_min=0.45)
@@ -293,8 +303,8 @@ def build_audio(path):
         if t0 >= DUR - 0.05: break
         m.thud(t0, 85, 0.07, 0.18, 9100 + k)
     for k, mm in enumerate((67, 66, 65, 64)): m.tone(T_HEAD[0] + 0.1 + k * 0.35, mm, 0.34, 0.03, 'saw', dec=2.5, buf='mus')   # wah-wah-wah-waah
-    m.pad(26.6, DUR + 0.5, [48, 52, 55, 59], 0.018)
-    m.whoosh(26.8, 1.2, 0.04, 9300, 200, 1800); m.menu_tick(Q_T0, 0.05)
+    m.pad(26.3, DUR + 0.5, [48, 52, 55, 59], 0.018)
+    m.whoosh(26.35, 1.2, 0.04, 9300, 200, 1800); m.menu_tick(Q_T0, 0.05)
     return m.save(path, mus_duck_db=0.0, bed_duck_db=0.0, fade_out=0.02)
 
 if __name__ == '__main__':

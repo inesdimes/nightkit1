@@ -10,16 +10,18 @@ import numpy as np, soundfile as sf, torch, torchaudio
 from scipy.signal import resample_poly
 REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 TTS_DIR=os.environ.get('TTS_DIR',os.path.join(REPO,'tts')); REF=os.environ.get('ENES_REF',os.path.join(REPO,'voice','enes_ref_main.wav'))
-ap=argparse.ArgumentParser(); ap.add_argument('name'); ap.add_argument('--seeds',type=int,default=6); ap.add_argument('--reuse',action='store_true'); ap.add_argument('--force',default='',help='k_i=seed,... (a take heard right by ear/Whisper)'); a=ap.parse_args()
+ap=argparse.ArgumentParser(); ap.add_argument('name'); ap.add_argument('--seeds',type=int,default=6); ap.add_argument('--reuse',action='store_true'); ap.add_argument('--force',default='',help='k_i=seed,... (a take heard right by ear/Whisper)')
+ap.add_argument('--lead',type=float,default=0.0,help='silence before the first sentence, s (11 Dec: VC swallows the very first word without it)')
+ap.add_argument('--sil',type=float,default=0.35,help='silence between the sentences, s'); a=ap.parse_args()
 FORCE={x.split('=')[0]:int(x.split('=')[1]) for x in a.force.split(',') if x}
 mod=importlib.import_module(a.name); KEYS=[(f'{k}_{i}',x[0].replace('*','')) for k,ss in mod.D for i,x in enumerate(ss)]
 import fp_check_lib as C
-SIL=0.35
+SIL=a.sil
 src=os.path.join(TTS_DIR,a.name+'_src'); parts=[]; spans=[]; pos=0; sr0=None
 for nm,_ in KEYS:
     y,sr0=sf.read(os.path.join(src,nm+'.wav')); y=y if y.ndim==1 else y.mean(1)
     parts+=[y,np.zeros(int(SIL*sr0))]; spans.append((pos,pos+len(y))); pos+=len(y)+int(SIL*sr0)
-whole=np.concatenate(parts); wp=os.path.join(TTS_DIR,a.name+'_whole_src.wav'); sf.write(wp,whole,sr0)
+whole=np.concatenate([np.zeros(int(a.lead*sr0))]+parts) if a.lead>0 else np.concatenate(parts); spans=[(s0+int(a.lead*sr0),s1+int(a.lead*sr0)) for s0,s1 in spans]; wp=os.path.join(TTS_DIR,a.name+'_whole_src.wav'); sf.write(wp,whole,sr0)
 def norm(s): return [w for w in re.sub(r"[^a-z0-9' ]",' ',s.lower().replace('-',' ')).split() if w]
 from transformers import pipeline
 asr=pipeline('automatic-speech-recognition',model='openai/whisper-small.en',device=0)

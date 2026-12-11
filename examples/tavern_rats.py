@@ -19,8 +19,7 @@ from assets.shop_counter import trapdoor
 from assets.wooden_barrel import wooden_barrel
 from nightkit import sfx, fx
 
-SLUG = 'tavern_rats'; TITLE = 'Why does EVERY RPG start with basement rats?'
-DUR = 31.0; N = int(round(DUR * FPS))
+SLUG = 'tavern_rats'; TITLE = "Every RPG starts with 5 basement rats... here's the dark reason"   # FINAL (Enes 11 Dec): new 0:00 hook + narrator
 BEATS = [('01_hook', 0.1, 3.1, 'from the URGENT: 5 RATS board to the bar: the innkeeper points at the cellar hatch, the knight nods',
           'Why does every RPG start with rats in the basement?'),
          ('02_setup', 3.3, 7.6, 'the knight goes down the hatch; the innkeeper fakes panic - his other hand holds a calm coffee behind his back',
@@ -35,7 +34,12 @@ BEATS = [('01_hook', 0.1, 3.1, 'from the URGENT: 5 RATS board to the bar: the in
           'One swing, level up. Next.'),
          ('07_loop', 27.0, 30.8, 'up through the hatch, back to the URGENT: 5 RATS board; closing question in the top band',
           'So, what was your first Level 1 enemy?')]
-def write_timings_file(): return write_timings(SLUG, TITLE, DUR, BEATS)
+# FINAL (Enes 11 Dec 2026): his new narration (tools/tts/shv.py, one clone voice), placed on the beats; word-pop subtitles
+VOICE_ANCHORS = {'02_setup': 4.0, '03_rat_faceoff': 7.9, '04_mid_beat': 11.5, '05_twist': 17.2, '06_payoff': 22.6}
+VOICE, DUR = place_voice_tight(SLUG, VOICE_ANCHORS)                  # 11 Dec evening: the video ends 0.12 s after the last word (no padding to 31 s)
+N = int(round(DUR * FPS))
+BEATS = voice_beats(BEATS, VOICE, SLUG)
+def write_timings_file(): return write_timings(SLUG, TITLE, DUR, BEATS, extra=dict(narrator='Enes clone (tools/tts/shv.py, seed 3000, one pass)') if VOICE else None)
 
 # ======================= beats =======================
 T_POINT = (0.35, 3.1)                        # the innkeeper points at the hatch, fake panic
@@ -55,7 +59,7 @@ T_WATCH = 21.4                               # the next rat sits up with its sto
 T_WIND = (22.55, 22.85); T_HIT = 23.05; T_SWING = (22.85, 23.1)
 T_POOF = (23.1, 23.8); T_LVL = (23.4, 25.3)
 T_NEXT = (25.6, 26.5)                        # the stopwatch rat clicks, tucks it away, steps up
-T_UP = 26.95                                 # hidden cut 2 (bright): cellar -> tavern
+T_UP = 26.95                                 # FINAL: a clean hard cut, cellar -> the URGENT: 5 RATS board (no climb through the floor)
 Q_T0 = 27.0
 CARD_DELIV = (12.0, 14.2); LABEL_RAT = (9.45, 11.2)            # the label waits for the side view (not during the glide)
 POPUPS = [('LVL 1 RAT label', *LABEL_RAT), ('WEEKLY DELIVERY card', *CARD_DELIV), ('LEVEL UP!', *T_LVL), ('closing question', Q_T0, DUR)]
@@ -309,7 +313,8 @@ SH_BAR = shot((0.75, 1.55, 1.15), (3.3, 1.35, 3.35), 60, 0.012, 0.03)           
 SH_BACK = shot((4.62, 2.05, 3.8), (1.75, 0.35, 2.45), 60, 0.01, 0.02)               # over the innkeeper's shoulder: the coffee behind his back
 SH_HOLE = shot((1.75, 2.3, 1.2), (1.55, 0.0, 2.5), 58, 0.0, 0.0)                    # above the hatch, the knight sinks out of sight
 SH_DIVE = shot((1.6, 0.35, 2.5), (1.6, -1.0, 2.52), 58, 0.0, 0.0)                    # into the black hole
-SH_RISE = shot((1.62, 0.25, 2.35), (1.55, 1.8, 3.4), 62, 0.0, 0.0)                    # (loop) up out of the hole
+SH_RISE = shot((1.62, 0.25, 2.35), (1.55, 1.8, 3.4), 62, 0.0, 0.0)                    # (loop) up out of the hole (no longer used: FINAL cuts)
+SH_BOARD_W = shot((0.81, 1.52, 8.06), (1.15, 1.45, 9.9), 56, 0.0, 0.0)              # FINAL: 0.5 m back from SH_BOARD, pushes in to frame 0
 # cellar
 SH_TOP = shot((1.35, 1.2, 33.95), (0.0, 1.55, 31.85), 62, 0.0, 0.01)               # from the cellar floor: the knight comes down the stairs from the bright hatch
 SH_FACE = shot((1.45, 1.15, 34.8), (-0.9, 0.8, 34.8), 60, 0.01, 0.02)             # side-on from the right (the sign wall stays behind the lens)
@@ -319,9 +324,9 @@ SH_SIGN = shot((0.9, 1.0, 32.9), (2.55, 1.72, 34.45), 62, 0.006, 0.02)          
 SH_HIT = shot((1.55, 1.2, 34.95), (-0.9, 0.8, 34.95), 64, 0.008, 0.02)             # side-on from the right: the swing, LEVEL UP!, the stopwatch rat
 SH_CLIMB = shot((0.05, 2.25, 31.55), (0.0, 3.2, 30.85), 66, 0.0, 0.0)               # up into the bright hatch
 CAM_T = CamPath([(0, 0, SH_BOARD), (0.0, 1.7, SH_BAR), (4.45, 5.6, SH_BACK, dict(arc=0.3)), (5.9, 6.7, SH_HOLE), (7.2, T_DOWN, SH_DIVE)])
-CAM_L = CamPath([(0, 0, SH_RISE), (T_UP, T_UP + 0.01, SH_RISE), (T_UP + 0.05, 29.2, SH_BOARD, dict(arc=0.25))])
+CAM_L = CamPath([(0, 0, SH_BOARD_W), (T_UP + 0.05, DUR, SH_BOARD)])               # ends exactly on frame 0 (the loop)
 CAM_C = CamPath([(0, 0, SH_TOP), (T_DOWN, T_DOWN + 0.01, SH_TOP), (8.55, 9.4, SH_FACE), (11.2, 12.0, SH_DOOR), (13.15, 13.9, SH_CRATE),
-                 (16.55, 17.35, SH_SIGN), (21.1, 22.2, SH_HIT), (26.3, T_UP, SH_CLIMB)])
+                 (16.55, 17.35, SH_SIGN), (21.1, 22.2, SH_HIT)])
 def cam_at(t):
     if t < T_DOWN: return CAM_T(t)
     if t >= T_UP: return CAM_L(t)
@@ -361,8 +366,11 @@ def render3d(t, cam=None):
     return fr
 
 # ======================= 2D =======================
-TITLE_T = BigText([[('WHY DOES EVERY RPG', WHT)], [('START WITH', WHT)], [('BASEMENT RATS?', YEL)]], 0.0, 3.1, 0.04, sc=7, pop=False)
-QUESTION = BigText([[('WHAT WAS YOUR FIRST ', WHT), ('LVL 1 ENEMY?', YEL)]], Q_T0, 1e9, 0.191, sc=5)
+TITLE_T = BigText([[('LVL 1: ', WHT), ('5 RATS', YEL)]], 0.0, 3.0, 0.045, sc=12, pop=False)               # 0:00 hook: one glance
+QUESTION = BigText([[('WHAT WAS YOUR FIRST', WHT)], [('LVL 1 ENEMY?', YEL)]], Q_T0, 1e9, 0.1805, sc=5, gap=6)  # 2 rows inside 18-22 %
+SUBS = voice_subs(SLUG, VOICE, hil=('dragons', 'basement', 'five', 'rats', 'panicked', 'hero', 'rodents', 'infestation', 'backstage', 'tuesday',
+                                    'level-one', 'forest', 'wolf', 'four', 'monsters', 'unionized', 'interns', 'level', 'up', 'tavern', 'remember'),
+                  line_y={'02_setup': 0.79, '04_mid_beat': 0.78, '05_twist': 0.79})   # tools/qa/sub_place.py: faces low in those shots + the crate label
 DELIV = Card('WEEKLY DELIVERY card', [('WEEKLY DELIVERY:', GOLD, 2), ('5 RATS', WHT, 3)], *CARD_DELIV, cx=0.5, y=0.12)
 LVL_T = BigText([[('LEVEL UP!', GOLD)]], T_LVL[0], T_LVL[1], 0.115, sc=9)
 def ui(t, fr):
@@ -386,8 +394,7 @@ def frame_final(t):
     for b in (TITLE_T, LVL_T, QUESTION): arr = b.apply(arr, t)
     k = max(win(t, T_DOWN - 0.22, T_DOWN + 0.18, 0.2) * 1.0, 0.0)                    # the dive: black
     if k > 0: arr = fade(arr, min(1.0, k * 1.15), (0, 0, 0))
-    k2 = win(t, T_UP - 0.2, T_UP + 0.2, 0.2)                                          # the climb: warm light
-    if k2 > 0: arr = fade(arr, min(1.0, k2 * 1.1), (255, 214, 160))
+    if SUBS is not None: arr = SUBS.apply(arr, t)                                     # (FINAL: no warm wash at the cut any more)
     return arr
 def frame_clean(t, cam=None):
     fr = render3d(t, cam); arr = final_rgb(fr.img)
@@ -415,8 +422,14 @@ def thumbnail(out):
     os.makedirs(os.path.dirname(out), exist_ok=True); Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).save(out); return out, box_
 def qa_frame(t):
     fr = render3d(t); cv = ui(t, fr); boxes = list(cv.boxes)
-    for nm, b in (('question', QUESTION), ('LEVEL UP!', LVL_T)):
+    for nm, b in (('question', QUESTION), ('LEVEL UP!', LVL_T), ('hook text', TITLE_T)):
         if b.on(t): boxes.append((nm, b.box))
+    boxes.append(('subtitle', sub_box(SUBS, t)))
+    if fr.crate:                                                                          # the TUTORIAL RATS label (part of the joke): keep it clear
+        pr = [fr.proj(np.asarray(c_, float)) for c_ in crate_label_corners(*fr.crate)]
+        if all(q is not None for q in pr):
+            xs = [q[0] / W for q in pr]; ys = [q[1] / H for q in pr]
+            if max(xs) > 0 and min(xs) < 1 and max(ys) > 0 and min(ys) < 1: boxes.append(('3D crate label', (max(0, min(xs)), max(0, min(ys)), min(1, max(xs)), min(1, max(ys)))))
     heads = [('knight', head_c(fr.KP), 0.2)]
     if fr.ivis: heads.append(('innkeeper', head_c(fr.IP), 0.22))
     if fr.BP is not None: heads.append(('bob', head_c(fr.BP), 0.22))

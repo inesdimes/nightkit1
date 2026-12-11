@@ -1,12 +1,13 @@
 # Why do RPG escort NPCs walk at THAT speed? - packaging (11 Dec 2026)
-Video `renders/escort_speed/escort_speed_no_voice.mp4` (31.0 s, NO narrator yet) · script `examples/escort_speed.py` (engine `examples/sh_common.py`)
+FINAL video `renders/escort_speed/escort_speed_FINAL.mp4` (29.62 s, tight loop end, narrator + word-pop subtitles; 11 Dec 2026, Enes's 0:00 hook rewrite) · script `examples/escort_speed.py` (engine `examples/sh_common.py`)
 · set `scenes/moonlit_courtyard` (deep navy night) · new asset `assets/escort_npc.py` · timings `projects/escort_speed/timings.json`
 (7 narrator slots + suggested lines) · thumbnail `renders/escort_speed/thumbnail.png`.
-Narrator: one take per line (01_..07_), then `python scripts/voice_pipeline.py --project escort_speed` and
-`python scripts/voice_pipeline.py --project escort_speed --mix --video ../renders/escort_speed/escort_speed_no_voice.mp4`.
+Narrator (FINAL): Enes clone, one voice for every line (`tools/tts/shv.py`: Kokoro -> ChatterboxVC, ONE pass, seed 3000, ONE shared pitch shift),
+clean + mix `scripts/voice_pipeline.py --project escort_speed --mix` (pad >= 0.06 s, ducking -9 dB, -14 LUFS / -1 dBTP), 0:00 hook text "WALK: 2.0 / NPC: 3.1".
 
 ## 1. YouTube title (max 60 chars)
-Why do RPG escort NPCs walk at THAT speed? 🚶‍♂️💢
+The most evil speed in gaming history (Walk 2.0 vs NPC 3.1) 🚶‍♂️💢
+(Enes's title, 11 Dec; 65 characters incl. emoji - over the 60-character mobile limit, may be cut on phones)
 
 ## 2. YouTube description
 Too fast to walk beside, too slow to run with: every RPG escort quest turns your hero into a stop-and-go machine.

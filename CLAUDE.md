@@ -40,6 +40,9 @@ Ana kural seti (Enes, 8 Dec 2026). 7 Dec "Veriye dayali uretim kurallari" listes
 - 0.0 saniye doğrudan hareketli başlayacak; yürüme/bekleme boşlukları kesilecek.
 - İlk konuşulan cümle **0.1 sn**'de başlayacak.
 - Cümle geçişleri sıkı olacak ancak bir sonraki cümlenin ilk hecesi yutulmayacak (min **0.08 sn** temiz geçiş boşluğu).
+- Shorts videolarını yapay olarak 31.0 sn'ye doldurmak için son 2 cümle arasına veya son kelimenin arkasına sessizlik ekleme;
+  `06_payoff` -> `07_loop` arası max **0.40 sn**, son kelimeden video bitimine kadar max **0.15 sn** olsun (toplam süre 28–35 sn aralığında dinamik bitsin)
+  (Enes, 11 Dec 2026; `sh_common.place_voice_tight`: 0.35 sn + 0.12 sn).
 - Ölü bitiş sessizliği max **0.2 sn**; son cümle 0.0 sn'deki açılış sorusuna kesintisiz bağlanacak şekilde loop yazılacak (örn. "Just stop and ask yourself..." -> "Why do...").
 
 ### 2. BAŞLIK, HOOK VE GLOBAL KİTLE SİNYALİ (KRİTİK)
@@ -47,6 +50,8 @@ Ana kural seti (Enes, 8 Dec 2026). 7 Dec "Veriye dayali uretim kurallari" listes
 - Şifreli/iç espri başlıklar (örn. `"your turn, dear."`, `"Gormie..."`) KESİNLİKLE YASAK — oyun kelimesi eksik olduğunda YouTube videoyu global oyun havuzu yerine yerel (TR) akışa itiyor ve ilk saniye kalma oranı çöküyor.
 - Her başlıkta en az bir net İngilizce oyun terimi bulunacak (`Final Boss`, `RPG`, `NPC`, `Dungeon`, `Loot`, `HP`, `Health Bar`, `Bridge Troll` vb.).
 - İlk konuşulan cümle başlıktaki soruyu birebir soracak; sürprizi/ters köşeyi ilk 15 saniyede SPOIL ETMEK YASAK.
+- **0:00 ekran yazısı (kanca) max 2-4 kelime / max 2 satır** (4 satırlık uzun "Why do..." bloğu yasak): dev, yüksek kontrastlı, tek bakışta okunur
+  (örn. `JAIL AGAIN?!`, `LVL 1: 5 RATS`, `WALK: 2.0` / `NPC: 3.1`) (Enes, 11 Dec 2026).
 
 ### 3. TON VE GÖRSEL PAYOFF
 - Öncelik: Zeki oyun mantığı komedisi, kuru meta-mizah veya karanlık/ironik ters köşe.

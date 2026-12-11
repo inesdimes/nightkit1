@@ -4,7 +4,43 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (11 Dec 2026, morning) - Batch: 3 no-voice Shorts + 3 sets + characters + catalog v2 (+ Crash Court pilot in its own repo)
+## (newest) (11 Dec 2026, evening) - tight loop ends for the 3 FINALs (Enes: hooks, voice, mix, BUDGET CUT, tavern cut 100 % approved)
+- No padding to 31.0 s any more (new CLAUDE.md s.1 rule): `sh_common.place_voice_tight` -> 07_loop starts 0.35 s after the last word of
+  06_payoff, the video ends ~0.12 s (<= 0.15, frame-rounded) after the last word; DUR comes from the voice. `measure=True` (escort) takes
+  the real word edges from the clean clips (-40 dB of peak) instead of the nominal 0.08 s pad.
+- prison_start_FINAL 28.25 s: QUEST card 23.55-24.85, question 25.65 (2.6 s on screen), the push onto NEW GAME STARTS HERE now 24.7-25.6
+  (new SH_SIGN_A) so the sign is under the 18-22 % band before the question shows (it overlapped in the first 0.5 s before);
+  line 06 subtitle split by time 0.70 / 0.74 / 0.78 / 0.50 ("god" under the sign) from `tools/qa/sub_place.py --table` (LineY now takes
+  [(from t, y), ...] inside one line). Gap 0.34 s, tail 0.13 s (measured). Own QA every frame: only box-edge touches (3.29/3.58 line 02,
+  unchanged + approved; 22.54 one glide frame, "hero" beside the knight's head). qa_run skips face/bottom checks for '3D ...' boxes
+  (tavern's crate label decal is only for the subtitle test).
+- tavern_rats_FINAL 29.83 s: only DUR (cut 26.95, question 27.0 = 2.83 s). Gap 0.34 s, tail 0.12 s.
+- escort_speed_FINAL 29.62 s: question on 2 rows `WORST ESCORT MISSION` / `IN GAMING?` (22 % side margins) at 26.75 (2.88 s), the pull back
+  26.35 -> DUR-0.25, music pad + whoosh moved. Gap 0.35 s, tail 0.145 s.
+- qa_check: tavern PASS, escort PASS, prison WARN (bottom 15 % = the knight's white armour at the bottom of the sign shot, false positive).
+
+## (11 Dec 2026, afternoon) - FINALs of the 3 batch Shorts: new 0:00 hook texts + clone narrator + word-pop subtitles
+Enes's spec (no approvals in between): `../renders/<slug>/<slug>_FINAL.mp4` (+ `.srt`, `_qa.json`, `_qa_sheet.png`) for prison_start,
+tavern_rats, escort_speed; all 31.0 s, 1080x1920, -14.0/-14.1 LUFS, TP -1.1/-1.5 dBTP, dead end 0.00 s, every line +14.4..+22.2 dB over the bed.
+- 0:00 hook text (new CLAUDE.md s.2 rule: max 2-4 words / 2 lines): `JAIL AGAIN?!`, `LVL 1: 5 RATS`, `WALK: 2.0` / `NPC: 3.1`.
+  Closing questions on 2 rows inside the 18-22 % band (sh_common.BigText got `gap`). YouTube titles in `captions/<slug>.md` = Enes's.
+- prison: BUDGET CUT stamp now slams at 17.4 and the clipboard shot holds still to 19.6 (clones 19.85/20.3/20.75, step 21.95, cameras moved).
+  tavern: no glide up through the wooden floor - hard cut at 26.95 to the board, slow push back onto frame 0's framing (loop), warm wash removed.
+  escort: only the hook text + one bug fix: the 22.1-22.75 camera glide went straight through the NPC's hat (22.38 s, also in the no-voice
+  version) -> `orbit` round him (>= 0.95 m from the NPC, >= 1.35 m from the knight).
+- Narrator = Enes clone, ONE voice: `tools/tts/shv.py` (Kokoro bm_george, speed 1.20 / same pitch + gain for every line, no stress) ->
+  `tools/tts/vc_whole.py <psv|trv|esv> --seeds 1 --lead 0.4 [--sil 0.4]` (seed 3000 only, one pass per video; `--lead` fixes the swallowed first
+  word) -> `shv.py pitch` (ONE -1.11 st shift for all 21 lines, every line within 0.83 st of the target) -> `projects/<slug>/audio/voice_raw/` ->
+  `scripts/voice_pipeline.py` (pad 0.08, -9 dB ducking, -14 / -1). VC slips fixed only through the Kokoro reading text (punctuation).
+- Placement + subtitles: `sh_common.place_voice` (anchors per episode, gap >= 0.15 s, last line ends 0.12 s before the loop),
+  `tools/tts/clip_words.py <slug>` (Whisper word times on the clean clips), `sh_common.voice_subs(line_y=...)` (word-pop, height per line),
+  `tools/qa/sub_place.py <script>` (finds the height per line with no face / 2D box under the words). One-shot: `bash tools/short_final.sh <slug> <prefix>`.
+- QA: own QA (PART=qa) prison 0 / escort 0 / tavern 1 (near-plane at 7.83 s = inside the black hatch dive, invisible); qa_check escort PASS,
+  tavern PASS, prison WARN (bottom 15 % at 28.5-30.9 s = the knight's white armour, same false positive as the no-voice version);
+  `scripts/qa_check.py` frame-0 title test now counts the house yellow too (it drops under luma 180 after the VHS pass).
+- Open: Enes's new first lines do not speak the title question (CLAUDE.md s.2 still asks for it); tavern / escort titles are > 60 characters.
+
+## (11 Dec 2026, morning) - Batch: 3 no-voice Shorts + 3 sets + characters + catalog v2 (+ Crash Court pilot in its own repo)
 Enes's Gemini batch brief (5 jobs, no approvals in between). Progress log: `BATCH_PROGRESS.md`.
 - Shared 9:16 engine `examples/sh_common.py` (imports dns_common read-only: 180x320 x6, ps1 dither, CamPath, Frame3D, decals, Actor, Mix;
   BigText / Card / label_at HUD, write_timings, make_thumb, qa_run = face boxes + popup gaps + question band + bottom zone + near plane)

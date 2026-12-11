@@ -1,13 +1,14 @@
 # Why do RPG heroes ALWAYS start in prison? - packaging (11 Dec 2026)
-Video `renders/prison_start/prison_start_no_voice.mp4` (31.0 s, NO narrator yet) · script `examples/prison_start.py` (engine `examples/sh_common.py`)
+FINAL video `renders/prison_start/prison_start_FINAL.mp4` (28.25 s, tight loop end, narrator + word-pop subtitles; 11 Dec 2026, Enes's 0:00 hook rewrite) · script `examples/prison_start.py` (engine `examples/sh_common.py`)
 · set `scenes/dungeon_prison` (cold green) · timings `projects/prison_start/timings.json` (7 narrator slots + suggested lines)
 · thumbnail `renders/prison_start/thumbnail.png`.
-Narrator: record one take per line (01_..07_), then `python scripts/voice_pipeline.py --project prison_start` and
-`python scripts/voice_pipeline.py --project prison_start --mix --video ../renders/prison_start/prison_start_no_voice.mp4`.
+Narrator (FINAL): Enes clone, one voice for every line (`tools/tts/shv.py`: Kokoro -> ChatterboxVC, ONE pass, seed 3000, ONE shared pitch shift),
+clean + mix `scripts/voice_pipeline.py --project prison_start --mix` (pad >= 0.06 s, ducking -9 dB, -14 LUFS / -1 dBTP), 0:00 hook text "JAIL AGAIN?!".
 Rules: CLAUDE.md s.5: 5 blocks, no brand tag, EN thumbnail only. EN YouTube: post 01:00 TR, video language English.
 
 ## 1. YouTube title (max 60 chars)
-Why do RPG heroes ALWAYS wake up in prison? ⛓️🎮
+You just started an RPG and you're ALREADY in jail ⛓️🎮
+(Enes's title, 11 Dec; 54 characters incl. emoji)
 
 ## 2. YouTube description
 Morrowind on a prison ship, Oblivion in a cell, Skyrim on the prisoner cart: the classic RPG opening is always a jail at Level 1.

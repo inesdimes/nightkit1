@@ -1,7 +1,8 @@
 """Render a no-voice Short built on examples/sh_common.py: parallel parts + audio, concat, two-pass loudnorm (-14 LUFS / -1 dBTP,
 re-measured after the AAC encode), then scripts/qa_check.py --mode short and the thumbnail.
     python tools/render_short.py examples/prison_start.py --slug prison_start [--prefix ps] [--parts 7] [--no-thumb]
-Output: ../renders/<slug>/<slug>_no_voice.mp4 (+ _qa.json, _qa_sheet.png, thumbnail.png)"""
+Output: ../renders/<slug>/<slug>_no_voice.mp4 or --name (+ _qa.json, _qa_sheet.png, thumbnail.png); the silent picture stays in out/<prefix>_video.mp4
+and the music + sfx bed in out/<prefix>.wav (FINAL with a narrator: scripts/voice_pipeline.py --mix --video out/<prefix>_video.mp4 --bed out/<prefix>.wav)"""
 import os, sys, json, subprocess, argparse, importlib.util, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 def run(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', **kw)
@@ -30,6 +31,7 @@ def mux(video, wav, out, lufs=-14.0, tp=-1.0, dur=None):
     return I, TP
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('script'); ap.add_argument('--slug', required=True); ap.add_argument('--prefix')
+    ap.add_argument('--name', help='output file name without .mp4 (default <slug>_no_voice)')
     ap.add_argument('--parts', type=int, default=7); ap.add_argument('--no-thumb', action='store_true'); ap.add_argument('--reuse', action='store_true',
                     help='skip rendering, only concat + mux + QA (parts already in out/)')
     a = ap.parse_args(); prefix = a.prefix or a.slug
@@ -48,7 +50,7 @@ def main():
     open(lst, 'w').write(''.join(f"file '{os.path.join(OUT, f'{prefix}_{lo:05d}.mp4').replace(chr(92), '/')}'\n" for lo, _ in bounds))
     video = os.path.join(OUT, f'{prefix}_video.mp4')
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', video], check=True)
-    out = os.path.join(rd, f'{a.slug}_no_voice.mp4')
+    out = os.path.join(rd, f'{a.name or a.slug + "_no_voice"}.mp4')
     I, TP = mux(video, os.path.join(OUT, f'{prefix}.wav'), out, dur=N / 24.0)
     print(f'wrote {out}  {I} LUFS  TP {TP} dBTP')
     r = run([sys.executable, os.path.join(ROOT, 'scripts', 'qa_check.py'), out, '--mode', 'short']); print(r.stdout[-2500:])
