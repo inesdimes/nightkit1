@@ -6,6 +6,11 @@ Enes writes in Turkish; answer in Turkish.
 1. Read `CONTINUE.md` (video table, open work, next steps) and `PIPELINE.md` (production + QA). Nothing else unless needed.
 2. For a new short or a revision, follow the skill `.claude/skills/nightkit-short` (stop at every STOP gate).
 
+## Üretim altyapısı (10 Dec 2026, Enes)
+1. Yeni bölüm üretirken önce `scenes/CATALOG.md` listesine bak; üst üste iki bölümde aynı renk paletini/mekanı seçme (yayından sonra "Son kullanım" sütununu güncelle).
+2. Gerçek insan sesi kullanıldığında `scripts/voice_pipeline.py` hattını çalıştır (`--project <slug>`, final için `--mix --video ...`);
+   her render sonrasında `scripts/qa_check.py <video> --mode short|long` kontrolünü çalıştır ve `_qa_sheet.png`'ye bak (ön-filtre, QA'nın yerine geçmez).
+
 ## Codex retired (10 Dec 2026, Enes)
 Codex is no longer used. Claude does everything: story check, design, asset code, build, render, thumbnail, captions.
 Stories now come from Enes (written with Gemini): run the rules filter on them as before (skill step 0a), fill gaps, report changes.

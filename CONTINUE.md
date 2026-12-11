@@ -4,7 +4,18 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (10 Dec 2026, evening) - Dungeon Night Shift: first 16:9 long-form episode (no narrator yet)
+## (newest) (10 Dec 2026, night) - Production infrastructure: voice pipeline, auto pre-QA, 5 new modular sets
+- `scripts/voice_pipeline.py`: raw takes (wav/m4a/mp3/ogg) -> PS1 narrator chain (hp 90 / lp 7500, acompressor, dynaudnorm), trim with
+  >= 0.06 s pad + 0.015 s fade (soft tails followed to -50 dB), pauses squeezed to 0.40 s (never < 0.08), ffprobe vs `projects/<slug>/timings.json`
+  (> 1.0 s -> new "dur" suggested). `--mix --video`: -9 dB ducking, voice-over-bed per line, two-pass -14 LUFS / -1 dBTP, `.srt` (not burned).
+- `scripts/qa_check.py <mp4> --mode short|long`: resolution/fps, length (short 28-35, > 37 FAIL), audio, ebur128 LUFS + TP, dead end,
+  frame-0 motion + title (short), bottom 15 % text in the last 5 s (short), 4x4 MM:SS sheet `<video>_qa_sheet.png` + `_qa.json`; exit 1 on FAIL.
+  Calibrated on Potion Hoarder v3 (PASS) and the DNS final (WARN: 0.88 s silent tail, fine for long-form).
+- 5 new sets (`scenes/tavern_inn`, `dungeon_prison`, `moonlit_courtyard`, `item_shop`, `hud_control_room`) + 15 assets + shared `scenes/kit.py`
+  (geometry, text decals, CAMS presets, `render_still`); previews `renders/catalog/` via `tools/scene_catalog.py`; index `scenes/CATALOG.md`.
+- ffmpeg-skill (kajisho5, v4.31.0) was already in `.claude/skills/ffmpeg-skill`; `python3` on this PC is the Store stub -> use `python`.
+
+## (10 Dec 2026, evening) - Dungeon Night Shift: first 16:9 long-form episode (no narrator yet)
 - Enes's Gemini brief "What Happens Inside an RPG Dungeon When You Quit the Game?" - fully automatic, no approvals in between, NO TTS narrator and
   NO narrator subtitles (Enes records the narrator later = Stage 3). 5 acts, 16:9 320x180 x6 = 1920x1080, 24 fps, textured clean look.
 - Code: `examples/dns_common.py` (engine: Timeline from `projects/dungeon_night_shift/timings.json`, CamPath, PS1 DialogBox / Menu + 8-bit blips,
