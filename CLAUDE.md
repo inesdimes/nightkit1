@@ -146,12 +146,12 @@ Not (Claude, 12 Dec): 8-10 eklendi, eski kurallar duruyor. Madde 2'deki "ilk cü
 kutusu biçimini alır. "PS1" sadece 2D kutu/not stilidir; render PS1 modu kapalı kalır (madde 7). `nightkit/cta.py` like toast'ı
 (`ACHIEVEMENT UNLOCKED / LIKE = +1 XP`) oyun içi gibi gizlendiği için kalıyor; Enes onu da 4. duvar dilenciliği sayarsa kaldırılır.
 
-### 11. PİKSEL ŞÖVALYE İLERLEME ÇUBUĞU (Enes, 12 Dec 2026)
-- Tüm yeni 9:16 Shorts videolarında `scripts/progress_bar.py` ile üst `y = 8.5%` güvenli bandında koşan minik piksel Mavi Şövalye ilerleme çubuğu kullanılır; `0:00` hook metni ve kapanış kutusu `y >= 14%` hizasından başlar.
-- Kullanım (Claude, 12 Dec): render içinde `BAR = PB.ProgressBar(DUR, goal=...)` + `frame_final` sonunda `arr = BAR.apply(arr, t)`;
-  bitmiş videoya `python scripts/progress_bar.py --input in.mp4 --output out.mp4 --goal chest|boss|potion|rat` (ses kopyalanır).
-  Kontrol: `--preview <video> --sheet <png>` (0 / 50 / 99 % kareleri; camgöbeği çizgi 8.5 %, mor çizgi 14 %).
-  Çubuğun kapladığı alan y ~2.5-9.5 %, x 5-94 %; bu bantta başka HUD/kart (sağ üst hız kartı vb.) olmaz. Eski videolar (escort_speed vb.) bu kuraldan önce yapıldı.
+### 11. ALT KENARDA KOŞAN PİKSEL ŞÖVALYE (Enes, 12 Dec 2026; aynı günkü üst y = 8.5 % çubuk + "yazılar y >= 14 %" kuralının yerine)
+- Tüm 9:16 Shorts videolarında `scripts/progress_bar.py` ile en alt kenara yaslı (`y = 98.8%`, çizilmiş bar olmadan) soldan sağa koşan kalın dış hatlı piksel Mavi Şövalye eklenir; üst hook/HUD yerleşimi bozulmaz.
+- Kullanım (Claude, 12 Dec): render içinde `RUNNER = PB.Runner(DUR)` + `frame_final` sonunda `arr = RUNNER.apply(arr, t)`;
+  bitmiş videoya `python scripts/progress_bar.py --input in.mp4 --output out.mp4 [--goal none|chest]` (varsayılan none; ses kopyalanır).
+  Kontrol: `--preview <video> --sheet <png>` (0 / 50 / 98 % kareleri; camgöbeği çizgi = 98.8 % ayak hizası).
+  Şövalye ~96 px boyunda, sol kenarı 2.5 %'ten sağ kenarı 94 %'e lineer koşar; kapladığı bant y ~89.7-98.8 %. Bu bantta başka 2D yazı/kart olmaz.
 
 ## End of every session
 Update `CONTINUE.md` (video table + newest work) and `ANALYTICS.md` (new numbers, same day), commit, and **push** (changed 20 Nov 2026, Enes's decision: the PC stays the home of the repo, but GitHub is the shared copy so cloud sessions see the same analytics and state). Start of every PC session: `git pull`. Videos are never committed.
