@@ -2,6 +2,8 @@
 FINAL video `renders/prison_start/prison_start_FINAL.mp4` (28.25 s, tight loop end, narrator + word-pop subtitles; 11 Dec 2026, Enes's 0:00 hook rewrite) · script `examples/prison_start.py` (engine `examples/sh_common.py`)
 · set `scenes/dungeon_prison` (cold green) · timings `projects/prison_start/timings.json` (7 narrator slots + suggested lines)
 · thumbnail `renders/prison_start/thumbnail.png`.
+v2 (12 Dec 2026, Enes): `renders/prison_start/prison_start_FINAL_v2.mp4` - same picture / timing / voice + iron CLANG at 0.0 s (not ducked),
+the closing question is a blue PS1 choice box (FIRST MOVE IN JAIL: > LOOT THE CELL / > RUSH THE DOOR), bottom runner knight (scripts/progress_bar.py).
 Narrator (FINAL): Enes clone, one voice for every line (`tools/tts/shv.py`: Kokoro -> ChatterboxVC, ONE pass, seed 3000, ONE shared pitch shift),
 clean + mix `scripts/voice_pipeline.py --project prison_start --mix` (pad >= 0.06 s, ducking -9 dB, -14 LUFS / -1 dBTP), 0:00 hook text "JAIL AGAIN?!".
 Rules: CLAUDE.md s.5: 5 blocks, no brand tag, EN thumbnail only. EN YouTube: post 01:00 TR, video language English.
@@ -17,7 +19,7 @@ Original PS1-style 3D comedy short coded in Python.
 #gaming #rpg #retrogaming #ps1 #shorts
 
 ## 3. YouTube pinned comment
-Be honest—what's the first RPG that threw you straight into a prison cell at Level 1? 👇
+Be honest—first second in an RPG jail cell: LOOT THE CELL or RUSH THE DOOR? 👇
 
 ## 4. Instagram Reels & TikTok caption
 Send this to your friend who always starts every RPG in a jail cell. ⛓️

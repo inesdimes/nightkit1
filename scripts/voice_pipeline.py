@@ -269,6 +269,13 @@ def stage_mix(a):
     for i in off: win[i:min(N, i + rel)] = 1.0
     g = 1.0 - (1.0 - 10 ** (a.duck / 20)) * smooth(win, int(0.12 * SR))
     mix = bed * g[:, None] + voice[:, None]
+    # stings (12 Dec 2026, CLAUDE.md s.8): hard one-shot SFX laid AFTER the ducking (the 0.0 s CLANG would else be ducked -9 dB by the
+    # narrator who starts at 0.1 s); level: peak = the narrator's loudest peak + --sting-db
+    vpk = float(np.abs(voice).max()) or 1.0
+    for spec in a.sting or []:
+        path, _, at = spec.partition('@'); at = float(at or 0.0); x = ff_decode(path, ch=2)
+        x = x / max(1e-9, float(np.abs(x).max())) * vpk * 10 ** (a.sting_db / 20); i0 = int(round(at * SR)); i1 = min(N, i0 + len(x))
+        mix[i0:i1] += x[:i1 - i0]; print(f' sting {os.path.basename(path)} @ {at:.2f} s, peak {20 * math.log10(vpk) + a.sting_db:+.1f} dBFS (narrator peak {a.sting_db:+.1f} dB), not ducked')
     # voice over bed, per line (house rule >= +12 dB)
     print(f'\n voice over bed per line (ducking {a.duck:+.0f} dB; house rule >= +12 dB):')
     lines_rep = []
@@ -339,6 +346,8 @@ def main(argv=None):
     g.add_argument('--bed-gain', type=float, default=0.0, help='gain for every --bed file, dB')
     g.add_argument('--voice-gain', type=float, default=0.0, help='gain for the narrator before the master, dB')
     g.add_argument('--duck', type=float, default=-9.0, help='bed level while the narrator speaks, dB (default -9)')
+    g.add_argument('--sting', action='append', help='one-shot SFX laid on top AFTER the ducking: path[@seconds] (default @0); repeatable')
+    g.add_argument('--sting-db', type=float, default=0.0, help="sting peak relative to the narrator's loudest peak, dB (default 0)")
     g.add_argument('--lufs', type=float, default=-14.0, help='integrated loudness target (default -14)')
     g.add_argument('--tp', type=float, default=-1.0, help='true peak ceiling, dBTP (default -1.0)')
     g.add_argument('--text', help='subtitle text, one line per clip (default projects/<slug>/lines.txt, else timings.json text)')

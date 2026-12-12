@@ -1,8 +1,8 @@
 {
- "out": "../renders/prison_start/prison_start_FINAL.mp4",
- "srt": "../renders/prison_start/prison_start_FINAL.srt",
+ "out": "../renders/prison_start/prison_start_v2_norunner.mp4",
+ "srt": "../renders/prison_start/prison_start_v2_norunner.srt",
  "lufs": -14.0,
- "true_peak": -1.2,
+ "true_peak": -1.1,
  "duration": 28.25,
  "duck_db": -9.0,
  "lines": [

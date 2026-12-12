@@ -365,7 +365,8 @@ def render3d(t, cam=None):
 
 # ======================= 2D =======================
 TITLE_T = BigText([[('JAIL', WHT), (' AGAIN?!', YEL)]], 0.0, 3.0, 0.045, sc=13, pop=False)                # 0:00 hook: 2 words, one glance
-QUESTION = BigText([[('WHICH RPG PUT YOU', WHT)], [('IN JAIL FIRST?', YEL)]], Q_T0, 1e9, 0.1805, sc=5, gap=6)   # 2 rows inside 18-22 %
+# 12 Dec 2026 (Enes, CLAUDE.md s.9.3): the closing question is now a blue PS1 two-choice box centred on the 18-22 % band (was: WHICH RPG PUT YOU / IN JAIL FIRST?)
+QUESTION = ChoiceBox('FIRST MOVE IN JAIL:', ['LOOT THE CELL', 'RUSH THE DOOR'], Q_T0, 1e9, cy=0.20)
 SUBS = voice_subs(SLUG, VOICE, hil=('jail', 'hairstyle', 'trial', 'crime', 'guard', 'spoon', 'never', 'locked', 'criminal', 'budget', 'tutorial',
                                     'tavern', 'level-one', 'kill', 'god', 'game'),
                   line_y={'01_hook': 0.78, '04_mid_beat': 0.78, '05_twist': 0.78, '06_payoff': [(0, 0.70), (22.56, 0.74), (24.88, 0.78), (25.14, 0.50)]})   # frame scan (sub_place --table): the glide + the push lower his face   # tools/qa/sub_place.py: off faces, the UN-LOCKED tag + padlock
@@ -416,6 +417,13 @@ def qa_frame(t):
     return fr, dict(boxes=boxes, heads=heads, near=near, near_min=0.45)
 
 # ======================= audio =======================
+def build_sting(path):
+    """12 Dec 2026 (CLAUDE.md s.8): the hard retro iron-door / chain CLANG at 0.0 s, as its own one-shot file: voice_pipeline --sting
+    lays it on top AFTER the narrator ducking (in the bed it was ducked -9 dB by the narrator who starts at 0.1 s)"""
+    m = Mix(0.9, (), seed=9)
+    m.clank(0.0, 0.30, 901, 0.85); m.clank(0.012, 0.16, 902, 1.35); m.thud(0.0, 62, 0.22, 0.35, 903); m.nb(0.0, 0.06, 2500, 9000, 0.10, 904)
+    for j, dt in enumerate((0.08, 0.15, 0.21, 0.3)): m.clink(dt, 0.035 * (1 - 0.18 * j), 905 + j, f=2000 + 420 * j)   # the chain settles
+    return m.save(path, mus_duck_db=0.0, bed_duck_db=0.0, fade_out=0.05)
 def build_audio(path):
     m = Mix(DUR, (), seed=7); rng = np.random.default_rng(3); n = m.n
     m.bed += m.lowpass_long(rng.normal(0, 1, n), 30, 220) * 0.10                       # cold stone drone

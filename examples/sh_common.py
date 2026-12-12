@@ -74,6 +74,42 @@ class BigText:
         k *= 1 - seg01(t, self.t1 - 0.08, self.t1) if self.t1 < 1e8 else 1.0
         al = self.a[..., None] * k; return arr * (1 - al) + self.rgb * al
 
+class ChoiceBox:
+    """classic blue PS1 RPG choice box (CLAUDE.md s.9.3, 12 Dec 2026): a title row + '> OPTION' rows, centred at (0.5, cy), full res.
+    Opens in 0.12 s (grows from its middle row), the '>' cursors bob 1 px-step at 3 Hz. box = (x0, y0, x1, y1) fractions."""
+    def __init__(self, title, options, t0, t1, cy=0.20, sc_title=4, sc_opt=5, pad=18):
+        from PIL import ImageDraw as _ID
+        self.t0, self.t1 = t0, t1
+        rows = [(title, (255, 226, 120), sc_title)] + [('> ' + o, WHT, sc_opt) for o in options]; gaps = [10] + [8] * (len(options) - 1) + [0]
+        tw = max(font.width(s, sc) for s, _, sc in rows); th = sum(7 * sc for _, _, sc in rows) + sum(gaps[:-1])
+        w, h = tw + 2 * (pad + 14), th + 2 * pad; x0 = (FW - w) // 2; y0 = int(FH * cy - h / 2)
+        self.box = (x0 / FW, y0 / FH, (x0 + w) / FW, (y0 + h) / FH); self.geo = (x0, y0, w, h)
+        def layer(cur):
+            ov = Image.new('RGBA', (FW, FH), (0, 0, 0, 0)); d = _ID.Draw(ov)
+            d.rounded_rectangle([x0, y0, x0 + w, y0 + h], 10, fill=(0, 0, 0, 255))                           # dark rim
+            d.rounded_rectangle([x0 + 3, y0 + 3, x0 + w - 3, y0 + h - 3], 8, fill=(214, 218, 232, 255))      # light bevel
+            g = np.linspace(0, 1, h - 14)[:, None, None]                                                       # blue gradient fill
+            grad = (np.array([52, 74, 210]) * (1 - g) + np.array([12, 18, 96]) * g).repeat(w - 14, 1).astype(np.uint8)
+            ov.paste(Image.fromarray(np.dstack([grad, np.full(grad.shape[:2], 245, np.uint8)]), 'RGBA'), (x0 + 7, y0 + 7))
+            y = y0 + pad; lx = x0 + pad + 14
+            for k, (s, col, sc) in enumerate(rows):
+                xs = lx + (cur * 2 if s.startswith('> ') else 0)
+                if k == 0: xs = x0 + (w - font.width(s, sc)) // 2                                             # title centred
+                font.text(d, s, xs + 3, y + 3, (4, 6, 40, 255), sc, None); font.text(d, s, xs, y, col + (255,), sc, None)
+                if s.startswith('> '): font.text(d, '>', xs, y, (255, 210, 60, 255), sc, None)
+                y += 7 * sc + gaps[k]
+            a = np.asarray(ov).astype(np.float32); return a[..., :3], a[..., 3] / 255.0
+        self.layers = [layer(0), layer(1)]
+    def on(self, t): return self.t0 <= t < self.t1
+    def apply(self, arr, t):
+        if not self.on(t): return arr
+        rgb, a = self.layers[int((t - self.t0) * 6) % 2]
+        k = min(1.0, (t - self.t0) / 0.12)
+        if k < 1.0:                                                                                           # opening: a horizontal slit grows
+            x0, y0, w, h = self.geo; cyp = y0 + h / 2; half = max(4, h / 2 * k); a = a.copy()
+            a[:int(cyp - half)] = 0; a[int(cyp + half):] = 0
+        al = a[..., None]; return arr * (1 - al) + rgb * al
+
 # ======================= HUD cards (UI canvas 360x640) =======================
 def panel(d, x0, y0, x1, y1, fill=(14, 10, 20, 225), edge=(255, 206, 84), w=2):
     d.rectangle([x0, y0, x1, y1], fill=(0, 0, 0, 255)); d.rectangle([x0 + 2, y0 + 2, x1 - 2, y1 - 2], fill=fill)
@@ -279,6 +315,8 @@ def run(mod, prefix, slug):
         print('wrote', mod.write_timings_file()); sys.exit()
     if os.environ.get('PART') == 'qa':
         qa_run(mod, int(os.environ.get('STEP', '4'))); sys.exit()
+    if os.environ.get('PART') == 'sting':                     # 12 Dec 2026: the 0.0 s hard SFX (voice_pipeline --sting, not ducked)
+        print(mod.build_sting(os.path.join(OUT, f'{prefix}_sting.wav'))); sys.exit()
     if os.environ.get('PART') == 'thumb':
         print(mod.thumbnail(os.path.join(RENDERS, slug, 'thumbnail.png'))); sys.exit()
     D.run(mod, prefix)

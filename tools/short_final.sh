@@ -8,5 +8,7 @@ SLUG=$1; PFX=$2; cd "$(dirname "$0")/.."
 python examples/$SLUG.py timings
 python scripts/voice_pipeline.py --project $SLUG > /dev/null          # clip starts from the fresh timings.json
 python tools/render_short.py examples/$SLUG.py --slug $SLUG --prefix $PFX --name ${SLUG}_bed_only
-python scripts/voice_pipeline.py --project $SLUG --mix --video out/${PFX}_video.mp4 --bed out/$PFX.wav --out ../renders/$SLUG/${SLUG}_FINAL.mp4
+STING=""                                                              # 12 Dec 2026: episodes with build_sting() get the 0.0 s hard SFX on top
+if grep -q '^def build_sting' examples/$SLUG.py; then PART=sting python examples/$SLUG.py > /dev/null; STING="--sting out/${PFX}_sting.wav@0"; fi
+python scripts/voice_pipeline.py --project $SLUG --mix --video out/${PFX}_video.mp4 --bed out/$PFX.wav $STING --out ../renders/$SLUG/${SLUG}_FINAL.mp4
 python scripts/qa_check.py ../renders/$SLUG/${SLUG}_FINAL.mp4 --mode short
