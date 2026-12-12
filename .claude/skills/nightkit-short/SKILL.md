@@ -9,7 +9,13 @@ Stop at every gate marked STOP, show the result in a few lines and wait for Enes
 
 0a. **Rules filter** (Enes, 27 Nov 2026) - every story Enes sends (Gemini since 10 Dec, GPT, Codex or his own; also briefs Enes already approved - since 2 Dec 2026 Codex writes story + design + assets, see `briefs/CODEX_RULES.md`) is checked against `briefs/GPT_STORY_RULES.txt`
    (sections 2-4 + the self-check). Claude completes whatever is missing or weak itself, without asking, and lists in a few lines
-   what was added / changed and why (spoken title question first + the same question as the cover, stakes + urgency in 3 s, re-hook every 5-7 s, head fake, frame 1, hook by 2 s, loop, length, pinned-comment question; no question spoken at the end).
+   what was added / changed and why (zero-warm-up absurd first line (12 Dec, replaces "spoken title question first") + the title question as the cover, stakes + urgency in 3 s, re-hook every 5-7 s, head fake, frame 1, hook by 2 s, loop, length, pinned-comment question; no question spoken at the end).
+   Since 12 Dec 2026 also check CLAUDE.md s.8-10 (they replace "first line asks the title question word for word"):
+   frame 0 = hero close/medium + action or oddity (no empty room / lone sign), one hard retro SFX in the first 0.1 s,
+   2-4 word / 2-line hook text readable in 0.3 s, narrator starts at 0.0-0.1 s and hits the absurd in the first 4 words;
+   at least 2 of the 4 hidden engagement baits (count/stat slip, 0.8-1.0 s pause-to-read board with an absurd last item,
+   blue PS1 two-choice box for the last 2.5-3 s in the top 18-22 % with >= 8 % side margins, a light jab at one player type);
+   no plain "like & subscribe" begging; dynamic end: payoff -> loop <= 0.40 s, last word -> cut 0.12-0.15 s, 28-35 s total.
 0. **Script lint** - `python tools/qa/script_lint.py <narration>`; read the hints (pace, hook, pivot, last line).
 1. **Plan** - a short feasibility plan: what is reused, what is new (models, set), cameras, timing, audio. STOP.
 2. **Asset lock** - one function per character / prop / set (PIPELINE phase 1). Preview them yourself with

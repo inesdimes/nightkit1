@@ -33,7 +33,7 @@ Commit prefix stays `[claude]`.
 
 ## VERİYE DAYALI ÜRETİM, QA VE PAKETLEME KURALLARI (INSERT DISC 2)
 Ana kural seti (Enes, 8 Dec 2026). 7 Dec "Veriye dayali uretim kurallari" listesinin yerine geçer. 1-6 Enes'in metni, olduğu gibi;
-7. bölüm önceki kararlardan bu listede olmayıp hâlâ geçerli olanlar (Claude, 8 Dec).
+7. bölüm önceki kararlardan bu listede olmayıp hâlâ geçerli olanlar (Claude, 8 Dec). 8-10 Enes'in 12 Dec eklemesi, olduğu gibi.
 
 ### 1. SÜRE VE RİTİM KİLİDİ
 - Her Shorts kesinlikle **28–35 saniye** aralığında olacak (üst sınır 37 sn; 38+ sn kurgu onaylanmaz).
@@ -41,7 +41,7 @@ Ana kural seti (Enes, 8 Dec 2026). 7 Dec "Veriye dayali uretim kurallari" listes
 - İlk konuşulan cümle **0.1 sn**'de başlayacak.
 - Cümle geçişleri sıkı olacak ancak bir sonraki cümlenin ilk hecesi yutulmayacak (min **0.08 sn** temiz geçiş boşluğu).
 - Shorts videolarını yapay olarak 31.0 sn'ye doldurmak için son 2 cümle arasına veya son kelimenin arkasına sessizlik ekleme;
-  `06_payoff` -> `07_loop` arası max **0.40 sn**, son kelimeden video bitimine kadar max **0.15 sn** olsun (toplam süre 28–35 sn aralığında dinamik bitsin)
+  `06_payoff` -> `07_loop` arası max **0.40 sn**, son kelimeden video/müzik kesimine kadar tam **0.12–0.15 sn** olsun (toplam süre 28–35 sn aralığında dinamik bitsin; 12 Dec teyit, madde 10)
   (Enes, 11 Dec 2026; `sh_common.place_voice_tight`: 0.35 sn + 0.12 sn).
 - Ölü bitiş sessizliği max **0.2 sn**; son cümle 0.0 sn'deki açılış sorusuna kesintisiz bağlanacak şekilde loop yazılacak (örn. "Just stop and ask yourself..." -> "Why do...").
 
@@ -49,7 +49,7 @@ Ana kural seti (Enes, 8 Dec 2026). 7 Dec "Veriye dayali uretim kurallari" listes
 - Başlık her zaman evrensel bir İngilizce oyun mekaniği sorusu olacak: `"Why do [oyun klişesi]?"` veya `"What if [oyun mekaniği]?"`.
 - Şifreli/iç espri başlıklar (örn. `"your turn, dear."`, `"Gormie..."`) KESİNLİKLE YASAK — oyun kelimesi eksik olduğunda YouTube videoyu global oyun havuzu yerine yerel (TR) akışa itiyor ve ilk saniye kalma oranı çöküyor.
 - Her başlıkta en az bir net İngilizce oyun terimi bulunacak (`Final Boss`, `RPG`, `NPC`, `Dungeon`, `Loot`, `HP`, `Health Bar`, `Bridge Troll` vb.).
-- İlk konuşulan cümle başlıktaki soruyu birebir soracak; sürprizi/ters köşeyi ilk 15 saniyede SPOIL ETMEK YASAK.
+- ~~İlk konuşulan cümle başlıktaki soruyu birebir soracak~~ -> 12 Dec: ilk cümle "sıfır ısınma", ilk 4 kelimede absürtlük (madde 8). Sürprizi/ters köşeyi ilk 15 saniyede SPOIL ETMEK YASAK.
 - **0:00 ekran yazısı (kanca) max 2-4 kelime / max 2 satır** (4 satırlık uzun "Why do..." bloğu yasak): dev, yüksek kontrastlı, tek bakışta okunur
   (örn. `JAIL AGAIN?!`, `LVL 1: 5 RATS`, `WALK: 2.0` / `NPC: 3.1`) (Enes, 11 Dec 2026).
 
@@ -123,6 +123,28 @@ Yayın ve ölçüm
 
 Önceki kurallarla çakışanlar (bu bölüm geçerli): ölü bitiş 0.3 -> 0.2 sn; spoil yasağı "son 5 sn'ye kadar" -> "ilk 15 sn";
 30 Nov "videonun sonunda soru yok" kalktı (kapanış sorusu üst %18-22'de + sabitlenmiş yorumda); <= 40 sn -> 28-35 sn (üst sınır 37).
+
+### 8. YENİ 0:00 HOOK KURALI (KAYDIRMA ORANINI DÜŞÜRME) (Enes, 12 Dec 2026)
+- **0:00 Karesinde Boş Oda / Tabela Yasak:** Videonun ilk karesinde (0.0s) boş mekan, boş duvar veya tek başına tabela açılışı kesinlikle YASAK. İlk karede mutlaka yakın veya orta planda ana karakter + anlık hareket/aksiyon veya dikkat çeken bir görsel tuhaflık olacak.
+- **0:00 Sert Retro SFX:** İlk 0.1 saniyede yumuşak ortam sesi yerine akışı kesen tek bir sert retro SFX ile gir (kılıç çınlaması, demir kapı gümlemesi, PS1 hata bıp sesi, ahşap kırılması vb.).
+- **Kısa Şok Başlık (Max 2–4 Kelime / Max 2 Satır):** 0:00 ekran yazısı 0.3 saniyede okunan dev, yüksek kontrastlı piksel metin olsun (ör. `JAIL AGAIN?!`, `WALK: 2.0 / NPC: 3.1`). 4 satırlık uzun `"Why do..."` metin blokları YASAK.
+- **Sıfır Isınma Cümlesi:** Anlatıcı sesi `0.0–0.1s` aralığında hemen başlasın; fantezi girişi yapmadan ilk 4 kelimede doğrudan absürtlüğü vursun.
+
+### 9. GİZLİ ENGAGEMENT BAIT KURALLARI (HER BÖLÜMDE EN AZ 2 TANESİ ZORUNLU) (Enes, 12 Dec 2026)
+Ucuz 4. duvar dilenciliği ("Like & subscribe if you agree!") KESİNLİKLE YASAK. Tüm etkileşim tuzakları PS1 oyun mizahının doğal parçası gibi gizlenecek:
+1. **Kasıtlı Mikro Hata (Sayım/Stat Tuzağı):** İzleyiciyi yorumda düzeltmeye ve emin olmak için geri sarmaya itecek 1 doğal sayısal/görsel çelişki bırak (ör. tabelada `5 RATS` yazarken 6 fare çıkması, seste `1 HP` denirken HUD'da `2 / 100 HP` görünmesi — ana şakayı bozmadan).
+2. **Durdur-Oku Arka Plan Notu (~0.8–1.0 sn):** Sahnedeki pano, tabela, görev listesi veya HUD kartında 0.8–1.0 sn net okunabilen, son maddesi alakasız/absürt bir oyun şakası (ör. `4. Leak GTA 6 delay`) bulundur.
+3. **Mavi PS1 İkili Seçim Kapanışı:** Uzun hafıza soruları yerine son 2.5–3 saniyede üst %18–22 güvenli alanda (alt %15 UI temiz, kenarlardan en az %8 boşluk) klasik mavi PS1 RPG seçim kutusuyla 1 kelimelik taraf seçimi sun (`> SEÇENEK A` / `> SEÇENEK B`).
+4. **Hafif Oyuncu Sataşması (Yorum & DM Paylaşım Tetikleyicisi):** Bölüm ortasında veya küçük PS1 alt notunda belirli bir oyuncu alışkanlığına/oyun tipine tatlı-sert sataşma ekle ki izleyici arkadaşına DM atsın veya yorumda kendini savunsun.
+
+### 10. DİNAMİK FİNAL & SIKI LOOP KURALI (TEYİT) (Enes, 12 Dec 2026)
+- Videoyu yapay olarak `31.0 sn` tutmak için sona sessizlik ekleme; toplam süre `28–35 sn` aralığında konuşma nerede bitiyorsa orada dinamik bitsin.
+- `06_payoff` ile `07_loop` arasında max `0.40 sn`, son kelimeden video/müzik kesimine kadar tam `0.12–0.15 sn` olsun.
+
+Not (Claude, 12 Dec): 8-10 eklendi, eski kurallar duruyor. Madde 2'deki "ilk cümle başlık sorusunu birebir sorar" açılışı madde 8'in
+"sıfır ısınma" cümlesiyle değiştirildi; başlık yine "Why do / What if" sorusu (madde 2). Madde 9.3 kullanılırsa kapanış sorusu mavi seçim
+kutusu biçimini alır. "PS1" sadece 2D kutu/not stilidir; render PS1 modu kapalı kalır (madde 7). `nightkit/cta.py` like toast'ı
+(`ACHIEVEMENT UNLOCKED / LIKE = +1 XP`) oyun içi gibi gizlendiği için kalıyor; Enes onu da 4. duvar dilenciliği sayarsa kaldırılır.
 
 ## End of every session
 Update `CONTINUE.md` (video table + newest work) and `ANALYTICS.md` (new numbers, same day), commit, and **push** (changed 20 Nov 2026, Enes's decision: the PC stays the home of the repo, but GitHub is the shared copy so cloud sessions see the same analytics and state). Start of every PC session: `git pull`. Videos are never committed.
