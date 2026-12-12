@@ -33,7 +33,7 @@ Commit prefix stays `[claude]`.
 
 ## VERİYE DAYALI ÜRETİM, QA VE PAKETLEME KURALLARI (INSERT DISC 2)
 Ana kural seti (Enes, 8 Dec 2026). 7 Dec "Veriye dayali uretim kurallari" listesinin yerine geçer. 1-6 Enes'in metni, olduğu gibi;
-7. bölüm önceki kararlardan bu listede olmayıp hâlâ geçerli olanlar (Claude, 8 Dec). 8-10 Enes'in 12 Dec eklemesi, olduğu gibi.
+7. bölüm önceki kararlardan bu listede olmayıp hâlâ geçerli olanlar (Claude, 8 Dec). 8-11 Enes'in 12 Dec eklemesi, olduğu gibi.
 
 ### 1. SÜRE VE RİTİM KİLİDİ
 - Her Shorts kesinlikle **28–35 saniye** aralığında olacak (üst sınır 37 sn; 38+ sn kurgu onaylanmaz).
@@ -145,6 +145,13 @@ Not (Claude, 12 Dec): 8-10 eklendi, eski kurallar duruyor. Madde 2'deki "ilk cü
 "sıfır ısınma" cümlesiyle değiştirildi; başlık yine "Why do / What if" sorusu (madde 2). Madde 9.3 kullanılırsa kapanış sorusu mavi seçim
 kutusu biçimini alır. "PS1" sadece 2D kutu/not stilidir; render PS1 modu kapalı kalır (madde 7). `nightkit/cta.py` like toast'ı
 (`ACHIEVEMENT UNLOCKED / LIKE = +1 XP`) oyun içi gibi gizlendiği için kalıyor; Enes onu da 4. duvar dilenciliği sayarsa kaldırılır.
+
+### 11. PİKSEL ŞÖVALYE İLERLEME ÇUBUĞU (Enes, 12 Dec 2026)
+- Tüm yeni 9:16 Shorts videolarında `scripts/progress_bar.py` ile üst `y = 8.5%` güvenli bandında koşan minik piksel Mavi Şövalye ilerleme çubuğu kullanılır; `0:00` hook metni ve kapanış kutusu `y >= 14%` hizasından başlar.
+- Kullanım (Claude, 12 Dec): render içinde `BAR = PB.ProgressBar(DUR, goal=...)` + `frame_final` sonunda `arr = BAR.apply(arr, t)`;
+  bitmiş videoya `python scripts/progress_bar.py --input in.mp4 --output out.mp4 --goal chest|boss|potion|rat` (ses kopyalanır).
+  Kontrol: `--preview <video> --sheet <png>` (0 / 50 / 99 % kareleri; camgöbeği çizgi 8.5 %, mor çizgi 14 %).
+  Çubuğun kapladığı alan y ~2.5-9.5 %, x 5-94 %; bu bantta başka HUD/kart (sağ üst hız kartı vb.) olmaz. Eski videolar (escort_speed vb.) bu kuraldan önce yapıldı.
 
 ## End of every session
 Update `CONTINUE.md` (video table + newest work) and `ANALYTICS.md` (new numbers, same day), commit, and **push** (changed 20 Nov 2026, Enes's decision: the PC stays the home of the repo, but GitHub is the shared copy so cloud sessions see the same analytics and state). Start of every PC session: `git pull`. Videos are never committed.
