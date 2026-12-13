@@ -23,7 +23,7 @@ Be honest—first second in an RPG jail cell: LOOT THE CELL or RUSH THE DOOR? �
 
 ## 4. Instagram Reels & TikTok caption
 Send this to your friend who always starts every RPG in a jail cell. ⛓️
-Which game locked you up first: Oblivion, Skyrim, or something older?
+First move in jail: LOOT THE CELL or RUSH THE DOOR? Drop yours 👇
 #rpg #elderscrolls #retrogaming #ps1 #rpgmemes
 
 ## 5. Thumbnail concept note
