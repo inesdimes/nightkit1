@@ -4,7 +4,38 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (16 Dec 2026) - wrong_class_loot: "Why do RPG bosses never drop loot for your class?" (Enes's brief, built end to end)
+## (newest) (16 Dec 2026, evening) - punch_true_ending: 16:9 wordless PS1 tribute film for Punch (Enes's Gemini brief, built end to end)
+- Real facts checked first: Punch, Japanese macaque, Ichikawa City Zoo, rejected by his mother Jul 2025, orange orangutan plush, died 11 Dec 2026.
+- Master `examples/punch_true_ending.py` (3:55 = 5640 frames, look B 480x270 x4, 24 fps; acts = `pte_2d` boot/disc2, `pte_act1` rain, `pte_act2` warm
+  days (4 beats, soft dissolves), `pte_act3` sunset, `pte_act5` meadow + outro), engine `pte_common.py` on dns_common (PoemBox = blue PS1 box
+  without speaker, y bottom 0.88, CPS 15; full-res glow, low-res bloom, z-tested rain, sun shafts, Mover/keyed, PlushTrack pick-up/set-down).
+- NEW assets: `assets/monkey_punch.py` (macaque rig: pink face, big eyes, crest tuft, stub tail; poses sit/sit_hug/stand/stand_hug/wave/show/
+  lie_back/curl/climb, gallop(), walk_legs(), alive(), Track; rfree/lfree = one hand leaves the hug), `assets/keepsake_prop.py` (orange
+  orangutan plush, no brand), `assets/ps1_fireflies.py` (Swarm drift/rise + glows). NEW sets: `scenes/rainy_courtyard`, `sunlit_sanctuary`,
+  `autumn_hill`, `true_ending_meadow`; kit got `terrain()` + `sky_dome()`, textures got `fur`, font got `" [ ]`.
+- Music `audio/home_sweet_home_ps1.py`: original SPU-style arrangement of Bishop's 1823 PD melody (notes from Mutopia #435), all synthesised
+  (music box, celesta, piano, pan flute, saw strings, FM bells, boot swell), 22.05 kHz -> 44.1 kHz + synthetic hall; F major, act 5 lifts to G.
+  Film mix `examples/pte_audio.py` (rain / birds / breeze / crickets / stream, macaque coos, disc click + spin-up, text blips; 163.2-165 silent).
+- Render + master: `python tools/pte_final.py` (render_parts x8, two-pass loudnorm -14 LUFS / -1.5 dBTP) -> `../renders/punch_true_ending/
+  punch_true_ending_16x9_FINAL.mp4`; thumbnail `python tools/pte_thumb.py`; captions `captions/punch_true_ending.md`.
+- Brief changes (reported to Enes): look B instead of 320x180 + vertex jitter (his 11 Dec eye-strain note / PS1 mode rejected 10 Dec);
+  macaque-accurate look (pink face, short tail) + the real orange orangutan plush; he never lets go of the plush in Disc 2; no Shorts rules
+  (Why-do title, hook text, baits) on a memorial.
+- v2 (16 Dec, Enes: background static / hiss): `punch_true_ending_16x9_FINAL_v2.mp4` (v1 kept). Music now rendered at 44.1 kHz float, only a
+  2nd-order Butterworth 4.8 kHz LP per bus + hall (no 22.05 kHz stage, flute hiss removed, attack noise band-limited); the 612 note events reuse
+  v1's recorded micro-timing/velocity (`audio/home_sweet_home_v1_timing.json`, asserted). Mix: rain 250-1600 Hz Butterworth, -10 dB vs v1;
+  breeze (acts 2, 3, 5) 4th-order LP 450 Hz at -28.0 dBFS in the master (`WIND_CAL`); stream 300-1400 Hz. >6 kHz band: rain -14 dB, evening -14 dB.
+  Same picture (out/pte_video.mp4). Re-master: `python tools/pte_final.py --skip-video`.
+- v2 picture (16 Dec, Enes's 6 geometry notes; audio track copied bit-exact from the clean-audio v2, packet MD5 equal; old v2 kept as
+  `_FINAL_v2_audiofix.mp4`): only `pte_act2.py` + `pte_act5.py` changed (shared modules untouched -> unchanged parts are pixel-identical).
+  Act 2: walk ends in front of the bench, turns, up-then-across hop onto the seat (same T_HOP for the SFX); fence: plush stays seated on the
+  grass during the 89.5-98.5 wave, crouch pick-up into a chest hold (PlushTrack, no snap); visitors mesh-grounded, one plain wave each, child
+  moved between the adults. Act 5: wake pose fully on its side, body mesh-grounded + contact shadows (all 4 monkeys), sits by 3:07.5; play beat
+  = 4 monkeys hopping round a flower patch (blend in/out, waves), gallop blends in with speed; final skip 0.28 -> 0.1 m, leaning forward.
+  Only parts 705/1410/2115/4230/4935 re-rendered (v1 parts in out/v1parts/), concat + `-c:a copy`. Checks: verify_v2_t56/96/204/219.png.
+- Not committed yet: waiting for Enes's OK (CLAUDE.md: code/brief/caption files only, with his approval).
+
+## (16 Dec 2026) - wrong_class_loot: "Why do RPG bosses never drop loot for your class?" (Enes's brief, built end to end)
 - `examples/wrong_class_loot.py` (prefix wcl) on sh_common; NEW set `scenes/boss_vault` (charcoal tiles, black obsidian pillars with gold rune
   bands, red banners, gold braziers, boss pedestal, glowing EXIT in the right wall, backstage hatch hole behind the pedestal); NEW assets
   `assets/mythic_loot_beam.py`, `assets/pink_wizard_wand.py` (+ taped gold glow-stick), `assets/goblin_hatch.py` (hinge on the pedestal side,

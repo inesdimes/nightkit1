@@ -176,8 +176,16 @@ def membrane():
     for k in range(4): _line(a, 0, 0, 31, 6 + 8 * k, D1)
     for k in range(10): _px(a, 3 * k + 2, 2 * k + 9, .95)
     return a, 0.3
+def fur():
+    """short soft strands (16 Dec 2026, Punch + the orangutan plush): small downward flicks, light tips, low contrast"""
+    a = np.full((N, N), M); r = _rng(16)
+    for k in range(70):
+        x, y = int(r.integers(0, N)), int(r.integers(0, N)); ln = int(r.integers(2, 4)); dx = int(r.integers(-1, 2))
+        for s in range(ln): _px(a, x + (dx if s == ln - 1 else 0), y + s, .9 if k % 3 else .86)
+        _px(a, x, y - 1, 1.07)
+    return a, 0.16
 
-LIB = {f.__name__: f() for f in (wood, bark, grass, dirt, stone, rock, canvas, cloth, leather, metal, bone, skin, slime, pine, membrane)}
+LIB = {f.__name__: f() for f in (wood, bark, grass, dirt, stone, rock, canvas, cloth, leather, metal, bone, skin, slime, pine, membrane, fur)}
 for k, (m, s) in LIB.items(): LIB[k] = (m.astype(np.float32), s)
 
 # the series knight (dragon_taxes.knight + quest_egg_assets.knight): steel tunic/plates, blue cape, leather straps, skin; hair untextured

@@ -92,6 +92,23 @@ def disc(c, r, n, col, normal='z', emit=True):
         else: P = [c, c + (r * math.cos(a0), 0, r * math.sin(a0)), c + (r * math.cos(a1), 0, r * math.sin(a1)), c]
         Q.append(q(P, col, emit))
     return Q
+def terrain(fn, x0, x1, z0, z1, step, colfn, mat=None):
+    """height-field ground (16 Dec 2026, punch_true_ending): y = fn(x, z); colfn(i, j, x, z, y) -> rgb"""
+    Q = []
+    for i, (a, b) in enumerate(_steps(x0, x1, step)):
+        for j, (c, d) in enumerate(_steps(z0, z1, step)):
+            P = [(a, fn(a, c), c), (a, fn(a, d), d), (b, fn(b, d), d), (b, fn(b, c), c)]
+            xm, zm = (a + b) / 2, (c + d) / 2; Q.append(q(P, colfn(i, j, xm, zm, fn(xm, zm)), mat=mat))
+    return Q
+def sky_dome(centre, R, rings, n=18, drop=4.0):
+    """emissive gradient dome: rings = [(elevation 0..1, rgb), ...] from the horizon up (16 Dec 2026)"""
+    Q = []; centre = np.asarray(centre, float)
+    def P(a, e): el = e * PI / 2 * 0.985; return centre + np.array([R * math.cos(el) * math.sin(a), R * math.sin(el) - drop, R * math.cos(el) * math.cos(a)])
+    for (e0, c0), (e1, c1) in zip(rings, rings[1:]):
+        for k in range(n):
+            a0, a1 = 2 * PI * k / n, 2 * PI * (k + 1) / n
+            Q.append(q([P(a0, e0), P(a1, e0), P(a1, e1), P(a0, e1)], tuple(int((x + y) / 2) for x, y in zip(c0, c1)), emit=True))
+    return Q
 def retag(Q, table, default=None):
     """table = {rgb: mat}; faces whose colour is in the table get that mat (sets mix materials inside one layer)"""
     for f in Q:
