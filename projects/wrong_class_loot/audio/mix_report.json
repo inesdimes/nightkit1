@@ -1,0 +1,80 @@
+{
+ "out": "../renders/wrong_class_loot/wrong_class_loot_FINAL.mp4",
+ "srt": "../renders/wrong_class_loot/wrong_class_loot_FINAL.srt",
+ "lufs": -13.9,
+ "true_peak": -1.5,
+ "duration": 30.708,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -16.1,
+   "bed_db": -31.5,
+   "over": 15.4
+  },
+  {
+   "clip": 2,
+   "start": 2.66,
+   "voice_db": -14.6,
+   "bed_db": -39.0,
+   "over": 24.5
+  },
+  {
+   "clip": 3,
+   "start": 5.95,
+   "voice_db": -16.7,
+   "bed_db": -33.5,
+   "over": 16.8
+  },
+  {
+   "clip": 4,
+   "start": 9.33,
+   "voice_db": -13.4,
+   "bed_db": -42.5,
+   "over": 29.2
+  },
+  {
+   "clip": 5,
+   "start": 10.88,
+   "voice_db": -15.2,
+   "bed_db": -38.7,
+   "over": 23.5
+  },
+  {
+   "clip": 6,
+   "start": 14.29,
+   "voice_db": -14.3,
+   "bed_db": -38.7,
+   "over": 24.4
+  },
+  {
+   "clip": 7,
+   "start": 15.86,
+   "voice_db": -16.0,
+   "bed_db": -41.1,
+   "over": 25.1
+  },
+  {
+   "clip": 8,
+   "start": 19.17,
+   "voice_db": -15.3,
+   "bed_db": -35.8,
+   "over": 20.5
+  },
+  {
+   "clip": 9,
+   "start": 23.51,
+   "voice_db": -15.7,
+   "bed_db": -46.4,
+   "over": 30.7
+  },
+  {
+   "clip": 10,
+   "start": 27.24,
+   "voice_db": -16.1,
+   "bed_db": -34.4,
+   "over": 18.3
+  }
+ ]
+}

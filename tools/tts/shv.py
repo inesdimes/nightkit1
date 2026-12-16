@@ -16,7 +16,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TTS_DIR = os.environ.get('TTS_DIR', os.path.join(REPO, 'tts'))
 SPEED = float(os.environ.get('SHV_SPEED', '1.20')); PITCH = -0.6; GAIN = 0.5          # the same for every line (ph.py trim: -0.6 st)
-SLUG = {'psv': 'prison_start', 'trv': 'tavern_rats', 'esv': 'escort_speed'}
+SLUG = {'psv': 'prison_start', 'trv': 'tavern_rats', 'esv': 'escort_speed',
+        'qsv': 'quicksave_impulse', 'sqv': 'side_quest_addict', 'dsv': 'dialogue_skipper', 'wcv': 'wrong_class_loot'}
+# 13 Dec 2026 (Enes: 'tek tip temiz ABD Ingilizcesi anlatici'): the 3 new Shorts read the Kokoro source in an AMERICAN voice; same VC chain
+KVOICE = {'qsv': ('am_michael', 'en-us'), 'sqv': ('am_michael', 'en-us'), 'dsv': ('am_michael', 'en-us'), 'wcv': ('am_michael', 'en-us')}
 # (id, text Kokoro reads, subtitle text = Enes's wording)
 LINES = {
  'prison_start': [
@@ -42,10 +45,49 @@ LINES = {
   ('04_mid_beat', "Your walk is two. Your run is five. They're locked at three point one, on purpose.", "Your walk is two. Your run is five. They're locked at three point one - on purpose."),
   ('05_twist', "It's not bad coding. The quest guild pays these guys by the hour.", None),
   ('06_payoff', "And two feet from the exit, they'll happily walk into a single pebble for twenty minutes.", None),
-  ('07_loop', "Next time an escort quest hurts, look closely...", "Next time an escort quest hurts, look closely -")]}
+  ('07_loop', "Next time an escort quest hurts, look closely...", "Next time an escort quest hurts, look closely -")],
+ 'quicksave_impulse': [
+  ('01_hook', "Hee just quicksaved in a peaceful village.", "He just quicksaved in a peaceful village."),
+  ('02_setup', "Four hundred years of zero crime. Happy blacksmith. Innocent chickens.", None),
+  ('03_double_save', "Then he hits quicksave a second time, just to be sure.", "Then he hits quicksave a second time - just to be sure."),
+  ('04_midbeat', "Instant town-wide lockdown. Doors bolted. Chickens evacuated. Even the tavern cat pulls a dagger.", None),
+  ('05_roast', "Every N.P.C. knows the truth: nobody quick-saves in town to be nice. You just bought a new sword.", "Every NPC knows the truth: nobody quicksaves in town to be nice. You just bought a new sword."),
+  ('06_payoff', "One accidental chicken tap later, twelve guards, instant regret, reload save!", "One accidental chicken tap later - twelve guards, instant regret, reload save."),
+  ('07_loop', "Zero consequences. Smile reset. And everyone freezes the exact second...", None)],
+ 'side_quest_addict': [
+  ('01_hook', "The world is ending, so naturally, he went fishing.", "The world is ending - so naturally, he went fishing."),
+  ('02_setup', "Flaming meteor overhead. Castle burning. Citizens begging for a hero.", None),
+  ('03_contrast', "Meanwhile, he just caught a rusty boot worth one gold. Pure bliss.", None),
+  ('04_midbeat', "Main quest? Ignored. Active objective: find forty-seven missing goblin *socks*.", "Main quest? Ignored. Active objective: find forty-seven missing goblin socks."),
+  ('05_boss_roast', "Even the Final Boss checks his watch. Bro, forty-two hours. Are you seriously fishing?", "Even the Final Boss checks his watch. 'Bro, forty-two hours. Are you seriously fishing?'"),
+  ('06_payoff', "Level ninety-nine later, he one-shots the boss with a golden fishing rod.", None),
+  ('07_loop', "Apocalypse can wait. Question marks on the map cannot. Even, when...", "Apocalypse can wait. Question marks on the map cannot. Even when...")],
+ 'dialogue_skipper': [
+  ('01_hook', "Hee mashed skip through the entire tutorial.", "He mashed skip through the entire tutorial."),
+  ('02_setup', "One ancient wizard holding the only clue to beat the game.", None),
+  ('03_mash', "Read one sentence? Never. Just pure, violent X-button mashing.", None),
+  ('04_midbeat', "Then, hits R P G's cruelest trap: Did you understand? Default cursor: No, repeat all.", "Then hits RPG's cruelest trap: 'Did you understand?' Default cursor: No, repeat all."),
+  ('05_trap', "Muscle memory fires. The wizard grins and slams down a book three times thicker.", None),
+  ('06_payoff', "Five minutes later, he steps outside and whispers: Wait... where do I go?", "Five minutes later, he steps outside and whispers: 'Wait... where do I go?'"),
+  ('07_loop', "Zero sympathy. You brought this on yourself the second...", None)],
+ 'wrong_class_loot': [   # 16 Dec 2026, Enes's brief (wrong_class_loot): 10 lines, loop "...keep spending" -> "Four hours on a boss"
+  ('01_hook', "Four hours on a boss, for a... pink wizard wand?!", "Four hours on a boss - for a PINK wizard wand?!"),
+  ('02_question', "Why do R P G bosses never drop loot for your class?", "Why do RPG bosses NEVER drop loot for your class?"),
+  # 16 Dec: lines 01-02 + 04-10 come from the VC pass with 03 read "...outta swords." (seed 3000); 03 itself from the pass with "...outta swords!"
+  # (the first pass said "out of sorts", the second broke 09/10) - both passes = same seed, same reference, whole narration (tts/wcv_vc2_keep/)
+  ('03_backstage', "Because backstage, the loot goblin isn't actually outta swords!", "Because backstage, the loot goblin isn't actually out of swords."),
+  ('04_on_purpose', "Hee hid yours, on purpose.", "He hid yours on purpose."),
+  ('05_whiteboard', "A better sword just beats the next boss. A shiny, useless, wand?", "A better sword just beats the next boss. A shiny useless wand?"),
+  ('06_warfare', "That's psychological warfare.", None),
+  ('07_trap', "You try to leave it, then your brain whispers: what if I roll a Mage?", "You try to leave it - then your brain whispers: what if I roll a Mage?"),
+  ('08_tetris', "So you dump three health potions to hoard a level ninety-nine wand you'll never equip.", None),
+  ('09_lunch', "Twenty minutes of inventory Tettris, and the boss takes an early lunch.", "Twenty minutes of inventory Tetris - and the boss takes an early lunch."),
+  ('10_loop', "They don't drop bad loot by accident. They do it so you'll keep spending...", "They don't drop bad loot by accident. They do it so you'll keep spending")]}
+SPEED_OF = {'wcv': 1.26}     # 16 Dec 2026: wrong_class_loot = 10 lines in a 31 s budget -> ~5 % faster, still the same speed for every line
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
-    return [(lid, [(tx, SPEED, PITCH, GAIN, 0)]) for lid, tx, _ in LINES[SLUG[name]]]
+    sp = SPEED_OF.get(name, SPEED)
+    return [(lid, [(tx, sp, PITCH, GAIN, 0)]) for lid, tx, _ in LINES[SLUG[name]]]
 def sub_text(slug): return [(lid, sub or tx) for lid, tx, sub in LINES[slug]]
 
 def clean():
@@ -57,7 +99,15 @@ def clean():
             if os.path.isdir(p): shutil.rmtree(p); print('removed', p)
 def src(names):
     import ss
-    for name in names: ss.src(D_of(name), name)
+    for name in names:
+        if name not in KVOICE: ss.src(D_of(name), name); continue
+        import emph, soundfile as sf
+        from kokoro_onnx import Kokoro
+        vo, lang = KVOICE[name]; d = os.path.join(TTS_DIR, name + '_src'); os.makedirs(d, exist_ok=True); DUR = f'{TTS_DIR}/kokoro-dur.onnx'
+        k = Kokoro(DUR, f'{TTS_DIR}/voices-v1.0.bin')
+        for lid, items in D_of(name):
+            sx, sp, st, g, _ = items[0]; y = emph.render(k, vo, sp, lang, sx, pitch=st, gain=g); y = emph.trim(y, 0.01, 120, 360)
+            sf.write(os.path.join(d, f'{lid}_0.wav'), y, emph.SR); print(name, lid, round(len(y) / emph.SR, 2), sx)
 def pitch(names):
     import numpy as np, soundfile as sf, emph, ss2, fp_check_lib as C
     from scipy.signal import resample_poly

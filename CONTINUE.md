@@ -4,7 +4,49 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (11 Dec 2026, evening) - tight loop ends for the 3 FINALs (Enes: hooks, voice, mix, BUDGET CUT, tavern cut 100 % approved)
+## (newest) (16 Dec 2026) - wrong_class_loot: "Why do RPG bosses never drop loot for your class?" (Enes's brief, built end to end)
+- `examples/wrong_class_loot.py` (prefix wcl) on sh_common; NEW set `scenes/boss_vault` (charcoal tiles, black obsidian pillars with gold rune
+  bands, red banners, gold braziers, boss pedestal, glowing EXIT in the right wall, backstage hatch hole behind the pedestal); NEW assets
+  `assets/mythic_loot_beam.py`, `assets/pink_wizard_wand.py` (+ taped gold glow-stick), `assets/goblin_hatch.py` (hinge on the pedestal side,
+  toxic-green shaft + ladder), `assets/vault_props.py` (TRASH bin, easel whiteboard, red potion, spinning hourglass, hologram inventory, greatsword).
+- Story: frame 0 beam + boss crumbling + catch -> MYTHIC WAND / REQ: 99 INT / YOUR INT: 1 -> rewind whip behind the pedestal: Bob kicks the
+  glowing greatsword back down the hatch, takes a pink wand out of the TRASH, duct-tapes a gold glow-stick on it -> ANTI-PLAYER PROTOCOL board
+  -> present: throw, walk off, freeze, head turn, WHAT IF I ROLL A MAGE?, sprint + dive -> 4 potions out (narrator: three), LVL 98 WAND /
+  STASH: 99/100 FULL -> wide: knight frozen + hourglass, boss sits up, high-fives Bob, takes a coffee, both stroll to the EXIT; choice box.
+- Narrator `tools/tts/shv.py wcv` (Kokoro am_michael, SPEED_OF wcv = 1.26 because 10 lines must fit ~31 s; trimmed wording, see the rules-filter
+  notes in captions/wrong_class_loot.md). VC lines 01-02 + 04-10 from one pass, 03 from a second pass (both seed 3000; kept in tts/wcv_vc2_keep/).
+- ChoiceBox got an opt-in `cursor_only=` (one blinking '>' on option A); default unchanged for older episodes.
+- QA: PART=qa clean except the choice box 17-23 % (centred on 20 %); jump_check: throw + sprint windows allowed (real speed), rest <= 0.19 m/frame.
+- Not committed yet: waiting for Enes's OK (CLAUDE.md: code/brief/caption files only, with his approval).
+
+## (14 Dec 2026, morning) - Enes's fix list for the 3 new Shorts + runner knight OFF
+- CLAUDE.md s.11: the bottom runner knight (`scripts/progress_bar.py`) is OFF by default until Enes says otherwise (`RUNNER=1` re-enables it in
+  `tools/short_final_runner.sh` / `short_repart.sh`); the nightkit-short skill notes the same.
+- quicksave_impulse: no 3D re-render, the pre-overlay `out/qsi_video.mp4` re-mixed without the runner (32.12 s).
+- side_quest_addict: rod hand 8 cm further out (`ROD_OUT`) + pole tilted 18 deg outward (`ROD_TILT`) outdoors, YANK/SHOW hands further out
+  and SHOW lower, QUEST LOG card moved up to y 10-35 % (tighter rows), closing cam SH_MAP lowered (y 2.7 -> 1.6), LOOK nod 0.5 -> 0.22,
+  straw hat tipped back in the closing shot (`straw_hat(P, tilt=...)`, `HAT_BACK`); full re-render, 29.92 s, QA PASS.
+- dialogue_skipper: first line `lead=0.19` (speech 0.10 -> 0.19 s, the 'H' clears the 0.0 s sting; DUR unchanged 28.75), DID YOU UNDERSTAND
+  box y0 0.30 -> 0.135 (13.5-29 %); full re-render.
+
+## (13 Dec 2026, evening) - 3 new Shorts from Enes's brief: quicksave_impulse, side_quest_addict, dialogue_skipper
+Enes's spec (no approvals in between): `../renders/<slug>/<slug>_FINAL.mp4` + `<slug>_thumb.png` + `captions/<slug>.md` for all three.
+- quicksave_impulse (32.12 s): new set `scenes/village_square` (bright day), assets cube_chicken, tavern_cat, save_floppy, village_folk
+  (FARMER/MAID/BAKER/ELDER/SMITH, round shield, hammer, purple-gold epic_sword); baits SAVE #2 -> #4, VILLAGE PROTOCOL board, choice box.
+- side_quest_addict (29.92 s): new set `scenes/apocalypse_pond` (red sky + turquoise pond, burning castle, boss hill) + obsidian_lava_bridge
+  as the boss room (gold flash wipe); assets fishing_gear (straw hat, rod/golden rod, float, camp chair, rusty boot, wristwatch, meteor, map_tex '?');
+  hill boss = dns_common.boss_q scaled 1.5x; baits PLAYTIME 420:19 vs "forty-two hours", QUEST LOG, choice box.
+- dialogue_skipper (28.75 s): new set `scenes/arcane_library` (+ sunlit courtyard at COURT_O), assets library_props (WIZARD, scroll, giant X
+  button, 3x book, held map); baits X MASH 97 98 99 101, readable "...THE FINAL BOSS IS YOUR DAD." (1.0 s), choice box. Font got '&'.
+- Narrator: brief asked clean US English -> `tools/tts/shv.py` qsv/sqv/dsv use Kokoro am_michael (KVOICE) -> same ChatterboxVC Enes clone
+  (seed 3000, one pass) -> one shared pitch (-0.42 st). Beats are tied to the spoken words (`word_t`, voice_words.json).
+- Tools: `tools/short_final_runner.sh <slug> <prefix>` (short_final + <slug>_thumb.png + qa_check; runner knight only with RUNNER=1, off since 14 Dec), `tools/short_repart.sh`
+  (re-render some of the 7 parts, then concat + mix + QA; runner only with RUNNER=1), jump_check accepts JUMP_ACTORS()/JUMP_ALLOW from the episode.
+- QA: qa_check quicksave WARN + dialogue WARN = bottom 15 % in the last 5 s is the knight's white armour / sandstone (no text), side_quest PASS.
+  sub_place misses faces under the straw hat (z-test) -> side_quest 01-04 subtitle heights set by eye. Choice boxes are centred on 20 % (0.16-0.24).
+- Not committed yet: waiting for Enes's verdict (CLAUDE.md: commit + push code/brief/caption files with his OK).
+
+## (11 Dec 2026, evening) - tight loop ends for the 3 FINALs (Enes: hooks, voice, mix, BUDGET CUT, tavern cut 100 % approved)
 - No padding to 31.0 s any more (new CLAUDE.md s.1 rule): `sh_common.place_voice_tight` -> 07_loop starts 0.35 s after the last word of
   06_payoff, the video ends ~0.12 s (<= 0.15, frame-rounded) after the last word; DUR comes from the voice. `measure=True` (escort) takes
   the real word edges from the clean clips (-40 dB of peak) instead of the nominal 0.08 s pad.

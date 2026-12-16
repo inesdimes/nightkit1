@@ -77,10 +77,12 @@ class BigText:
 class ChoiceBox:
     """classic blue PS1 RPG choice box (CLAUDE.md s.9.3, 12 Dec 2026): a title row + '> OPTION' rows, centred at (0.5, cy), full res.
     Opens in 0.12 s (grows from its middle row), the '>' cursors bob 1 px-step at 3 Hz. box = (x0, y0, x1, y1) fractions."""
-    def __init__(self, title, options, t0, t1, cy=0.20, sc_title=4, sc_opt=5, pad=18):
+    def __init__(self, title, options, t0, t1, cy=0.20, sc_title=4, sc_opt=5, pad=18, cursor_only=None):
+        """cursor_only = index of the one option with the blinking '>' (16 Dec 2026, wrong_class_loot); None = every option (old look)"""
         from PIL import ImageDraw as _ID
         self.t0, self.t1 = t0, t1
-        rows = [(title, (255, 226, 120), sc_title)] + [('> ' + o, WHT, sc_opt) for o in options]; gaps = [10] + [8] * (len(options) - 1) + [0]
+        rows = [(title, (255, 226, 120), sc_title)] + [(('> ' if cursor_only is None or k == cursor_only else '  ') + o, WHT, sc_opt) for k, o in enumerate(options)]
+        gaps = [10] + [8] * (len(options) - 1) + [0]
         tw = max(font.width(s, sc) for s, _, sc in rows); th = sum(7 * sc for _, _, sc in rows) + sum(gaps[:-1])
         w, h = tw + 2 * (pad + 14), th + 2 * pad; x0 = (FW - w) // 2; y0 = int(FH * cy - h / 2)
         self.box = (x0 / FW, y0 / FH, (x0 + w) / FW, (y0 + h) / FH); self.geo = (x0, y0, w, h)
@@ -93,10 +95,13 @@ class ChoiceBox:
             ov.paste(Image.fromarray(np.dstack([grad, np.full(grad.shape[:2], 245, np.uint8)]), 'RGBA'), (x0 + 7, y0 + 7))
             y = y0 + pad; lx = x0 + pad + 14
             for k, (s, col, sc) in enumerate(rows):
-                xs = lx + (cur * 2 if s.startswith('> ') else 0)
+                xs = lx + (cur * 2 if (s.startswith('> ') and cursor_only is None) else 0)
+                if cursor_only is not None and s.startswith('> ') and cur: s_draw_cursor = False
+                else: s_draw_cursor = True
                 if k == 0: xs = x0 + (w - font.width(s, sc)) // 2                                             # title centred
                 font.text(d, s, xs + 3, y + 3, (4, 6, 40, 255), sc, None); font.text(d, s, xs, y, col + (255,), sc, None)
-                if s.startswith('> '): font.text(d, '>', xs, y, (255, 210, 60, 255), sc, None)
+                if s.startswith('> ') and s_draw_cursor: font.text(d, '>', xs, y, (255, 210, 60, 255), sc, None)
+                elif s.startswith('> '): font.text(d, '>', xs, y, (8, 12, 60, 255), sc, None); font.text(d, '>', xs, y, (60, 80, 200, 255), sc, None)
                 y += 7 * sc + gaps[k]
             a = np.asarray(ov).astype(np.float32); return a[..., :3], a[..., 3] / 255.0
         self.layers = [layer(0), layer(1)]

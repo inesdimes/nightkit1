@@ -1,4 +1,4 @@
-# Mekan kataloğu (Insert Disc 2) — 10 Dec 2026, v2: 11 Dec 2026 (+3 set, +karakterler)
+# Mekan kataloğu (Insert Disc 2) — 10 Dec 2026, v2: 11 Dec 2026 (+3 set, +karakterler), v3: 13 Dec 2026 (+3 set, +karakterler/proplar)
 
 **Kural:** yeni bölüme başlamadan önce bu tabloya bak; üst üste iki bölümde aynı mekanı veya aynı renk paletini seçme
 (thumbnail ızgarası kuralı, CLAUDE.md 5.A). Bölümü yayınlayınca "Son kullanım" sütununu güncelle.
@@ -22,6 +22,10 @@ Tek kare: `scenes.kit.render_still(modül, '9x16', 'hook', t)`. Ortak parçalar:
 | `boss_waiting_lobby` | hastane yeşili + bej, düz floresan ışık (+ turuncu plastik koltuk) | hook, chairs, door | wide, counter, door | kırmızı LED sıra numaratörü NOW SERVING: HERO #409 (`led_tex(n)` başka numara için), 3 sıra plastik koltuk (`SEATS`), TAKE A NUMBER makinesi, su sebili, saksı, BOSS ROOM kapısı + kırmızı ışık, titreyen floresan | ilan panosu: PHASE 2 IN PROGRESS - PLEASE WAIT | — (yeni, 11 Dec) |
 | `item_shop` | sıcak altın fener + koyu bordo / ahşap raflar | hook, trapdoor, sign | wide, behind, counter | `shop_counter` (+`trapdoor`), `trash_pile_props` (kova, kaşık, peynir), `shop_sign` (NO REFUNDS) | WE BUY ANYTHING | — (yeni; `trapdoor` tavern_rats'ta, `rusty_spoon` prison_start'ta kullanıldı) |
 | `hud_control_room` | siyah-füme oda + parlak kırmızı alarm + yeşil CRT | hook, button, board | wide, desk, board, employee | `big_red_button` (1 HP BEEP), `crt_monitor_stack`, `shift_board` (SHIFT ENDS AT GAME OVER) | EMPLOYEE OF THE MONTH: GOBLIN BOB (+ PHASE 3 SURVIVOR kupası) | — (yeni) |
+| `village_square` | parlak gündüz: yeşil çimen + beyaz/ahşap evler + mavi gökyüzü, turkuaz çeşme suyu | `VS.CAMS['9x16']`: hook, fountain, tavern | wide, forge, tavern | taş çeşme (fıskiye + parıltı), 9 ev halkası (pencereler `boards=` ile çaprazlama tahta çakılır), TAVERN tabelalı han + fıçı, demirci tezgâhı (ocak + örs), ağaçlar, çit + saman; `cube_chicken`, `tavern_cat`, `save_floppy`, `village_folk` (FARMER, MAID, BAKER, ELDER, SMITH, kalkan, çekiç, mor-altın `epic_sword`) | VILLAGE PROTOCOL panosu (bölüm kodunda, 4. NEVER MENTION SKYRIM) | quicksave_impulse (13 Dec, render; yayın bekliyor) |
+| `apocalypse_pond` | kan kırmızı / turuncu kıyamet göğü + sakin turkuaz gölet + koyu zeytin çimen | hook, shore, hill | wide, pond, hill | düzensiz gölet (sazlık, nilüfer, halkalar), uzakta yanan kale (alev + siyah duman), kor parçacıkları, gölün arkasında düz tepeli kaya (`BOSS_TOP`, dev boss yeri), kuru ağaçlar; `fishing_gear` (hasır şapka, olta / altın olta, şamandıra, kamp sandalyesi, paslı çizme, kol saati, alevli meteor, `map_tex` 40 '?') | — | side_quest_addict (13 Dec, render; yayın bekliyor) |
+| `arcane_library` (+ dış avlu) | koyu mor taş + sıcak altın mum ışığı (avlu: güneşli kum taşı + mavi gök) | hook, table, windows | wide, table, court | sekizgen taş sütunlar, renkli sırtlı kitap rafları, altın zemin şeritleri, okuma masası, mum ayakları + uçan mumlar, altın ışıklı kemerli pencereler, toz zerreleri; `COURT_O`'da boş avlu + kütüphanenin büyük kapısı; `library_props` (büyücü WIZARD, parlayan parşömen, dev mavi X tuşu, 3 kat kalın kitap, ters tutulan harita) | CHAPTER 1 OF 14 (kitap kapağı, bölüm kodunda) | dialogue_skipper (13 Dec, render; yayın bekliyor) |
+| `boss_vault` | koyu kömür grisi karo + siyah obsidyen (ince altın rün bantlı altıgen sütunlar) + kırmızı boss sancakları, altın mangallar, zehirli yeşil kapak ışığı | hook, pedestal, back | wide, back | boss kaidesi (`PED_C`, ön basamaklar, altın kenar), sağ duvarda parlayan EXIT kemeri (`EXIT_C`), kaidenin arkasında yeşil ışıklı sahne arkası kapağı (`assets/goblin_hatch`, menteşe kaide tarafında), `assets/mythic_loot_beam` (altın mitik ışın), `assets/pink_wizard_wand` (+ bantlı altın glow-stick), `assets/vault_props` (TRASH kovası, şövaleli beyaz tahta, kırmızı iksir, dönen kum saati, mavi hologram envanter, parlayan dev kılıç) | ANTI-PLAYER PROTOCOL tahtası (bölüm kodunda, son madde WORKS 100% ON POE PLAYERS) | wrong_class_loot (16 Dec, render; yayın bekliyor) |
 | `obsidian_lava_bridge` | mor-antrasit bazalt + turuncu-kırmızı lav | preset yok (bölüm kodunda `shot()`) | preset yok | `sign_plate` (tabela), `braziers`, `lava`, `embers`, `staff_wall` + `secret_door` + niş; `mega_elixir`, `moldy_apple`, `clay_pot`, `wall_chicken` | NOTHING AFTER THIS (boss tabelası) | Potion Hoarder (10 Dec), DNS act 0/1/3 |
 | `backstage_breakroom` | gri beton + floresan beyaz, mavi otomat | preset yok | preset yok | `chair`, `folding_table`, `vending` (MANA COLA), `tubes`, `back_door`, CRT TV; `coffee_mug_boss`, `ice_pack`, `skeleton_steve` | STAFF ONLY - NO COLLISION, DAYS SINCE A POT SURVIVED: 0 | DNS act 2/4 (10 Dec) |
 | `dev_void` | koyu mor boşluk + çim blokları + magenta "missing texture" | preset yok | preset yok | `floaters`, `grid`, `memory_card`, ada yuvaları; `iron_dagger_pile`, `tpose_villager`, `potion_crate` | MEMORY CARD etiketi | DNS act 3 (10 Dec) |
@@ -52,6 +56,10 @@ Tekrar kullanılabilir ama arayüzleri bölüme özel (preset yok). Palet sütun
 | `tavern_keeper` | Kel, sakallı, önlüklü hancı + buharlı kahve kupası (`coffee_mug`) | tavern_rats |
 | `tutorial_rat` | Tahta miğferli dev Level 1 fare (yürüme, oturma, kronometre, parlayan göz) | tavern_rats |
 | `escort_npc` | Kibirli soylu, tepesinde sarı PROTECT oku, kolunda altın kronometre | escort_speed |
+| köylüler `village_folk` (FARMER, MAID, BAKER, ELDER, SMITH) | Gündüz köylüleri + demirci (önlük, kel, siyah sakal) | quicksave_impulse |
+| `tavern_cat` | Fıçı üstünde oturan turuncu kübik kedi; `dagger=1` minik hançer çeker | quicksave_impulse |
+| `cube_chicken` | Kübik tavuk: peck / walk / panic / held / still | quicksave_impulse |
+| büyücü `library_props.WIZARD` | Uzun beyaz sakal, mor cüppe, yıldızlı sivri şapka | dialogue_skipper |
 | Goblin Bob (`loading_tips.BOB`, `sh_common.bob_q`) | Sarı baretli ustabaşı + pano | DNS, prison_start, tavern_rats |
 
 ## Palet rotasyonu (aynı tonu üst üste kullanma)
@@ -60,4 +68,6 @@ Tekrar kullanılabilir ama arayüzleri bölüme özel (preset yok). Palet sütun
 - Nötr / karşıt: `backstage_breakroom` (beton beyaz), `hud_control_room` (siyah + kırmızı/yeşil), `boss_waiting_lobby` (hastane yeşili/bej).
 - Parlak / aydınlık: `snowy_mountain_pass` (buz mavisi + beyaz); karanlık setlerin arasına iyi gider.
 - Koyu + neon: `save_crystal_shrine` (mor/lacivert + camgöbeği); `dev_void` (mor) ile arka arkaya kullanma.
-- 11 Dec partisinin sırası: prison_start (yeşil) -> tavern_rats (kehribar) -> escort_speed (lacivert). Sıradaki bölüm için öneri: `snowy_mountain_pass` veya `boss_waiting_lobby`.
+- 11 Dec partisinin sırası: prison_start (yeşil) -> tavern_rats (kehribar) -> escort_speed (lacivert).
+- 13 Dec partisi: quicksave_impulse (parlak gündüz yeşil/mavi) -> side_quest_addict (kırmızı + turkuaz) -> dialogue_skipper (mor + altın).
+- 16 Dec: wrong_class_loot (`boss_vault`: kömür/obsidyen + altın ışın + yeşil kapak). Sıradaki için öneri: `snowy_mountain_pass` (buz mavisi) veya `boss_waiting_lobby` (hastane yeşili/bej) - koyu bir setten sonra aydınlık.

@@ -1,0 +1,91 @@
+{
+ "episode": "wrong_class_loot",
+ "title": "Why do RPG bosses never drop loot for your class?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 30.708,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py wcv, seed 3000, one pass, speed 1.26)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project wrong_class_loot  and  python scripts/voice_pipeline.py --project wrong_class_loot --mix --video ../renders/wrong_class_loot/wrong_class_loot_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.0,
+   "end": 2.59,
+   "dur": 2.59,
+   "note": "frame 0: the golden mythic beam erupts, the boss crumbles, the knight catches a tiny pink wand",
+   "text": "Four hours on a boss - for a PINK wizard wand?!"
+  },
+  {
+   "id": "02_question",
+   "start": 2.58,
+   "end": 5.88,
+   "dur": 3.3,
+   "note": "snap-zoom: the wand pinched in two fingers, deadpan; MYTHIC WAND / REQ: 99 INT / YOUR INT: 1",
+   "text": "Why do RPG bosses NEVER drop loot for your class?"
+  },
+  {
+   "id": "03_backstage",
+   "start": 5.87,
+   "end": 9.26,
+   "dur": 3.39,
+   "note": "rewind behind the pedestal: green hatch opens, Bob pops out, kicks the glowing greatsword back down",
+   "text": "Because backstage, the loot goblin isn't actually out of swords."
+  },
+  {
+   "id": "04_on_purpose",
+   "start": 9.25,
+   "end": 10.81,
+   "dur": 1.56,
+   "note": "Bob pulls a pink wand out of the TRASH, duct-tapes a gold glow-stick on it",
+   "text": "He hid yours on purpose."
+  },
+  {
+   "id": "05_whiteboard",
+   "start": 10.8,
+   "end": 14.22,
+   "dur": 3.42,
+   "note": "push-in: ANTI-PLAYER PROTOCOL whiteboard (readable), Bob taps it, points back at the knight",
+   "text": "A better sword just beats the next boss. A shiny useless wand?"
+  },
+  {
+   "id": "06_warfare",
+   "start": 14.21,
+   "end": 15.79,
+   "dur": 1.58,
+   "note": "Bob taps his temple with the wand, the boss confused",
+   "text": "That's psychological warfare."
+  },
+  {
+   "id": "07_trap",
+   "start": 15.78,
+   "end": 19.1,
+   "dur": 3.32,
+   "note": "present: the knight chucks the wand, walks off, freezes, head turn, WHAT IF I ROLL A MAGE?, sprints back + dives",
+   "text": "You try to leave it - then your brain whispers: what if I roll a Mage?"
+  },
+  {
+   "id": "08_tetris",
+   "start": 19.09,
+   "end": 23.42,
+   "dur": 4.33,
+   "note": "kneeling in the blue inventory: tosses 4 potions; LVL 98 WAND / STASH: 99/100 FULL",
+   "text": "So you dump three health potions to hoard a level ninety-nine wand you'll never equip."
+  },
+  {
+   "id": "09_lunch",
+   "start": 23.43,
+   "end": 26.92,
+   "dur": 3.49,
+   "note": "wide: the knight frozen + hourglass; the boss sits up, high-fives Bob, takes a coffee",
+   "text": "Twenty minutes of inventory Tetris - and the boss takes an early lunch."
+  },
+  {
+   "id": "10_loop",
+   "start": 27.158,
+   "end": 30.648,
+   "dur": 3.49,
+   "note": "they stroll out of the glowing exit sipping coffee; choice box OFF-CLASS MYTHIC DROPS",
+   "text": "They don't drop bad loot by accident. They do it so you'll keep spending"
+  }
+ ]
+}
