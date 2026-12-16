@@ -1,0 +1,67 @@
+{
+ "episode": "side_quest_addict",
+ "title": "Why do RPG players do side quests while the world ends?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 29.917,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py sqv, seed 3000, one pass)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project side_quest_addict  and  python scripts/voice_pipeline.py --project side_quest_addict --mix --video ../renders/side_quest_addict/side_quest_addict_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.02,
+   "end": 2.69,
+   "dur": 2.67,
+   "note": "red sky, burning castle, a flaming meteor; in front the knight in a straw hat casts into a calm turquoise pond",
+   "text": "The world is ending - so naturally, he went fishing."
+  },
+  {
+   "id": "02_setup",
+   "start": 2.72,
+   "end": 6.65,
+   "dur": 3.93,
+   "note": "smoke, two tiny villagers flee with arms up; he rocks gently in a camp chair watching the float",
+   "text": "Flaming meteor overhead. Castle burning. Citizens begging for a hero."
+  },
+  {
+   "id": "03_contrast",
+   "start": 6.82,
+   "end": 10.45,
+   "dur": 3.63,
+   "note": "the float dips, he yanks: a wet rusty boot; +1 RUSTY BOOT (1 GOLD), victory fanfare",
+   "text": "Meanwhile, he just caught a rusty boot worth one gold. Pure bliss."
+  },
+  {
+   "id": "04_midbeat",
+   "start": 11.22,
+   "end": 16.08,
+   "dur": 4.86,
+   "note": "he re-baits; QUEST LOG card right-middle (ACTIVE: BOB'S SOCKS 47/50 ... main: save reality)",
+   "text": "Main quest? Ignored. Active objective: find forty-seven missing goblin socks."
+  },
+  {
+   "id": "05_boss_roast",
+   "start": 16.07,
+   "end": 21.11,
+   "dur": 5.04,
+   "note": "tilt + zoom up to the hill: the horned final boss holds the meteor with one hand, checks his watch; PLAYTIME 420:19",
+   "text": "Even the Final Boss checks his watch. 'Bro, forty-two hours. Are you seriously fishing?'"
+  },
+  {
+   "id": "06_payoff",
+   "start": 22.03,
+   "end": 25.9,
+   "dur": 3.87,
+   "note": "gold flash: boss room, LVL 99 gold aura, one slap with the golden rod: 99999 DMG, HP 0 / 99999, the boss topples",
+   "text": "Level ninety-nine later, he one-shots the boss with a golden fishing rod."
+  },
+  {
+   "id": "07_loop",
+   "start": 26.127,
+   "end": 29.847,
+   "dur": 3.72,
+   "note": "he turns his back on the boss and stares at a map of 40 blinking ?; choice box WORLD ENDING. YOU:",
+   "text": "Apocalypse can wait. Question marks on the map cannot. Even when..."
+  }
+ ]
+}

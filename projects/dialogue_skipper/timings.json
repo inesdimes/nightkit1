@@ -1,0 +1,67 @@
+{
+ "episode": "dialogue_skipper",
+ "title": "Why do RPG players skip every NPC dialogue?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 28.75,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py dsv, seed 3000, one pass)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project dialogue_skipper  and  python scripts/voice_pipeline.py --project dialogue_skipper --mix --video ../renders/dialogue_skipper/dialogue_skipper_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.11,
+   "end": 2.33,
+   "dur": 2.22,
+   "note": "close: the knight hammers a giant glowing blue X button without looking at the talking wizard",
+   "text": "He mashed skip through the entire tutorial."
+  },
+  {
+   "id": "02_setup",
+   "start": 2.52,
+   "end": 5.73,
+   "dur": 3.21,
+   "note": "the wizard raises a glowing scroll by candlelight; the knight, head turned away, keeps mashing",
+   "text": "One ancient wizard holding the only clue to beat the game."
+  },
+  {
+   "id": "03_mash",
+   "start": 6.62,
+   "end": 10.32,
+   "dur": 3.7,
+   "note": "dialogue box flips pages at light speed; one sentence readable 1.0 s; X MASH 97 98 99 101",
+   "text": "Read one sentence? Never. Just pure, violent X-button mashing."
+  },
+  {
+   "id": "04_midbeat",
+   "start": 11.02,
+   "end": 16.31,
+   "dur": 5.29,
+   "note": "DID YOU UNDERSTAND? > NO, REPEAT ALL (red blinking default) / YES, CONTINUE",
+   "text": "Then hits RPG's cruelest trap: 'Did you understand?' Default cursor: No, repeat all."
+  },
+  {
+   "id": "05_trap",
+   "start": 16.3,
+   "end": 20.73,
+   "dur": 4.43,
+   "note": "one last reflex X: NO, REPEAT ALL flashes red; hands on his helmet; the wizard grins, slams a book 3x thicker (CHAPTER 1 OF 14)",
+   "text": "Muscle memory fires. The wizard grins and slams down a book three times thicker."
+  },
+  {
+   "id": "06_payoff",
+   "start": 21.73,
+   "end": 25.51,
+   "dur": 3.78,
+   "note": "door slam: alone in the empty sunlit courtyard, he looks left and right; a grey ? over his head",
+   "text": "Five minutes later, he steps outside and whispers: 'Wait... where do I go?'"
+  },
+  {
+   "id": "07_loop",
+   "start": 25.72,
+   "end": 28.69,
+   "dur": 2.97,
+   "note": "he holds the map upside down; choice box LONG NPC DIALOGUE:",
+   "text": "Zero sympathy. You brought this on yourself the second..."
+  }
+ ]
+}

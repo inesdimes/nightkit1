@@ -147,6 +147,8 @@ kutusu biçimini alır. "PS1" sadece 2D kutu/not stilidir; render PS1 modu kapal
 (`ACHIEVEMENT UNLOCKED / LIKE = +1 XP`) oyun içi gibi gizlendiği için kalıyor; Enes onu da 4. duvar dilenciliği sayarsa kaldırılır.
 
 ### 11. ALT KENARDA KOŞAN PİKSEL ŞÖVALYE (Enes, 12 Dec 2026; aynı günkü üst y = 8.5 % çubuk + "yazılar y >= 14 %" kuralının yerine)
+- **14 Dec 2026 (Enes): VARSAYILAN OLARAK KAPALI.** Yeni ikinci bir talimata kadar hiçbir yeni Short'a `scripts/progress_bar.py` koşan şövalye
+  overlay'i eklenmez (`tools/short_final_runner.sh` / `tools/short_repart.sh` onu sadece `RUNNER=1` ile ekler). Aşağıdaki metin, kural tekrar açılırsa diye duruyor.
 - Tüm 9:16 Shorts videolarında `scripts/progress_bar.py` ile en alt kenara yaslı (`y = 98.8%`, çizilmiş bar olmadan) soldan sağa koşan kalın dış hatlı piksel Mavi Şövalye eklenir; üst hook/HUD yerleşimi bozulmaz.
 - Kullanım (Claude, 12 Dec): render içinde `RUNNER = PB.Runner(DUR)` + `frame_final` sonunda `arr = RUNNER.apply(arr, t)`;
   bitmiş videoya `python scripts/progress_bar.py --input in.mp4 --output out.mp4 [--goal none|chest]` (varsayılan none; ses kopyalanır).

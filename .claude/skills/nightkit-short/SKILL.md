@@ -16,7 +16,8 @@ Stop at every gate marked STOP, show the result in a few lines and wait for Enes
    at least 2 of the 4 hidden engagement baits (count/stat slip, 0.8-1.0 s pause-to-read board with an absurd last item,
    blue PS1 two-choice box for the last 2.5-3 s in the top 18-22 % with >= 8 % side margins, a light jab at one player type);
    no plain "like & subscribe" begging; dynamic end: payoff -> loop <= 0.40 s, last word -> cut 0.12-0.15 s, 28-35 s total.
-   s.11: every Short carries the outlined pixel knight running along the bottom edge (`scripts/progress_bar.py`, feet y 98.8 %, no drawn bar,
+   s.11 (DISABLED by default since 14 Dec 2026, Enes: no runner overlay until he says otherwise; RUNNER=1 in the runner scripts re-enables it):
+   formerly every Short carried the outlined pixel knight running along the bottom edge (`scripts/progress_bar.py`, feet y 98.8 %, no drawn bar,
    `Runner(DUR).apply(arr, t)` or `--input/--output`); keep the y 89.7-98.8 % band free of other 2D text; the top layout is not changed.
 0. **Script lint** - `python tools/qa/script_lint.py <narration>`; read the hints (pace, hook, pivot, last line).
 1. **Plan** - a short feasibility plan: what is reused, what is new (models, set), cameras, timing, audio. STOP.

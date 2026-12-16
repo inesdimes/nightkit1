@@ -30,6 +30,8 @@ def actors(mod_name, M):
         def kn(t): P = M.kstate(t); knight_q(P); return P
         def npc(t): P = M.nstate(t); escort_npc(P, t); return P
         return {'knight': kn, 'npc': npc}, []
+    if hasattr(M, 'JUMP_ACTORS'):                                   # 13 Dec 2026: episodes declare their own (name -> fn(t) -> solved pose or None)
+        return M.JUMP_ACTORS(), list(getattr(M, 'JUMP_ALLOW', []))
     raise SystemExit('unknown episode')
 
 def main(name):

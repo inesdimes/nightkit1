@@ -1,0 +1,59 @@
+{
+ "out": "../renders/dialogue_skipper/dialogue_skipper_FINAL.mp4",
+ "srt": "../renders/dialogue_skipper/dialogue_skipper_FINAL.srt",
+ "lufs": -14.0,
+ "true_peak": -1.0,
+ "duration": 28.75,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.19,
+   "voice_db": -14.9,
+   "bed_db": -48.6,
+   "over": 33.7
+  },
+  {
+   "clip": 2,
+   "start": 2.6,
+   "voice_db": -14.2,
+   "bed_db": -48.3,
+   "over": 34.1
+  },
+  {
+   "clip": 3,
+   "start": 6.7,
+   "voice_db": -16.3,
+   "bed_db": -48.0,
+   "over": 31.7
+  },
+  {
+   "clip": 4,
+   "start": 11.1,
+   "voice_db": -16.1,
+   "bed_db": -45.4,
+   "over": 29.3
+  },
+  {
+   "clip": 5,
+   "start": 16.38,
+   "voice_db": -16.1,
+   "bed_db": -31.0,
+   "over": 14.8
+  },
+  {
+   "clip": 6,
+   "start": 21.81,
+   "voice_db": -15.6,
+   "bed_db": -54.6,
+   "over": 39.0
+  },
+  {
+   "clip": 7,
+   "start": 25.8,
+   "voice_db": -15.6,
+   "bed_db": -56.4,
+   "over": 40.8
+  }
+ ]
+}

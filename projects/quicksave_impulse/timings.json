@@ -1,0 +1,67 @@
+{
+ "episode": "quicksave_impulse",
+ "title": "Why do RPG players quicksave in peaceful towns?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 32.125,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py qsv, seed 3000, one pass)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project quicksave_impulse  and  python scripts/voice_pipeline.py --project quicksave_impulse --mix --video ../renders/quicksave_impulse/quicksave_impulse_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.02,
+   "end": 2.14,
+   "dur": 2.12,
+   "note": "knight frozen nose-to-nose with a smiling villager, giant blue floppy spinning over his head, SAVE #1",
+   "text": "He just quicksaved in a peaceful village."
+  },
+  {
+   "id": "02_setup",
+   "start": 2.62,
+   "end": 6.58,
+   "dur": 3.96,
+   "note": "sunny fountain, blacksmith hammering, 2 cube chickens; the knight behind, hand on his hilt",
+   "text": "Four hundred years of zero crime. Happy blacksmith. Innocent chickens."
+  },
+  {
+   "id": "03_double_save",
+   "start": 6.82,
+   "end": 9.62,
+   "dur": 2.8,
+   "note": "zoom into his face, he squints and saves again: 2nd floppy, SAVE #2",
+   "text": "Then he hits quicksave a second time - just to be sure."
+  },
+  {
+   "id": "04_midbeat",
+   "start": 11.22,
+   "end": 16.98,
+   "dur": 5.76,
+   "note": "lockdown: windows boarded TAK-TAK, villager runs with a chicken, tavern cat pulls a dagger; VILLAGE PROTOCOL board slams in",
+   "text": "Instant town-wide lockdown. Doors bolted. Chickens evacuated. Even the tavern cat pulls a dagger."
+  },
+  {
+   "id": "05_roast",
+   "start": 16.97,
+   "end": 22.74,
+   "dur": 5.77,
+   "note": "over the shoulder: the new purple-gold sword raised, the villagers tremble behind shields",
+   "text": "Every NPC knows the truth: nobody quicksaves in town to be nice. You just bought a new sword."
+  },
+  {
+   "id": "06_payoff",
+   "start": 22.73,
+   "end": 27.34,
+   "dur": 4.61,
+   "note": "he taps one chicken: SAVE #4 flashes, 12 guards fill the screen, CRT flash LOADING SAVE...",
+   "text": "One accidental chicken tap later - twelve guards, instant regret, reload save."
+  },
+  {
+   "id": "07_loop",
+   "start": 27.54,
+   "end": 32.06,
+   "dur": 4.52,
+   "note": "all reset: he waves, the villager steps back; blue PS1 choice box WHY DID YOU QUICKSAVE?",
+   "text": "Zero consequences. Smile reset. And everyone freezes the exact second..."
+  }
+ ]
+}
