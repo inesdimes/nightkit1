@@ -28,7 +28,8 @@ PED_C = np.array([0.0, 0.0, 11.6]); PED_HX, PED_Z0, PED_Z1, PED_TOP = 1.9, 10.6,
 HATCH_C = np.array([2.6, 0.0, 13.75])
 WB_C = np.array([0.25, 0.0, 13.6]); BIN_C = np.array([1.3, 0.0, 13.0])
 BOSS_SPOT = np.array([2.1, 0.0, 7.6])
-EXIT_C = np.array([XW, 0.0, 10.4]); EXIT_W, EXIT_H = 2.4, 3.6
+EXIT_C = np.array([XW, 0.0, 9.85]); EXIT_W, EXIT_H = 3.12, 5.04       # 17 Dec: +30 % wide / +40 % tall (was 2.4 x 3.6 at z 10.4), centred on the boss's
+                                                                      # stroll line so his horns (4.2 m) + cape (2.9 m) clear it; no tile-grid hole any more
 PILLARS = [(sx * 4.6, z) for sx in (-1, 1) for z in (0.0, 5.0, 13.4, 17.0)]
 BRAZIERS = [(-3.2, 2.6), (3.4, 2.2), (-3.2, 14.6), (4.6, 15.2)]
 
@@ -95,7 +96,7 @@ def exit_arch():
     Q.append(q([(XW, 0.003, z0), (XW + 0.6, 0.003, z0), (XW + 0.6, 0.003, z1), (XW, 0.003, z1)], (240, 232, 210), emit=True))
     Q += box(XW - 0.12, XW, 0, EXIT_H + 0.3, z0 - 0.3, z0, PED_L, mat='stone') + box(XW - 0.12, XW, 0, EXIT_H + 0.3, z1, z1 + 0.3, PED_L, mat='stone')
     Q += box(XW - 0.12, XW, EXIT_H, EXIT_H + 0.3, z0 - 0.3, z1 + 0.3, PED_L, mat='stone')
-    Q += box(XW - 0.06, XW, EXIT_H + 0.45, EXIT_H + 0.95, c[2] - 0.55, c[2] + 0.55, (20, 70, 30))                # EXIT sign plate (decal)
+    Q += box(XW - 0.06, XW, EXIT_H + 0.36, EXIT_H + 0.86, c[2] - 0.55, c[2] + 0.55, (20, 70, 30))                # EXIT sign plate (decal)
     for k in range(5):                                                                                     # light spill on the floor
         w = 0.25 + 0.3 * k; col = tuple(int(v * (0.42 - 0.07 * k)) for v in (255, 240, 200))
         Q.append(q([(XW - w, 0.004 + 0.0005 * k, z0 + 0.1 * k), (XW, 0.004 + 0.0005 * k, z0 - 0.05), (XW, 0.004 + 0.0005 * k, z1 + 0.05), (XW - w, 0.004 + 0.0005 * k, z1 - 0.1 * k)],
@@ -108,11 +109,16 @@ def brazier(x, z):
 def static():
     Q = floor()
     def wc(i, j): return (WALL, WALL_D)[(i + j) % 2]
-    def skip_exit(zm, ym): return abs(zm - EXIT_C[2]) < EXIT_W / 2 and ym < EXIT_H
+    ez0, ez1 = EXIT_C[2] - EXIT_W / 2, EXIT_C[2] + EXIT_W / 2
+    def skip_exit(zm, ym): return zm - 0.7 < ez1 and zm + 0.7 > ez0 and ym - 0.55 < EXIT_H      # every 1.4 x 1.1 tile the opening touches
     Q += kit.wall_z(ZD, -XW, XW, 0, HT, 1.4, 1.1, wc, 'stone', stagger=0.5)
     Q += kit.wall_z(ZF, -XW, XW, 0, HT, 1.4, 1.1, wc, 'stone', stagger=0.5)
     Q += kit.wall_x(-XW, ZF, ZD, 0, HT, 1.4, 1.1, wc, 'stone') + kit.wall_x(XW, ZF, ZD, 0, HT, 1.4, 1.1, wc, 'stone', skip=skip_exit)
     Q += kit.tiles_ceiling(-XW, XW, ZF, ZD, HT, 2.0, lambda i, j: (20, 18, 26), 'stone')
+    hz = [a for a, b in kit._steps(ZF, ZD, 1.4) if a + 0.7 < ez1 and a + 0.7 + 0.7 > ez0]; hz0 = min(hz); hz1 = max(hz) + 1.4
+    hy1 = max(b for a, b in kit._steps(0, HT, 1.1) if (a + b) / 2 - 0.55 < EXIT_H)
+    for (a, b, c_, d_) in ((hz0, ez0, 0.0, hy1), (ez1, hz1, 0.0, hy1), (ez0, ez1, EXIT_H, hy1)):          # fill the tile hole back to the exact opening
+        if b - a > 1e-3 and d_ - c_ > 1e-3: Q.append(q([(XW, c_, a), (XW, c_, b), (XW, d_, b), (XW, d_, a)], WALL_D, mat='stone'))
     for x, z in PILLARS: Q += pillar(x, z)
     for x in (-2.7, 2.7): Q += banner(x, ZD - 0.05)
     Q += banner(-XW + 0.05, 8.0, w=1.1) if False else []
@@ -131,7 +137,7 @@ def lights(t):
          ((XW - 0.5, 2.0, EXIT_C[2]), (255, 240, 210), 3.5)]
     for i, (x, z) in enumerate(BRAZIERS): L.append(((x, 1.9, z), (255, 180, 90), 1.6 + 0.15 * math.sin(t * 8 + i * 1.7)))
     return L
-DECALS = [Decal(kit.plate_x(EXIT_C[2] - 0.5, EXIT_C[2] + 0.5, EXIT_H + 0.48, EXIT_H + 0.92, XW - 0.07, -1), [('EXIT', (120, 255, 140), 4, 6)], (100, 40), bg=(20, 70, 30), lit=False)]
+DECALS = [Decal(kit.plate_x(EXIT_C[2] - 0.5, EXIT_C[2] + 0.5, EXIT_H + 0.39, EXIT_H + 0.83, XW - 0.07, -1), [('EXIT', (120, 255, 140), 4, 6)], (100, 40), bg=(20, 70, 30), lit=False)]
 CAMS = {
     '9x16': dict(hook=shot((0.3, 1.5, 2.2), (0.2, 1.8, 7.0), 60),
                  pedestal=shot((-2.0, 2.2, 5.0), (0.8, 1.2, 11.0), 58),

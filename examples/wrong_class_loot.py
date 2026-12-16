@@ -311,7 +311,7 @@ def bstate(t):
         sp = sm(seg01(t, T_SIP_B - 0.35, T_SIP_B)) * (1 - sm(seg01(t, T_SIP_B + 0.45, T_SIP_B + 0.8)))
         d['lh'] = lerp3((-0.62, 2.05, 0.8), (-0.14, 2.95, 0.66), sp); d['lean'] = 0.05 - 0.08 * sp
     return d
-BOSS_EXIT = BV.EXIT_C + np.array([0.4, 0.0, 0.0])
+BOSS_EXIT = np.array([BV.XW + 0.4, 0.0, 10.4])          # fixed stroll target (17 Dec: the EXIT door grew and moved to z 9.85; his walk is unchanged)
 def boss_path(t):
     u = seg01(t, T_STROLL, DUR + 0.6); dist_all = float(np.linalg.norm((BOSS_EXIT - BOSS)[[0, 2]]))
     e = u * 0.85 + 0.15 * u * u; p = BOSS + (BOSS_EXIT - BOSS) * e
@@ -573,7 +573,7 @@ def DECALS_(fr, t):
     D_ = [kit_decal(dcl) for dcl in BV.DECALS]
     if fr.board is not None:
         rows = [('ANTI-PLAYER PROTOCOL', (200, 30, 30), 2, 10), ('1. DROP WRONG CLASS', (30, 40, 140), 2, 44), ('2. ADD GOLD BEAM', (30, 40, 140), 2, 72),
-                ('3. WATCH HIM HOARD', (30, 40, 140), 2, 100), ('(WORKS 100% ON POE PLAYERS)', (200, 30, 30), 1, 136)]
+                ('3. WATCH HIM HOARD', (30, 40, 140), 2, 100), ('WORKS ON POE PLAYERS', (200, 30, 30), 2, 128)]                         # 17 Dec: sc 2 (was sc 1, unreadable at 180x320)
         im = Image.new('RGBA', (256, 160), (0, 0, 0, 0)); d_ = ImageDraw.Draw(im)
         for s, col, sc, y in rows: font.text(d_, s, (256 - font.width(s, sc)) // 2, y, col + (255,), sc, None)
         d_.line([(14, 30), (242, 30)], fill=(200, 30, 30, 255), width=2)
