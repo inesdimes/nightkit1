@@ -4,7 +4,40 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (16 Dec 2026, evening) - punch_true_ending: 16:9 wordless PS1 tribute film for Punch (Enes's Gemini brief, built end to end)
+## (newest) (16 Dec 2026, night) - ps1_rainy_town_walk_1h: 60-min 16:9 PS1 rainy town ambient walk (Enes's Gemini brief, built end to end)
+- NEW renderer `nightkit/deferred.py`: all triangles rasterised at once with numpy (face id + 1/Z G-buffer, np.maximum.at z-buffer),
+  same picture as zrender (0.007 % pixels differ), ~8x faster than render_textured; shading per pixel in the episode script.
+- NEW set package `scenes/rainy_rpg_town/` (OAKHAVEN): `route.py` (periodic spline, 814 m closed loop, 7 zones on the brief's
+  timestamps, speeds 1.25-1.47 m/s), `town.py` (gate + timber arch + sign + swinging lantern, guardhouse, high street, plaza +
+  fountain + stalls, lantern alley + hanging signs, canal + arched bridge, THE SLEEPY SLIME INN + porch, mage tower, hill overlook,
+  fillers, horizon), `parts.py` (timber houses, windows as per-pass groups, lamps, stalls, fences, trees, puddles, sign boards),
+  `tex.py` (cobble / flag / brick / plaster / shingle / gravel / timber / thatch), `signs.py`.
+- Episode `examples/ps1_rainy_town_walk_1h.py`: camera (head-bob with an even step count per loop, smoothed yaw, gentle looks at
+  the sign / observatory / rooftops / bench), 6 passes as smooth functions of global time (40 s ramps), per-pixel lantern pools,
+  wet sheen, puddle + canal reflections and ripples, fog + rolling height mist, sky with clouds / moon / stars, rain streaks lit by
+  the lamps, splashes, eave drips, chimney smoke, halos, window glints, fireflies, mug steam, bloom. Modes: `still`, `seg`, `camcheck`.
+  Cameo `examples/rtw_cameo.py` (pass 4): knight + Goblin Bob seated on the porch bench, mugs, sips, Bob's small toast at TPASS 383.4.
+- Audio `audio/rainy_town_ambience_1h.py`: procedural (pink/brown noise -> Butterworth filters), footsteps on the heel strikes by
+  surface, zone beds by position, -18 LUFS, >6 kHz share ~1e-7. `scripts/qa_check.py` got `--lufs` (default -14).
+- Driver `tools/rtw_final.py` (test | all | pass k | assemble | mux | report), thumbnail `tools/rtw_thumb.py` (gate frame T=606),
+  captions `captions/ps1_rainy_town_walk_1h.md`. Test clips + tavern audio check in `../renders/ps1_rainy_town_walk_1h/`.
+- QA before the full run: camcheck 0 samples < 0.8 m (min 1.09 m), yaw <= 11.6 deg/s, pitch <= 5.1 deg/s, loop seam = one normal step.
+- Brief deviations (Enes approved 16 Dec night): look B 480x270 x4 instead of 320x180 nearest, no vertex wobble; no Shorts rules.
+- 17 Dec 00:35 FINAL done: `../renders/ps1_rainy_town_walk_1h/ps1_rainy_town_walk_1h_FINAL.mp4` (60:00, 1920x1080, 24 fps, 86400 frames,
+  1.89 GB, AAC 48 kHz, -18.0 LUFS, -1.4 dBTP, LRA 6.9). qa_check long PASS (WARN = silent tail = the brief's fade). Full run ~4.7 h
+  (7 workers ~0.95 s/frame each, assembly ~23 min). Checked: contact sheet, 10:00 crossfade (both pass files give identical frames),
+  cameo visible 36:12-36:21, final fade black. Known small thing: the OAKHAVEN sign aliases for ~1 s while it is ~40 px wide
+  (first second of each loop, inside the 10:00 crossfades); readable from then on. Not fixed.
+- AUDIO BUG found + fixed 17 Dec: the first hour had brown noise with only a low-pass (breeze, rain_lo) -> energy < 35 Hz that
+  K-weighted LUFS barely counts: -18 LUFS on paper, +7.6 dBTP sub-bass swell on the hill every 10 min, wind over the whole pass 6.
+  Fix: brown sources band-passed (breeze 80-400, rain_lo inside the brief's 220-1450), master 35 Hz HP, sqrt rain-bed curve (passes
+  differ 6.6 LU, was 17), levels set from K-weighted stems (`render(stems=[...])` logs per layer LU + peak per 10 s block),
+  master() soft knee above -3 dBFS (479 of 317M samples touched) and refuses > -1 dBTP. LESSON: measure loudness per zone AND
+  per pass on the whole loop, and check sample peak, not just integrated LUFS. ffmpeg here has no soxr -> `rtw_final.py mux` uses swr.
+- Test clips + tavern WAV in the renders folder re-muxed with the new mix.
+- Not committed yet (CLAUDE.md: code/brief/caption files only, with Enes's OK).
+
+## (16 Dec 2026, evening) - punch_true_ending: 16:9 wordless PS1 tribute film for Punch (Enes's Gemini brief, built end to end)
 - Real facts checked first: Punch, Japanese macaque, Ichikawa City Zoo, rejected by his mother Jul 2025, orange orangutan plush, died 11 Dec 2026.
 - Master `examples/punch_true_ending.py` (3:55 = 5640 frames, look B 480x270 x4, 24 fps; acts = `pte_2d` boot/disc2, `pte_act1` rain, `pte_act2` warm
   days (4 beats, soft dissolves), `pte_act3` sunset, `pte_act5` meadow + outro), engine `pte_common.py` on dns_common (PoemBox = blue PS1 box

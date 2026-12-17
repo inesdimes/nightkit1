@@ -91,7 +91,7 @@ def _fontable(s):
     try: font.check(s.upper().replace('[', '(').replace(']', ')').replace('~', '-').replace('&', '+')); return True
     except ValueError: return False
 
-def check(path, mode, out_dir=None):
+def check(path, mode, out_dir=None, lufs=-14.0):
     R = []; add = lambda name, st, val, note='': R.append(dict(check=name, status=st, value=val, note=note))
     info = probe(path); fmt = info.get('format', {}); streams = info.get('streams', [])
     vs = [s for s in streams if s.get('codec_type') == 'video']; aus = [s for s in streams if s.get('codec_type') == 'audio']
@@ -110,8 +110,8 @@ def check(path, mode, out_dir=None):
     else:
         add('audio stream', 'PASS', aus[0].get('codec_name', '?'))
         I, TP = ebur128(path)
-        dI = abs(I + 14.0) if I != -math.inf else 99
-        add('loudness', 'PASS' if dI <= 1.0 else ('WARN' if dI <= 2.0 else 'FAIL'), f'{I:.1f} LUFS', 'target -14 LUFS')
+        dI = abs(I - lufs) if I != -math.inf else 99
+        add('loudness', 'PASS' if dI <= 1.0 else ('WARN' if dI <= 2.0 else 'FAIL'), f'{I:.1f} LUFS', f'target {lufs:g} LUFS')
         add('true peak', 'PASS' if TP <= -0.9 else ('WARN' if TP <= 0.0 else 'FAIL'), f'{TP:.1f} dBTP', 'limit -1.0 dBTP')
         y = audio_mono(path, start=max(0.0, dur - 4.0)); fr = 480
         if len(y) >= fr:
@@ -158,9 +158,10 @@ def main(argv=None):
                                  'dead end, frame-0 opening, bottom UI zone, + a 4x4 MM:SS contact sheet.')
     ap.add_argument('video'); ap.add_argument('--mode', choices=('short', 'long'), required=True)
     ap.add_argument('--out-dir', help='where the _qa.json and _qa_sheet.png go (default: next to the video)')
+    ap.add_argument('--lufs', type=float, default=-14.0, help='loudness target (default -14; sleep / ambient long-form: -18)')
     a = ap.parse_args(argv)
     if not os.path.isfile(a.video): raise SystemExit(f'no such file: {a.video}')
-    rep = check(a.video, a.mode, a.out_dir)
+    rep = check(a.video, a.mode, a.out_dir, a.lufs)
     col = {'PASS': '\x1b[32m', 'WARN': '\x1b[33m', 'FAIL': '\x1b[31m'}; rs = '\x1b[0m' if sys.stdout.isatty() else ''
     if not sys.stdout.isatty(): col = {k: '' for k in col}
     print(f'\nQA {os.path.basename(a.video)}  [{a.mode}]')
