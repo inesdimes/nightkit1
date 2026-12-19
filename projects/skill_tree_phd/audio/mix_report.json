@@ -1,0 +1,59 @@
+{
+ "out": "../renders/skill_tree_phd/skill_tree_phd_FINAL.mp4",
+ "srt": "../renders/skill_tree_phd/skill_tree_phd_FINAL.srt",
+ "lufs": -14.0,
+ "true_peak": -1.0,
+ "duration": 29.625,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -15.3,
+   "bed_db": -30.6,
+   "over": 15.3
+  },
+  {
+   "clip": 2,
+   "start": 3.4,
+   "voice_db": -14.5,
+   "bed_db": -48.6,
+   "over": 34.2
+  },
+  {
+   "clip": 3,
+   "start": 7.33,
+   "voice_db": -16.5,
+   "bed_db": -40.3,
+   "over": 23.9
+  },
+  {
+   "clip": 4,
+   "start": 11.49,
+   "voice_db": -15.3,
+   "bed_db": -49.3,
+   "over": 34.0
+  },
+  {
+   "clip": 5,
+   "start": 16.01,
+   "voice_db": -15.5,
+   "bed_db": -32.8,
+   "over": 17.3
+  },
+  {
+   "clip": 6,
+   "start": 20.85,
+   "voice_db": -15.0,
+   "bed_db": -48.4,
+   "over": 33.4
+  },
+  {
+   "clip": 7,
+   "start": 26.09,
+   "voice_db": -14.8,
+   "bed_db": -49.4,
+   "over": 34.6
+  }
+ ]
+}

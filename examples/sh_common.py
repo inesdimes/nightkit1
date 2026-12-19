@@ -12,7 +12,7 @@ Per episode module: DUR, N, BEATS, POPUPS, frame_final(t), frame_clean(t) (no UI
     python examples/<ep>.py timings | TEST=0,3.2,12 python examples/<ep>.py | PART=qa python examples/<ep>.py
     python tools/render_short.py examples/<ep>.py --slug <slug>        (parts in parallel + audio + two-pass loudnorm + qa_check + thumbnail)
 """
-import os, sys, math, json
+import os, sys, math, json, re
 os.environ['DNS_LOOK'] = 'ps1'                                   # full-contrast textures, ps1 dither (the Shorts look)
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE); sys.path.insert(0, ROOT)
@@ -114,6 +114,75 @@ class ChoiceBox:
             x0, y0, w, h = self.geo; cyp = y0 + h / 2; half = max(4, h / 2 * k); a = a.copy()
             a[:int(cyp - half)] = 0; a[int(cyp + half):] = 0
         al = a[..., None]; return arr * (1 - al) + rgb * al
+
+class ChoiceRow:
+    """18 Dec 2026: the blue PS1 choice box that fits STRICTLY inside a 4 %-high band (the closing box must sit in the top 18-22 %):
+    a centred title row + ONE row with both options side by side ('> A   B', the blinking '>' only on option cursor_only).
+    A 3-row box at a readable size is ~6 % of the height, so the options share a row. y0 = top edge as a fraction; box = fractions."""
+    def __init__(self, title, options, t0, t1, y0=0.18, y1=0.22, sc_title=3, sc_opt=4, gap=5, border=6, pad=3, cursor_only=0, margin=0.08, spaces=1):
+        from PIL import ImageDraw as _ID
+        self.t0, self.t1 = t0, t1
+        while True:
+            row = ''.join((('> ' if k == cursor_only else '  ') + o + (' ' * spaces if k < len(options) - 1 else '')) for k, o in enumerate(options))
+            tw = max(font.width(title, sc_title), font.width(row, sc_opt)); w = tw + 2 * (border + 14); h = 7 * sc_title + gap + 7 * sc_opt + 2 * (border + pad)
+            if (w <= FW * (1 - 2 * margin) and h <= FH * (y1 - y0)) or sc_opt <= 3: break
+            sc_opt -= 1
+        x0 = (FW - w) // 2; y0p = int(math.ceil(FH * y0)); assert y0p + h <= FH * y1 + 1e-6, f'choice row too tall: {h}px'
+        self.box = (x0 / FW, y0p / FH, (x0 + w) / FW, (y0p + h) / FH); self.geo = (x0, y0p, w, h); self.sc_opt = sc_opt
+        def layer(cur):
+            ov = Image.new('RGBA', (FW, FH), (0, 0, 0, 0)); d = _ID.Draw(ov)
+            d.rectangle([x0, y0p, x0 + w - 1, y0p + h - 1], fill=(0, 0, 0, 255))                                    # dark rim
+            d.rectangle([x0 + 2, y0p + 2, x0 + w - 3, y0p + h - 3], fill=(214, 218, 232, 255))                       # light bevel
+            ih = h - 2 * (border - 2) - 4; g = np.linspace(0, 1, ih)[:, None, None]
+            grad = (np.array([52, 74, 210]) * (1 - g) + np.array([12, 18, 96]) * g).repeat(w - 2 * border, 1).astype(np.uint8)
+            ov.paste(Image.fromarray(np.dstack([grad, np.full(grad.shape[:2], 245, np.uint8)]), 'RGBA'), (x0 + border, y0p + border - 2 + 2))
+            y = y0p + border + pad; tx = x0 + (w - font.width(title, sc_title)) // 2
+            font.text(d, title, tx + 2, y + 2, (4, 6, 40, 255), sc_title, None); font.text(d, title, tx, y, (255, 226, 120, 255), sc_title, None)
+            y += 7 * sc_title + gap; rx = x0 + (w - font.width(row, sc_opt)) // 2
+            font.text(d, row, rx + 2, y + 2, (4, 6, 40, 255), sc_opt, None); font.text(d, row, rx, y, WHT + (255,), sc_opt, None)
+            cx = rx + font.width(''.join((('> ' if k == cursor_only else '  ') + o + ' ' * spaces) for k, o in enumerate(options[:cursor_only])), sc_opt)
+            font.text(d, '>', cx, y, ((255, 210, 60) if not cur else (60, 80, 200)) + (255,), sc_opt, None)
+            a = np.asarray(ov).astype(np.float32); return a[..., :3], a[..., 3] / 255.0
+        self.layers = [layer(0), layer(1)]
+    def on(self, t): return self.t0 <= t < self.t1
+    def apply(self, arr, t):
+        if not self.on(t): return arr
+        rgb, a = self.layers[int((t - self.t0) * 6) % 2]
+        k = min(1.0, (t - self.t0) / 0.12)
+        if k < 1.0:
+            x0, y0, w, h = self.geo; cyp = y0 + h / 2; half = max(4, h / 2 * k); a = a.copy()
+            a[:int(cyp - half)] = 0; a[int(cyp + half):] = 0
+        al = a[..., None]; return arr * (1 - al) + rgb * al
+
+class ChoiceStack(ChoiceRow):
+    """19 Dec 2026 (Gemini fix list on the 18 Dec batch): ChoiceRow's look (sharp rim, bevel, blue gradient), but readable on a phone:
+    3 rows stacked (centred title, then '> OPTION A' / '  OPTION B' left-aligned as one block) at ~1.6-1.8x ChoiceRow's font,
+    top edge at y0 (fraction); asserts the bottom edge stays above y1. The blink + opening slit come from ChoiceRow.apply."""
+    def __init__(self, title, options, t0, t1, y0=0.10, y1=0.25, sc_title=5, sc_opt=7, gap=10, ogap=8, border=6, pad=10, cursor_only=0, margin=0.08):
+        from PIL import ImageDraw as _ID
+        self.t0, self.t1 = t0, t1
+        rows = [('> ' if k == cursor_only else '  ') + o for k, o in enumerate(options)]
+        tw = max(font.width(title, sc_title), max(font.width(r, sc_opt) for r in rows)); w = tw + 2 * (border + 18)
+        h = 7 * sc_title + gap + len(rows) * 7 * sc_opt + (len(rows) - 1) * ogap + 2 * (border + pad)
+        assert w <= FW * (1 - 2 * margin), f'choice stack too wide: {w}px'
+        x0 = (FW - w) // 2; y0p = int(math.ceil(FH * y0)); assert y0p + h <= FH * y1, f'choice stack too tall: {h}px'
+        self.box = (x0 / FW, y0p / FH, (x0 + w) / FW, (y0p + h) / FH); self.geo = (x0, y0p, w, h); self.sc_opt = sc_opt
+        def layer(cur):
+            ov = Image.new('RGBA', (FW, FH), (0, 0, 0, 0)); d = _ID.Draw(ov)
+            d.rectangle([x0, y0p, x0 + w - 1, y0p + h - 1], fill=(0, 0, 0, 255))                                    # dark rim
+            d.rectangle([x0 + 2, y0p + 2, x0 + w - 3, y0p + h - 3], fill=(214, 218, 232, 255))                       # light bevel
+            ih = h - 2 * border; g = np.linspace(0, 1, ih)[:, None, None]
+            grad = (np.array([52, 74, 210]) * (1 - g) + np.array([12, 18, 96]) * g).repeat(w - 2 * border, 1).astype(np.uint8)
+            ov.paste(Image.fromarray(np.dstack([grad, np.full(grad.shape[:2], 245, np.uint8)]), 'RGBA'), (x0 + border, y0p + border))
+            y = y0p + border + pad; tx = x0 + (w - font.width(title, sc_title)) // 2
+            font.text(d, title, tx + 3, y + 3, (4, 6, 40, 255), sc_title, None); font.text(d, title, tx, y, (255, 226, 120, 255), sc_title, None)
+            y += 7 * sc_title + gap; rx = x0 + (w - max(font.width(r, sc_opt) for r in rows)) // 2
+            for k, r in enumerate(rows):
+                font.text(d, r, rx + 3, y + 3, (4, 6, 40, 255), sc_opt, None); font.text(d, r, rx, y, WHT + (255,), sc_opt, None)
+                if k == cursor_only: font.text(d, '>', rx, y, ((255, 210, 60) if not cur else (60, 80, 200)) + (255,), sc_opt, None)
+                y += 7 * sc_opt + ogap
+            a = np.asarray(ov).astype(np.float32); return a[..., :3], a[..., 3] / 255.0
+        self.layers = [layer(0), layer(1)]
 
 # ======================= HUD cards (UI canvas 360x640) =======================
 def panel(d, x0, y0, x1, y1, fill=(14, 10, 20, 225), edge=(255, 206, 84), w=2):
@@ -255,7 +324,9 @@ def voice_subs(slug, placed, hil=(), sub_y=0.62, size=78, line_y=None):
     if not placed or not os.path.exists(wp): return None
     from nightkit import look
     words = json.load(open(wp, encoding='utf-8'))
-    scr = {'words': {i: words[i]['words'] for i, *_ in placed if i in words}}
+    # 19 Dec 2026: quoting marks around a phrase ('plus four percent damage') are not shown, apostrophes inside words (We'll) stay
+    unq = lambda w: re.sub(r"'(?=[.,:;!?\"]*$)", '', re.sub(r"^'", '', w))
+    scr = {'words': {i: [[a, b, unq(w)] + list(r) for a, b, w, *r in words[i]['words']] for i, *_ in placed if i in words}}
     wp = look.WordPop(scr, [(i, a) for i, a, *_ in placed if i in words], W, H, S, hil=tuple(w.upper() for w in hil), sub_y=sub_y, size=size)
     return LineY(wp, placed, line_y) if line_y else wp
 def sub_box(subs, t):
@@ -306,8 +377,9 @@ def qa_run(mod, step=4):
             if d_ < info.get('near_min', 0.5): issues.append((t, 'near', f'{who} {d_:.2f} m from the lens'))
     qb = getattr(mod, 'QUESTION', None)
     if qb is not None:
-        y0, y1 = qb.box[1], qb.box[3]; print(f'closing question box y {y0:.3f}-{y1:.3f} (band 0.18-0.22)')
-        if not (0.18 <= y0 and y1 <= 0.22): issues.append((qb.t0, 'question', f'closing question outside 18-22 % ({y0:.3f}-{y1:.3f})'))
+        lo, hi = (0.10, 0.25) if isinstance(qb, ChoiceStack) else (0.18, 0.22)       # 19 Dec 2026: the stacked box lives in 10-25 % (Gemini fix list)
+        y0, y1 = qb.box[1], qb.box[3]; print(f'closing question box y {y0:.3f}-{y1:.3f} (band {lo:.2f}-{hi:.2f})')
+        if not (lo <= y0 and y1 <= hi): issues.append((qb.t0, 'question', f'closing question outside {lo:.0%}-{hi:.0%} ({y0:.3f}-{y1:.3f})'))
     win_ = {}
     for t, k, m in issues:
         key = (k, m.split(' m from')[0].rsplit(' ', 1)[0] if k == 'near' else m); w = win_.setdefault(key, [t, t, 0, m]); w[1] = t; w[2] += 1

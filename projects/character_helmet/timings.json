@@ -1,0 +1,67 @@
+{
+ "episode": "character_helmet",
+ "title": "Why do RPG players hide their face under a helmet?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 29.708,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py chv, seed 3000, speed 1.31)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project character_helmet  and  python scripts/voice_pipeline.py --project character_helmet --mix --video ../renders/character_helmet/character_helmet_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.0,
+   "end": 3.1,
+   "dur": 3.1,
+   "note": "frame 0: the unhelmeted knight admires his face in the gold mirror (sparkles); 0.45 s SLAMS a rusty bucket on",
+   "text": "Four hours sculpting your jawline - just to wear a RUSTY BUCKET?!"
+  },
+  {
+   "id": "02_question",
+   "start": 3.06,
+   "end": 7.76,
+   "dur": 4.7,
+   "note": "snap-zoom on the crooked bucket; RUSTY BUCKET / DEFENSE: +2 / DIGNITY: -100",
+   "text": "Why do RPG players spend half a day in character creator just to hide their face?"
+  },
+  {
+   "id": "03_sliders",
+   "start": 7.72,
+   "end": 12.17,
+   "dur": 4.45,
+   "note": "flash-cuts: creator sliders CHIN ANGLE 47% -> EYEBROW TILT 12% -> LEFT NOSTRIL 88%, Michelangelo nod",
+   "text": "You spent forty minutes debating cheekbone symmetry and two different shades of hazel eyes."
+  },
+  {
+   "id": "04_equip",
+   "start": 12.13,
+   "end": 16.19,
+   "dur": 4.06,
+   "note": "equipment menu (readable): HEAD SLOT / [X] RUSTY BUCKET (+2 DEF) / ... / CREATOR TIME: 3H 48M",
+   "text": "Then five minutes into the game, you loot a dented tin can with plus three defense."
+  },
+  {
+   "id": "05_free_will",
+   "start": 16.15,
+   "end": 21.33,
+   "dur": 5.18,
+   "note": "HIDE HELMET: the gauntlet cursor trembles over ON, +2 sparkles, he slams KEEP VISIBLE",
+   "text": "You could toggle 'hide helmet'. You have free will. Yet your goblin brain refuses to waste those stats."
+  },
+  {
+   "id": "06_cutscene",
+   "start": 21.3,
+   "end": 26.45,
+   "dur": 5.15,
+   "note": "sunset balcony: the princess in tears holds out the amulet; reverse: the knight nods, the bucket clanks",
+   "text": "So every tragic, emotional cutscene in this hundred-hour epic is now starring a walking trash can."
+  },
+  {
+   "id": "07_loop",
+   "start": 26.73,
+   "end": 29.65,
+   "dur": 2.92,
+   "note": "mirror room: lifts the bucket off for half a second, admires, shrugs, slaps it back on; choice box",
+   "text": "Stats always beat fashion - which is why you really wasted"
+  }
+ ]
+}

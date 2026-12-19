@@ -1,0 +1,67 @@
+{
+ "episode": "waterfall_check",
+ "title": "Why do gamers always check behind waterfalls?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 30.083,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py wfv, seed 3000, speed 1.32)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project waterfall_check  and  python scripts/voice_pipeline.py --project waterfall_check --mix --video ../renders/waterfall_check/waterfall_check_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.0,
+   "end": 3.39,
+   "dur": 3.39,
+   "note": "frame 0: the knight sprints along the causeway into WF1, BONK on solid rock at 0.55 s, flops into the pond",
+   "text": "Straight into solid rock - and you're STILL gonna check the next waterfall?!"
+  },
+  {
+   "id": "02_question",
+   "start": 3.35,
+   "end": 6.72,
+   "dur": 3.37,
+   "note": "pops up dripping, climbs onto the ledge, presses his face along the rock checking for a seam",
+   "text": "Why do gamers lose all brain cells the second they see falling water?"
+  },
+  {
+   "id": "03_pavlov",
+   "start": 6.72,
+   "end": 12.07,
+   "dur": 5.35,
+   "note": "WF2: heroic dive through the curtain -> bursts into the cave, superhero landing, eyes gleaming; record scratch",
+   "text": "Because one single game in nineteen ninety-seven hid a chest back there, and we've been Pavlov's dogs ever since."
+  },
+  {
+   "id": "04_log",
+   "start": 12.03,
+   "end": 16.63,
+   "dur": 4.6,
+   "note": "empty cave: Goblin Bob on a camp chair with coffee by the WATERFALL CHECK LOG sign (readable); thumb to the exit",
+   "text": "Even when there IS a cave, there's no legendary sword - just a tired goblin and an empty logbook."
+  },
+  {
+   "id": "05_wall",
+   "start": 16.59,
+   "end": 21.42,
+   "dur": 4.83,
+   "note": "sword on the mossy back wall x3 (sparks); WATERFALLS CHECKED: 47 / LOOT FOUND: 0 / WALL HITS: 1 -> 2 -> 4",
+   "text": "Forty-six empty waterfalls in a row, and you still whack the back wall just in case it's illusory."
+  },
+  {
+   "id": "06_pebble",
+   "start": 21.72,
+   "end": 26.26,
+   "dur": 4.54,
+   "note": "one dull damp pebble held up like a relic: FOUND: 1 DAMP PEBBLE (0 GOLD); Bob facepalms",
+   "text": "You find one useless damp pebble and immediately declare the entire detour totally worth it."
+  },
+  {
+   "id": "07_loop",
+   "start": 26.48,
+   "end": 29.98,
+   "dur": 3.5,
+   "note": "outside: pebble in hand, spots WF1, the legs lock on: sprint (-> frame 0); choice box",
+   "text": "You can't walk past one. Your legs just lock on autopilot and sprint"
+  }
+ ]
+}

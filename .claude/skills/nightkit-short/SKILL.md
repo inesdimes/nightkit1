@@ -14,7 +14,7 @@ Stop at every gate marked STOP, show the result in a few lines and wait for Enes
    frame 0 = hero close/medium + action or oddity (no empty room / lone sign), one hard retro SFX in the first 0.1 s,
    2-4 word / 2-line hook text readable in 0.3 s, narrator starts at 0.0-0.1 s and hits the absurd in the first 4 words;
    at least 2 of the 4 hidden engagement baits (count/stat slip, 0.8-1.0 s pause-to-read board with an absurd last item,
-   blue PS1 two-choice box for the last 2.5-3 s in the top 18-22 % with >= 8 % side margins, a light jab at one player type);
+   blue PS1 two-choice box for the last 2.5-3 s in the top 10-25 % (19 Dec 2026; was 18-22 %; default = 3-row `sh_common.ChoiceStack`) with >= 8 % side margins, a light jab at one player type);
    no plain "like & subscribe" begging; dynamic end: payoff -> loop <= 0.40 s, last word -> cut 0.12-0.15 s, 28-35 s total.
    s.11 (DISABLED by default since 14 Dec 2026, Enes: no runner overlay until he says otherwise; RUNNER=1 in the runner scripts re-enables it):
    formerly every Short carried the outlined pixel knight running along the bottom edge (`scripts/progress_bar.py`, feet y 98.8 %, no drawn bar,

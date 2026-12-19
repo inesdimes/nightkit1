@@ -4,7 +4,30 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (16 Dec 2026, night) - ps1_rainy_town_walk_1h: 60-min 16:9 PS1 rainy town ambient walk (Enes's Gemini brief, built end to end)
+## (newest) (19 Dec 2026) - v2 of the 18 Dec batch (Enes's Gemini fix list) + closing-box band 18-22 % -> 10-25 %
+- NEW `sh_common.ChoiceStack`: 3 stacked rows (centred title + `> OPTION A` / `  OPTION B`), ~1.7x font, blue PS1 box at y 10-25 %;
+  qa_run checks ChoiceStack against 10-25 % (ChoiceRow still 18-22 %). CLAUDE.md s.4 / s.9.3 + skill updated (Enes OK 19 Dec).
+- stp "YOU GOT ONE-SHOTTED:" (box 10.0-19.5 %), chm "UGLY HELMET (+2 DEF):" (8.5-17.8 %, deliberately above 10 % so the lifted bucket clears it),
+  wfc "YOU SEE A WATERFALL:" (10-25 %). `voice_subs` strips quoting apostrophes (plus', 'tweak, helmet') but keeps intra-word ones.
+- wfc end: wide cut at 29.70 removed; glowing-eyes + speed-lines close-up held to the loop cut at 30.08 (qa_check WARN = the speed lines in the bottom 15 %).
+- Everything else locked (voices, SFX, mix, timings, durations 29.62 / 29.71 / 30.08 s). Outputs `../renders/<slug>/<slug>_FINAL_v2.mp4`;
+  v1 FINALs untouched + copies in `../renders/_v1_backup/`.
+
+## (18 Dec 2026) - 3 Shorts from Enes's Fri / Sat / Sun brief: skill_tree_phd, character_helmet, waterfall_check (built end to end)
+- Scripts on sh_common: `examples/skill_tree_phd.py` (stp), `character_helmet.py` (chm), `waterfall_check.py` (wfc); FINALs via
+  `bash tools/short_final_runner.sh <slug> <prefix>` -> `../renders/<slug>/<slug>_FINAL.mp4` + `<slug>_thumb.png`; captions `captions/<slug>.md`.
+- NEW sets: `scenes/skill_tree_void` (navy void, 1,566-node cyan web + gold path/keystones, beacons that rise), `starter_courtyard` (dusty ochre,
+  cream walls, sage gate), `mirror_chamber` (cream + gold; PS1 mirror = the room copied behind the glass, `reflect(Q)`), `dramatic_balcony` (amber
+  sunset), `emerald_waterfall` (emerald cliffs, turquoise pond, WF1 solid rock + causeway, WF2 + cave mouth, `curtain()`), `waterfall_cave` (dim moss,
+  WATERFALL CHECK LOG sign). NEW assets: `nerd_props`, `rusty_bucket_helm`, `sunset_princess`, `waterfall_props`. CATALOG.md updated.
+- `sh_common.ChoiceRow`: closing box with the options side by side so it fits strictly inside 18-22 % (18.0-21.8 %); old ChoiceBox unchanged.
+- Narrator: `tools/tts/shv.py` stv / chv / wfv (am_michael -> Enes clone, seed 3000, one shared pitch -0.55 st), speeds 1.33 / 1.31 / 1.32
+  (Kokoro's duration is NOT linear in speed: 1.32 -> 1.33 shortened stv by 1.3 s; measure). VC lines mixed from passes 2 + 3 (see shv.py comment);
+  reading-text fixes only ("skill-tree", "Do... you put", "log book", "Then... five minutes").
+- QA: PART=qa (STEP=3) 0 issue windows on all three; qa_check PASS (skill_tree_phd 29.62 s, -14.0 LUFS / -1.0 dBTP).
+- Committed 19 Dec together with v2.
+
+## (16 Dec 2026, night) - ps1_rainy_town_walk_1h: 60-min 16:9 PS1 rainy town ambient walk (Enes's Gemini brief, built end to end)
 - NEW renderer `nightkit/deferred.py`: all triangles rasterised at once with numpy (face id + 1/Z G-buffer, np.maximum.at z-buffer),
   same picture as zrender (0.007 % pixels differ), ~8x faster than render_textured; shading per pixel in the episode script.
 - NEW set package `scenes/rainy_rpg_town/` (OAKHAVEN): `route.py` (periodic spline, 814 m closed loop, 7 zones on the brief's

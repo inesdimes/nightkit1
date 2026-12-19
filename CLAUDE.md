@@ -59,7 +59,7 @@ Ana kural seti (Enes, 8 Dec 2026). 7 Dec "Veriye dayali uretim kurallari" listes
 - Ana espri sadece anlatıcının cümlesinde kalmayacak; ses kapalıyken bile ilk bakışta okunan tek bir net görsel şaka içerecek.
 
 ### 4. GÖRSEL VE SES QA KİLİTLERİ (RENDER ÖNCESİ ZORUNLU)
-- **Alt UI Güvenli Alanı:** Kapanış sorusu ve önemli 2D yazılar ekranın alt %15'lik YouTube/IG arayüz alanına girmeyecek; kapanış sorusu her zaman ekranın **üst %18–22** boşluğuna yerleşecek.
+- **Alt UI Güvenli Alanı:** Kapanış sorusu ve önemli 2D yazılar ekranın alt %15'lik YouTube/IG arayüz alanına girmeyecek; kapanış sorusu her zaman ekranın **üst %10–25** boşluğuna yerleşecek (19 Dec 2026, Enes: eski %18–22 tek satırlık kutu yerine 3 satırlık `sh_common.ChoiceStack`; altı kafa/prop'a binmiyorsa).
 - **Yüz/Göz Temizliği:** Hiçbir 2D HUD, stat kartı veya sayaç karakterin yüzünün/gözlerinin üstüne binmeyecek (üst duvar/boşluk hizası kullanılacak).
 - **Popup Çakışması YASAK:** Aynı ekranda iki 2D bildirim/kart (örn. `ACHIEVEMENT` + `PAIN RELIEF`) üst üste binmeyecek; aralarında en az **0.8 sn** ayrım olacak.
 - **Kaçak Kare Kontrolü:** İlgisiz saniyede 1 kare görünüp kaybolan HUD/ikon flash'ı olmayacak.
@@ -122,7 +122,7 @@ Yayın ve ölçüm
   YouTube kalma oranı Türkiye payını izliyor: sadece TR payı benzer videolar karşılaştırılır (7-8 Dec).
 
 Önceki kurallarla çakışanlar (bu bölüm geçerli): ölü bitiş 0.3 -> 0.2 sn; spoil yasağı "son 5 sn'ye kadar" -> "ilk 15 sn";
-30 Nov "videonun sonunda soru yok" kalktı (kapanış sorusu üst %18-22'de + sabitlenmiş yorumda); <= 40 sn -> 28-35 sn (üst sınır 37).
+30 Nov "videonun sonunda soru yok" kalktı (kapanış sorusu üst %10-25'te (19 Dec; önce %18-22) + sabitlenmiş yorumda); <= 40 sn -> 28-35 sn (üst sınır 37).
 
 ### 8. YENİ 0:00 HOOK KURALI (KAYDIRMA ORANINI DÜŞÜRME) (Enes, 12 Dec 2026)
 - **0:00 Karesinde Boş Oda / Tabela Yasak:** Videonun ilk karesinde (0.0s) boş mekan, boş duvar veya tek başına tabela açılışı kesinlikle YASAK. İlk karede mutlaka yakın veya orta planda ana karakter + anlık hareket/aksiyon veya dikkat çeken bir görsel tuhaflık olacak.
@@ -134,7 +134,8 @@ Yayın ve ölçüm
 Ucuz 4. duvar dilenciliği ("Like & subscribe if you agree!") KESİNLİKLE YASAK. Tüm etkileşim tuzakları PS1 oyun mizahının doğal parçası gibi gizlenecek:
 1. **Kasıtlı Mikro Hata (Sayım/Stat Tuzağı):** İzleyiciyi yorumda düzeltmeye ve emin olmak için geri sarmaya itecek 1 doğal sayısal/görsel çelişki bırak (ör. tabelada `5 RATS` yazarken 6 fare çıkması, seste `1 HP` denirken HUD'da `2 / 100 HP` görünmesi — ana şakayı bozmadan).
 2. **Durdur-Oku Arka Plan Notu (~0.8–1.0 sn):** Sahnedeki pano, tabela, görev listesi veya HUD kartında 0.8–1.0 sn net okunabilen, son maddesi alakasız/absürt bir oyun şakası (ör. `4. Leak GTA 6 delay`) bulundur.
-3. **Mavi PS1 İkili Seçim Kapanışı:** Uzun hafıza soruları yerine son 2.5–3 saniyede üst %18–22 güvenli alanda (alt %15 UI temiz, kenarlardan en az %8 boşluk) klasik mavi PS1 RPG seçim kutusuyla 1 kelimelik taraf seçimi sun (`> SEÇENEK A` / `> SEÇENEK B`).
+3. **Mavi PS1 İkili Seçim Kapanışı:** Uzun hafıza soruları yerine son 2.5–3 saniyede üst %10–25 güvenli alanda (19 Dec 2026; önce %18–22) (alt %15 UI temiz, kenarlardan en az %8 boşluk) klasik mavi PS1 RPG seçim kutusuyla 1 kelimelik taraf seçimi sun (`> SEÇENEK A` / `> SEÇENEK B`).
+   19 Dec 2026 (Enes): varsayılan biçim 3 satır alt alta `sh_common.ChoiceStack` (başlık satırı + `> SEÇENEK A` + `  SEÇENEK B`, yazı ~1.6–1.8x); `PART=qa` onu %10–25 bandında kontrol eder.
 4. **Hafif Oyuncu Sataşması (Yorum & DM Paylaşım Tetikleyicisi):** Bölüm ortasında veya küçük PS1 alt notunda belirli bir oyuncu alışkanlığına/oyun tipine tatlı-sert sataşma ekle ki izleyici arkadaşına DM atsın veya yorumda kendini savunsun.
 
 ### 10. DİNAMİK FİNAL & SIKI LOOP KURALI (TEYİT) (Enes, 12 Dec 2026)

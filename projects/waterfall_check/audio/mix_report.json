@@ -1,0 +1,59 @@
+{
+ "out": "../renders/waterfall_check/waterfall_check_FINAL.mp4",
+ "srt": "../renders/waterfall_check/waterfall_check_FINAL.srt",
+ "lufs": -13.9,
+ "true_peak": -1.8,
+ "duration": 30.083,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -14.8,
+   "bed_db": -32.2,
+   "over": 17.4
+  },
+  {
+   "clip": 2,
+   "start": 3.43,
+   "voice_db": -15.2,
+   "bed_db": -39.6,
+   "over": 24.4
+  },
+  {
+   "clip": 3,
+   "start": 6.8,
+   "voice_db": -15.9,
+   "bed_db": -33.9,
+   "over": 18.0
+  },
+  {
+   "clip": 4,
+   "start": 12.11,
+   "voice_db": -15.6,
+   "bed_db": -45.4,
+   "over": 29.8
+  },
+  {
+   "clip": 5,
+   "start": 16.67,
+   "voice_db": -16.2,
+   "bed_db": -36.3,
+   "over": 20.2
+  },
+  {
+   "clip": 6,
+   "start": 21.8,
+   "voice_db": -15.3,
+   "bed_db": -46.6,
+   "over": 31.3
+  },
+  {
+   "clip": 7,
+   "start": 26.56,
+   "voice_db": -16.2,
+   "bed_db": -38.7,
+   "over": 22.6
+  }
+ ]
+}

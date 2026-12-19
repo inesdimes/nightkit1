@@ -82,8 +82,42 @@ LINES = {
   ('07_trap', "You try to leave it, then your brain whispers: what if I roll a Mage?", "You try to leave it - then your brain whispers: what if I roll a Mage?"),
   ('08_tetris', "So you dump three health potions to hoard a level ninety-nine wand you'll never equip.", None),
   ('09_lunch', "Twenty minutes of inventory Tettris, and the boss takes an early lunch.", "Twenty minutes of inventory Tetris - and the boss takes an early lunch."),
-  ('10_loop', "They don't drop bad loot by accident. They do it so you'll keep spending...", "They don't drop bad loot by accident. They do it so you'll keep spending")]}
+  ('10_loop', "They don't drop bad loot by accident. They do it so you'll keep spending...", "They don't drop bad loot by accident. They do it so you'll keep spending")],
+ # 18 Dec 2026, Enes's 3-episode brief (Fri / Sat / Sun): 7 lines each, loop "...spend another" -> "Three hours", "...wasted" -> "Four hours",
+ # "...and sprint" -> "Straight into solid rock"
+ 'skill_tree_phd': [
+  ('01_hook', "Three hours on a skill-tree, just to get one-shotted by a skeleton?!", "Three hours on a skill tree - just to get ONE-SHOTTED by a skeleton?!"),
+  ('02_question', "Why do R P G players get a P H D in math just to build a glass cannon?", "Why do RPG players get a PhD in math just to build a glass cannon?"),
+  ('03_tunnel', "Because the second you see plus four percent damage, your brain deletes every defensive stat.", "Because the second you see 'plus four percent damage', your brain deletes every defensive stat."),
+  ('04_sheet', "Four million, theoretical damage on a training dummy? Genius. Fourteen health? We'll just dodge.", "Four million theoretical damage on a training dummy? Genius. Fourteen health? We'll just dodge."),
+  ('05_sneeze', "Then, you step outside with fourteen hundred nodes, and a level two skeleton, sneezes on you.", "Then you step outside with fourteen hundred nodes, and a level two skeleton sneezes on you."),
+  ('06_denial', "Do... you put points into health? No. You blame the game, drop your shield, and hunt for two more percent damage.", "Do you put points into health? No. You blame the game, drop your shield, and hunt for two more percent damage."),
+  ('07_loop', "You never fix your defenses. You just mutter one tiny tweak, and spend another...", "You never fix your defenses. You just mutter 'one tiny tweak' - and spend another")],
+ 'character_helmet': [
+  ('01_hook', "Four hours, sculpting your jawline. Just to wear a rusty bucket?!", "Four hours sculpting your jawline - just to wear a RUSTY BUCKET?!"),
+  ('02_question', "Why do R P G players, spend half a day in character creator just to hide their face?", "Why do RPG players spend half a day in character creator just to hide their face?"),
+  ('03_sliders', "You spent forty minutes debating cheekbone symmetry and two different shades of hazel eyes.", None),
+  ('04_equip', "Then... five minutes into the game, you loot a dented tin can with plus three defense.", "Then five minutes into the game, you loot a dented tin can with plus three defense."),
+  ('05_free_will', "You could toggle, hide helmet. You have free will. Yet your goblin brain refuses to waste those stats.", "You could toggle 'hide helmet'. You have free will. Yet your goblin brain refuses to waste those stats."),
+  ('06_cutscene', "So every tragic, emotional cutscene in this hundred-hour epic is now starring a walking trash can.", "So every tragic, emotional cutscene in this hundred-hour epic is now starring a walking trash can."),
+  ('07_loop', "Stats always beat fashion, which is why you really wasted...", "Stats always beat fashion - which is why you really wasted")],
+ 'waterfall_check': [
+  ('01_hook', "Straight into solid rock, and you're still gonna check the next waterfall?!", "Straight into solid rock - and you're STILL gonna check the next waterfall?!"),
+  ('02_question', "Why do gamers lose all brain cells the second they see falling water?", "Why do gamers lose all brain cells the second they see falling water?"),
+  ('03_pavlov', "Because one single game in nineteen ninety-seven hid a chest, back there, and we've been Pavlov's dogs ever since.", "Because one single game in nineteen ninety-seven hid a chest back there, and we've been Pavlov's dogs ever since."),
+  ('04_log', "Even when there is a cave, there's no legendary sword. Just a tired goblin and an empty log book.", "Even when there IS a cave, there's no legendary sword - just a tired goblin and an empty logbook."),
+  ('05_wall', "Forty-six empty waterfalls in a row, and you still whack the back wall just in case it's illusory.", "Forty-six empty waterfalls in a row, and you still whack the back wall just in case it's illusory."),
+  ('06_pebble', "You find one useless damp pebble and immediately declare the entire detour, totally worth it.", "You find one useless damp pebble and immediately declare the entire detour totally worth it."),
+  ('07_loop', "You can't walk past one. Your legs just lock on autopilot and sprint...", "You can't walk past one. Your legs just lock on autopilot and sprint")]}
+SLUG.update({'stv': 'skill_tree_phd', 'chv': 'character_helmet', 'wfv': 'waterfall_check'})
+KVOICE.update({'stv': ('am_michael', 'en-us'), 'chv': ('am_michael', 'en-us'), 'wfv': ('am_michael', 'en-us')})
 SPEED_OF = {'wcv': 1.26}     # 16 Dec 2026: wrong_class_loot = 10 lines in a 31 s budget -> ~5 % faster, still the same speed for every line
+# VC passes (18 Dec, all seed 3000 / enes_ref_main, whole narration): stv 01-03 + 07 from pass 2 (tts/stv_vc_p2), 04-06 from pass 3
+# ("Do... you put", "Four million,", "skeleton, sneezes"); chv 01 from pass 3 ("...jawline. Just to wear"), 02-07 from pass 2 (tts/chv_vc_p2);
+# wfv = pass 2 (tts/wfv_vc_keep). Whisper on the picks: every word right except "for hours" (= four hours, homophone).
+SPEED_OF.update({n: float(os.environ.get('SHV_SPEED_' + n.upper(), sp)) for n, sp in (('stv', '1.33'), ('chv', '1.31'), ('wfv', '1.32'))})
+# 18 Dec batch: the brief's ~105-110 words per episode must end at 29.5-31.5 s (hard cap 33) -> measured Kokoro sums 31.2 / 30.0 / 30.7 s at 1.30;
+# one speed per video (every line of a video the same speed), gaps 0.10 s
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
     sp = SPEED_OF.get(name, SPEED)

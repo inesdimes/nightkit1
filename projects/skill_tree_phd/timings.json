@@ -1,0 +1,67 @@
+{
+ "episode": "skill_tree_phd",
+ "title": "Why do RPG players build glass cannons?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 29.625,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py stv, seed 3000, speed 1.33)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project skill_tree_phd  and  python scripts/voice_pipeline.py --project skill_tree_phd --mix --video ../renders/skill_tree_phd/skill_tree_phd_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.0,
+   "end": 3.1,
+   "dur": 3.1,
+   "note": "frame 0: glasses knight scribbling at the 1,500-node web + calculator; snap-cut: tiny skeleton pokes, -9999, ragdoll",
+   "text": "Three hours on a skill tree - just to get ONE-SHOTTED by a skeleton?!"
+  },
+  {
+   "id": "02_question",
+   "start": 3.32,
+   "end": 7.29,
+   "dur": 3.97,
+   "note": "whip back into the void past +0.8% DMG ON TUESDAYS / +1.2% CRIT IF WET",
+   "text": "Why do RPG players get a PhD in math just to build a glass cannon?"
+  },
+  {
+   "id": "03_tunnel",
+   "start": 7.25,
+   "end": 11.45,
+   "dur": 4.2,
+   "note": "giant gold keystone +400% DPS / -80% MAX HP: fist pump, slam; red beacons ignored",
+   "text": "Because the second you see 'plus four percent damage', your brain deletes every defensive stat."
+  },
+  {
+   "id": "04_sheet",
+   "start": 11.41,
+   "end": 15.97,
+   "dur": 4.56,
+   "note": "push-in on the MY \"META\" BUILD sheet (readable), chalk tap, dodge hop",
+   "text": "Four million theoretical damage on a training dummy? Genius. Fourteen health? We'll just dodge."
+  },
+  {
+   "id": "05_sneeze",
+   "start": 15.93,
+   "end": 20.25,
+   "dur": 4.32,
+   "note": "courtyard: aura rings, NODES: 1,498, LVL 1 SKELETON sneezes, pebble, -9999 HP, DEATHS 4 -> 6",
+   "text": "Then you step outside with fourteen hundred nodes, and a level two skeleton sneezes on you."
+  },
+  {
+   "id": "06_denial",
+   "start": 20.77,
+   "end": 25.81,
+   "dur": 5.04,
+   "note": "respawn: MAX HP +500 node, disgust, throws the shield into the void, clicks +0.5% DAMAGE",
+   "text": "Do you put points into health? No. You blame the game, drop your shield, and hunt for two more percent damage."
+  },
+  {
+   "id": "07_loop",
+   "start": 26.01,
+   "end": 29.55,
+   "dur": 3.54,
+   "note": "wide: scribbling again, the skeleton waits behind him with the pebble; choice box",
+   "text": "You never fix your defenses. You just mutter 'one tiny tweak' - and spend another"
+  }
+ ]
+}
