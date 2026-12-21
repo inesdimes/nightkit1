@@ -4,7 +4,23 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (19 Dec 2026) - v2 of the 18 Dec batch (Enes's Gemini fix list) + closing-box band 18-22 % -> 10-25 %
+## (newest) (21 Dec 2026) - 3 Shorts for Enes's Mon / Tue / Wed A/B/C test (built end to end, no approvals in between)
+- `examples/cheese_pause_dialogue.py` (cpd, MON, 29.96 s) - TEST: NO narrator, 2 in-scene voices: knight = Enes clone +1.5 st (Kokoro
+  am_michael 1.25 -> VC), boss = Kokoro am_onyx -2.2 st + gravel + arena reverb, NOT cloned (`tools/tts/cpd_voice.py`). Speakers tied to voices:
+  knight mouth/head on his speech envelope, the frozen boss's eyes flare per syllable. NEW set `scenes/volcanic_boss_arena` (+ `pause_grade`),
+  NEW `assets/cheese_wheel.py`.
+- `examples/stealth_crouch_18s.py` (scr, TUE, 18.12 s) - TEST: ultra-tight runtime, punchline on the cut. NEW set `scenes/snowy_courtyard`,
+  NEW `assets/iron_pot.py`, `assets/castle_guard.py` (armour -> polka-dot boxers, forehead arrow).
+- `examples/fall_damage_crisis.py` (fdc, WED, 28.83 s) - TEST: accusation opener, no "Why do" in the script. NEW set `scenes/sunset_canyon_cliff`,
+  NEW `assets/cozy_campfire.py`, NEW `sh_common.ListPanel` (full-res blue list window; the 360x640 canvas was too coarse for 28-char rows).
+- Narrator lines: `tools/tts/shv.py` (cpk = knight lines only via `ONLY`, scv 1.15, fdv 1.28; VC picks: cpk seed 2/3000, scv 04 seed 2, fdv 06 seed 1).
+- FINALs `../renders/<slug>/<slug>_FINAL.mp4` + `_thumb.png`; captions `captions/<slug>.md` (rules-filter notes inside). All -14.0/-14.1 LUFS, every
+  line >= +18.9 dB over the bed. Own QA 0 issue windows (cpd re-run after the last subtitle move); qa_check: fdc PASS, cpd WARN (frame-0 hook is red),
+  scr WARN (18 s duration = the test; white snow in the bottom 15 %).
+- 0.8 s popup rule beat the brief's timing twice: scr closing box 16.62 s - end (wind bubble before it), fdc YOU DIED 25.06-25.68 s -> respawn
+  before the word "respawn". Not committed yet (CLAUDE.md: commit + push only with Enes's OK).
+
+## (19 Dec 2026) - v2 of the 18 Dec batch (Enes's Gemini fix list) + closing-box band 18-22 % -> 10-25 %
 - NEW `sh_common.ChoiceStack`: 3 stacked rows (centred title + `> OPTION A` / `  OPTION B`), ~1.7x font, blue PS1 box at y 10-25 %;
   qa_run checks ChoiceStack against 10-25 % (ChoiceRow still 18-22 %). CLAUDE.md s.4 / s.9.3 + skill updated (Enes OK 19 Dec).
 - stp "YOU GOT ONE-SHOTTED:" (box 10.0-19.5 %), chm "UGLY HELMET (+2 DEF):" (8.5-17.8 %, deliberately above 10 % so the lifted bucket clears it),

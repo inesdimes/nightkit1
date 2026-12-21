@@ -1,0 +1,59 @@
+{
+ "episode": "fall_damage_crisis",
+ "title": "Why do RPG players jump off every cliff first?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 28.833,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py fdv, seed 3000 pass + 06 seed 1, speed 1.28)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project fall_damage_crisis  and  python scripts/voice_pipeline.py --project fall_damage_crisis --mix --video ../renders/fall_damage_crisis/fall_damage_crisis_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.0,
+   "end": 3.4,
+   "dur": 3.4,
+   "note": "frame 0: arms-wide swan dive off the 300 ft ledge, camera follows down, CRUNCH at 2.2 s, -99 HP",
+   "text": "You didn't slip. You jumped off a three-hundred-foot cliff on purpose."
+  },
+  {
+   "id": "02_gravity",
+   "start": 3.72,
+   "end": 8.8,
+   "dur": 5.08,
+   "note": "face-down in the crater, HP: 1 / 100 over his back, slow trembling thumbs-up",
+   "text": "Every single time you boot up a brand-new RPG, your first instinct is gravity science."
+  },
+  {
+   "id": "03_board",
+   "start": 9.02,
+   "end": 13.75,
+   "dur": 4.73,
+   "note": "Goblin Bob walks in by the CLIFF INCIDENT REPORT sign, shakes his head, one more tally mark",
+   "text": "No boss chased you. No treasure was down there. You just needed to verify gravity works."
+  },
+  {
+   "id": "04_checklist",
+   "start": 13.92,
+   "end": 18.6,
+   "dur": 4.68,
+   "note": "wobbles upright (1 HP), blue NEW RPG CHECKLIST: FALL DAMAGE [X] / FIRE DAMAGE ??? / PLAYTIME 00:01:47",
+   "text": "Two minutes into the tutorial, you've lost ninety-eight health - and you're genuinely proud of yourself."
+  },
+  {
+   "id": "05_campfire",
+   "start": 19.72,
+   "end": 24.82,
+   "dur": 5.1,
+   "note": "limps 3 steps down the trail, freezes: a tiny campfire; zoom on his eyes locking on",
+   "text": "You survive on one HP, nod like a physicist, and immediately lock eyes with a tiny campfire."
+  },
+  {
+   "id": "06_loop",
+   "start": 25.02,
+   "end": 28.78,
+   "dur": 3.76,
+   "note": "boot into the flame: POOF, YOU DIED; respawn on the ledge, leans over the drop again (-> frame 0); choice box",
+   "text": "You'll step straight into the fire, respawn on the ledge, and try to tell yourself -"
+  }
+ ]
+}

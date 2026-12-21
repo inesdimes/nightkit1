@@ -109,6 +109,34 @@ LINES = {
   ('05_wall', "Forty-six empty waterfalls in a row, and you still whack the back wall just in case it's illusory.", "Forty-six empty waterfalls in a row, and you still whack the back wall just in case it's illusory."),
   ('06_pebble', "You find one useless damp pebble and immediately declare the entire detour, totally worth it.", "You find one useless damp pebble and immediately declare the entire detour totally worth it."),
   ('07_loop', "You can't walk past one. Your legs just lock on autopilot and sprint...", "You can't walk past one. Your legs just lock on autopilot and sprint")]}
+# 21 Dec 2026, Enes's Mon / Tue / Wed A/B/C brief. cheese_pause_dialogue = NO narrator: 2 characters talk (ids _k_ = KNIGHT, Enes clone,
+# brighter; _b_ = FINAL BOSS, Kokoro am_onyx deep + gravel + dark arena reverb, tools/tts/cpd_voice.py). The other two: the usual clone narrator.
+LINES.update({
+ 'cheese_pause_dialogue': [
+  ('01_k_hook', "Woah! Hold on. Freeze right there.", "Whoa, hold on - freeze right there."),
+  ('02_b_cheese', "Wait... are you eating raw cheese, in the middle of my swing?!", "Wait... are you eating RAW CHEESE in the middle of my swing?!"),
+  ('03_k_math', "Bro, I had four health. Chill. Only forty-six wheels left.", None),
+  ('04_b_keep', "Where were you even keeping, forty-seven wheels of cheddar?!", "Where were you even KEEPING forty-seven wheels of cheddar?!"),
+  ('05_k_horse', "Right next to six greatswords, and my horse. Obviously.", "Right next to six greatswords and my horse. Obviously."),
+  ('06_b_horse', "Your... horse?", None),
+  ('07_b_quit', "That's it. I'm calling dungeon H R. Fight yourself.", "That's it. I'm calling dungeon HR. Fight yourself."),
+  ('08_k_back', "Hey! Hey, get back here! I am full health now!", "Hey, hey, get back here! I am full health now -"),
+  ('09_b_come', "Oh, come on!", "OH, COME ON -")],
+ 'stealth_crouch_18s': [
+  ('01_hook', "Why do R P G guards go completely blind, the second you bend your knees?", "Why do RPG guards go completely blind the second you bend your knees?"),
+  ('02_pot', "You're glowing under a torch, and just kicked an iron pot at ninety decibels.", "You're glowing under a torch and just kicked an iron pot at ninety decibels."),
+  ('03_boot', "He literally steps on your boot, shrugs it off, and checks the empty air.", None),
+  ('04_loop', "You shoot him in the forehead, he blames the wind, and lets you steal his armor, seriously,", "You shoot him in the forehead, he blames the wind, and lets you steal his armor - seriously,")],
+ 'fall_damage_crisis': [
+  ('01_hook', "You didn't slip. You jumped off a three-hundred-foot cliff, on purpose.", "You didn't slip. You jumped off a three-hundred-foot cliff on purpose."),
+  ('02_gravity', "Every single time you boot up a brand-new R P G, your first instinct is gravity science.", "Every single time you boot up a brand-new RPG, your first instinct is gravity science."),
+  ('03_board', "No boss chased you. No treasure was down there. You just needed to verify gravity works.", None),
+  ('04_checklist', "Two minutes into the tutorial, you've lost ninety-eight health, and you're genuinely proud of yourself.", "Two minutes into the tutorial, you've lost ninety-eight health - and you're genuinely proud of yourself."),
+  ('05_campfire', "You survive on one H P, nod like a physicist, and immediately lock eyes with a tiny campfire.", "You survive on one HP, nod like a physicist, and immediately lock eyes with a tiny campfire."),
+  ('06_loop', "You'll step straight into the fire, respawn on the ledge, and try to tell yourself,", "You'll step straight into the fire, respawn on the ledge, and try to tell yourself -")]})
+SLUG.update({'cpk': 'cheese_pause_dialogue', 'scv': 'stealth_crouch_18s', 'fdv': 'fall_damage_crisis'})
+KVOICE.update({'cpk': ('am_michael', 'en-us'), 'scv': ('am_michael', 'en-us'), 'fdv': ('am_michael', 'en-us')})
+ONLY = {'cpk': '_k_'}            # cpk = the KNIGHT's lines only (the boss is not cloned)
 SLUG.update({'stv': 'skill_tree_phd', 'chv': 'character_helmet', 'wfv': 'waterfall_check'})
 KVOICE.update({'stv': ('am_michael', 'en-us'), 'chv': ('am_michael', 'en-us'), 'wfv': ('am_michael', 'en-us')})
 SPEED_OF = {'wcv': 1.26}     # 16 Dec 2026: wrong_class_loot = 10 lines in a 31 s budget -> ~5 % faster, still the same speed for every line
@@ -116,12 +144,13 @@ SPEED_OF = {'wcv': 1.26}     # 16 Dec 2026: wrong_class_loot = 10 lines in a 31 
 # ("Do... you put", "Four million,", "skeleton, sneezes"); chv 01 from pass 3 ("...jawline. Just to wear"), 02-07 from pass 2 (tts/chv_vc_p2);
 # wfv = pass 2 (tts/wfv_vc_keep). Whisper on the picks: every word right except "for hours" (= four hours, homophone).
 SPEED_OF.update({n: float(os.environ.get('SHV_SPEED_' + n.upper(), sp)) for n, sp in (('stv', '1.33'), ('chv', '1.31'), ('wfv', '1.32'))})
+SPEED_OF.update({n: float(os.environ.get('SHV_SPEED_' + n.upper(), sp)) for n, sp in (('cpk', '1.25'), ('scv', '1.15'), ('fdv', '1.28'))})
 # 18 Dec batch: the brief's ~105-110 words per episode must end at 29.5-31.5 s (hard cap 33) -> measured Kokoro sums 31.2 / 30.0 / 30.7 s at 1.30;
 # one speed per video (every line of a video the same speed), gaps 0.10 s
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
     sp = SPEED_OF.get(name, SPEED)
-    return [(lid, [(tx, sp, PITCH, GAIN, 0)]) for lid, tx, _ in LINES[SLUG[name]]]
+    return [(lid, [(tx, sp, PITCH, GAIN, 0)]) for lid, tx, _ in LINES[SLUG[name]] if ONLY.get(name, '') in lid]
 def sub_text(slug): return [(lid, sub or tx) for lid, tx, sub in LINES[slug]]
 
 def clean():

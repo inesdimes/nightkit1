@@ -1,0 +1,73 @@
+{
+ "out": "../renders/cheese_pause_dialogue/cheese_pause_dialogue_FINAL.mp4",
+ "srt": "../renders/cheese_pause_dialogue/cheese_pause_dialogue_FINAL.srt",
+ "lufs": -14.0,
+ "true_peak": -1.0,
+ "duration": 29.958,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -13.9,
+   "bed_db": -43.0,
+   "over": 29.0
+  },
+  {
+   "clip": 2,
+   "start": 3.0,
+   "voice_db": -14.5,
+   "bed_db": -47.0,
+   "over": 32.5
+  },
+  {
+   "clip": 3,
+   "start": 7.1,
+   "voice_db": -13.7,
+   "bed_db": -44.1,
+   "over": 30.3
+  },
+  {
+   "clip": 4,
+   "start": 12.1,
+   "voice_db": -14.4,
+   "bed_db": -41.3,
+   "over": 26.9
+  },
+  {
+   "clip": 5,
+   "start": 17.1,
+   "voice_db": -15.4,
+   "bed_db": -49.7,
+   "over": 34.4
+  },
+  {
+   "clip": 6,
+   "start": 20.62,
+   "voice_db": -13.2,
+   "bed_db": -49.8,
+   "over": 36.7
+  },
+  {
+   "clip": 7,
+   "start": 22.55,
+   "voice_db": -15.5,
+   "bed_db": -34.4,
+   "over": 18.9
+  },
+  {
+   "clip": 8,
+   "start": 26.21,
+   "voice_db": -15.8,
+   "bed_db": -35.3,
+   "over": 19.5
+  },
+  {
+   "clip": 9,
+   "start": 28.66,
+   "voice_db": -12.8,
+   "bed_db": -40.6,
+   "over": 27.7
+  }
+ ]
+}

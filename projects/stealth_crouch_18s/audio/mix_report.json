@@ -1,0 +1,38 @@
+{
+ "out": "../renders/stealth_crouch_18s/stealth_crouch_18s_FINAL.mp4",
+ "srt": "../renders/stealth_crouch_18s/stealth_crouch_18s_FINAL.srt",
+ "lufs": -14.1,
+ "true_peak": -2.3,
+ "duration": 18.125,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -15.2,
+   "bed_db": -47.4,
+   "over": 32.2
+  },
+  {
+   "clip": 2,
+   "start": 5.1,
+   "voice_db": -16.0,
+   "bed_db": -37.0,
+   "over": 21.0
+  },
+  {
+   "clip": 3,
+   "start": 9.7,
+   "voice_db": -15.3,
+   "bed_db": -42.0,
+   "over": 26.7
+  },
+  {
+   "clip": 4,
+   "start": 13.42,
+   "voice_db": -14.9,
+   "bed_db": -42.9,
+   "over": 28.0
+  }
+ ]
+}

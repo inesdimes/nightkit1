@@ -1,0 +1,83 @@
+{
+ "episode": "cheese_pause_dialogue",
+ "title": "Why do RPG heroes pause boss fights to eat cheese?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 29.958,
+ "narrator": "NONE - knight (Enes clone, +1.5 st) + boss (Kokoro am_onyx, gravel + reverb), tools/tts/cpd_voice.py",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project cheese_pause_dialogue  and  python scripts/voice_pipeline.py --project cheese_pause_dialogue --mix --video ../renders/cheese_pause_dialogue/cheese_pause_dialogue_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_k_hook",
+   "start": 0.0,
+   "end": 1.9,
+   "dur": 1.9,
+   "note": "frame 0: greatsword mid-swing 6 in over the helmet; palm up at 0.35 -> blue PAUSED freeze",
+   "text": "Whoa, hold on - freeze right there."
+  },
+  {
+   "id": "02_b_cheese",
+   "start": 2.92,
+   "end": 6.08,
+   "dur": 3.16,
+   "note": "knight sits cross-legged under the frozen blade, giant cheese wheel, CRUNCH; boss eyes dart down",
+   "text": "Wait... are you eating RAW CHEESE in the middle of my swing?!"
+  },
+  {
+   "id": "03_k_math",
+   "start": 7.02,
+   "end": 10.42,
+   "dur": 3.4,
+   "note": "two-shot: shoves wheels into his face, HP 4 -> 38 -> 72; HUD CHEESE EATEN: 32 / 48",
+   "text": "Bro, I had four health. Chill. Only forty-six wheels left."
+  },
+  {
+   "id": "04_b_keep",
+   "start": 12.02,
+   "end": 15.14,
+   "dur": 3.12,
+   "note": "blue backpack menu (48x AGED CHEDDAR ... 1x LIVE HORSE, HEALTH POTIONS: 0); boss brow twitches",
+   "text": "Where were you even KEEPING forty-seven wheels of cheddar?!"
+  },
+  {
+   "id": "05_k_horse",
+   "start": 17.02,
+   "end": 20.04,
+   "dur": 3.02,
+   "note": "pats the tiny hip pouch, wipes crumbs off the cape, points at the menu; neigh from the pouch",
+   "text": "Right next to six greatswords and my horse. Obviously."
+  },
+  {
+   "id": "06_b_horse",
+   "start": 20.54,
+   "end": 21.77,
+   "dur": 1.23,
+   "note": "boss, broken: Your... horse?",
+   "text": "Your... horse?"
+  },
+  {
+   "id": "07_b_quit",
+   "start": 22.47,
+   "end": 25.64,
+   "dur": 3.17,
+   "note": "last wheel (HP 100 green), UNPAUSE: lava flows; boss drops the sword (CLANG), pinches his nose, trudges to STAFF EXIT",
+   "text": "That's it. I'm calling dungeon HR. Fight yourself."
+  },
+  {
+   "id": "08_k_back",
+   "start": 26.13,
+   "end": 28.37,
+   "dur": 2.24,
+   "note": "knight lunges after him swinging his sword",
+   "text": "Hey, hey, get back here! I am full health now -"
+  },
+  {
+   "id": "09_b_come",
+   "start": 28.58,
+   "end": 29.83,
+   "dur": 1.25,
+   "note": "boss whips round, the sword flies back into his hand, raised over the helmet again (-> frame 0); choice box",
+   "text": "OH, COME ON -"
+  }
+ ]
+}

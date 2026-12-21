@@ -1,0 +1,52 @@
+{
+ "out": "../renders/fall_damage_crisis/fall_damage_crisis_FINAL.mp4",
+ "srt": "../renders/fall_damage_crisis/fall_damage_crisis_FINAL.srt",
+ "lufs": -14.0,
+ "true_peak": -1.0,
+ "duration": 28.833,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -14.9,
+   "bed_db": -34.9,
+   "over": 19.9
+  },
+  {
+   "clip": 2,
+   "start": 3.8,
+   "voice_db": -16.1,
+   "bed_db": -50.3,
+   "over": 34.2
+  },
+  {
+   "clip": 3,
+   "start": 9.1,
+   "voice_db": -16.1,
+   "bed_db": -51.5,
+   "over": 35.4
+  },
+  {
+   "clip": 4,
+   "start": 14.0,
+   "voice_db": -15.1,
+   "bed_db": -48.4,
+   "over": 33.4
+  },
+  {
+   "clip": 5,
+   "start": 19.8,
+   "voice_db": -16.3,
+   "bed_db": -50.3,
+   "over": 34.0
+  },
+  {
+   "clip": 6,
+   "start": 25.1,
+   "voice_db": -15.1,
+   "bed_db": -46.3,
+   "over": 31.2
+  }
+ ]
+}

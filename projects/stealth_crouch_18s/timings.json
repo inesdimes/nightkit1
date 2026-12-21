@@ -1,0 +1,43 @@
+{
+ "episode": "stealth_crouch_18s",
+ "title": "Why do RPG guards go blind when you crouch?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 18.125,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py scv, seed 3000 pass, speed 1.15)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project stealth_crouch_18s  and  python scripts/voice_pipeline.py --project stealth_crouch_18s --mix --video ../renders/stealth_crouch_18s/stealth_crouch_18s_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.0,
+   "end": 4.67,
+   "dur": 4.67,
+   "note": "frame 0: crouches under the blazing wall torch, [HIDDEN] eye icon; the guard 3 ft away squints right at him",
+   "text": "Why do RPG guards go completely blind the second you bend your knees?"
+  },
+  {
+   "id": "02_pot",
+   "start": 5.02,
+   "end": 9.16,
+   "dur": 4.14,
+   "note": "punch-in: crab-walks left, kicks the iron pot: CLANG-CLATTER + yellow sound rings; HUD NOISE: 98 dB / STATUS: [HIDDEN]",
+   "text": "You're glowing under a torch and just kicked an iron pot at ninety decibels."
+  },
+  {
+   "id": "03_boot",
+   "start": 9.62,
+   "end": 13.1,
+   "dur": 3.48,
+   "note": "guard ?, marches up, steps ON his boot, looks left/right, shrugs; GUARD HANDBOOK poster readable",
+   "text": "He literally steps on your boot, shrugs it off, and checks the empty air."
+  },
+  {
+   "id": "04_loop",
+   "start": 13.335,
+   "end": 18.065,
+   "dur": 4.73,
+   "note": "bow: THUNK arrow in the forehead; guard turns to camera, MUST HAVE BEEN THE WIND.; walks off; YOINK armour -> polka-dot boxers (cut)",
+   "text": "You shoot him in the forehead, he blames the wind, and lets you steal his armor - seriously,"
+  }
+ ]
+}

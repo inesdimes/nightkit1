@@ -184,6 +184,38 @@ class ChoiceStack(ChoiceRow):
             a = np.asarray(ov).astype(np.float32); return a[..., :3], a[..., 3] / 255.0
         self.layers = [layer(0), layer(1)]
 
+class ListPanel(ChoiceRow):
+    """21 Dec 2026 (fall_damage_crisis): a blue PS1 list window at FULL resolution (the 360x640 UI canvas is too coarse for 28-char rows):
+    rows = [(text, rgb)], title row centred, the rest left-aligned; anchored at its top-right corner (x1, y0 fractions). rows_at(t) may
+    swap a row's text/colour over time (a ticked box). Opens with ChoiceRow's slit; no cursor blink."""
+    def __init__(self, rows, t0, t1, x1=0.96, y0=0.075, sc=4, gap=10, border=6, pad=12, rows_at=None):
+        from PIL import ImageDraw as _ID
+        self.t0, self.t1, self.rows_at = t0, t1, rows_at
+        w = max(font.width(s, sc) for s, _ in rows) + 2 * (border + 16); h = len(rows) * 7 * sc + (len(rows) - 1) * gap + 2 * (border + pad)
+        x0 = int(FW * x1) - w; y0p = int(FH * y0); assert x0 >= FW * 0.03, f'list panel too wide: {w}px'
+        self.box = (x0 / FW, y0p / FH, (x0 + w) / FW, (y0p + h) / FH); self.geo = (x0, y0p, w, h)
+        def layer(rs):
+            ov = Image.new('RGBA', (FW, FH), (0, 0, 0, 0)); d = _ID.Draw(ov)
+            d.rectangle([x0, y0p, x0 + w - 1, y0p + h - 1], fill=(0, 0, 0, 255)); d.rectangle([x0 + 2, y0p + 2, x0 + w - 3, y0p + h - 3], fill=(214, 218, 232, 255))
+            ih = h - 2 * border; g = np.linspace(0, 1, ih)[:, None, None]
+            grad = (np.array([52, 74, 210]) * (1 - g) + np.array([12, 18, 96]) * g).repeat(w - 2 * border, 1).astype(np.uint8)
+            ov.paste(Image.fromarray(np.dstack([grad, np.full(grad.shape[:2], 245, np.uint8)]), 'RGBA'), (x0 + border, y0p + border))
+            y = y0p + border + pad
+            for k, (s, col) in enumerate(rs):
+                x = x0 + (w - font.width(s, sc)) // 2 if k == 0 else x0 + border + 16
+                font.text(d, s, x + 3, y + 3, (4, 6, 40, 255), sc, None); font.text(d, s, x, y, tuple(col) + (255,), sc, None); y += 7 * sc + gap
+            a = np.asarray(ov).astype(np.float32); return a[..., :3], a[..., 3] / 255.0
+        self._layer = layer; self._cache = {}; self.rows = rows
+    def apply(self, arr, t):
+        if not self.on(t): return arr
+        rs = tuple(self.rows_at(t) if self.rows_at else self.rows)
+        if rs not in self._cache: self._cache[rs] = self._layer(rs)
+        rgb, a = self._cache[rs]; k = min(1.0, (t - self.t0) / 0.12)
+        if k < 1.0:
+            x0, y0, w, h = self.geo; cyp = y0 + h / 2; half = max(4, h / 2 * k); a = a.copy(); a[:int(cyp - half)] = 0; a[int(cyp + half):] = 0
+        if t > self.t1 - 0.1: a = a * max(0.0, (self.t1 - t) / 0.1)
+        al = a[..., None]; return arr * (1 - al) + rgb * al
+
 # ======================= HUD cards (UI canvas 360x640) =======================
 def panel(d, x0, y0, x1, y1, fill=(14, 10, 20, 225), edge=(255, 206, 84), w=2):
     d.rectangle([x0, y0, x1, y1], fill=(0, 0, 0, 255)); d.rectangle([x0 + 2, y0 + 2, x1 - 2, y1 - 2], fill=fill)
