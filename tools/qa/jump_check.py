@@ -37,7 +37,8 @@ def actors(mod_name, M):
 def main(name):
     M = importlib.import_module(name); fps = 24; acts, allow = actors(name, M)
     prev = {}; issues = []
-    for f in range(M.N):
+    a_, b_ = (int(x) for x in os.environ.get('FRAMES', f'0:{M.N}').split(':'))         # 26 Dec 2026: FRAMES=a:b -> run ranges in parallel (overlap by 1 frame)
+    for f in range(a_, min(b_, M.N)):
         t = f / fps
         for who, fn in acts.items():
             P = fn(t)

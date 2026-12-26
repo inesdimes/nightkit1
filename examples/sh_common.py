@@ -389,7 +389,8 @@ def qa_run(mod, step=4):
     """face boxes vs every 2D box, near-plane distance, popup gaps, question band, bottom UI zone"""
     issues = []
     for p in popup_gaps(mod.POPUPS): issues.append((0.0, 'popup', p))
-    for f in range(0, mod.N, step):
+    a_, b_ = (int(x) for x in os.environ.get('FRAMES', f'0:{mod.N}').split(':'))        # 26 Dec 2026: FRAMES=a:b -> ranges in parallel
+    for f in range(a_, min(b_, mod.N), step):
         t = f / FPS; fr, info = mod.qa_frame(t)
         bx = [(nm, b) for nm, b in info.get('boxes', []) if b is not None]
         for nm, b in bx:

@@ -14,7 +14,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 slug = sys.argv[1]; pd = os.path.join(REPO, 'projects', slug)
 rep = json.load(open(os.path.join(pd, 'audio', 'voice_report.json'), encoding='utf-8'))
 text = dict(sub_text(slug))
-asr = pipeline('automatic-speech-recognition', model='openai/whisper-small.en', device=0 if torch.cuda.is_available() else -1)
+asr = pipeline('automatic-speech-recognition', model='openai/whisper-small.en', device=0 if torch.cuda.is_available() and os.environ.get('VC_DEVICE', 'cuda') == 'cuda' else -1)
 def norm(w): return re.sub(r"[^a-z0-9']", '', w.lower())
 out = {}
 for c in rep['clips']:

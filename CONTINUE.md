@@ -4,7 +4,16 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (26 Dec 2026) - barrel_fight: "Why do RPG shops always have so many barrels?" (story by Claude, text approved by Enes)
+## (newest) (26 Dec 2026, evening) - wrong_path: "Why do RPG players always take the wrong path first?" (story by Claude, text approved by Enes)
+- `examples/wrong_path.py` (wrp, 28.17 s): "Look at this idiot" laughs WITH the viewer -> he flees the glowing arrow BOSS: THIS WAY into a DEAD END ->
+  5 ice walls while the princess waves -> one-take flight over the bridge: the boss paints that arrow, sits down behind it -> save slot
+  SLOT 1: YOU / 61 HOURS / 2% -> CONTINUE -> loops into frame 0. First use of `scenes/snowy_mountain_pass`; NEW `assets/wrong_path_props.py`.
+- Voice `tools/tts/shv.py` wpv (speed 1.13) + `tools/tts/wpv.py`, seed 3000; line 07 from pass 1 (1.18), the rest from pass 2.
+- GPU memory full (a game is open) -> the VC crawls: `VC_DEVICE=cpu VC_THREADS=4 CUDA_VISIBLE_DEVICES=-1` for vc_whole.py / clip_words.py (~4 min).
+- NEW: `FRAMES=a:b` for tools/qa/jump_check.py and PART=qa (ranges in parallel), `PARTS=n` for tools/short_final*.sh (fewer render processes).
+- FINAL `../renders/wrong_path/wrong_path_FINAL.mp4` + `wrong_path_thumb.png`, captions `captions/wrong_path.md`. APPROVED by Enes 26 Dec; not posted yet (27 Dec at the earliest).
+
+## (26 Dec 2026) - barrel_fight: "Why do RPG shops always have so many barrels?" (story by Claude, text approved by Enes)
 - `examples/barrel_fight.py` (brf, 28.29 s): insulting "you" narrator (Enes wants the harsh tone, but NOT the Waterfall structure copied; v1 text rejected
   for that). Sword snaps on a barrel -> fists / head / flying kick -> BARRELS: 60 -> the shopkeeper smiles -> sword wall -> CUSTOMER OF THE YEAR ->
   buys a new sword, loops into frame 0. First use of `scenes/item_shop`; NEW `assets/barrel_fight_props.py`.

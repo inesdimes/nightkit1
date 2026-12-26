@@ -16,7 +16,8 @@ ap.add_argument('--sil',type=float,default=0.35,help='silence between the senten
 FORCE={x.split('=')[0]:int(x.split('=')[1]) for x in a.force.split(',') if x}
 mod=importlib.import_module(a.name); KEYS=[(f'{k}_{i}',x[0].replace('*','')) for k,ss in mod.D for i,x in enumerate(ss)]
 import fp_check_lib as C
-SIL=a.sil
+SIL=a.sil; DEV=os.environ.get('VC_DEVICE','cuda')            # 26 Dec 2026: VC_DEVICE=cpu when the GPU memory is taken (a game is open)
+if os.environ.get('VC_THREADS'): torch.set_num_threads(int(os.environ['VC_THREADS']))
 src=os.path.join(TTS_DIR,a.name+'_src'); parts=[]; spans=[]; pos=0; sr0=None
 for nm,_ in KEYS:
     y,sr0=sf.read(os.path.join(src,nm+'.wav')); y=y if y.ndim==1 else y.mean(1)
@@ -24,9 +25,9 @@ for nm,_ in KEYS:
 whole=np.concatenate([np.zeros(int(a.lead*sr0))]+parts) if a.lead>0 else np.concatenate(parts); spans=[(s0+int(a.lead*sr0),s1+int(a.lead*sr0)) for s0,s1 in spans]; wp=os.path.join(TTS_DIR,a.name+'_whole_src.wav'); sf.write(wp,whole,sr0)
 def norm(s): return [w for w in re.sub(r"[^a-z0-9' ]",' ',s.lower().replace('-',' ')).split() if w]
 from transformers import pipeline
-asr=pipeline('automatic-speech-recognition',model='openai/whisper-small.en',device=0)
+asr=pipeline('automatic-speech-recognition',model='openai/whisper-small.en',device=0 if DEV=='cuda' else -1)
 from chatterbox.vc import ChatterboxVC
-vc=ChatterboxVC.from_pretrained('cuda')
+vc=ChatterboxVC.from_pretrained(DEV)
 def cut(y,sr,i):
     """sentence i of the converted whole (VC keeps the timing; snap each edge to the quietest 10 ms within +-0.12 s)"""
     k=len(y)/len(whole); s0,s1=spans[i]

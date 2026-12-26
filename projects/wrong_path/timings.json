@@ -1,0 +1,75 @@
+{
+ "episode": "wrong_path",
+ "title": "Why do RPG players always take the wrong path first?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 28.167,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py wpv, one speed for every line)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project wrong_path  and  python scripts/voice_pipeline.py --project wrong_path --mix --video ../renders/wrong_path/wrong_path_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.0,
+   "end": 3.25,
+   "dur": 3.25,
+   "note": "frame 0: skids to a stop under a huge light-bulb arrow BOSS: THIS WAY, looks back at it, runs the other way",
+   "text": "Look at THIS IDIOT. He found the RIGHT WAY - and he's running from it."
+  },
+  {
+   "id": "02_treasure",
+   "start": 3.42,
+   "end": 6.56,
+   "dur": 3.14,
+   "note": "stops at a cave mouth marked DEAD END, chest in his thoughts, dives in",
+   "text": "Because if that's the right way, the wrong way might have treasure."
+  },
+  {
+   "id": "03_wall",
+   "start": 6.73,
+   "end": 10.2,
+   "dur": 3.47,
+   "note": "face-plants into an ice wall, turns round, thumbs up",
+   "text": "The wrong way has a wall. He's thrilled. Look how happy he is."
+  },
+  {
+   "id": "04_princess",
+   "start": 10.37,
+   "end": 14.16,
+   "dur": 3.79,
+   "note": "the tiny princess waves on a far tower while he hits wall after wall, WALLS: 5",
+   "text": "The princess has been screaming since lunch. He's on wall number four."
+  },
+  {
+   "id": "05_boss",
+   "start": 14.33,
+   "end": 18.41,
+   "dur": 4.08,
+   "note": "the camera flies back out and over the bridge: the final boss paints the same arrow",
+   "text": "And the FINAL BOSS? He's not even hiding. He PAINTED that arrow himself."
+  },
+  {
+   "id": "06_safest",
+   "start": 18.58,
+   "end": 22.99,
+   "dur": 4.41,
+   "note": "he sits down in a deck chair behind the arrow, cocoa in hand, his list on the board",
+   "text": "He knows the safest place in the world is behind a sign that says 'this way'."
+  },
+  {
+   "id": "07_save",
+   "start": 23.17,
+   "end": 25.18,
+   "dur": 2.01,
+   "note": "the picture shrinks into a save slot: SLOT 1: YOU, 61 HOURS, MAIN QUEST: 2%",
+   "text": "Stop laughing. That's YOUR save file."
+  },
+  {
+   "id": "08_loop",
+   "start": 25.38,
+   "end": 28.1,
+   "dur": 2.72,
+   "note": "CONTINUE is pressed: he runs up to the arrow and skids to a stop (-> frame 0); choice box",
+   "text": "Go on, press continue. Let's all take another -"
+  }
+ ]
+}

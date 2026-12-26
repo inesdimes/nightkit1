@@ -152,6 +152,20 @@ LINES['barrel_fight'] = [
   ('07_model', "You're not robbing him, champ. You're his entire business model.", None),
   ('08_loop', "And you still don't get it. You buy the sword, turn around, and,", "And you still don't get it. You buy the sword, turn around, and -")]
 SLUG['bfv'] = 'barrel_fight'; KVOICE['bfv'] = ('am_michael', 'en-us'); SPEED_OF['bfv'] = float(os.environ.get('SHV_SPEED_BFV', '1.25'))
+# 26 Dec 2026 (wrong_path, Enes approved the text): "look at this idiot" opener laughs WITH the viewer, the twist = the idiot is the viewer's own save file;
+# loop "...Let's all take another" -> "Look at this idiot."
+LINES['wrong_path'] = [
+  ('01_hook', "Look at this idiot. He found the right way... and he's running from it.", "Look at THIS IDIOT. He found the RIGHT WAY - and he's running from it."),
+  ('02_treasure', "Because if that's the right way, the wrong way might have treasure.", None),
+  ('03_wall', "The wrong way has a wall. He's thrilled. Look how happy he is.", None),
+  ('04_princess', "The princess has been screaming since lunch. He's on wall number four.", None),
+  ('05_boss', "And the final boss? He's not even hiding. He painted that arrow himself.", "And the FINAL BOSS? He's not even hiding. He PAINTED that arrow himself."),
+  ('06_safest', "He knows the safest place in the world is behind a sign that says, this way.", "He knows the safest place in the world is behind a sign that says 'this way'."),
+  ('07_save', "Stop laughing. That's your save file.", "Stop laughing. That's YOUR save file."),
+  ('08_loop', "Go on, press continue. Let's all take another,", "Go on, press continue. Let's all take another -")]
+SLUG['wpv'] = 'wrong_path'; KVOICE['wpv'] = ('am_michael', 'en-us'); SPEED_OF['wpv'] = float(os.environ.get('SHV_SPEED_WPV', '1.13'))
+# wpv VC (seed 3000, whole narration, on the CPU): lines 01-06 + 08 from pass 2 (1.13, "right way... and"; pass 1 said "right wing"),
+# 07 from pass 1 (1.18; pass 2 dropped "that's your")
 # VC passes (18 Dec, all seed 3000 / enes_ref_main, whole narration): stv 01-03 + 07 from pass 2 (tts/stv_vc_p2), 04-06 from pass 3
 # ("Do... you put", "Four million,", "skeleton, sneezes"); chv 01 from pass 3 ("...jawline. Just to wear"), 02-07 from pass 2 (tts/chv_vc_p2);
 # wfv = pass 2 (tts/wfv_vc_keep). Whisper on the picks: every word right except "for hours" (= four hours, homophone).
