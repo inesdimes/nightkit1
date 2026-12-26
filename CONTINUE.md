@@ -4,7 +4,15 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (21 Dec 2026) - 3 Shorts for Enes's Mon / Tue / Wed A/B/C test (built end to end, no approvals in between)
+## (newest) (26 Dec 2026) - barrel_fight: "Why do RPG shops always have so many barrels?" (story by Claude, text approved by Enes)
+- `examples/barrel_fight.py` (brf, 28.29 s): insulting "you" narrator (Enes wants the harsh tone, but NOT the Waterfall structure copied; v1 text rejected
+  for that). Sword snaps on a barrel -> fists / head / flying kick -> BARRELS: 60 -> the shopkeeper smiles -> sword wall -> CUSTOMER OF THE YEAR ->
+  buys a new sword, loops into frame 0. First use of `scenes/item_shop`; NEW `assets/barrel_fight_props.py`.
+- Voice `tools/tts/shv.py` bfv (speed 1.25) + `tools/tts/bfv.py`, seed 3000 for all lines, shared pitch -0.69 st.
+- FINAL `../renders/barrel_fight/barrel_fight_FINAL.mp4` + `barrel_fight_thumb.png`, captions `captions/barrel_fight.md`. APPROVED by Enes 26 Dec; not posted yet, read at 48 h.
+- QA tip: jump_check / PART=qa on a whole Short take 10+ min in one process; run them as 3-4 frame ranges in parallel.
+
+## (21 Dec 2026) - 3 Shorts for Enes's Mon / Tue / Wed A/B/C test (built end to end, no approvals in between)
 - `examples/cheese_pause_dialogue.py` (cpd, MON, 29.96 s) - TEST: NO narrator, 2 in-scene voices: knight = Enes clone +1.5 st (Kokoro
   am_michael 1.25 -> VC), boss = Kokoro am_onyx -2.2 st + gravel + arena reverb, NOT cloned (`tools/tts/cpd_voice.py`). Speakers tied to voices:
   knight mouth/head on his speech envelope, the frozen boss's eyes flare per syllable. NEW set `scenes/volcanic_boss_arena` (+ `pause_grade`),

@@ -1,0 +1,66 @@
+{
+ "out": "../renders/barrel_fight/barrel_fight_FINAL.mp4",
+ "srt": "../renders/barrel_fight/barrel_fight_FINAL.srt",
+ "lufs": -14.0,
+ "true_peak": -1.8,
+ "duration": 28.292,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -16.5,
+   "bed_db": -42.1,
+   "over": 25.5
+  },
+  {
+   "clip": 2,
+   "start": 3.51,
+   "voice_db": -17.7,
+   "bed_db": -55.3,
+   "over": 37.6
+  },
+  {
+   "clip": 3,
+   "start": 6.67,
+   "voice_db": -16.3,
+   "bed_db": -42.3,
+   "over": 26.0
+  },
+  {
+   "clip": 4,
+   "start": 10.21,
+   "voice_db": -15.5,
+   "bed_db": -39.2,
+   "over": 23.7
+  },
+  {
+   "clip": 5,
+   "start": 14.67,
+   "voice_db": -14.6,
+   "bed_db": -49.5,
+   "over": 34.9
+  },
+  {
+   "clip": 6,
+   "start": 17.93,
+   "voice_db": -15.3,
+   "bed_db": -52.3,
+   "over": 37.0
+  },
+  {
+   "clip": 7,
+   "start": 22.29,
+   "voice_db": -15.5,
+   "bed_db": -50.5,
+   "over": 35.0
+  },
+  {
+   "clip": 8,
+   "start": 25.43,
+   "voice_db": -15.0,
+   "bed_db": -51.0,
+   "over": 36.0
+  }
+ ]
+}

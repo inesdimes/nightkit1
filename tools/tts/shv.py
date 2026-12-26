@@ -140,6 +140,18 @@ ONLY = {'cpk': '_k_'}            # cpk = the KNIGHT's lines only (the boss is no
 SLUG.update({'stv': 'skill_tree_phd', 'chv': 'character_helmet', 'wfv': 'waterfall_check'})
 KVOICE.update({'stv': ('am_michael', 'en-us'), 'chv': ('am_michael', 'en-us'), 'wfv': ('am_michael', 'en-us')})
 SPEED_OF = {'wcv': 1.26}     # 16 Dec 2026: wrong_class_loot = 10 lines in a 31 s budget -> ~5 % faster, still the same speed for every line
+# 26 Dec 2026 (barrel_fight, Enes approved the text): a mocking "congratulations" opener, the roast builds, the twist = he is the shop's business model;
+# loop "...turn around, and" -> "Congratulations, genius."
+LINES['barrel_fight'] = [
+  ('01_hook', "Congratulations, genius. You just lost a fight to a barrel.", "Congratulations, genius. You just LOST A FIGHT to a BARREL."),
+  ('02_apples', "It had no weapon. No health bar. It was full of apples.", None),
+  ('03_punch', "A normal person stops when the sword breaks. You started punching.", None),
+  ('04_total', "Fifty-nine barrels, bare hands, screaming. Total treasure: one coin, and a splinter.", "Fifty-nine barrels, bare hands, screaming. Total treasure: one coin and a splinter."),
+  ('05_smile', "Now look at the shopkeeper. You're wrecking his store, and he's smiling.", "Now look at the shopkeeper. You're wrecking his store - and he's SMILING."),
+  ('06_price', "Because an empty barrel costs him one gold. A new sword costs you five hundred.", "Because an empty barrel costs him one gold. A new sword costs YOU five hundred."),
+  ('07_model', "You're not robbing him, champ. You're his entire business model.", None),
+  ('08_loop', "And you still don't get it. You buy the sword, turn around, and,", "And you still don't get it. You buy the sword, turn around, and -")]
+SLUG['bfv'] = 'barrel_fight'; KVOICE['bfv'] = ('am_michael', 'en-us'); SPEED_OF['bfv'] = float(os.environ.get('SHV_SPEED_BFV', '1.25'))
 # VC passes (18 Dec, all seed 3000 / enes_ref_main, whole narration): stv 01-03 + 07 from pass 2 (tts/stv_vc_p2), 04-06 from pass 3
 # ("Do... you put", "Four million,", "skeleton, sneezes"); chv 01 from pass 3 ("...jawline. Just to wear"), 02-07 from pass 2 (tts/chv_vc_p2);
 # wfv = pass 2 (tts/wfv_vc_keep). Whisper on the picks: every word right except "for hours" (= four hours, homophone).

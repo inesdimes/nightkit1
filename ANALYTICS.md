@@ -636,3 +636,24 @@ First video built under the 7 Dec data rules (spoken title question at 0.1 s, th
   video language + question title setup of 7 Dec looks right, keep it).
 - 0 subs, 0 Hype, reach stuck in the ~1K test band again: good retention alone did not push it out. 100 % male; 97.7 % no captions, 2.3 % English.
 - Next: add Boss Heal + Marcel 48 h reads to this table (does stayed stay > 40 % with TR share < 20 %?).
+
+## 25 Dec 2026 - whole channel, 27 Nov - 24 Dec (YouTube Studio export `../analysis 48 hours/analiz.xlsx`)
+YouTube only: no Instagram, no Türkiye share, no traffic sources, no retention curves in this file. Dates are Studio dates (US time).
+Channel, 28 days: 56,928 views, 25,977 engaged, 192.3 h, +27 subs, 546 likes, 6 shares, 12 comments.
+
+| Shorts posted | n | Median views | Median stayed | Median avg % watched | Under 400 views | Best | Subs |
+|---|---|---|---|---|---|---|---|
+| 27 Nov - 2 Dec | 12 | 1,265 | 52.6 % | 63 % | 0 | 3,209 | 12 |
+| 3 - 10 Dec | 12 | 691 | 33.5 % | 55 % | 6 | 1,615 | 5 |
+| 11 - 17 Dec | 7 | 1,766 | 53.3 % | 70 % | 0 | 3,008 | 4 |
+| 19 - 24 Dec | 6 | 1,551 | 54.1 % | 70 % | 0 | 2,229 | 1 |
+
+- The 3-10 Dec dip is over; no dead Short since 11 Dec. The ceiling is not broken: ~3.2K best, 92 % of engaged views come in the first 2 days.
+- Views track stayed % (rank correlation 0.72 over 37 Shorts).
+- 21-23 Dec A/B/C (one video each): cheese, no narrator 57.4 % stayed / 1,480 views; crouch, 18 s 54.0 % / 1,276;
+  cliff, accusation opener 46.5 % / 1,274 (cliff only ~2 days old).
+- Waterfall check (24 Dec): 59.2 % stayed, 81 % watched, 2,015 views, 38 likes (most in the table) after ~1 day. Re-read later.
+- Long-form: Quest Items 2,295 views / 13.8 h / 36 % watched; Dungeon Night Shift 1,997 / 12.2 h / 25 %. Together 26 h = 14 % of watch time, 4 subs.
+  Punch 1 view (90 impressions), Rainy Walk 0 views (288 impressions).
+- Tone check (scripts of the 13 Shorts since 11 Dec): 4 direct "you" roasts 59.2 (waterfall) / 54.1 (helmet) / 47.1 (glass cannon) / 46.5 % (cliff) stayed, median 50.6;
+  other 9 median 54.0. Harsh tone alone is not the lever. Waterfall adds an impact by ~1 s, a spoken why + answer, and a universal habit.

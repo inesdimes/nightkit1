@@ -1,0 +1,75 @@
+{
+ "episode": "barrel_fight",
+ "title": "Why do RPG shops always have so many barrels?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 28.292,
+ "narrator": "Enes clone from Kokoro am_michael (tools/tts/shv.py bfv, seed 3000, one pass, speed 1.25)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project barrel_fight  and  python scripts/voice_pipeline.py --project barrel_fight --mix --video ../renders/barrel_fight/barrel_fight_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_hook",
+   "start": 0.0,
+   "end": 3.23,
+   "dur": 3.23,
+   "note": "frame 0: overhead chop at a barrel, the SWORD snaps at 0.42 s, the blade spins off; he stares at the stump",
+   "text": "Congratulations, genius. You just LOST A FIGHT to a BARREL."
+  },
+  {
+   "id": "02_apples",
+   "start": 3.43,
+   "end": 6.39,
+   "dur": 2.96,
+   "note": "the barrel wobbles, its lid pops off (apples); one apple rolls out and bumps his boot",
+   "text": "It had no weapon. No health bar. It was full of apples."
+  },
+  {
+   "id": "03_punch",
+   "start": 6.59,
+   "end": 9.93,
+   "dur": 3.34,
+   "note": "looks at the stump, tosses it over his shoulder, punches the barrel to pieces",
+   "text": "A normal person stops when the sword breaks. You started punching."
+  },
+  {
+   "id": "04_total",
+   "start": 10.13,
+   "end": 14.39,
+   "dur": 4.26,
+   "note": "headbutt, flying kick, the rest of the shop bursts, BARRELS: 60; one coin + a giant splinter",
+   "text": "Fifty-nine barrels, bare hands, screaming. Total treasure: one coin and a splinter."
+  },
+  {
+   "id": "05_smile",
+   "start": 14.59,
+   "end": 17.65,
+   "dur": 3.06,
+   "note": "glide to the counter: staves fly past, the shopkeeper sips his coffee and smiles",
+   "text": "Now look at the shopkeeper. You're wrecking his store - and he's SMILING."
+  },
+  {
+   "id": "06_price",
+   "start": 17.85,
+   "end": 22.0,
+   "dur": 4.15,
+   "note": "finger snap: the curtain opens - TODAY'S PLAN + a wall of identical swords, 500 G",
+   "text": "Because an empty barrel costs him one gold. A new sword costs YOU five hundred."
+  },
+  {
+   "id": "07_model",
+   "start": 22.21,
+   "end": 25.13,
+   "dur": 2.92,
+   "note": "the golden frame: CUSTOMER OF THE YEAR (the knight, thumbs up, broken sword); he toasts to it",
+   "text": "You're not robbing him, champ. You're his entire business model."
+  },
+  {
+   "id": "08_loop",
+   "start": 25.352,
+   "end": 28.212,
+   "dur": 2.86,
+   "note": "buys the sword over the counter, turns round, a new barrel is waiting, sword up (-> frame 0); choice box",
+   "text": "And you still don't get it. You buy the sword, turn around, and -"
+  }
+ ]
+}
