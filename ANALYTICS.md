@@ -657,3 +657,11 @@ Channel, 28 days: 56,928 views, 25,977 engaged, 192.3 h, +27 subs, 546 likes, 6 
   Punch 1 view (90 impressions), Rainy Walk 0 views (288 impressions).
 - Tone check (scripts of the 13 Shorts since 11 Dec): 4 direct "you" roasts 59.2 (waterfall) / 54.1 (helmet) / 47.1 (glass cannon) / 46.5 % (cliff) stayed, median 50.6;
   other 9 median 54.0. Harsh tone alone is not the lever. Waterfall adds an impact by ~1 s, a spoken why + answer, and a universal habit.
+
+## 27 Dec 2026 - Barrel Fight early read, ~17 h (export `../analysis 48 hours/27.12.26.xlsx` + public vidIQ counts)
+Not a 48 h read. The export has no stayed %, no Türkiye share, no retention curve, no Instagram.
+- Posted 26 Dec 20:00 TR. 45 views at ~10 h, 92 at ~17 h, 1 like. Same age, same channel: dialogue 1,546 / prison 1,503 / cheese 1,339 / cliff 1,178 / crouch 1,127.
+- Slot is not the difference: public timestamps show most Shorts since 10 Dec went out at ~20:00-21:15 TR (quicksave 3,008, escort 2,642, helmet 2,229 at 20:00).
+- Avg watch per view (watch time / views): barrel 6.7 s = 23 % of 29 s. Waterfall 13.8 s = 44 %, helmet 37 %, cliff 31 %, fishing 23 % (769 views), potions 19 % (210 views). n = 89, rough.
+- Opening vs Waterfall (hypotheses): the title question is never spoken; after the sword snaps (~0.4 s) the picture is nearly still until ~3 s; dark brown barrel on a dark brown room.
+- To confirm: stayed %, Türkiye share, IG numbers at 48 h (28 Dec 20:00).

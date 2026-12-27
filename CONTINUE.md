@@ -11,14 +11,14 @@ Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (productio
 - Voice `tools/tts/shv.py` wpv (speed 1.13) + `tools/tts/wpv.py`, seed 3000; line 07 from pass 1 (1.18), the rest from pass 2.
 - GPU memory full (a game is open) -> the VC crawls: `VC_DEVICE=cpu VC_THREADS=4 CUDA_VISIBLE_DEVICES=-1` for vc_whole.py / clip_words.py (~4 min).
 - NEW: `FRAMES=a:b` for tools/qa/jump_check.py and PART=qa (ranges in parallel), `PARTS=n` for tools/short_final*.sh (fewer render processes).
-- FINAL `../renders/wrong_path/wrong_path_FINAL.mp4` + `wrong_path_thumb.png`, captions `captions/wrong_path.md`. APPROVED by Enes 26 Dec; not posted yet (27 Dec at the earliest).
+- FINAL `../renders/wrong_path/wrong_path_FINAL.mp4` + `wrong_path_thumb.png`, captions `captions/wrong_path.md`. APPROVED by Enes 26 Dec; Enes posts it 27 Dec evening, the next Short is shaped by its first numbers (28 Dec).
 
 ## (26 Dec 2026) - barrel_fight: "Why do RPG shops always have so many barrels?" (story by Claude, text approved by Enes)
 - `examples/barrel_fight.py` (brf, 28.29 s): insulting "you" narrator (Enes wants the harsh tone, but NOT the Waterfall structure copied; v1 text rejected
   for that). Sword snaps on a barrel -> fists / head / flying kick -> BARRELS: 60 -> the shopkeeper smiles -> sword wall -> CUSTOMER OF THE YEAR ->
   buys a new sword, loops into frame 0. First use of `scenes/item_shop`; NEW `assets/barrel_fight_props.py`.
 - Voice `tools/tts/shv.py` bfv (speed 1.25) + `tools/tts/bfv.py`, seed 3000 for all lines, shared pitch -0.69 st.
-- FINAL `../renders/barrel_fight/barrel_fight_FINAL.mp4` + `barrel_fight_thumb.png`, captions `captions/barrel_fight.md`. APPROVED by Enes 26 Dec; not posted yet, read at 48 h.
+- FINAL `../renders/barrel_fight/barrel_fight_FINAL.mp4` + `barrel_fight_thumb.png`, captions `captions/barrel_fight.md`. APPROVED by Enes 26 Dec; posted 26 Dec 20:00, weak start (92 YT views at ~17 h, see ANALYTICS.md 27 Dec), read at 48 h.
 - QA tip: jump_check / PART=qa on a whole Short take 10+ min in one process; run them as 3-4 frame ranges in parallel.
 
 ## (21 Dec 2026) - 3 Shorts for Enes's Mon / Tue / Wed A/B/C test (built end to end, no approvals in between)
