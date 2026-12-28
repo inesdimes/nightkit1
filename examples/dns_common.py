@@ -372,10 +372,10 @@ def knight_q(P, sword=None, cool=0.0):
 # ---- the boss (Boss Heal's tired final boss), now optionally SITTING and without the sword in hand
 BOSS_REFS = [(FB.DARK, 'metal'), (FB.DARK2, 'metal'), (FB.DARK3, 'metal'), (BH.HELM, 'metal'), (FB.BSWORD, 'metal'), (FB.TRIM, 'cloth'),
              (SS.CAPE_B, 'cloth'), (SS.CAPE_BD, 'cloth'), ((128, 112, 92), 'bone'), ((100, 88, 74), 'bone')]
-def boss_q(base, yaw, rh=None, lh=None, tip=None, lean=0.0, head=0.0, walk=0.0, eyes=1.0, sword='hand', sit=0.0, flip=0.0, floor=0.0):
+def boss_q(base, yaw, rh=None, lh=None, tip=None, lean=0.0, head=0.0, walk=0.0, eyes=1.0, sword='hand', sit=0.0, flip=0.0, floor=0.0, walk_w=1.0):
     """rh / lh / tip are boss-local (as final_boss.boss); with sit > 0 they are local to the LOWERED body (hips drop by sit m)"""
     b = (base[0], base[1] - sit, base[2]); st = dict(base=b, yaw=yaw, lean=lean, head=head)
-    Q = FB.boss(base, yaw, walk=walk, rh=rh, lh=lh, lean=lean, head=head, sword=sword, tip=tip, eyes=eyes, sit=sit)
+    Q = FB.boss(base, yaw, walk=walk, rh=rh, lh=lh, lean=lean, head=head, sword=sword, tip=tip, eyes=eyes, sit=sit, walk_w=walk_w)
     hc = np.array(SS.bH(st, (0.0, 3.18, 0.0)))
     for q in Q:
         c = BH.HORN_COL.get(tuple(q['col']))

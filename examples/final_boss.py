@@ -121,17 +121,17 @@ def sword_on_floor(t,t_drop,start,end):
     return seg(hp+dr*0.06,tip,0.055,BLADE,0.02)+seg(hp+dr*0.06-cr*0.11,hp+dr*0.06+cr*0.11,0.04,GOLD)+seg(hp-dr*0.1,hp+dr*0.05,0.035,LEATH)
 
 # ======================= THE BOSS (giant, dark armour, horns, huge sword) =======================
-def boss(base,yaw,walk=0.0,rh=None,lh=None,lean=0.0,head=0.0,sword='hand',tip=None,eyes=1.0,core=1.0,sit=0.0):
+def boss(base,yaw,walk=0.0,rh=None,lh=None,lean=0.0,head=0.0,sword='hand',tip=None,eyes=1.0,core=1.0,sit=0.0,walk_w=1.0):
     """local forward = +z, ~3.7 m tall. sword: 'back' | 'hand' (blade from right hand to local point tip) | None (no sword, 10 Dec).
-    sit (10 Dec, opt-in, Dungeon Night Shift): the hips drop by sit m, thighs forward, feet on the floor at base y."""
+    walk_w (28 Dec, opt-in): 0..1 fades the step in / out.  sit (10 Dec, opt-in, Dungeon Night Shift): the hips drop by sit m, thighs forward, feet on the floor at base y."""
     b=np.array(base,float)-np.array([0,sit,0]); Rb=Ry(yaw)
     def Wd(p): return tuple(b+Rb@np.array(p,float))
     hip=1.55
     def T(p): p=np.array(p,float); piv=np.array([0,hip,0]); return Wd(piv+Rx(lean)@(p-piv))
-    Q=[]; sw=0.32*math.sin(walk)
+    Q=[]; sw=0.32*math.sin(walk)*walk_w
     for sx,ph in ((-1,1),(1,-1)):
         hp=np.array([sx*0.3,hip,0]); a=ph*sw; ft=hp+np.array([0,-1.5*math.cos(a),1.5*math.sin(a)])
-        ft[1]=max(0.1,ft[1]+0.16*max(0,math.sin(walk*ph+PI/2))*(1 if walk else 0))
+        ft[1]=max(0.1,ft[1]+0.16*max(0,math.sin(walk*ph+PI/2))*(walk_w if walk else 0))
         if sit>0: ft=np.array([sx*0.46,sit+0.1,0.15+0.85*min(1.0,sit)])
         lq,kn=limb(hp,ft,(0,0.8 if sit>0 else 0,1),1.6,0.36,DARK,DARK3,0.3); Q+=xform(lq,Wd)
         Q+=box(kn[0]-0.2,kn[0]+0.2,kn[1]-0.14,kn[1]+0.16,kn[2]-0.05,kn[2]+0.24,DARK3,xf=Wd)          # knee guard

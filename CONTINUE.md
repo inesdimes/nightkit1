@@ -4,7 +4,18 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (26 Dec 2026, evening) - wrong_path: "Why do RPG players always take the wrong path first?" (story by Claude, text approved by Enes)
+## (newest) (28 Dec 2026) - unpicked_loot_story: "What Happens to RPG Loot You Never Pick Up?" (16:9, 3:38, story by Gemini)
+- From 28 Dec Gemini writes all story and structure; Claude builds, reports plot gaps, does not rewrite. Brief: `briefs/unpicked_loot_story.md`.
+- `examples/uls_act1-4.py` + `uls_outro.py` on `uls_common.py` (voice-driven act engine: `Lines`, `Act`, `Boss`, `Aud`), 480x270 x4 soft look like
+  dungeon_night_shift. 7 voices in `tools/tts/uls.py` (one process at a time: two fill the 8 GB GPU). Living loot = `assets/loot_folk.py`.
+- 5 NEW sets: `boss_loot_hall`, `despawn_warehouse`, `loot_therapy_room`, `shop_backroom`, `sunny_item_shop`.
+- Render + mix: `python tools/uls_final.py render 7` (resumable 180-frame chunks), then `mix` (-9 dB music duck, per-line report, -14 LUFS, .srt);
+  after a fix delete only the chunks it touches in `out/uls/chunks`. `sanity` = first 10 s.
+- `uls_common` swaps np.cross for a 3-vector version (frames bit-identical, ~20 % faster). `final_boss.boss` / `dns_common.boss_q`: opt-in `walk_w`.
+- FINAL `../renders/unpicked_loot_story/unpicked_loot_story_16x9_FINAL.mp4` + `.srt` + `_thumb.png`, captions `captions/unpicked_loot_story.md`. Committed 28 Dec with Enes's OK; no verdict on sound / jokes yet, post date not set.
+- Open plot gaps for Gemini: Gary lies in the boss hall in act 1 but tells the group he was thrown in a swamp; "twelve gold" is 3 coins on the floor.
+
+## (26 Dec 2026, evening) - wrong_path: "Why do RPG players always take the wrong path first?" (story by Claude, text approved by Enes)
 - `examples/wrong_path.py` (wrp, 28.17 s): "Look at this idiot" laughs WITH the viewer -> he flees the glowing arrow BOSS: THIS WAY into a DEAD END ->
   5 ice walls while the princess waves -> one-take flight over the bridge: the boss paints that arrow, sits down behind it -> save slot
   SLOT 1: YOU / 61 HOURS / 2% -> CONTINUE -> loops into frame 0. First use of `scenes/snowy_mountain_pass`; NEW `assets/wrong_path_props.py`.
