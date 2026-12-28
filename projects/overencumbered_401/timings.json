@@ -1,0 +1,75 @@
+{
+ "episode": "overencumbered_401",
+ "title": "Why do RPG players hoard junk until they can't move?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 29.875,
+ "narrator": "NONE - KNIGHT + GOBLIN BOB (synthetic cast, tools/tts/ovr.py)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project overencumbered_401  and  python scripts/voice_pipeline.py --project overencumbered_401 --mix --video ../renders/overencumbered_401/overencumbered_401_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_k_hook",
+   "start": 0.0,
+   "end": 3.06,
+   "dur": 3.06,
+   "note": "frame 0: confident step under a giant junk pack, knees buckle at 0.35, 0.1 MPH",
+   "text": "Four hundred and ONE pounds?! I literally cannot MOVE!"
+  },
+  {
+   "id": "02_b_spoon",
+   "start": 3.33,
+   "end": 6.86,
+   "dur": 3.53,
+   "note": "Goblin Bob leans on an emerald pillar with his coffee",
+   "text": "Bro, just drop ONE wooden spoon. You're carrying forty-seven of them."
+  },
+  {
+   "id": "03_k_mythic",
+   "start": 7.13,
+   "end": 11.09,
+   "dur": 3.96,
+   "note": "he whips round and hugs his spoons",
+   "text": "DROP them?! What if I need forty-seven spoons to craft a MYTHIC spoon later?!"
+  },
+  {
+   "id": "04_b_sword",
+   "start": 11.36,
+   "end": 16.5,
+   "dur": 5.14,
+   "note": "inventory window; Bob points his thumb down at the golden sword on the floor",
+   "text": "You literally threw a Legendary Godslayer Sword on the floor to keep forty-six burnt brooms?!"
+  },
+  {
+   "id": "05_k_crit",
+   "start": 16.77,
+   "end": 20.74,
+   "dur": 3.97,
+   "note": "smug finger wag, the foot still does not lift",
+   "text": "That sword had BAD CRIT ROLLS! These spoons sell for two gold each!"
+  },
+  {
+   "id": "06_b_town",
+   "start": 21.01,
+   "end": 23.53,
+   "dur": 2.52,
+   "note": "dodge-roll down the sunlit hall, Bob slowly turns his head",
+   "text": "The nearest town is four miles away, dude."
+  },
+  {
+   "id": "07_k_roll",
+   "start": 23.88,
+   "end": 27.47,
+   "dur": 3.59,
+   "note": "muffled mid-roll",
+   "text": "I will dodge-roll all FOUR MILES before I drop a single spoon!"
+  },
+  {
+   "id": "08_k_feather",
+   "start": 28.195,
+   "end": 29.815,
+   "dur": 1.62,
+   "note": "rolls over one white feather: 402 lb, frozen upside-down (-> frame 0); choice box",
+   "text": "Wait - did I just pick up a FEATHER?!"
+  }
+ ]
+}

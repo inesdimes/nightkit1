@@ -173,6 +173,16 @@ SPEED_OF.update({n: float(os.environ.get('SHV_SPEED_' + n.upper(), sp)) for n, s
 SPEED_OF.update({n: float(os.environ.get('SHV_SPEED_' + n.upper(), sp)) for n, sp in (('cpk', '1.25'), ('scv', '1.15'), ('fdv', '1.28'))})
 # 18 Dec batch: the brief's ~105-110 words per episode must end at 29.5-31.5 s (hard cap 33) -> measured Kokoro sums 31.2 / 30.0 / 30.7 s at 1.30;
 # one speed per video (every line of a video the same speed), gaps 0.10 s
+# 28 Dec 2026 (overencumbered_401, Gemini brief): no narrator, 2 in-world voices built by tools/tts/ovr.py; only the subtitle texts live here
+LINES['overencumbered_401'] = [
+  ('01_k_hook', "Four hundred and ONE pounds?! I literally cannot MOVE!", None),
+  ('02_b_spoon', "Bro, just drop ONE wooden spoon. You're carrying forty-seven of them.", None),
+  ('03_k_mythic', "DROP them?! What if I need forty-seven spoons to craft a MYTHIC spoon later?!", None),
+  ('04_b_sword', "You literally threw a Legendary Godslayer Sword on the floor to keep forty-six burnt brooms?!", None),
+  ('05_k_crit', "That sword had BAD CRIT ROLLS! These spoons sell for two gold each!", None),
+  ('06_b_town', "The nearest town is four miles away, dude.", None),
+  ('07_k_roll', "I will dodge-roll all FOUR MILES before I drop a single spoon!", None),
+  ('08_k_feather', "Wait - did I just pick up a FEATHER?!", None)]
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
     sp = SPEED_OF.get(name, SPEED)

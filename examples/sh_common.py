@@ -158,11 +158,11 @@ class ChoiceStack(ChoiceRow):
     """19 Dec 2026 (Gemini fix list on the 18 Dec batch): ChoiceRow's look (sharp rim, bevel, blue gradient), but readable on a phone:
     3 rows stacked (centred title, then '> OPTION A' / '  OPTION B' left-aligned as one block) at ~1.6-1.8x ChoiceRow's font,
     top edge at y0 (fraction); asserts the bottom edge stays above y1. The blink + opening slit come from ChoiceRow.apply."""
-    def __init__(self, title, options, t0, t1, y0=0.10, y1=0.25, sc_title=5, sc_opt=7, gap=10, ogap=8, border=6, pad=10, cursor_only=0, margin=0.08):
+    def __init__(self, title, options, t0, t1, y0=0.10, y1=0.25, sc_title=5, sc_opt=7, gap=10, ogap=8, border=6, pad=10, cursor_only=0, margin=0.08, side=18, tight=0):
         from PIL import ImageDraw as _ID
         self.t0, self.t1 = t0, t1
         rows = [('> ' if k == cursor_only else '  ') + o for k, o in enumerate(options)]
-        tw = max(font.width(title, sc_title), max(font.width(r, sc_opt) for r in rows)); w = tw + 2 * (border + 18)
+        tw = max(font.width(title, sc_title), max(font.width(r, sc_opt) for r in rows) - tight); w = tw + 2 * (border + side)
         h = 7 * sc_title + gap + len(rows) * 7 * sc_opt + (len(rows) - 1) * ogap + 2 * (border + pad)
         assert w <= FW * (1 - 2 * margin), f'choice stack too wide: {w}px'
         x0 = (FW - w) // 2; y0p = int(math.ceil(FH * y0)); assert y0p + h <= FH * y1, f'choice stack too tall: {h}px'
@@ -176,10 +176,10 @@ class ChoiceStack(ChoiceRow):
             ov.paste(Image.fromarray(np.dstack([grad, np.full(grad.shape[:2], 245, np.uint8)]), 'RGBA'), (x0 + border, y0p + border))
             y = y0p + border + pad; tx = x0 + (w - font.width(title, sc_title)) // 2
             font.text(d, title, tx + 3, y + 3, (4, 6, 40, 255), sc_title, None); font.text(d, title, tx, y, (255, 226, 120, 255), sc_title, None)
-            y += 7 * sc_title + gap; rx = x0 + (w - max(font.width(r, sc_opt) for r in rows)) // 2
+            y += 7 * sc_title + gap; rx = x0 + (w - max(font.width(r, sc_opt) for r in rows) + tight) // 2
             for k, r in enumerate(rows):
-                font.text(d, r, rx + 3, y + 3, (4, 6, 40, 255), sc_opt, None); font.text(d, r, rx, y, WHT + (255,), sc_opt, None)
-                if k == cursor_only: font.text(d, '>', rx, y, ((255, 210, 60) if not cur else (60, 80, 200)) + (255,), sc_opt, None)
+                font.text(d, '  ' + r[2:], rx - tight + 3, y + 3, (4, 6, 40, 255), sc_opt, None); font.text(d, '  ' + r[2:], rx - tight, y, WHT + (255,), sc_opt, None)
+                if k == cursor_only: font.text(d, '>', rx + 3, y + 3, (4, 6, 40, 255), sc_opt, None); font.text(d, '>', rx, y, ((255, 210, 60) if not cur else (60, 80, 200)) + (255,), sc_opt, None)
                 y += 7 * sc_opt + ogap
             a = np.asarray(ov).astype(np.float32); return a[..., :3], a[..., 3] / 255.0
         self.layers = [layer(0), layer(1)]

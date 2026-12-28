@@ -44,6 +44,7 @@ Tek kare: `scenes.kit.render_still(modül, '9x16', 'hook', t)`. Ortak parçalar:
 | `despawn_warehouse` | endüstriyel zeytin yeşili + iş sarısı + pas turuncusu | — | uls_act2 kameraları | hareketli iki bant (`belt`), WHITE LOOT konteyneri, damga masası, ROOM 4B kapısı | TOP REASON: "INVENTORY FULL (OF CHEESE)" | unpicked_loot_story (perde 2) |
 | `loot_therapy_room` | mercan-kahve duvar + koyu ahşap + petrol yeşili halı | — | uls_act3 kameraları | 7 katlanır sandalye (`SEATS`), pankart, kahve masası, tavan ızgarası, siren ışığı | YOU ARE STILL META TO US | unpicked_loot_story (perde 3) |
 | `shop_backroom` | bal rengi ahşap + fener + neon kılıç rafı | — | wide, bench | boya tezgahı, yer kapağı (`hatch`), tavan aralıklarından gün ışığı | PROFIT MARGIN: 9,400% | unpicked_loot_story (perde 4) |
+| `crystal_vault_exit` | parlak krem mermer + zümrüt kristal, ince altın, mavi gün ışığı | hook, exit, wide | wide | açık kemerli revak (`ARCH_Z`), zümrüt sütunlar (`PILLARS`), `crystal`, `cluster`, altın yığınları, güneşli çıkış kemeri (`EXIT_C`) | MAX LOAD: 400 LB | overencumbered_401 (28 Dec) |
 | `sunny_item_shop` | krem duvar + turkuaz lambri + sabah güneşi | hook | wide, counter | uzun tezgah, iksir rafları, iki pencere, tekmelenen kapı (`door`) | VILLAGE ITEM SHOP | unpicked_loot_story (perde 4) |
 | `obsidian_lava_bridge` | mor-antrasit bazalt + turuncu-kırmızı lav | preset yok (bölüm kodunda `shot()`) | preset yok | `sign_plate` (tabela), `braziers`, `lava`, `embers`, `staff_wall` + `secret_door` + niş; `mega_elixir`, `moldy_apple`, `clay_pot`, `wall_chicken` | NOTHING AFTER THIS (boss tabelası) | Potion Hoarder (10 Dec), DNS act 0/1/3 |
 | `backstage_breakroom` | gri beton + floresan beyaz, mavi otomat | preset yok | preset yok | `chair`, `folding_table`, `vending` (MANA COLA), `tubes`, `back_door`, CRT TV; `coffee_mug_boss`, `ice_pack`, `skeleton_steve` | STAFF ONLY - NO COLLISION, DAYS SINCE A POT SURVIVED: 0 | DNS act 2/4 (10 Dec) |
@@ -79,6 +80,7 @@ Tekrar kullanılabilir ama arayüzleri bölüme özel (preset yok). Palet sütun
 | `tavern_cat` | Fıçı üstünde oturan turuncu kübik kedi; `dagger=1` minik hançer çeker | quicksave_impulse |
 | `cube_chicken` | Kübik tavuk: peck / walk / panic / held / still | quicksave_impulse |
 | `loot_folk` | Yüzlü canlı eşyalar: Gary (paslı hançer, `paint` = mor boya, `flake`), Aurelius (altın asa), Greg (iksir), kalkan, 3 ok, bot; `Face(...)`, `name_tag` | unpicked_loot_story |
+| `giant_junk_pack` | Sallanan dev hurda sırt çantası (kazan, kasa, kaşıklar, yanık süpürgeler; `wob`, `squash`), `pack_straps`, `spoon_bundle`, `godslayer` (altın kılıç), `white_feather` | overencumbered_401 |
 | `uls_props.salesman` | Bıyıklı, önlüklü sarı tişörtlü dükkâncı (+ `spray_can`, `glitter_jar`, `wheelbarrow`, `shop_barrel`) | unpicked_loot_story |
 | büyücü `library_props.WIZARD` | Uzun beyaz sakal, mor cüppe, yıldızlı sivri şapka | dialogue_skipper |
 | Goblin Bob (`loading_tips.BOB`, `sh_common.bob_q`) | Sarı baretli ustabaşı + pano | DNS, prison_start, tavern_rats |
@@ -95,3 +97,4 @@ Tekrar kullanılabilir ama arayüzleri bölüme özel (preset yok). Palet sütun
 - 18 Dec partisi (Cuma/Cmt/Paz): skill_tree_phd (lacivert boşluk + camgöbeği/altın ağ; tozlu hardal avlu) -> character_helmet (krem-altın ayna odası; kehribar gün batımı balkonu) -> waterfall_check (zümrüt + turkuaz şelale; loş yosunlu mağara). Sıradaki için öneri: `snowy_mountain_pass` (buz mavisi) veya `boss_waiting_lobby` (hastane yeşili/bej) - koyu bir setten sonra aydınlık.
 - 21 Dec partisi (Pzt/Sal/Çar A/B/C testi): cheese_pause_dialogue (kızıl lav arena + mavi PAUSED) -> stealth_crouch_18s (buz mavisi karlı gece + tek meşale) -> fall_damage_crisis (altın gün batımı + mor kanyon).
 - 26 Dec: barrel_fight (`item_shop`: koyu bordo + fener altını; `assets/barrel_fight_props`: patlayan fıçı, elma, kırık kılıç, perde, kılıç rafı, portre). Sıradaki için sıcak bordo / kehribar seçme.
+- 28 Dec: overencumbered_401 (`crystal_vault_exit`: aydınlık krem mermer + zümrüt kristal, mavi gökyüzüne açılan kemerler). Sıradaki için krem / zümrüt seçme.
