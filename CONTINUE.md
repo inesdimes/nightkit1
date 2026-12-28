@@ -10,7 +10,7 @@ Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (productio
 - NEW `scenes/crystal_vault_exit.py`, `assets/giant_junk_pack.py`. The tumble turns the solved knight + pack as one rigid body and rests it on its lowest vertex.
 - `sh_common.ChoiceStack`: new opt-in `side`, `tight` (long option rows at sc_opt 7); `WeightStack` in the episode = a box whose title changes over time.
 - Geometry this heavy: run PART=qa / jump_check in 6-8 FRAMES ranges (the whole video in one process takes > 10 min).
-- FINAL `../renders/overencumbered_401/overencumbered_401_FINAL.mp4` + `_thumb.png`, captions `captions/overencumbered_401.md`. Waiting for Enes's verdict.
+- FINAL `../renders/overencumbered_401/overencumbered_401_FINAL.mp4` + `_thumb.png`, captions `captions/overencumbered_401.md`. Committed 28 Dec with Enes's OK (1bcd5d2); no verdict on video / sound yet, post date not set.
 
 ## (28 Dec 2026) - unpicked_loot_story: "What Happens to RPG Loot You Never Pick Up?" (16:9, 3:38, story by Gemini)
 - From 28 Dec Gemini writes all story and structure; Claude builds, reports plot gaps, does not rewrite. Brief: `briefs/unpicked_loot_story.md`.
