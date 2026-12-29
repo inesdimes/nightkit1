@@ -4,7 +4,17 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (28 Dec 2026, evening) - overencumbered_401: "Why do RPG players hoard junk until they can't move?" (9:16 Short, story by Gemini)
+## (newest) (29 Dec 2026) - inn_sleep_cure: "Why does sleeping at an inn cure everything in RPGs?" (9:16 Short, story by Gemini)
+- `examples/inn_sleep_cure.py` (isc, 29.83 s): no narrator, KNIGHT + GOBLIN BOB (`tools/tts/isc.py`, the synthetic uls cast). Burning knight with 4 arrows
+  belly-flops onto a tiny inn bed -> Bob's extinguisher -> quilt over helmet and arrows, thumbs-up -> 6 HOURS LATER: goblin pit-crew surgery under the
+  night shift log -> spotless morning -> Bob wrecked -> BAM, on fire again, choice box, loop into the dive.
+- NEW `scenes/cozy_timber_inn.py`, `assets/inn_bed.py` (mattress that gives way + quilt laid over any vertices), `assets/fire_extinguisher.py`,
+  `assets/giant_pliers.py` (also `licks` = pixel fire, `zzz`, `bubbles`, medic cap, bandages).
+- The lying knight = solved upright, then one rigid turn (`xf(t)`); QA uses a 0.155 m head for him while he lies.
+- `SMix.bp` in the episode = 2nd-order Butterworth instead of the FFT brickwall (Gemini's anti-static rule); copy it into the next Short.
+- FINAL `../renders/inn_sleep_cure/inn_sleep_cure_FINAL.mp4` + `_thumb.png`, captions `captions/inn_sleep_cure.md`. No verdict yet, post date not set.
+
+## (28 Dec 2026, evening) - overencumbered_401: "Why do RPG players hoard junk until they can't move?" (9:16 Short, story by Gemini)
 - `examples/overencumbered_401.py` (ovr, 29.88 s): no narrator, KNIGHT + GOBLIN BOB (`tools/tts/ovr.py`, the synthetic uls cast). 401 / 400 lb -> hugs his
   47 spoons -> the Legendary sword lies on the floor -> dodge-rolls out -> rolls over one feather (402) -> stuck upside-down, choice box, loop.
 - NEW `scenes/crystal_vault_exit.py`, `assets/giant_junk_pack.py`. The tumble turns the solved knight + pack as one rigid body and rests it on its lowest vertex.

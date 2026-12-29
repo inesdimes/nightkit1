@@ -1,0 +1,67 @@
+{
+ "episode": "inn_sleep_cure",
+ "title": "Why does sleeping at an inn cure everything in RPGs?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 29.833,
+ "narrator": "NONE - KNIGHT + GOBLIN BOB (synthetic cast, tools/tts/isc.py)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project inn_sleep_cure  and  python scripts/voice_pipeline.py --project inn_sleep_cure --mix --video ../renders/inn_sleep_cure/inn_sleep_cure_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_k_bed",
+   "start": 0.0,
+   "end": 2.83,
+   "dur": 2.83,
+   "note": "frame 0: burning, 4 arrows, mid belly-flop onto the tiny bed; coins in the air",
+   "text": "TEN GOLD for the bed! Wake me up at FULL HEALTH!"
+  },
+  {
+   "id": "02_b_fire",
+   "start": 3.17,
+   "end": 7.97,
+   "dur": 4.8,
+   "note": "Bob kicks the door open, fire extinguisher",
+   "text": "Dude, you're literally ON FIRE with THREE ARROWS in your ribs! Go to a healer!"
+  },
+  {
+   "id": "03_k_nap",
+   "start": 8.27,
+   "end": 12.2,
+   "dur": 3.93,
+   "note": "he pulls the quilt over helmet and arrows, thumbs-up",
+   "text": "Healers cost FIFTY gold, Bob. An inn nap cures EVERYTHING. Goodnight."
+  },
+  {
+   "id": "04_b_surgery",
+   "start": 13.7,
+   "end": 18.55,
+   "dur": 4.85,
+   "note": "6 HOURS LATER: pit-crew surgery, the night shift log",
+   "text": "TWELVE THOUSAND gold in emergency surgery - every single night - for a TEN-GOLD room?!"
+  },
+  {
+   "id": "05_k_morning",
+   "start": 19.79,
+   "end": 22.82,
+   "dur": 3.03,
+   "note": "golden morning, spotless, struts out",
+   "text": "Ah! Nothing beats a good night's SLEEP. See ya, Bob!"
+  },
+  {
+   "id": "06_b_raise",
+   "start": 24.16,
+   "end": 27.51,
+   "dur": 3.35,
+   "note": "Bob wrecked at the wall",
+   "text": "That's it... tomorrow I'm raising the room to FIFTY gold."
+  },
+  {
+   "id": "07_b_four",
+   "start": 28.08,
+   "end": 29.77,
+   "dur": 1.69,
+   "note": "BAM: he is back, on fire, 4 arrows (-> frame 0); choice box",
+   "text": "IT'S BEEN FOUR SECONDS -"
+  }
+ ]
+}

@@ -183,6 +183,15 @@ LINES['overencumbered_401'] = [
   ('06_b_town', "The nearest town is four miles away, dude.", None),
   ('07_k_roll', "I will dodge-roll all FOUR MILES before I drop a single spoon!", None),
   ('08_k_feather', "Wait - did I just pick up a FEATHER?!", None)]
+# 29 Dec 2026 (inn_sleep_cure, Gemini brief): no narrator, 2 in-world voices built by tools/tts/isc.py; only the subtitle texts live here
+LINES['inn_sleep_cure'] = [
+  ('01_k_bed', "TEN GOLD for the bed! Wake me up at FULL HEALTH!", None),
+  ('02_b_fire', "Dude, you're literally ON FIRE with THREE ARROWS in your ribs! Go to a healer!", None),
+  ('03_k_nap', "Healers cost FIFTY gold, Bob. An inn nap cures EVERYTHING. Goodnight.", None),
+  ('04_b_surgery', "TWELVE THOUSAND gold in emergency surgery - every single night - for a TEN-GOLD room?!", None),
+  ('05_k_morning', "Ah! Nothing beats a good night's SLEEP. See ya, Bob!", None),
+  ('06_b_raise', "That's it... tomorrow I'm raising the room to FIFTY gold.", None),
+  ('07_b_four', "IT'S BEEN FOUR SECONDS -", None)]
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
     sp = SPEED_OF.get(name, SPEED)
