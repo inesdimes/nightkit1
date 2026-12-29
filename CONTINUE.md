@@ -12,7 +12,7 @@ Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (productio
   `assets/giant_pliers.py` (also `licks` = pixel fire, `zzz`, `bubbles`, medic cap, bandages).
 - The lying knight = solved upright, then one rigid turn (`xf(t)`); QA uses a 0.155 m head for him while he lies.
 - `SMix.bp` in the episode = 2nd-order Butterworth instead of the FFT brickwall (Gemini's anti-static rule); copy it into the next Short.
-- FINAL `../renders/inn_sleep_cure/inn_sleep_cure_FINAL.mp4` + `_thumb.png`, captions `captions/inn_sleep_cure.md`. No verdict yet, post date not set.
+- FINAL `../renders/inn_sleep_cure/inn_sleep_cure_FINAL.mp4` + `_thumb.png`, captions `captions/inn_sleep_cure.md`. Committed 29 Dec with Enes's OK (aac0eb8); no verdict on video / sound yet, post date not set.
 
 ## (28 Dec 2026, evening) - overencumbered_401: "Why do RPG players hoard junk until they can't move?" (9:16 Short, story by Gemini)
 - `examples/overencumbered_401.py` (ovr, 29.88 s): no narrator, KNIGHT + GOBLIN BOB (`tools/tts/ovr.py`, the synthetic uls cast). 401 / 400 lb -> hugs his
