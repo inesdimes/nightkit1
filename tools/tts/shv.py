@@ -201,6 +201,14 @@ LINES['npc_house_robbery'] = [
   ('05_k_tax', "Hey, I killed FIVE RATS in your tavern last week! Call it a HERO TAX. Bye!", None),
   ('06_t_latch', "Oh no. A tiny wooden LATCH. Guess you're TRAPPED FOREVER.", None),
   ('07_k_missed', "Hey, UNLOCK it! Let me- ooh, missed a POT!", None)]
+# 30 Dec 2026 (void_ep01_silence, THE UNRENDERED VOID part 1, Gemini brief): no narrator, 3 in-world voices built by tools/tts/ve01.py; only the subtitle texts live here
+LINES['void_ep01_silence'] = [
+  ('01_b_stall', "Hey! Get away from my POTS, you- WAIT, MY STALL?!", None),
+  ('02_b_textures', "He lost his TEXTURES! And his VOICE! Untextured customers can't buy POTIONS!", None),
+  ('03_k_hitbox', "Stand back! I'll slay this dark- wait, why is there NO HEALTH BAR?!", None),
+  ('04_b_thirteen', "THIRTEEN villages gone already! Even the DUNGEON road is completely BLANK!", None),
+  ('05_k_vex', "LORD VEX?! You did this?! I'm at ONE HP, let's go!", None),
+  ('06_x_truce', "It just erased my entire DUNGEON - and my BOSS MUSIC. Drop your sword, idiot... we need to TALK.", None)]
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
     sp = SPEED_OF.get(name, SPEED)

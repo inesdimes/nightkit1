@@ -1,0 +1,52 @@
+{
+ "out": "../renders/void_ep01_silence/void_ep01_silence_FINAL.mp4",
+ "srt": "../renders/void_ep01_silence/void_ep01_silence_FINAL.srt",
+ "lufs": -14.0,
+ "true_peak": -1.1,
+ "duration": 31.25,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -14.0,
+   "bed_db": -39.6,
+   "over": 25.6
+  },
+  {
+   "clip": 2,
+   "start": 5.02,
+   "voice_db": -16.9,
+   "bed_db": -43.2,
+   "over": 26.3
+  },
+  {
+   "clip": 3,
+   "start": 9.42,
+   "voice_db": -15.7,
+   "bed_db": -39.0,
+   "over": 23.3
+  },
+  {
+   "clip": 4,
+   "start": 14.7,
+   "voice_db": -14.2,
+   "bed_db": -37.8,
+   "over": 23.6
+  },
+  {
+   "clip": 5,
+   "start": 21.6,
+   "voice_db": -16.4,
+   "bed_db": -38.9,
+   "over": 22.5
+  },
+  {
+   "clip": 6,
+   "start": 25.42,
+   "voice_db": -16.4,
+   "bed_db": -36.8,
+   "over": 20.4
+  }
+ ]
+}

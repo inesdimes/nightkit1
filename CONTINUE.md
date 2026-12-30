@@ -4,7 +4,19 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (30 Dec 2026) - npc_house_robbery: "Why do RPG heroes rob every villager's house?" (9:16 Short, story by Gemini)
+## (newest) (30 Dec 2026, evening) - void_ep01_silence: THE UNRENDERED VOID, part 1 / 10 (9:16 series, story by Gemini)
+- `examples/void_ep01_silence.py` (ve1, 31.25 s): no narrator, BARNABY + KNIGHT + LORD VEX (`tools/tts/void_series.py` = the series cast, `ve01.py` = this
+  episode, synthetic). The Void eats the potion stall -> a villager loses textures and voice, music dead -> sword has no hitbox -> notice board 14 / 32 ->
+  THOOM, damaged Lord Vex walks OUT of the Void -> plants his sword, wants a truce, choice box, hard cliffhanger cut (no loop).
+- REUSE in parts 2-10: `scenes/void_series/village_square_corrupted.py`, `assets/void_series/` (`void_effect`, `shopkeeper_barnaby`, `lord_vex_damaged`,
+  `potion_stall`). Wires are drawn after the 3D frame (`VE.draw_wires`, z-tested, real 1 px).
+- QA: `tools/qa/ve1_geo.py` (3D clipping + joint jumps) and `tools/qa/ve1_screen.py` (weapons / hands passing in front of a face ON SCREEN); 7 processes, 1-2 min each.
+- `clip_at_cuts` in the episode: the last caption of a line must not hang over into the next shot. Copy it into part 2.
+- FINAL `../renders/void_ep01_silence/void_ep01_silence_FINAL.mp4` + `_thumb.png` + `verify_t*.png`, captions `captions/void_ep01_silence.md`, brief
+  `briefs/void_ep01_silence.md`. Committed 30 Dec with Enes's OK; no verdict on video / sound yet, post date not set.
+- Open plot gaps for Gemini: the villager turns fully grey but Vex and the sword only partly; nobody mentions the frozen villager again.
+
+## (30 Dec 2026) - npc_house_robbery: "Why do RPG heroes rob every villager's house?" (9:16 Short, story by Gemini)
 - `examples/npc_house_robbery.py` (nhr, 29.88 s): no narrator, KNIGHT + VILLAGER TOM (`tools/tts/nhr.py`, synthetic; TOM is a new voice). Halo knight smashes
   grandma's urn + 3 pots -> kicks the family chest open under the savings note -> sunbeam, "hero tax" -> Tom slams the door, ONE tiny latch, the giant
   sword does nothing -> spots the last pot, choice box, loop into the urn.

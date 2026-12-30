@@ -1,0 +1,59 @@
+{
+ "episode": "void_ep01_silence",
+ "title": "What if your RPG world started deleting itself?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 31.25,
+ "narrator": "NONE - BARNABY + KNIGHT + LORD VEX (synthetic cast, tools/tts/ve01.py)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project void_ep01_silence  and  python scripts/voice_pipeline.py --project void_ep01_silence --mix --video ../renders/void_ep01_silence/void_ep01_silence_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_b_stall",
+   "start": 0.0,
+   "end": 2.75,
+   "dur": 2.75,
+   "note": "frame 0: broom vs knight; the Void turns the right half of the stall grey",
+   "text": "Hey! Get away from my POTS, you- WAIT, MY STALL?!"
+  },
+  {
+   "id": "02_b_textures",
+   "start": 4.94,
+   "end": 9.19,
+   "dur": 4.25,
+   "note": "a villager is touched by a tendril: flat grey, frozen, silent",
+   "text": "He lost his TEXTURES! And his VOICE! Untextured customers can't buy POTIONS!"
+  },
+  {
+   "id": "03_k_hitbox",
+   "start": 9.34,
+   "end": 12.78,
+   "dur": 3.44,
+   "note": "heroic slash through the wall: no hitbox, the blade comes back grey",
+   "text": "Stand back! I'll slay this dark- wait, why is there NO HEALTH BAR?!"
+  },
+  {
+   "id": "04_b_thirteen",
+   "start": 14.62,
+   "end": 18.04,
+   "dur": 3.42,
+   "note": "the notice board: chunks erased 14 / 32",
+   "text": "THIRTEEN villages gone already! Even the DUNGEON road is completely BLANK!"
+  },
+  {
+   "id": "05_k_vex",
+   "start": 21.52,
+   "end": 24.9,
+   "dur": 3.38,
+   "note": "crimson eyes in the black, Lord Vex stumbles out",
+   "text": "LORD VEX?! You did this?! I'm at ONE HP, let's go!"
+  },
+  {
+   "id": "06_x_truce",
+   "start": 25.34,
+   "end": 31.15,
+   "dur": 5.81,
+   "note": "he plants the greatsword: the final boss wants a truce",
+   "text": "It just erased my entire DUNGEON - and my BOSS MUSIC. Drop your sword, idiot... we need to TALK."
+  }
+ ]
+}
