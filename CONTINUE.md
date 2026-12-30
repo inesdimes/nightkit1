@@ -4,7 +4,19 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (29 Dec 2026) - inn_sleep_cure: "Why does sleeping at an inn cure everything in RPGs?" (9:16 Short, story by Gemini)
+## (newest) (30 Dec 2026) - npc_house_robbery: "Why do RPG heroes rob every villager's house?" (9:16 Short, story by Gemini)
+- `examples/npc_house_robbery.py` (nhr, 29.88 s): no narrator, KNIGHT + VILLAGER TOM (`tools/tts/nhr.py`, synthetic; TOM is a new voice). Halo knight smashes
+  grandma's urn + 3 pots -> kicks the family chest open under the savings note -> sunbeam, "hero tax" -> Tom slams the door, ONE tiny latch, the giant
+  sword does nothing -> spots the last pot, choice box, loop into the urn.
+- NEW `scenes/cold_stone_cottage.py`, `assets/family_chest.py`, `assets/wooden_latch.py`, `assets/villager_tom.py`; `assets/clay_pot.py` got `tall`,
+  `pot_burst`, `rubble` (default pots identical to before, checked).
+- `Shots` in the episode = one body.Performer per camera shot, so no pose blend leaks over a hard cut (cuts sit on exact frames: `onframe`).
+- `tools/qa/nhr_geo.py` = clipping (blade / bodies x walls, furniture, door, each other) + joint jumps in one pass; run it in 8 FRAMES ranges.
+- v2 (Enes, 2 fixes): knight stops left of Tom at the third pot, sword over the table; caption "Hey, I" because a lone "I" in the WordPop font reads as "0"
+  (`join_i` in the episode; copy it into the next Short). 3D clipping checks miss ON-SCREEN overlaps: also run `tools/qa/nhr_screen.py`. Audio copied bit for bit.
+- FINAL `../renders/npc_house_robbery/npc_house_robbery_FINAL_v2.mp4` (v1 kept) + `_thumb.png` + `verify_t*.png`, captions `captions/npc_house_robbery.md`. Committed 30 Dec with Enes's OK; no verdict on video / sound yet, post date not set.
+
+## (29 Dec 2026) - inn_sleep_cure: "Why does sleeping at an inn cure everything in RPGs?" (9:16 Short, story by Gemini)
 - `examples/inn_sleep_cure.py` (isc, 29.83 s): no narrator, KNIGHT + GOBLIN BOB (`tools/tts/isc.py`, the synthetic uls cast). Burning knight with 4 arrows
   belly-flops onto a tiny inn bed -> Bob's extinguisher -> quilt over helmet and arrows, thumbs-up -> 6 HOURS LATER: goblin pit-crew surgery under the
   night shift log -> spotless morning -> Bob wrecked -> BAM, on fire again, choice box, loop into the dive.

@@ -192,6 +192,15 @@ LINES['inn_sleep_cure'] = [
   ('05_k_morning', "Ah! Nothing beats a good night's SLEEP. See ya, Bob!", None),
   ('06_b_raise', "That's it... tomorrow I'm raising the room to FIFTY gold.", None),
   ('07_b_four', "IT'S BEEN FOUR SECONDS -", None)]
+# 30 Dec 2026 (npc_house_robbery, Gemini brief): no narrator, 2 in-world voices built by tools/tts/nhr.py; only the subtitle texts live here
+LINES['npc_house_robbery'] = [
+  ('01_k_greet', "Greetings, CITIZEN! Just checking your POTS for EVIL!", None),
+  ('02_t_urn', "That was my GRANDMOTHER'S URN! Get out of my house, you PSYCHO!", None),
+  ('03_k_law', "Relax! If it wasn't FREE LOOT, your door would be LOCKED. Basic HERO LAW!", None),
+  ('04_t_karma', "You broke FIVE POTS and stole my last TEN GOLD! How do you have MAX KARMA?!", None),
+  ('05_k_tax', "Hey, I killed FIVE RATS in your tavern last week! Call it a HERO TAX. Bye!", None),
+  ('06_t_latch', "Oh no. A tiny wooden LATCH. Guess you're TRAPPED FOREVER.", None),
+  ('07_k_missed', "Hey, UNLOCK it! Let me- ooh, missed a POT!", None)]
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
     sp = SPEED_OF.get(name, SPEED)

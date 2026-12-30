@@ -1,0 +1,59 @@
+{
+ "out": "../renders/npc_house_robbery/npc_house_robbery_FINAL.mp4",
+ "srt": "../renders/npc_house_robbery/npc_house_robbery_FINAL.srt",
+ "lufs": -14.1,
+ "true_peak": -1.2,
+ "duration": 29.875,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -16.3,
+   "bed_db": -38.2,
+   "over": 21.9
+  },
+  {
+   "clip": 2,
+   "start": 3.23,
+   "voice_db": -16.4,
+   "bed_db": -35.4,
+   "over": 19.0
+  },
+  {
+   "clip": 3,
+   "start": 6.84,
+   "voice_db": -16.3,
+   "bed_db": -35.7,
+   "over": 19.4
+  },
+  {
+   "clip": 4,
+   "start": 11.83,
+   "voice_db": -15.3,
+   "bed_db": -45.5,
+   "over": 30.2
+  },
+  {
+   "clip": 5,
+   "start": 16.82,
+   "voice_db": -17.0,
+   "bed_db": -39.5,
+   "over": 22.5
+  },
+  {
+   "clip": 6,
+   "start": 22.9,
+   "voice_db": -16.4,
+   "bed_db": -34.6,
+   "over": 18.2
+  },
+  {
+   "clip": 7,
+   "start": 26.77,
+   "voice_db": -15.1,
+   "bed_db": -36.4,
+   "over": 21.3
+  }
+ ]
+}

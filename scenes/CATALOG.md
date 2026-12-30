@@ -46,6 +46,7 @@ Tek kare: `scenes.kit.render_still(modül, '9x16', 'hook', t)`. Ortak parçalar:
 | `shop_backroom` | bal rengi ahşap + fener + neon kılıç rafı | — | wide, bench | boya tezgahı, yer kapağı (`hatch`), tavan aralıklarından gün ışığı | PROFIT MARGIN: 9,400% | unpicked_loot_story (perde 4) |
 | `crystal_vault_exit` | parlak krem mermer + zümrüt kristal, ince altın, mavi gün ışığı | hook, exit, wide | wide | açık kemerli revak (`ARCH_Z`), zümrüt sütunlar (`PILLARS`), `crystal`, `cluster`, altın yığınları, güneşli çıkış kemeri (`EXIT_C`) | MAX LOAD: 400 LB | overencumbered_401 (28 Dec) |
 | `cozy_timber_inn` | sıcak kehribar kütük oda + şömine ışığı, lacivert gece penceresi; `morning=1` -> altın sabah güneşi | hook, wide, board | wide | açılan kapı (`door_leaf(k)`), sallanan lamba (`lamp_pos`), kara tahta (`BOARD`, `board_corners`), pencere (`WIN`), taş şömine, yamalı yuvarlak halı | REST = FULL HP | inn_sleep_cure (29 Dec) |
+| `cold_stone_cottage` | buz mavisi / soluk arduvaz taş kulübe, koyu mavi tahta kapı, dışarıda karlı köy | preset yok (bölüm kodunda `shot()`) | preset yok | açılıp çarpan kapı (`dynamic(t, door, jolt)`), pencere + iç pervaz (`WIN`, `LEDGE_Y`), yemek masası (`TABLE`), yatak, halı; dışarıdan da çekilebilir (`ZO`) | duvar yazısı bölümde: FAMILY SAVINGS CHEST | npc_house_robbery (30 Dec) |
 | `sunny_item_shop` | krem duvar + turkuaz lambri + sabah güneşi | hook | wide, counter | uzun tezgah, iksir rafları, iki pencere, tekmelenen kapı (`door`) | VILLAGE ITEM SHOP | unpicked_loot_story (perde 4) |
 | `obsidian_lava_bridge` | mor-antrasit bazalt + turuncu-kırmızı lav | preset yok (bölüm kodunda `shot()`) | preset yok | `sign_plate` (tabela), `braziers`, `lava`, `embers`, `staff_wall` + `secret_door` + niş; `mega_elixir`, `moldy_apple`, `clay_pot`, `wall_chicken` | NOTHING AFTER THIS (boss tabelası) | Potion Hoarder (10 Dec), DNS act 0/1/3 |
 | `backstage_breakroom` | gri beton + floresan beyaz, mavi otomat | preset yok | preset yok | `chair`, `folding_table`, `vending` (MANA COLA), `tubes`, `back_door`, CRT TV; `coffee_mug_boss`, `ice_pack`, `skeleton_steve` | STAFF ONLY - NO COLLISION, DAYS SINCE A POT SURVIVED: 0 | DNS act 2/4 (10 Dec) |
@@ -85,6 +86,10 @@ Tekrar kullanılabilir ama arayüzleri bölüme özel (preset yok). Palet sütun
 | `inn_bed` | Küçücük han yatağı: gövdenin altında çöken döşek (`mattress`), her şeyin üstüne serilen yamalı yorgan (`quilt`: okların üstünde çadır yapar, kenarından sarkar), `nightstand` | inn_sleep_cure |
 | `fire_extinguisher` | Tombul kırmızı yangın söndürücü + beyaz köpük (`foam_jet`, `foam_puffs`, `foam_blobs`) | inn_sleep_cure |
 | `giant_pliers` | İki elle tutulan dev paslı pense, `arrow`, `antidote` + `pour_stream`, `tape_roll`, `medic_cap`, `bandages`, `soot_faces`, `licks` (piksel alev), `zzz`, `bubbles` | inn_sleep_cure |
+| `family_chest` | Tekmeyle açılan aile sandığı (`chest(c, lid, coins)`), 12 altın (`coin`, `coin_spots`) | npc_house_robbery |
+| `wooden_latch` | Kapının dışındaki tek minik ahşap mandal (`latch(p, k)`, `tip`) | npc_house_robbery |
+| `villager_tom` | Köylü Tom: gri-kahve yün tunik, sakal (`TOM`, `tom`), çorba kepçesi (`ladle`), hale (`halo`), altın kahraman rozeti (`badge`) | npc_house_robbery |
+| `clay_pot` (30 Dec eki) | `tall`, `pot_burst` (yere / masaya düşen parçalar), `rubble` (hazır kırık çömlek) | npc_house_robbery |
 | `uls_props.salesman` | Bıyıklı, önlüklü sarı tişörtlü dükkâncı (+ `spray_can`, `glitter_jar`, `wheelbarrow`, `shop_barrel`) | unpicked_loot_story |
 | büyücü `library_props.WIZARD` | Uzun beyaz sakal, mor cüppe, yıldızlı sivri şapka | dialogue_skipper |
 | Goblin Bob (`loading_tips.BOB`, `sh_common.bob_q`) | Sarı baretli ustabaşı + pano | DNS, prison_start, tavern_rats |
@@ -103,3 +108,4 @@ Tekrar kullanılabilir ama arayüzleri bölüme özel (preset yok). Palet sütun
 - 26 Dec: barrel_fight (`item_shop`: koyu bordo + fener altını; `assets/barrel_fight_props`: patlayan fıçı, elma, kırık kılıç, perde, kılıç rafı, portre). Sıradaki için sıcak bordo / kehribar seçme.
 - 28 Dec: overencumbered_401 (`crystal_vault_exit`: aydınlık krem mermer + zümrüt kristal, mavi gökyüzüne açılan kemerler). Sıradaki için krem / zümrüt seçme.
 - 29 Dec: inn_sleep_cure (`cozy_timber_inn`: sıcak kehribar ahşap + gece mavisi pencere -> altın sabah). Sıradaki için kehribar / ahşap seçme.
+- 30 Dec: npc_house_robbery (`cold_stone_cottage`: buz mavisi taş + turuncu kil çömlek + lacivert pelerin). Sıradaki için buz mavisi / gri taş seçme.

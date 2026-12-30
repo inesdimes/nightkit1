@@ -1,0 +1,67 @@
+{
+ "episode": "npc_house_robbery",
+ "title": "Why do RPG heroes rob every villager's house?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 29.875,
+ "narrator": "NONE - KNIGHT + VILLAGER TOM (synthetic cast, tools/tts/nhr.py)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project npc_house_robbery  and  python scripts/voice_pipeline.py --project npc_house_robbery --mix --video ../renders/npc_house_robbery/npc_house_robbery_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_k_greet",
+   "start": 0.0,
+   "end": 2.81,
+   "dur": 2.81,
+   "note": "frame 0: the urn explodes under his sword, golden halo, 2 coins",
+   "text": "Greetings, CITIZEN! Just checking your POTS for EVIL!"
+  },
+  {
+   "id": "02_t_urn",
+   "start": 3.15,
+   "end": 6.44,
+   "dur": 3.29,
+   "note": "Tom drops his ladle; the knight marches along the table: 3 more pots",
+   "text": "That was my GRANDMOTHER'S URN! Get out of my house, you PSYCHO!"
+  },
+  {
+   "id": "03_k_law",
+   "start": 6.76,
+   "end": 10.99,
+   "dur": 4.23,
+   "note": "gold hero badge, he kicks the family chest open",
+   "text": "Relax! If it wasn't FREE LOOT, your door would be LOCKED. Basic HERO LAW!"
+  },
+  {
+   "id": "04_t_karma",
+   "start": 11.75,
+   "end": 16.34,
+   "dur": 4.59,
+   "note": "the savings note above the chest; he reads it, nods, takes all 12 coins",
+   "text": "You broke FIVE POTS and stole my last TEN GOLD! How do you have MAX KARMA?!"
+  },
+  {
+   "id": "05_k_tax",
+   "start": 16.74,
+   "end": 20.96,
+   "dur": 4.22,
+   "note": "sunbeam on his halo, wipes his gauntlets",
+   "text": "Hey, I killed FIVE RATS in your tavern last week! Call it a HERO TAX. Bye!"
+  },
+  {
+   "id": "06_t_latch",
+   "start": 22.82,
+   "end": 26.45,
+   "dur": 3.63,
+   "note": "door slam, ONE tiny latch, the giant sword does nothing",
+   "text": "Oh no. A tiny wooden LATCH. Guess you're TRAPPED FOREVER."
+  },
+  {
+   "id": "07_k_missed",
+   "start": 26.69,
+   "end": 29.83,
+   "dur": 3.14,
+   "note": "bangs on the door, spots the last pot (-> frame 0); choice box",
+   "text": "Hey, UNLOCK it! Let me- ooh, missed a POT!"
+  }
+ ]
+}
