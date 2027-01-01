@@ -4,7 +4,21 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (30 Dec 2026, evening) - void_ep01_silence: THE UNRENDERED VOID, part 1 / 10 (9:16 series, story by Gemini)
+## (newest) (1 Jan 2027) - void_ep02_alliance: THE UNRENDERED VOID, part 2 / 10 (9:16 series, story by Gemini)
+- `examples/void_ep02_alliance.py` (ve2, 32.50 s): no narrator, KNIGHT + LORD VEX + MARROW (new voice) + BARNABY (`tools/tts/ve02.py`). Hero and boss blade to
+  blade over a tavern table -> Marrow bursts in, 3 arrows left -> Barnaby sells the map -> party screen -> the map: the Void leaks in over the INVISIBLE WALL ->
+  choice box, hard cliffhanger cut.
+- NEW `examples/void_common.py` = helpers of part 1 for parts 3-10 (`Shots`, `SMix`, `Badge`, `join_i`, `clip_at_cuts`, `nohead()` = bodies without the face
+  mesh for measuring, 3x faster). NEW `scenes/void_series/rainy_stone_tavern.py`, `assets/void_series/skeleton_archer_marrow.py`, `tavern_props.py`.
+- `hold(...)` in the episode puts the GRIP of a hand on a world point (solve, measure, correct). `dns_common.decal(plane=0.01)` = exact depth test, so a hand
+  on a flat map is not painted over. `uls.PAUSE` / `void_series.main(pause=18)` = shorter pauses inside a line.
+- `void_common.clip_at_cuts(SUBS, cuts between two lines)`: fixed 1 Jan, the first word after a cut was cut off ("Ten", "Shut"); part 1 checked, not affected.
+- `tools/short_repart.sh` keeps the OLD `out/<prefix>.wav`: after a sound change rebuild the bed and re-mix.
+- QA: `tools/qa/ve2_geo.py`, `tools/qa/ve2_screen.py` (FRAMES=a:b, PROCS, STEP). A full render takes ~10 min; after a fix re-render only the parts it touches.
+- FINAL `../renders/void_ep02_alliance/void_ep02_alliance_FINAL.mp4` + `_thumb.png` + `verify_t*.png`, captions `captions/void_ep02_alliance.md`, brief
+  `briefs/void_ep02_alliance.md`. Committed 1 Jan 2027 with Enes's OK; no verdict on video / sound yet, post date not set. Open plot gaps for Gemini: see the captions file.
+
+## (30 Dec 2026, evening) - void_ep01_silence: THE UNRENDERED VOID, part 1 / 10 (9:16 series, story by Gemini)
 - `examples/void_ep01_silence.py` (ve1, 31.25 s): no narrator, BARNABY + KNIGHT + LORD VEX (`tools/tts/void_series.py` = the series cast, `ve01.py` = this
   episode, synthetic). The Void eats the potion stall -> a villager loses textures and voice, music dead -> sword has no hitbox -> notice board 14 / 32 ->
   THOOM, damaged Lord Vex walks OUT of the Void -> plants his sword, wants a truce, choice box, hard cliffhanger cut (no loop).

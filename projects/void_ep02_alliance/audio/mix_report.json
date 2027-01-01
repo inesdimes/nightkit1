@@ -1,0 +1,94 @@
+{
+ "out": "../renders/void_ep02_alliance/void_ep02_alliance_FINAL.mp4",
+ "srt": "../renders/void_ep02_alliance/void_ep02_alliance_FINAL.srt",
+ "lufs": -13.9,
+ "true_peak": -1.6,
+ "duration": 32.499,
+ "duck_db": -9.0,
+ "lines": [
+  {
+   "clip": 1,
+   "start": 0.08,
+   "voice_db": -14.8,
+   "bed_db": -35.3,
+   "over": 20.5
+  },
+  {
+   "clip": 2,
+   "start": 2.51,
+   "voice_db": -14.1,
+   "bed_db": -36.2,
+   "over": 22.1
+  },
+  {
+   "clip": 3,
+   "start": 5.4,
+   "voice_db": -17.5,
+   "bed_db": -35.2,
+   "over": 17.7
+  },
+  {
+   "clip": 4,
+   "start": 9.48,
+   "voice_db": -15.9,
+   "bed_db": -38.3,
+   "over": 22.4
+  },
+  {
+   "clip": 5,
+   "start": 11.62,
+   "voice_db": -14.2,
+   "bed_db": -35.3,
+   "over": 21.0
+  },
+  {
+   "clip": 6,
+   "start": 15.37,
+   "voice_db": -14.1,
+   "bed_db": -41.7,
+   "over": 27.6
+  },
+  {
+   "clip": 7,
+   "start": 17.84,
+   "voice_db": -11.3,
+   "bed_db": -41.6,
+   "over": 30.2
+  },
+  {
+   "clip": 8,
+   "start": 18.83,
+   "voice_db": -17.4,
+   "bed_db": -33.7,
+   "over": 16.2
+  },
+  {
+   "clip": 9,
+   "start": 21.92,
+   "voice_db": -13.4,
+   "bed_db": -37.1,
+   "over": 23.7
+  },
+  {
+   "clip": 10,
+   "start": 24.26,
+   "voice_db": -15.9,
+   "bed_db": -34.1,
+   "over": 18.2
+  },
+  {
+   "clip": 11,
+   "start": 27.91,
+   "voice_db": -15.9,
+   "bed_db": -35.0,
+   "over": 19.0
+  },
+  {
+   "clip": 12,
+   "start": 30.44,
+   "voice_db": -15.1,
+   "bed_db": -32.0,
+   "over": 16.8
+  }
+ ]
+}

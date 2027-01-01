@@ -112,6 +112,7 @@ def pick():
         med = np.median([c['speech'] for c in C]); C.sort(key=lambda c: (-round(c['match'], 2), abs(c['speech'] - med)))
         res[k] = dict(best=C[0], all=C); print(k, s, 'WANT', ' '.join(want)); [print('   ', '*' if i == 0 else ' ', c['file'], c['match'], c['speech'], '|', c['heard']) for i, c in enumerate(C)]
     json.dump(res, open(pj, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+PAUSE = 34                                          # longest pause kept inside a line, in 10 ms frames (an episode may set less)
 OVERRIDE = {'L14': 't2', 'L27': 't1'}                # L14 t0 has a stray syllable at the end; L27 t0 is too slow for a salesman
 def build():
     P = json.load(open(os.path.join(RAW, 'pick.json'), encoding='utf-8')); scr = {}
@@ -127,7 +128,7 @@ def build():
             if q[i]:
                 j = i
                 while j < len(q) and q[j]: j += 1
-                if (j - i) > 34: cuts.append(((i + 17) * fr, (j - 17) * fr))
+                if (j - i) > PAUSE: cuts.append(((i + PAUSE // 2) * fr, (j - PAUSE // 2) * fr))
                 i = j
             else: i += 1
         words = [[w[0] - a0 / SR, w[1] - a0 / SR, w[2]] for w in b['words']]

@@ -1,0 +1,107 @@
+{
+ "episode": "void_ep02_alliance",
+ "title": "What if the final boss joined your RPG party?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 32.5,
+ "narrator": "NONE - KNIGHT + LORD VEX + MARROW + BARNABY (synthetic cast, tools/tts/ve02.py)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project void_ep02_alliance  and  python scripts/voice_pipeline.py --project void_ep02_alliance --mix --video ../renders/void_ep02_alliance/void_ep02_alliance_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_k_forty",
+   "start": 0.0,
+   "end": 2.5,
+   "dur": 2.5,
+   "note": "frame 0: two blades across the tavern table, hero vs final boss",
+   "text": "Team up with YOU?! You killed me FORTY times!"
+  },
+  {
+   "id": "02_x_cheese",
+   "start": 2.43,
+   "end": 5.31,
+   "dur": 2.88,
+   "note": "Vex points the cracked greatsword right back",
+   "text": "You paused my FINAL PHASE to eat FORTY-EIGHT wheels of CHEESE!"
+  },
+  {
+   "id": "03_m_arrows",
+   "start": 5.32,
+   "end": 9.47,
+   "dur": 4.15,
+   "note": "the door bursts open: Marrow aims at Vex, then shakes his quiver: 3 arrows",
+   "text": "Ten years guarding your tower for ZERO GOLD - and the Void just deleted my infinite ARROWS!"
+  },
+  {
+   "id": "04_x_missed",
+   "start": 9.4,
+   "end": 11.61,
+   "dur": 2.21,
+   "note": "Vex squints: the guy who missed",
+   "text": "Wait... you're the guy who MISSED every single shot?"
+  },
+  {
+   "id": "05_b_gold",
+   "start": 11.54,
+   "end": 15.36,
+   "dur": 3.82,
+   "note": "Barnaby pops up behind the table, shoves the weapons aside: map + potion",
+   "text": "Shut up, all of you! Nobody has a MAP except me - and healing POTIONS are now FIVE HUNDRED GOLD!"
+  },
+  {
+   "id": "06_k_ending",
+   "start": 15.29,
+   "end": 17.83,
+   "dur": 2.54,
+   "note": "the knight is outraged",
+   "text": "FIVE HUNDRED?! The world is literally ENDING!"
+  },
+  {
+   "id": "07_b_supply",
+   "start": 17.76,
+   "end": 18.82,
+   "dur": 1.06,
+   "note": "deadpan",
+   "text": "Supply and DEMAND!"
+  },
+  {
+   "id": "08_m_two",
+   "start": 18.75,
+   "end": 21.91,
+   "dur": 3.16,
+   "note": "party screen: ARCHER: 3 ARROWS LEFT",
+   "text": "If I'm burning my last TWO arrows to save this world, you owe me BACK PAY!"
+  },
+  {
+   "id": "09_k_where",
+   "start": 21.84,
+   "end": 24.25,
+   "dur": 2.41,
+   "note": "where are we even going",
+   "text": "Wait - if SWORDS don't work on the Void, where are we even GOING?"
+  },
+  {
+   "id": "10_x_edge",
+   "start": 24.18,
+   "end": 27.89,
+   "dur": 3.71,
+   "note": "the forbidden map, his finger crosses the INVISIBLE WALL",
+   "text": "The Void isn't coming from INSIDE the kingdom. It's leaking from the EDGE of the MAP."
+  },
+  {
+   "id": "11_x_cross",
+   "start": 27.83,
+   "end": 30.31,
+   "dur": 2.48,
+   "note": "three stunned faces, then Vex",
+   "text": "To stop it... we have to cross the INVISIBLE WALL."
+  },
+  {
+   "id": "12_k_nobody",
+   "start": 30.36,
+   "end": 32.42,
+   "dur": 2.06,
+   "note": "nobody can cross it: hard cut",
+   "text": "Wait - NOBODY can cross the INVISIBLE WALL!"
+  }
+ ]
+}

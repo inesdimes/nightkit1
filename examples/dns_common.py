@@ -206,8 +206,9 @@ def quad_corners(c, n, up, w, h):
     """TL, TR, BR, BL of a w x h rectangle centred at c facing n (as seen from the front)"""
     n = nz(n); up = nz(np.asarray(up, float) - n * float(np.dot(up, n))); r = nz(np.cross(n, up))      # reader's right (see scenes/obsidian_lava_bridge.sign_corners)
     c = np.asarray(c, float); return [c - r * w / 2 + up * h / 2, c + r * w / 2 + up * h / 2, c + r * w / 2 - up * h / 2, c - r * w / 2 - up * h / 2]
-def decal(arr, fr, corners, tex, light=True, occl=True, front=None, alpha=1.0, kmin=0.55, kmax=1.25):
-    """warp tex (RGBA) onto the world quad `corners` (TL, TR, BR, BL); hidden where the z-buffer shows something nearer"""
+def decal(arr, fr, corners, tex, light=True, occl=True, front=None, alpha=1.0, kmin=0.55, kmax=1.25, plane=None):
+    """warp tex (RGBA) onto the world quad `corners` (TL, TR, BR, BL); hidden where the z-buffer shows something nearer
+    plane=0.012: exact per-pixel depth test against the quad's own plane (a hand that touches a flat map stays in front of it); None = one depth for all"""
     if front is not None and float(np.dot(nz(front), np.asarray(fr.sh['cam'], float) - np.mean(corners, 0))) <= 0: return arr
     pr = [fr.proj(c) for c in corners]
     if any(p is None for p in pr): return arr
@@ -220,6 +221,8 @@ def decal(arr, fr, corners, tex, light=True, occl=True, front=None, alpha=1.0, k
     wim = np.asarray(tex.transform((x1 - x0, y1 - y0), Image.PERSPECTIVE, tuple(co), Image.NEAREST)).astype(np.float32)
     if occl:
         iz = max(1.0 / p[2] for p in pr) * 1.05; m = (fr.zb <= iz).astype(np.float32)
+        if plane is not None:
+            ab = np.linalg.lstsq(np.array([[p[0], p[1], 1.0] for p in pr]), np.array([1.0 / p[2] for p in pr]), rcond=None)[0]; yy, xx = np.mgrid[0:fr.zb.shape[0], 0:fr.zb.shape[1]]; m = (fr.zb <= (ab[0] * (xx + 0.5) + ab[1] * (yy + 0.5) + ab[2]) * (1 + plane)).astype(np.float32)
         m = np.kron(m, np.ones((S, S), np.float32))[y0:y1, x0:x1]
     else: m = np.ones((y1 - y0, x1 - x0), np.float32)
     k = 1.0

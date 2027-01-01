@@ -209,6 +209,20 @@ LINES['void_ep01_silence'] = [
   ('04_b_thirteen', "THIRTEEN villages gone already! Even the DUNGEON road is completely BLANK!", None),
   ('05_k_vex', "LORD VEX?! You did this?! I'm at ONE HP, let's go!", None),
   ('06_x_truce', "It just erased my entire DUNGEON - and my BOSS MUSIC. Drop your sword, idiot... we need to TALK.", None)]
+# 1 Jan 2027 (void_ep02_alliance, THE UNRENDERED VOID part 2, Gemini brief): no narrator, 4 in-world voices built by tools/tts/ve02.py; only the subtitle texts live here
+LINES['void_ep02_alliance'] = [
+  ('01_k_forty', 'Team up with YOU?! You killed me FORTY times!', None),
+  ('02_x_cheese', 'You paused my FINAL PHASE to eat FORTY-EIGHT wheels of CHEESE!', None),
+  ('03_m_arrows', 'Ten years guarding your tower for ZERO GOLD - and the Void just deleted my infinite ARROWS!', None),
+  ('04_x_missed', "Wait... you're the guy who MISSED every single shot?", None),
+  ('05_b_gold', 'Shut up, all of you! Nobody has a MAP except me - and healing POTIONS are now FIVE HUNDRED GOLD!', None),
+  ('06_k_ending', 'FIVE HUNDRED?! The world is literally ENDING!', None),
+  ('07_b_supply', 'Supply and DEMAND!', None),
+  ('08_m_two', "If I'm burning my last TWO arrows to save this world, you owe me BACK PAY!", None),
+  ('09_k_where', "Wait - if SWORDS don't work on the Void, where are we even GOING?", None),
+  ('10_x_edge', "The Void isn't coming from INSIDE the kingdom. It's leaking from the EDGE of the MAP.", None),
+  ('11_x_cross', 'To stop it... we have to cross the INVISIBLE WALL.', None),
+  ('12_k_nobody', 'Wait - NOBODY can cross the INVISIBLE WALL!', None)]
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
     sp = SPEED_OF.get(name, SPEED)
