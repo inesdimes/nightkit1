@@ -1,0 +1,91 @@
+{
+ "episode": "void_ep03_gatekeeper",
+ "title": "Why do RPG maps have invisible walls?",
+ "fps": 24,
+ "resolution": "1080x1920 (180x320 x6 nearest)",
+ "total": 31.333,
+ "narrator": "NONE - KNIGHT + GOBLIN BOB + LORD VEX + MARROW (synthetic cast, tools/tts/ve03.py)",
+ "how_to_update": "Record one take per line (audio/voice_raw or projects/<slug>/audio/voice_raw, numbered 01_..07_), then python scripts/voice_pipeline.py --project void_ep03_gatekeeper  and  python scripts/voice_pipeline.py --project void_ep03_gatekeeper --mix --video ../renders/void_ep03_gatekeeper/void_ep03_gatekeeper_no_voice.mp4. Each line must fit its slot (start..end).",
+ "lines": [
+  {
+   "id": "01_k_wall",
+   "start": 0.0,
+   "end": 2.99,
+   "dur": 2.99,
+   "note": "frame 0: the knight runs flat into the invisible wall, falls on the moss",
+   "text": "OW! Who puts an INVISIBLE WALL in the middle of a FOREST?!"
+  },
+  {
+   "id": "02_g_security",
+   "start": 3.64,
+   "end": 8.8,
+   "dur": 5.16,
+   "note": "booth: coffee slurp, clipboard; the others step out of the mist",
+   "text": "Map Edge Security. You're trying to go OUT of BOUNDS, buddy. Nobody crosses without all FOUR trust plates lit."
+  },
+  {
+   "id": "03_x_aside",
+   "start": 8.74,
+   "end": 10.48,
+   "dur": 1.74,
+   "note": "Vex growls",
+   "text": "Move ASIDE, goblin, before I -"
+  },
+  {
+   "id": "04_g_behind",
+   "start": 10.42,
+   "end": 11.43,
+   "dur": 1.01,
+   "note": "Bob points behind them",
+   "text": "Check BEHIND you."
+  },
+  {
+   "id": "05_m_rocks",
+   "start": 11.64,
+   "end": 14.81,
+   "dur": 3.17,
+   "note": "the Void eats the pines; Marrow turns round",
+   "text": "Great! Let's step on the GLOWING ROCKS before my RIBS get DELETED!"
+  },
+  {
+   "id": "06_g_three",
+   "start": 16.17,
+   "end": 20.79,
+   "dur": 4.62,
+   "note": "four rivals on four plates (4 / 4), Bob says THREE; Barnaby steals the pouch",
+   "text": "Alright, all THREE plates active - honestly shocked you idiots TRUSTED each other. Door's OPEN."
+  },
+  {
+   "id": "07_g_shift",
+   "start": 21.64,
+   "end": 24.72,
+   "dur": 3.08,
+   "note": "the wall powers down: the abyss; Bob closes his shutter",
+   "text": "Good luck OUT of BOUNDS. My shift ends in TWELVE MINUTES."
+  },
+  {
+   "id": "08_k_pouch",
+   "start": 24.94,
+   "end": 26.68,
+   "dur": 1.74,
+   "note": "the knight pats his empty belt",
+   "text": "Wait - where's my GOLD POUCH?!"
+  },
+  {
+   "id": "09_x_jump",
+   "start": 27.22,
+   "end": 28.91,
+   "dur": 1.69,
+   "note": "cliff edge, Vex leaps first",
+   "text": "Argue LATER! JUMP!"
+  },
+  {
+   "id": "10_m_fall",
+   "start": 29.223,
+   "end": 31.263,
+   "dur": 2.04,
+   "note": "Marrow mid-leap: hard cut",
+   "text": "I don't even have FALL DAMAGE resistance!"
+  }
+ ]
+}

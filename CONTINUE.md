@@ -4,7 +4,18 @@ Paste this into a new chat. Repo: `inesdimes/nightkit1`. Shared branch since 20 
 Read first: `HANDOFF.md` (channel, rules, video table), `PIPELINE.md` (production + QA process), `ANALYTICS.md` (data, observations).
 
 
-## (newest) (1 Jan 2027) - void_ep02_alliance: THE UNRENDERED VOID, part 2 / 10 (9:16 series, story by Gemini)
+## (newest) (2 Jan 2027) - void_ep03_gatekeeper: THE UNRENDERED VOID, part 3 / 10 (9:16 series, story by Gemini)
+- `examples/void_ep03_gatekeeper.py` (ve3, 31.33 s): no narrator, KNIGHT + GOBLIN BOB + LORD VEX + MARROW (`tools/tts/ve03.py`). The knight runs flat into the
+  INVISIBLE WALL -> Goblin Bob's guard booth -> the Void eats the pines behind them -> four trust plates (Bob says THREE), Barnaby steals the gold pouch -> the wall
+  powers down, a violet abyss -> Vex leaps first, choice box, hard cliffhanger cut.
+- NEW `scenes/void_series/invisible_wall_border.py`: `barrier(fr, t, hits, off)` computes the hexagon wall per pixel after the 3D frame (z-tested, ripples, cells
+  drop out one by one); `world(..., abyss=True)` = out of bounds with floating bridges (reuse in part 4). NEW `assets/void_series/goblin_bob_guard.py`.
+- `squash()` in the episode presses a figure flat against a plane without mixing up the order of the faces. `own_i` also stretches words Whisper cut to < 0.16 s.
+- QA: `tools/qa/ve3_geo.py` (clipping, wall plane, booth, rocks, joint jumps; ~2.5 min for the whole film, use FRAMES=a:b after a fix), `tools/qa/ve3_screen.py`.
+- FINAL `../renders/void_ep03_gatekeeper/void_ep03_gatekeeper_FINAL.mp4` + `_thumb.png` + `verify_t*.png`, captions `captions/void_ep03_gatekeeper.md`, brief
+  `briefs/void_ep03_gatekeeper.md`. Committed 2 Jan 2027 with Enes's OK; no verdict on video / sound yet, post date not set. Open plot gaps for Gemini: see the captions file.
+
+## (1 Jan 2027) - void_ep02_alliance: THE UNRENDERED VOID, part 2 / 10 (9:16 series, story by Gemini)
 - `examples/void_ep02_alliance.py` (ve2, 32.50 s): no narrator, KNIGHT + LORD VEX + MARROW (new voice) + BARNABY (`tools/tts/ve02.py`). Hero and boss blade to
   blade over a tavern table -> Marrow bursts in, 3 arrows left -> Barnaby sells the map -> party screen -> the map: the Void leaks in over the INVISIBLE WALL ->
   choice box, hard cliffhanger cut.

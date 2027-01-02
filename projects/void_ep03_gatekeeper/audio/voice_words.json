@@ -1,0 +1,527 @@
+{
+ "01_k_wall": {
+  "clip": 2.99,
+  "words": [
+   [
+    0.0,
+    0.66,
+    "OW!"
+   ],
+   [
+    0.66,
+    0.8,
+    "Who"
+   ],
+   [
+    0.8,
+    0.98,
+    "puts"
+   ],
+   [
+    0.98,
+    1.1,
+    "an"
+   ],
+   [
+    1.1,
+    1.4,
+    "INVISIBLE"
+   ],
+   [
+    1.4,
+    1.72,
+    "WALL"
+   ],
+   [
+    1.72,
+    1.88,
+    "in"
+   ],
+   [
+    1.88,
+    1.96,
+    "the"
+   ],
+   [
+    1.92,
+    2.02,
+    "middle"
+   ],
+   [
+    2.02,
+    2.22,
+    "of"
+   ],
+   [
+    2.22,
+    2.38,
+    "a"
+   ],
+   [
+    2.38,
+    2.96,
+    "FOREST?!"
+   ]
+  ],
+  "heard": "Ow! Who puts an invisible wall in the middle of a forest?",
+  "missed": 0
+ },
+ "02_g_security": {
+  "clip": 5.16,
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Map"
+   ],
+   [
+    0.34,
+    0.58,
+    "Edge"
+   ],
+   [
+    0.58,
+    1.34,
+    "Security."
+   ],
+   [
+    1.34,
+    1.48,
+    "You're"
+   ],
+   [
+    1.48,
+    1.6,
+    "trying"
+   ],
+   [
+    1.6,
+    1.7,
+    "to"
+   ],
+   [
+    1.7,
+    1.82,
+    "go"
+   ],
+   [
+    1.82,
+    1.9,
+    "OUT"
+   ],
+   [
+    1.88,
+    2.0,
+    "of"
+   ],
+   [
+    2.0,
+    2.22,
+    "BOUNDS,"
+   ],
+   [
+    2.22,
+    2.82,
+    "buddy."
+   ],
+   [
+    2.82,
+    3.02,
+    "Nobody"
+   ],
+   [
+    3.02,
+    3.38,
+    "crosses"
+   ],
+   [
+    3.38,
+    3.78,
+    "without"
+   ],
+   [
+    3.78,
+    4.04,
+    "all"
+   ],
+   [
+    4.04,
+    4.28,
+    "FOUR"
+   ],
+   [
+    4.28,
+    4.54,
+    "trust"
+   ],
+   [
+    4.54,
+    4.78,
+    "plates"
+   ],
+   [
+    4.78,
+    5.14,
+    "lit."
+   ]
+  ],
+  "heard": "Map edge security. You're trying to go out of bounds buddy. Nobody crosses without all four truss plates lit.",
+  "missed": 1
+ },
+ "03_x_aside": {
+  "clip": 1.74,
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Move"
+   ],
+   [
+    0.3,
+    0.92,
+    "ASIDE,"
+   ],
+   [
+    0.92,
+    1.1,
+    "goblin,"
+   ],
+   [
+    1.0,
+    1.36,
+    "before"
+   ],
+   [
+    1.36,
+    1.54,
+    "I"
+   ]
+  ],
+  "heard": "Move aside, Robin, before I-",
+  "missed": 1
+ },
+ "04_g_behind": {
+  "clip": 1.01,
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Check"
+   ],
+   [
+    0.3,
+    0.62,
+    "BEHIND"
+   ],
+   [
+    0.62,
+    0.98,
+    "you."
+   ]
+  ],
+  "heard": "Check behind you.",
+  "missed": 0
+ },
+ "05_m_rocks": {
+  "clip": 3.17,
+  "words": [
+   [
+    0.0,
+    0.72,
+    "Great!"
+   ],
+   [
+    0.72,
+    0.98,
+    "Let's"
+   ],
+   [
+    0.98,
+    1.12,
+    "step"
+   ],
+   [
+    1.12,
+    1.28,
+    "on"
+   ],
+   [
+    1.28,
+    1.4,
+    "the"
+   ],
+   [
+    1.4,
+    1.6,
+    "GLOWING"
+   ],
+   [
+    1.6,
+    1.9,
+    "ROCKS"
+   ],
+   [
+    1.9,
+    2.26,
+    "before"
+   ],
+   [
+    2.26,
+    2.4,
+    "my"
+   ],
+   [
+    2.4,
+    2.56,
+    "RIBS"
+   ],
+   [
+    2.56,
+    2.76,
+    "get"
+   ],
+   [
+    2.76,
+    3.14,
+    "DELETED!"
+   ]
+  ],
+  "heard": "Great! Let's step on the glowing rocks before my ribs get deleted.",
+  "missed": 0
+ },
+ "06_g_three": {
+  "clip": 4.62,
+  "words": [
+   [
+    0.0,
+    0.44,
+    "Alright,"
+   ],
+   [
+    0.44,
+    0.56,
+    "all"
+   ],
+   [
+    0.56,
+    0.76,
+    "THREE"
+   ],
+   [
+    0.76,
+    1.0,
+    "plates"
+   ],
+   [
+    1.0,
+    1.82,
+    "active"
+   ],
+   [
+    1.82,
+    2.06,
+    "honestly"
+   ],
+   [
+    2.06,
+    2.38,
+    "shocked"
+   ],
+   [
+    2.38,
+    2.6,
+    "you"
+   ],
+   [
+    2.6,
+    2.84,
+    "idiots"
+   ],
+   [
+    2.84,
+    3.2,
+    "TRUSTED"
+   ],
+   [
+    3.2,
+    3.46,
+    "each"
+   ],
+   [
+    3.46,
+    4.06,
+    "other."
+   ],
+   [
+    4.06,
+    4.24,
+    "Door's"
+   ],
+   [
+    4.06,
+    4.6,
+    "OPEN."
+   ]
+  ],
+  "heard": "Alright, all three plates active. Honestly shocked two idiots trusted each other. Doors open.",
+  "missed": 2
+ },
+ "07_g_shift": {
+  "clip": 3.08,
+  "words": [
+   [
+    0.0,
+    0.3,
+    "Good"
+   ],
+   [
+    0.3,
+    0.44,
+    "luck"
+   ],
+   [
+    0.44,
+    0.62,
+    "OUT"
+   ],
+   [
+    0.62,
+    0.74,
+    "of"
+   ],
+   [
+    0.74,
+    1.36,
+    "BOUNDS."
+   ],
+   [
+    1.36,
+    1.5,
+    "My"
+   ],
+   [
+    1.5,
+    1.74,
+    "shift"
+   ],
+   [
+    1.74,
+    2.04,
+    "ends"
+   ],
+   [
+    2.04,
+    2.24,
+    "in"
+   ],
+   [
+    2.24,
+    2.5,
+    "TWELVE"
+   ],
+   [
+    2.5,
+    3.06,
+    "MINUTES."
+   ]
+  ],
+  "heard": "Good luck out of bounds. My shift ends in 12 minutes.",
+  "missed": 1
+ },
+ "08_k_pouch": {
+  "clip": 1.74,
+  "words": [
+   [
+    0.0,
+    0.6,
+    "Wait"
+   ],
+   [
+    0.6,
+    0.84,
+    "where's"
+   ],
+   [
+    0.84,
+    1.0,
+    "my"
+   ],
+   [
+    1.0,
+    1.24,
+    "GOLD"
+   ],
+   [
+    1.24,
+    1.72,
+    "POUCH?!"
+   ]
+  ],
+  "heard": "Wait, where's my gold pouch?",
+  "missed": 0
+ },
+ "09_x_jump": {
+  "clip": 1.69,
+  "words": [
+   [
+    0.0,
+    0.34,
+    "Argue"
+   ],
+   [
+    0.34,
+    1.08,
+    "LATER!"
+   ],
+   [
+    1.08,
+    1.66,
+    "JUMP!"
+   ]
+  ],
+  "heard": "Argue later, jump!",
+  "missed": 0
+ },
+ "10_m_fall": {
+  "clip": 2.04,
+  "words": [
+   [
+    0.0,
+    0.18,
+    "I"
+   ],
+   [
+    0.18,
+    0.26,
+    "don't"
+   ],
+   [
+    0.26,
+    0.42,
+    "even"
+   ],
+   [
+    0.42,
+    0.62,
+    "have"
+   ],
+   [
+    0.62,
+    0.94,
+    "FALL"
+   ],
+   [
+    0.94,
+    1.28,
+    "DAMAGE"
+   ],
+   [
+    1.28,
+    2.02,
+    "resistance!"
+   ]
+  ],
+  "heard": "I don't even have fall damage resistance.",
+  "missed": 0
+ }
+}

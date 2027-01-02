@@ -223,6 +223,18 @@ LINES['void_ep02_alliance'] = [
   ('10_x_edge', "The Void isn't coming from INSIDE the kingdom. It's leaking from the EDGE of the MAP.", None),
   ('11_x_cross', 'To stop it... we have to cross the INVISIBLE WALL.', None),
   ('12_k_nobody', 'Wait - NOBODY can cross the INVISIBLE WALL!', None)]
+# 2 Jan 2027 (void_ep03_gatekeeper, THE UNRENDERED VOID part 3, Gemini brief): no narrator, 4 in-world voices built by tools/tts/ve03.py; only the subtitle texts live here
+LINES['void_ep03_gatekeeper'] = [
+  ('01_k_wall', 'OW! Who puts an INVISIBLE WALL in the middle of a FOREST?!', None),
+  ('02_g_security', "Map Edge Security. You're trying to go OUT of BOUNDS, buddy. Nobody crosses without all FOUR trust plates lit.", None),
+  ('03_x_aside', 'Move ASIDE, goblin, before I -', None),
+  ('04_g_behind', 'Check BEHIND you.', None),
+  ('05_m_rocks', "Great! Let's step on the GLOWING ROCKS before my RIBS get DELETED!", None),
+  ('06_g_three', "Alright, all THREE plates active - honestly shocked you idiots TRUSTED each other. Door's OPEN.", None),
+  ('07_g_shift', 'Good luck OUT of BOUNDS. My shift ends in TWELVE MINUTES.', None),
+  ('08_k_pouch', "Wait - where's my GOLD POUCH?!", None),
+  ('09_x_jump', 'Argue LATER! JUMP!', None),
+  ('10_m_fall', "I don't even have FALL DAMAGE resistance!", None)]
 def D_of(name):
     """the ss.py / vc_whole.py shape: [(key, [(text, speed, pitch, gain, pause)])], one sentence item per line"""
     sp = SPEED_OF.get(name, SPEED)
